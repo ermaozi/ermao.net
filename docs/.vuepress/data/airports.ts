@@ -3231,7 +3231,7 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
       "traffic": "150GB/月",
       "type": "周期订阅",
       "audience": "首次购买、日常浏览与轻度影音",
-      "purchaseHref": "https://vip4.huanyuyunbest.com/#/register?code=W82s7u2a",
+      "purchaseHref": "https://hyy888.cc/#/register?code=W82s7u2a",
       "text": "卫星，18元/月，150GB/月"
     },
     {
@@ -3240,7 +3240,7 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
       "traffic": "300GB/月",
       "type": "周期订阅",
       "audience": "经常使用、希望比入门档多一倍流量",
-      "purchaseHref": "https://vip4.huanyuyunbest.com/#/register?code=W82s7u2a",
+      "purchaseHref": "https://hyy888.cc/#/register?code=W82s7u2a",
       "text": "行星，34元/月，300GB/月"
     },
     {
@@ -3249,7 +3249,7 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
       "traffic": "600GB/月",
       "type": "周期订阅",
       "audience": "每月流量消耗较大的用户",
-      "purchaseHref": "https://vip4.huanyuyunbest.com/#/register?code=W82s7u2a",
+      "purchaseHref": "https://hyy888.cc/#/register?code=W82s7u2a",
       "text": "恒星，60元/月，600GB/月"
     },
     {
@@ -3258,7 +3258,7 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
       "traffic": "60GB/月",
       "type": "周期订阅",
       "audience": "已确认线路可用、月用量较少的用户",
-      "purchaseHref": "https://vip4.huanyuyunbest.com/#/register?code=W82s7u2a",
+      "purchaseHref": "https://hyy888.cc/#/register?code=W82s7u2a",
       "text": "限定年付小包，89元/年，60GB/月"
     },
     {
@@ -3267,7 +3267,7 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
       "traffic": "1000GB",
       "type": "不限时流量包",
       "audience": "偶尔使用、希望保留备用流量的用户",
-      "purchaseHref": "https://vip4.huanyuyunbest.com/#/register?code=W82s7u2a",
+      "purchaseHref": "https://hyy888.cc/#/register?code=W82s7u2a",
       "text": "巨量不限时，168元/一次性，1000GB",
       "oneTime": true
     },
@@ -3277,7 +3277,7 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
       "traffic": "3000GB",
       "type": "不限时流量包",
       "audience": "已验证线路、预计需要更多总流量的用户",
-      "purchaseHref": "https://vip4.huanyuyunbest.com/#/register?code=W82s7u2a",
+      "purchaseHref": "https://hyy888.cc/#/register?code=W82s7u2a",
       "text": "海量不限时，398元/一次性，3000GB",
       "oneTime": true
     }
@@ -4699,7 +4699,7 @@ export const airportSources: AirportSource[] = [
     name: '寰宇云',
     description: '寰宇云现有套餐记录为18元150GB月付起，另有轻量年付和1000GB起不限时流量包。日常使用按月选额度，备用需求按总流量选择；实时价格以结算页为准。',
     rank: 35,
-    officialHref: 'https://vip4.huanyuyunbest.com/#/register?code=W82s7u2a',
+    officialHref: 'https://hyy888.cc/#/register?code=W82s7u2a',
     universalSubscription: true,
     minPlanText: '18元 150GB/月',
     hasOneTimePackage: true,
