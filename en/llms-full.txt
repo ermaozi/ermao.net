@@ -10577,6 +10577,8 @@ Downloading a U.S.-only app, a Japanese game, or an older version of an app norm
 
 > 💡 Connecting to Apple's regional services may require a network route that can reach the relevant servers. See the [2026 proxy-service guide](/en/posts/vpn/) if the ordinary connection cannot reach them.
 
+**Before installing:** The [official Asspp repository](https://github.com/Lakr233/Asspp) was archived on November 18, 2026. Existing versions are still listed under Releases, but re-signing a build will not fix a broken sign-in or download. If you only need to change regions, start with [Apple’s requirements for changing your account region](https://support.apple.com/en-us/118283).
+
 ## What Asspp can do
 
 ![Asspp interface preview =3317x1660](https://image.ermao.net/images/blog/asspp-download-guide/20260224_073116-3c6273.png)
@@ -10618,7 +10620,7 @@ Users with the required Apple developer signing assets can fork the project and 
 
   ## GitHub Actions build and signing
 
-  This process configures a fork to update from upstream, sign the iOS build with your own assets, publish a release, and produce an over-the-air installation page.
+  This process rebuilds and signs the existing source with your own assets, publishes a release, and produces an over-the-air installation page. It does not restore upstream updates.
 
   ### 1. Requirements
 
