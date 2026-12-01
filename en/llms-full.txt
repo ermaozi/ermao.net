@@ -9813,7 +9813,7 @@ Shadowrocket is a rule-based proxy client. **It does not supply servers or a pro
 
 **Official download: [Shadowrocket on the U.S. App Store](https://apps.apple.com/us/app/shadowrocket/id932747118).** Apple's listing and public lookup interface, checked on November 9, 2026, show version **2.2.93**, a price of **US$2.99**, iOS 13 or later, and developer **Shadow Launch Technology Limited**. Store availability and prices can change; use your account's current checkout information.
 
-**Version 2.2.93 was released on October 29, 2026.** The App Store release notes list macOS menu-bar routing controls and quick server setup, a fix for VPN startup hangs, and a change to prevent iCloud configuration rollbacks. Back up your subscriptions and configuration before updating.
+**Version 2.2.93 was released on October 29, 2026.** The [developer announcement](https://t.me/ShadowrocketNews/1666) lists a macOS Launch in Menu Bar option, improved window restoration, local-network exclusions with Enforce Routes, and an iCloud sync fix after clearing local servers. Back up your subscriptions and configuration before updating.
 
 ::: tip Before purchasing
 If you prefer a free client, see the [Clash Mi for iOS guide](/en/blog/clashmi/) (requires iOS/iPadOS 15 or later). If you already own Shadowrocket, follow the installation, subscription, and troubleshooting steps below.
