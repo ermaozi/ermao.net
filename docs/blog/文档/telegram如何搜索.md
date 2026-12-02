@@ -1,7 +1,7 @@
 ---
-title: 如何在telegram中使用极搜搜索
+title: "Telegram 怎么搜索？极搜关停后用神马和快搜"
 createTime: '2025/04/12 23:34:36'
-updateTime: 2026/10/27 14:18:34
+updateTime: 2026/12/02 21:32:13
 permalink: /article/wwpg9n59/
 tags:
   - telegram
@@ -10,14 +10,10 @@ tags:
   - 教程
   - 科学上网
   - 资源
-description: >-
-  目前 telegram 开放了部分 +86 手机号注册，一些没有境外手机号的同学可以尝试注册了。但是 telegram 资源十分丰富，我们该如何在
-  telegram 中进行搜索呢？ 这边文章教大家如何使用极搜在 telegram 中进行搜索。
+description: 极搜关停后，Telegram 怎么搜群组和频道？保留 Telegram 下载、汉化步骤，更新为神马搜索和快搜入口。
 ---
 
-目前 telegram 开放了部分 +86 手机号注册，一些没有境外手机号的同学可以尝试注册了。但是 telegram 资源十分丰富，我们该如何在 telegram 中进行搜索呢？
-
-这边文章教大家如何使用[极搜](https://t.me/jisou?start=a_1453425105)在 telegram 中进行搜索。
+**2026 年 12 月 2 日更新：** 极搜已宣布关闭资源搜索业务。原搜索入口不再推荐；找群组和频道可以试试[神马搜索](https://t.me/smss?start=spread_1453425105)、[快搜](https://t.me/kuai?start=a_O1BY2O)。如有余额，见[极搜停服及退款说明](/blog/jisou-shutdown/)。
 
 <!-- more -->
 
@@ -49,15 +45,11 @@ description: >-
 
 跳转后点击`Apply Language`，即可完成汉化。
 
-## 使用极搜搜索 telegram 资源
+## 用神马或快搜搜索 Telegram
 
-注册完成后，直接点击这个连接：[telegram极搜搜索](https://t.me/jisou?start=a_1453425105)
-
-![telegram如何搜索 示例图片 =540x595](https://image.ermao.net/images/article/wwpg9n59/image.png)
-
-随后跳转到 telegram 中就可以进行搜索了！
-
-![telegram如何搜索 示例图片 =854x917](https://image.ermao.net/images/article/wwpg9n59/image-1.png)
+1. 在 Telegram 打开[神马搜索](https://t.me/smss?start=spread_1453425105)、[快搜](https://t.me/kuai?start=a_O1BY2O)。
+2. 点 **Start（开始）**，发送想找的频道名、群组名或关键词。
+3. 搜不到就换简称，或用另一款机器人交叉搜索。找官方频道时，回到对应官网核对账号。
 
 ## 注意！
 

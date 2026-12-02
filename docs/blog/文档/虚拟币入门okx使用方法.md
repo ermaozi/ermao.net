@@ -78,7 +78,7 @@ OKX（欧易）官网地址：[https://www.gtohfmmy.com/join/95824812](https://w
 
 当收到虚拟币后，你可以在“资产管理-我的资产”中看到对应的余额。
 
-> 附：[翻墙后如何利用信息差赚点外快](https://www.ermao.net/article/rsvptr5x/)
+> 此处原先链接的极搜推广计划已经停用。有旧余额请查看[极搜关停及退款说明](/blog/jisou-shutdown/)。
 
 <a id="step3"></a>
 ### 3. 发送虚拟币（对外转账与手续费策略）

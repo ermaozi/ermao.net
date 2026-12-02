@@ -1,7 +1,7 @@
 ---
-title: How to Search Telegram with JiSou
+title: "How to Search Telegram After JiSou: Shenma and Kuai"
 createTime: '2025/04/12 23:34:36'
-updateTime: 2026/10/27 14:18:34
+updateTime: 2026/12/02 21:32:13
 permalink: /en/article/wwpg9n59/
 lang: en-US
 translationOf: /article/wwpg9n59/
@@ -11,12 +11,10 @@ tags:
   - search
   - tutorial
   - online resources
-description: Learn how to install Telegram, open the JiSou search bot, search public Telegram resources, and reduce privacy, legality, and scam risks.
+description: Find public Telegram groups and channels with Shenma or Kuai after JiSou announced its shutdown; includes links and basic search steps.
 ---
 
-Telegram contains a large number of public channels, groups, and other resources, but its built-in discovery features do not cover everything. This guide explains how to use the third-party [JiSou bot](https://t.me/jisou?start=a_1453425105) to search Telegram.
-
-The original Chinese article also noted that some `+86` mobile numbers could register at the time of writing. Registration availability and verification delivery can change, so treat that as a dated observation rather than a guarantee.
+**December 2, 2026 update:** JiSou announced that its resource search service is closing. Try [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) instead. For existing balances, see the [closure and refund notice](/blog/jisou-shutdown/) (in Chinese).
 
 <!-- more -->
 
@@ -48,19 +46,15 @@ Open the [Simplified Chinese language-pack link](https://t.me/setlanguage/zhcncc
 
 Select `Apply Language` to install it. This is a community language pack, not a requirement for using Telegram.
 
-## Search with JiSou
+## Search Telegram with Shenma or Kuai
 
-After signing in, open the [JiSou search bot](https://t.me/jisou?start=a_1453425105).
-
-![Opening JiSou in Telegram =540x595](https://image.ermao.net/images/article/wwpg9n59/image.png)
-
-Start the bot, enter a keyword, and choose a result to open the corresponding public resource in Telegram.
-
-![JiSou search results =854x917](https://image.ermao.net/images/article/wwpg9n59/image-1.png)
+1. Open [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) in Telegram.
+2. Choose **Start**, then send the name of the channel or group.
+3. Compare results in the other bot and verify the account on the organization’s official website.
 
 ## Safety notice
 
-JiSou is a third-party search service. A search result is not proof that a channel, file, product, or claim is legal, authentic, or safe.
+These are third-party search services. A search result is not proof that a channel, file, product, or claim is legal, authentic, or safe.
 
 - Follow the laws that apply to you and do not download or distribute unlawful material.
 - Do not disclose verification codes, recovery passwords, payment credentials, or identity documents to a bot or channel.
