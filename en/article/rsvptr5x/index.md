@@ -8,4 +8,4 @@ description: >-
 
 If you have an existing balance, check the [official announcement](https://t.me/jisou1/306) and its **December 7, 2026** application deadline. The announcement describes refunds for advertising balances and unused insurance, and withdrawals for eligible earnings balances. The old rates, minimums, and bot screens shown here in 2025 do not apply to the closure process.
 
-If you only want to search Telegram, try [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O). Neither service is a JiSou successor or a way to redeem JiSou balances. Details: [closure and refund summary](/blog/jisou-shutdown/) (in Chinese).
+If you only want to search Telegram, try [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) (group: [@kuaiso12](https://t.me/kuaiso12)). Neither service is a JiSou successor or a way to redeem JiSou balances. Details: [closure and refund summary](/blog/jisou-shutdown/) (in Chinese).

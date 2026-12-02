@@ -3859,7 +3859,7 @@ description: 极搜宣布关停后，Telegram 怎么搜索群组、频道和文�
 2. **神马搜索 [@smss](https://t.me/smss?start=spread_1453425105)**\
    多语言关键词兼容度相对更友好，适合跨中英文关键词检索。
 
-3. **[快搜（@kuai）](https://t.me/kuai?start=a_O1BY2O)**
+3. **[快搜（@kuai）](https://t.me/kuai?start=a_O1BY2O)**｜[快搜群 @kuaiso12](https://t.me/kuaiso12)
    可以用同一个关键词交叉检索，补看另一边没找到的结果。
 
 实操建议：同一关键词至少交叉两款机器人验证，减少单一索引导致的漏检或误判。
@@ -9134,7 +9134,7 @@ description: 极搜推广计划停用，旧奖励和提现教程不再适用。�
 
 如果还有推广收益或广告余额，请查看[极搜官方公告](https://t.me/jisou1/306)。公告所列退款申请截止日为 **2026 年 12 月 7 日**；符合条件的收益提现、广告余额退款和未使用保险退款，按公告列出的方式办理，不要继续使用旧推广机器人的提现流程。
 
-如果只是想继续搜 Telegram 频道和群组，可以换成[神马搜索](https://t.me/smss?start=spread_1453425105)、[快搜](https://t.me/kuai?start=a_O1BY2O)。这两个机器人与极搜退款无关。更多细节见[极搜停服及退款说明](/blog/jisou-shutdown/)。
+如果只是想继续搜 Telegram 频道和群组，可以换成[神马搜索](https://t.me/smss?start=spread_1453425105)、[快搜](https://t.me/kuai?start=a_O1BY2O)（[快搜群 @kuaiso12](https://t.me/kuaiso12)）。这两个机器人与极搜退款无关。更多细节见[极搜停服及退款说明](/blog/jisou-shutdown/)。
 
 ---
 
@@ -10262,7 +10262,7 @@ url: /article/wwpg9n59/index.md
 description: 极搜关停后，Telegram 怎么搜群组和频道？保留 Telegram 下载、汉化步骤，更新为神马搜索和快搜入口。
 ---
 # Telegram 怎么搜索？极搜关停后用神马和快搜
-**2026 年 12 月 2 日更新：** 极搜已宣布关闭资源搜索业务。原搜索入口不再推荐；找群组和频道可以试试[神马搜索](https://t.me/smss?start=spread_1453425105)、[快搜](https://t.me/kuai?start=a_O1BY2O)。如有余额，见[极搜停服及退款说明](/blog/jisou-shutdown/)。
+**2026 年 12 月 2 日更新：** 极搜已宣布关闭资源搜索业务。原搜索入口不再推荐；找群组和频道可以试试[神马搜索](https://t.me/smss?start=spread_1453425105)、[快搜](https://t.me/kuai?start=a_O1BY2O)（[快搜群 @kuaiso12](https://t.me/kuaiso12)）。如有余额，见[极搜停服及退款说明](/blog/jisou-shutdown/)。
 
 ## telegram 官网下载地址
 
@@ -17925,7 +17925,7 @@ description: >-
 ## 极搜替代：神马搜索和快搜怎么用？
 
 * **[打开神马搜索（@smss）](https://t.me/smss?start=spread_1453425105)**：之前的 Telegram 搜索指南里已经收录。找公开频道或群组时，可以分别试中文名、英文名和缩写。
-* **[打开快搜（@kuai）](https://t.me/kuai?start=a_O1BY2O)**：另一款 Telegram 搜索机器人，可以用同一个关键词再查一遍。两边索引不一样，不一定会给出相同结果。
+* **[打开快搜（@kuai）](https://t.me/kuai?start=a_O1BY2O)**｜[快搜群 @kuaiso12](https://t.me/kuaiso12)：另一款 Telegram 搜索机器人，可以用同一个关键词再查一遍。两边索引不一样，不一定会给出相同结果。
 
 打开链接后，在 Telegram 点 **Start（开始）**，输入要找的名称。搜不到时，先把长句缩成两三个实词，再换缩写或准确的频道名。要找的是某个产品的官方频道，优先从产品官网核对 Telegram 账号，不要只看搜索结果的排名。
 
