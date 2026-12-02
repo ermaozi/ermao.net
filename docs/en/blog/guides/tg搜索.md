@@ -52,7 +52,7 @@ The source author observed the following tendencies. They are not independently 
 2. **Shenma Search [@smss](https://t.me/smss?start=spread_1453425105)**  
    Appeared more accommodating of mixed-language queries in the source test.
 
-3. **[Kuai Search (@kuai)](https://t.me/kuai?start=a_O1BY2O)** · [Kuai Search group @kuaiso12](https://t.me/kuaiso12)
+3. **[Kuai Search (@kuai)](https://t.me/kuai?start=a_O1BY2O)** · **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**
    Try the same keywords here to compare results.
 
 Repeat the same query in at least two indexes. Agreement does not prove authenticity, but it can reveal omissions and ranking differences.

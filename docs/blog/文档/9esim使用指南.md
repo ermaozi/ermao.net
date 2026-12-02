@@ -163,6 +163,8 @@ A：还取决于设备、写卡工具、套餐供应商及账号恢复设置。�
 
 ## 相关推荐
 
+如果已经注册了 Telegram，想找公开频道或群组，可以用[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)搜关键词；想交流搜索用法，可以**[加入快搜群 @kuaiso12](https://t.me/kuaiso12)**。
+
 - 📱 [Clash for Android 使用教程](https://www.ermao.net/article/eh8f4n86/)  
 - 🖥️ [Clash for Windows 配置指南](https://www.ermao.net/article/0gematwc/)  
 - 🌟 [2025 机场推荐汇总](https://www.ermao.net/posts/vpn/)

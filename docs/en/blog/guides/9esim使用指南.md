@@ -201,6 +201,7 @@ The programmable card is only one component. Safety depends on device security, 
 - [Clash Meta for Android](/en/article/eh8f4n86/)
 - [Clash Verge for Windows, Linux, and macOS](/en/article/0gematwc/)
 - [Telegram registration and security](/en/blog/telegram/)
+- **Already using Telegram?** To find public channels or groups, search by keyword with the [Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O). To discuss how to search, **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**.
 - [Proxy-service reviews](/en/posts/vpn/)
 
 ::: info
