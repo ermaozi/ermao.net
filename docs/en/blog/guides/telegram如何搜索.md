@@ -14,7 +14,7 @@ tags:
 description: Find public Telegram groups and channels with Shenma or Kuai after JiSou announced its shutdown; includes links and basic search steps.
 ---
 
-**December 2, 2026 update:** JiSou announced that its resource search service is closing. Try [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) instead. For existing balances, see the [closure and refund notice](/blog/jisou-shutdown/) (in Chinese).
+**December 2, 2026 update:** JiSou announced that its resource search service is closing. Try [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) (group: [@kuaiso12](https://t.me/kuaiso12)) instead. For existing balances, see the [closure and refund notice](/blog/jisou-shutdown/) (in Chinese).
 
 <!-- more -->
 

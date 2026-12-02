@@ -13,7 +13,7 @@ tags:
 description: 极搜关停后，Telegram 怎么搜群组和频道？保留 Telegram 下载、汉化步骤，更新为神马搜索和快搜入口。
 ---
 
-**2026 年 12 月 2 日更新：** 极搜已宣布关闭资源搜索业务。原搜索入口不再推荐；找群组和频道可以试试[神马搜索](https://t.me/smss?start=spread_1453425105)、[快搜](https://t.me/kuai?start=a_O1BY2O)。如有余额，见[极搜停服及退款说明](/blog/jisou-shutdown/)。
+**2026 年 12 月 2 日更新：** 极搜已宣布关闭资源搜索业务。原搜索入口不再推荐；找群组和频道可以试试[神马搜索](https://t.me/smss?start=spread_1453425105)、[快搜](https://t.me/kuai?start=a_O1BY2O)（[快搜群 @kuaiso12](https://t.me/kuaiso12)）。如有余额，见[极搜停服及退款说明](/blog/jisou-shutdown/)。
 
 <!-- more -->
 
