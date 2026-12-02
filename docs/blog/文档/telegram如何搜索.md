@@ -1,5 +1,5 @@
 ---
-title: "Telegram 怎么搜索？极搜关停后用神马和快搜"
+title: "极搜跑路了吗？Telegram 搜索平替：神马、快搜和快搜群"
 createTime: '2025/04/12 23:34:36'
 updateTime: 2026/12/02 21:32:13
 permalink: /article/wwpg9n59/
@@ -10,12 +10,26 @@ tags:
   - 教程
   - 科学上网
   - 资源
-description: 极搜关停后，Telegram 怎么搜群组和频道？保留 Telegram 下载、汉化步骤，更新为神马搜索和快搜入口。
+description: 极搜 12 月 2 日宣布关停，没有新机器人接班。本文整理 Telegram 搜索平替：神马搜索、快搜机器人、快搜群，以及极搜退款入口和基本用法。
 ---
 
-**2026 年 12 月 2 日更新：** 极搜已宣布关闭资源搜索业务。原搜索入口不再推荐；找群组和频道可以试试[神马搜索](https://t.me/smss?start=spread_1453425105)、[快搜](https://t.me/kuai?start=a_O1BY2O)（**[加入快搜群 @kuaiso12](https://t.me/kuaiso12)**）。如有余额，见[极搜停服及退款说明](/blog/jisou-shutdown/)。
+
+**极搜跑路了吗？** 如果你发现极搜打不开或不回复，不是你设置错了：极搜团队于 2026 年 12 月 2 日[宣布关停资源搜索业务](https://t.me/jisou1/306)，并说明没有推出新极搜，也没有迁移数据。团队公布了退款安排；有余额先看[极搜停服及退款说明](/blog/jisou-shutdown/)，公告给出的申请截止日期是 **12 月 7 日**。
 
 <!-- more -->
+
+## 极搜停服后，用什么搜 Telegram？
+
+| 你想做什么 | 入口 |
+| --- | --- |
+| 搜公开频道、群组或关键词 | **[神马搜索（@smss）](https://t.me/smss?start=spread_1453425105)** |
+| 换个机器人再查一遍 | **[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)** |
+| 交流快搜的用法 | **[加入快搜群 @kuaiso12](https://t.me/kuaiso12)** |
+
+**怎么搜：** 打开机器人，点 **Start（开始）**，发频道名、群组名或关键词。一个搜不到，就用同一个词换另一个试试。找官方频道时，再去对应官网核对用户名。
+
+神马和快搜是独立的搜索工具，不是新的极搜，也不处理极搜退款。
+
 
 ## telegram 官网下载地址
 
@@ -44,12 +58,6 @@ description: 极搜关停后，Telegram 怎么搜群组和频道？保留 Telegr
 ![telegram如何搜索 示例图片 =493x388](https://image.ermao.net/images/article/wwpg9n59/image-2.png)
 
 跳转后点击`Apply Language`，即可完成汉化。
-
-## 用神马或快搜搜索 Telegram
-
-1. 在 Telegram 打开[神马搜索](https://t.me/smss?start=spread_1453425105)、[快搜](https://t.me/kuai?start=a_O1BY2O)。
-2. 点 **Start（开始）**，发送想找的频道名、群组名或关键词。
-3. 搜不到就换简称，或用另一款机器人交叉搜索。找官方频道时，回到对应官网核对账号。
 
 ## 注意！
 
