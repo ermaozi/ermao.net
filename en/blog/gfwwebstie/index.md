@@ -65,6 +65,8 @@ Telegram cloud chats are not end-to-end encrypted. Secret Chats provide a differ
 
 See the [Telegram setup guide](/en/blog/telegram/) for a safer starting configuration.
 
+To find public channels or groups, search by keyword with the [Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O). To discuss how to search, **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**.
+
 ### X
 
 ![X social platform =150x150](https://image.ermao.net/images/blog/gfwwebstie/image-1.png)

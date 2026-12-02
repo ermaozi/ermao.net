@@ -1,10 +1,23 @@
 ---
 url: /en/article/wwpg9n59/index.md
 description: >-
-  Find public Telegram groups and channels with Shenma or Kuai after JiSou
-  announced its shutdown; includes links and basic search steps.
+  JiSou announced its shutdown on December 2. Find Telegram channels and groups
+  with Shenma Search or Kuai, join the Kuai group, or check the JiSou refund
+  notice.
 ---
-**December 2, 2026 update:** JiSou announced that its resource search service is closing. Try [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) (group: [@kuaiso12](https://t.me/kuaiso12)) instead. For existing balances, see the [closure and refund notice](/blog/jisou-shutdown/) (in Chinese).
+**Why isn't JiSou responding?** On December 2, 2026, the JiSou team [announced the shutdown of its resource search service](https://t.me/jisou1/306). It said there was no replacement JiSou bot or data migration. If you still have a balance, see the [closure and refund notice](/blog/jisou-shutdown/) (in Chinese). The announced deadline is **December 7**.
+
+## Telegram search alternatives to JiSou
+
+| What you need | Where to go |
+| --- | --- |
+| Find a public channel or group by keyword | **[Shenma Search (@smss)](https://t.me/smss?start=spread_1453425105)** |
+| Check the same query in a different bot | **[Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O)** |
+| Discuss how to use Kuai Search | **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)** |
+
+Open either bot, select **Start**, and send the name or a keyword. If one bot misses it, try the other. For an official channel, confirm the exact username on the organization's website.
+
+Shenma and Kuai are independent tools. They aren't run by JiSou and don't handle JiSou refunds.
 
 ## Download Telegram
 
@@ -33,12 +46,6 @@ Open the [Simplified Chinese language-pack link](https://t.me/setlanguage/zhcncc
 ![Telegram language-pack screen =493x388](https://image.ermao.net/images/article/wwpg9n59/image-2.png)
 
 Select `Apply Language` to install it. This is a community language pack, not a requirement for using Telegram.
-
-## Search Telegram with Shenma or Kuai
-
-1. Open [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) in Telegram.
-2. Choose **Start**, then send the name of the channel or group.
-3. Compare results in the other bot and verify the account on the organization’s official website.
 
 ## Safety notice
 

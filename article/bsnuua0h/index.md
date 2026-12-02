@@ -37,7 +37,7 @@ description: 极搜宣布关停后，Telegram 怎么搜索群组、频道和文�
 2. **神马搜索 [@smss](https://t.me/smss?start=spread_1453425105)**\
    多语言关键词兼容度相对更友好，适合跨中英文关键词检索。
 
-3. **[快搜（@kuai）](https://t.me/kuai?start=a_O1BY2O)**｜[快搜群 @kuaiso12](https://t.me/kuaiso12)
+3. **[快搜（@kuai）](https://t.me/kuai?start=a_O1BY2O)**｜**[加入快搜群 @kuaiso12](https://t.me/kuaiso12)**
    可以用同一个关键词交叉检索，补看另一边没找到的结果。
 
 实操建议：同一关键词至少交叉两款机器人验证，减少单一索引导致的漏检或误判。
