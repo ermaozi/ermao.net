@@ -6,7 +6,7 @@ Shadowrocket（小火箭）是一个规则代理客户端，本身**不提供节
 
 **官方下载：[Shadowrocket 美国区 App Store](https://apps.apple.com/us/app/shadowrocket/id932747118)。** 截至 2026 年 11 月 9 日，Apple 页面与公开查询接口显示版本为 **2.2.93**、价格为 **2.99 美元**，最低需要 iOS 13，开发者为 **Shadow Launch Technology Limited**。价格和上架地区可能变化，请以自己账号所在商店的结算页为准。
 
-**2.2.93 发布于 2026 年 10 月 29 日。** 按上方 App Store 的正式版记录，这版在 macOS 菜单栏增加了路由控制和快速服务器配置，修复了 VPN 启动卡住的问题，并改进了 iCloud 同步，防止配置回退。更新前先备份订阅和配置。
+**2.2.93 发布于 2026 年 10 月 29 日。** [开发者公告](https://t.me/ShadowrocketNews/1666)列出了 macOS「启动至菜单栏」、主窗口恢复改进和强制路由下排除局域网，并说明修复了清除本地服务器后的 iCloud 同步问题。更新前先备份订阅和配置。
 
 :::tip 先判断自己是否需要购买
 只想使用免费客户端，可以先看 [iOS Clash Mi 使用教程](/blog/clashmi/)（需 iOS／iPadOS 15 或更高版本）。如果已经购买 Shadowrocket，下面从下载、订阅导入到排错逐步操作。
