@@ -3208,13 +3208,14 @@ Compare current providers in the [2026 proxy-service review list](/en/posts/vpn/
 ---
 url: /en/article/bsnuua0h/index.md
 description: >-
-  Compare three Telegram search bots, refine multilingual queries, evaluate
-  channels and files, and reduce scam, malware, privacy, and copyright risks.
+  Search Telegram channels and groups with Shenma Search and Kuai Search,
+  compare results, and verify sources. Updated after JiSou announced its
+  closure.
 ---
 # Telegram Search Bots—Practical Techniques and Safety Limits
-This guide answers one question: how can you find relevant Telegram channels, groups, and files more efficiently while reducing exposure to scams and malicious content?
+Looking for a public channel, group, or file in Telegram? Start with [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) and compare results before opening unfamiliar links.
 
-The examples use three third-party bots that were reachable during the source review: [@soso](https://t.me/soso?start=a_1453425105), [@smss](https://t.me/smss?start=spread_1453425105), and [@jisou](https://t.me/jisou?start=a_1453425105).
+**December 2, 2026 update:** JiSou announced that its resource search service is closing. Try [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) instead. For existing balances, see the [closure and refund notice](/blog/jisou-shutdown/) (in Chinese).
 
 ::: warning Third-party services
 These bots are not operated or endorsed by Telegram or this site. Availability, ownership, indexing behavior, data handling, and results can change. Opening a bot link or finding a result is not proof that the service or content is safe.
@@ -3248,16 +3249,10 @@ The source author observed the following tendencies. They are not independently 
 2. **Shenma Search [@smss](https://t.me/smss?start=spread_1453425105)**\
    Appeared more accommodating of mixed-language queries in the source test.
 
-3. **JiSou [@jisou](https://t.me/jisou?start=a_1453425105)**\
-   Presented channel and group discovery clearly in the tested workflow.
+3. **[Kuai Search (@kuai)](https://t.me/kuai?start=a_O1BY2O)**
+   Try the same keywords here to compare results.
 
 Repeat the same query in at least two indexes. Agreement does not prove authenticity, but it can reveal omissions and ranking differences.
-
-![Telegram search-bot interface =245x180](https://image.ermao.net/images/article/bsnuua0h/image.png)
-
-![Resources shown by a Telegram search bot =381x195](https://image.ermao.net/images/article/bsnuua0h/image-1.png)
-
-![Example Telegram search results =287x191](https://image.ermao.net/images/article/bsnuua0h/image-2.png)
 
 ## Search techniques
 
@@ -3283,13 +3278,11 @@ A large subscriber count, a verification-like emoji, or a copied logo is not pro
 
 ### Cross-check the entry point
 
-Run the same exact query through [@soso](https://t.me/soso?start=a_1453425105), [@smss](https://t.me/smss?start=spread_1453425105), and [@jisou](https://t.me/jisou?start=a_1453425105). Then verify an important channel through its owner or organization's official website.
+Run the same exact query through [@soso](https://t.me/soso?start=a_1453425105), [@smss](https://t.me/smss?start=spread_1453425105), and [@kuai](https://t.me/kuai?start=a_O1BY2O). Then verify an important channel through its owner or organization's official website.
 
 ### Skip unexplained redirect chains
 
 Treat clickbait titles, unexplained URL shorteners, forced bot chains, and requests to invite contacts before viewing a result as risk signals.
-
-![Filtering Telegram search results =505x670](https://image.ermao.net/images/article/bsnuua0h/image-3.png)
 
 ## Risk boundaries
 
@@ -3333,7 +3326,7 @@ Look for stable publishing history, primary-source links, transparent correction
 
 ## Summary
 
-Search bots can reduce discovery time, but they also introduce an unverified intermediary. Define the target, vary the query, compare more than one index, verify the source outside the bot, and inspect before downloading. The three examples—[@soso](https://t.me/soso?start=a_1453425105), [@smss](https://t.me/smss?start=spread_1453425105), and [@jisou](https://t.me/jisou?start=a_1453425105)—are starting points, not trust endorsements.
+Search bots can reduce discovery time, but they also introduce an unverified intermediary. Define the target, vary the query, compare more than one index, verify the source outside the bot, and inspect before downloading. The three examples—[@soso](https://t.me/soso?start=a_1453425105), [@smss](https://t.me/smss?start=spread_1453425105), and [@kuai](https://t.me/kuai?start=a_O1BY2O)—are starting points, not trust endorsements.
 
 ---
 
@@ -8183,94 +8176,15 @@ See the [proxy-service review index](/en/posts/vpn/) for alternatives.
 ---
 url: /en/article/rsvptr5x/index.md
 description: >-
-  A dated walkthrough of Jisou's Telegram referral interface, historical reward
-  figures, withdrawal steps, and the verification and financial risks to check
-  first.
+  The JiSou referral walkthrough is retired. See the official closure notice,
+  December 7 refund application deadline, and Telegram search alternatives.
 ---
-# Jisou Telegram Referral Program: A 2025 Walkthrough and Risk Notes
-This article records how the [Jisou bot](https://t.me/jisou?start=a_1453425105) referral interface and reward schedule appeared in June 2025. The link contains the author's referral identifier.
+# JiSou Telegram Referral Program Closed: Refund Notice
+**The JiSou referral program is no longer a current earning opportunity.** JiSou announced that its Telegram resource search service would close on December 2, 2026. Its old referral and withdrawal walkthrough has been retired.
 
-::: warning Historical and promotional information
-The original article advertised earnings of US$200 per month, but that outcome is not verified or guaranteed. Bot ownership, reward rates, withdrawal thresholds, fees, token symbols, and legal availability can change without notice. Check the current in-bot terms, identity, and withdrawal route before participating. Never pay money or reveal a seed phrase to unlock a withdrawal.
-:::
+If you have an existing balance, check the [official announcement](https://t.me/jisou1/306) and its **December 7, 2026** application deadline. The announcement describes refunds for advertising balances and unused insurance, and withdrawals for eligible earnings balances. The old rates, minimums, and bot screens shown here in 2025 do not apply to the closure process.
 
-For details on how this site handles referral links, see the [affiliate disclosure](/en/affiliate-disclosure/).
-
-## Open the Jisou Bot
-
-After signing in to Telegram, open the [Jisou bot](https://t.me/jisou?start=a_1453425105). Confirm that the username exactly matches the intended bot before interacting with it; lookalike accounts are common on messaging platforms.
-
-![Jisou Telegram bot =837x778](https://image.ermao.net/images/article/rsvptr5x/image.png)
-
-## Obtain a Referral Link
-
-In the interface documented in 2025:
-
-1. Send `/pc` to open the referral-data menu.
-2. Select the invitation or earnings option.
-3. Copy the personal sharing link.
-
-![Opening the Jisou referral menu =850x506](https://image.ermao.net/images/article/rsvptr5x/image-1.png)
-
-![Copying the personal referral link =663x1093](https://image.ermao.net/images/article/rsvptr5x/image-2.png)
-
-Disclose that the link is a referral link whenever you share it. Do not spam groups, automate unsolicited messages, or add a bot to a group without the administrators' approval.
-
-## Reward Schedule Shown in the 2025 Interface
-
-![Historical Jisou reward screen =672x1041](https://image.ermao.net/images/article/rsvptr5x/image-3.png)
-
-The original screenshots and text described the following rates. These are a **historical snapshot**, not a statement of current terms:
-
-### New-user rewards
-
-* A direct referral through a personal link was shown as paying **US$0.08**.
-* A new user attributed through a group or channel integration was shown as paying **US$0.16**.
-
-The group workflow involved adding the bot to a group or channel, enabling its promotional posts, and attributing users who entered through the button below those posts. Only do this with the community owner's informed permission.
-
-### Multi-level referral rewards
-
-The interface described a **US$0.02** reward when a directly referred user subsequently referred another user.
-
-### Search-related rewards
-
-The documented schedule showed:
-
-* **US$0.0036** for a search by a directly referred user;
-* **US$0.0009** for a search by a second-level referred user; and
-* **US$0.0036** for a search performed in a search group created by the referrer.
-
-It also mentioned advertising revenue for qualifying active groups with permission to pin messages. Current eligibility and accounting would need to be verified inside the bot.
-
-## Withdrawal Flow Shown in 2025
-
-The original walkthrough showed a minimum balance of **US$50**:
-
-1. Send `/pc` and open the earnings-withdrawal menu.
-2. Select the immediate-withdrawal option.
-3. Choose the UT Wallet option.
-4. Enter the requested withdrawal amount.
-
-![Opening withdrawal options =851x501](https://image.ermao.net/images/article/rsvptr5x/image-4.png)
-
-![Selecting withdrawal =869x359](https://image.ermao.net/images/article/rsvptr5x/image-5.png)
-
-![Selecting UT Wallet =326x313](https://image.ermao.net/images/article/rsvptr5x/image-6.png)
-
-![Entering a withdrawal amount =344x201](https://image.ermao.net/images/article/rsvptr5x/image-7.png)
-
-The article reported a review time of about 24 hours and linked to [UT Wallet](https://t.me/UTBOT). It also reported a withdrawal fee of **2 USDT**. The Chinese source sometimes spells the token “USTD”; the commonly used ticker is **USDT**, but the actual asset and network must be verified in the current wallet interface before transferring anything.
-
-![Historical UT Wallet screen =853x654](https://image.ermao.net/images/article/rsvptr5x/image-8.png)
-
-::: danger Wallet safety
-Verify the token contract or supported network, destination address, fees, and minimums with current first-party information. A transfer over the wrong network can be irreversible. No legitimate wallet support agent needs your private key or seed phrase.
-:::
-
-## Conclusion
-
-Referral programs can pay rewards, but income depends on current terms, valid attribution, user activity, withdrawal eligibility, fees, and the operator continuing to honor balances. Treat the figures above as a dated record of the June 2025 interface—not as a promise of easy or recurring income.
+If you only want to search Telegram, try [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O). Neither service is a JiSou successor or a way to redeem JiSou balances. Details: [closure and refund summary](/blog/jisou-shutdown/) (in Chinese).
 
 ---
 
@@ -9268,13 +9182,11 @@ This page is a dated technical and purchasing record. Follow the laws and servic
 ---
 url: /en/article/wwpg9n59/index.md
 description: >-
-  Learn how to install Telegram, open the JiSou search bot, search public
-  Telegram resources, and reduce privacy, legality, and scam risks.
+  Find public Telegram groups and channels with Shenma or Kuai after JiSou
+  announced its shutdown; includes links and basic search steps.
 ---
-# How to Search Telegram with JiSou
-Telegram contains a large number of public channels, groups, and other resources, but its built-in discovery features do not cover everything. This guide explains how to use the third-party [JiSou bot](https://t.me/jisou?start=a_1453425105) to search Telegram.
-
-The original Chinese article also noted that some `+86` mobile numbers could register at the time of writing. Registration availability and verification delivery can change, so treat that as a dated observation rather than a guarantee.
+# How to Search Telegram After JiSou: Shenma and Kuai
+**December 2, 2026 update:** JiSou announced that its resource search service is closing. Try [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) instead. For existing balances, see the [closure and refund notice](/blog/jisou-shutdown/) (in Chinese).
 
 ## Download Telegram
 
@@ -9304,19 +9216,15 @@ Open the [Simplified Chinese language-pack link](https://t.me/setlanguage/zhcncc
 
 Select `Apply Language` to install it. This is a community language pack, not a requirement for using Telegram.
 
-## Search with JiSou
+## Search Telegram with Shenma or Kuai
 
-After signing in, open the [JiSou search bot](https://t.me/jisou?start=a_1453425105).
-
-![Opening JiSou in Telegram =540x595](https://image.ermao.net/images/article/wwpg9n59/image.png)
-
-Start the bot, enter a keyword, and choose a result to open the corresponding public resource in Telegram.
-
-![JiSou search results =854x917](https://image.ermao.net/images/article/wwpg9n59/image-1.png)
+1. Open [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) in Telegram.
+2. Choose **Start**, then send the name of the channel or group.
+3. Compare results in the other bot and verify the account on the organization’s official website.
 
 ## Safety notice
 
-JiSou is a third-party search service. A search result is not proof that a channel, file, product, or claim is legal, authentic, or safe.
+These are third-party search services. A search result is not proof that a channel, file, product, or claim is legal, authentic, or safe.
 
 * Follow the laws that apply to you and do not download or distribute unlawful material.
 * Do not disclose verification codes, recovery passwords, payment credentials, or identity documents to a bot or channel.

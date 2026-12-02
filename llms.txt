@@ -35,7 +35,7 @@ This file contains links to all documentation sections.
 - [✈️机场推荐【XSUS】 - 高性价比、老牌机场](/article/bc6o8acd/index.md): XSUS旧版资料记录8元168G/月；2026详情记录10元168GB/月，变价时间与优惠条件未确认。此页保留历史资料，当前价格和服务状态待核实。
 - [2026 边缘节点机场评测：9元/月起，IPLC低门槛方案适合谁](/article/bianyuanjiedian/index.md): 边缘节点主打 IPLC 定位与低门槛年付。本文基于已知资料整理套餐选择建议、证据边界、风险提示和上手路径，帮你快速判断值不值得买。
 - [✈️机场推荐【闪狐云】 - 高性价比、新机场、优质节点](/article/bls8yo25/index.md): https://erozi01.ffvipaff.cc 闪狐云跨境专线，畅享全球网络无缝连接。 ⚡ 高速稳定，全球畅游 通过五大运营商BGP+IPLC动态优化和国际多个出口节点，闪狐云的网络连接稳定无忧，确保您随时随地享受如本地般的极速上网体验。无论是高清流媒体观看、在线游戏，还是重要的工作会议，网络质量始终如一...
-- [Telegram 搜索机器人实用指南：推荐、技巧与风险边界](/article/bsnuua0h/index.md): 面向新手与进阶用户的 Telegram 搜索机器人指南，包含使用准备、机器人对比、检索技巧、风险合规提醒与常见问题，帮助你更稳妥地查找频道、群组与文件资源。
+- [Telegram 搜索机器人实用指南：推荐、技巧与风险边界](/article/bsnuua0h/index.md): 极搜宣布关停后，Telegram 怎么搜索群组、频道和文件？提供神马搜索、快搜入口，介绍关键词搜索和核对来源的方法。
 - [Python生成器详解](/article/btszw3im/index.md): 通过示例理解 Python 生成器与 yield 的暂停和恢复机制，学习惰性迭代、生成器表达式，以及文件读取、无限序列和流水线处理的常见用法。
 - [通过Ollama本地部署DeepSeek代码大模型：从硬件配置到VSCode实战指南](/article/c3gj5lqy/index.md): Ollama 本地部署 DeepSeek Coder 教程：区分各系统安装方式，检查模型与内存，通过 Continue config.yaml 连接 VS Code，并验证本地接口和 GPU 占用。
 - [⚠️【机场跑路】2025年2月27日阿童木机场跑路](/article/cge8887u/index.md): 2025年2月23日起，阿童木机场大量节点断连、客服失联、官网可以正常访问与购买。 **高度预警！** 立即停止购买与续费！
@@ -74,7 +74,7 @@ This file contains links to all documentation sections.
 - [python迭代器详解](/article/r6u6yjj9/index.md): 通过示例理解 Python 可迭代对象与迭代器的区别，学习 iter()、next()、自定义迭代器和 StopIteration，并了解按需读取与内存使用的边界。
 - [✈️【机场推荐】老头VPN - 公认老牌机场、稳定实惠](/article/rklwp5go/index.md): 老头VPN，15.5元 150G/月，公认老牌机场、稳定实惠。 老头VPN官网地址：https://www.chattous.net
 - [✈️机场推荐【koodog】- 新机场，便宜实惠，体验流畅](/article/rq55p9dn/index.md): KooDog 历史资料整理：保留 Trojan、三网专线与 2Gbps 宣传、套餐表和原测试截图，区分未独立验证的在线率及已过期的七夕优惠。
-- [翻墙之后如何利用信息差赚点外快](/article/rsvptr5x/index.md): 先教大家一个最简单最靠谱的方法——通过推广Telegram的极搜机器人，每月赚200刀（约1400人民币）。
+- [极搜推广计划已关闭：历史说明与退款入口](/article/rsvptr5x/index.md): 极搜推广计划停用，旧奖励和提现教程不再适用。查看极搜关停公告、12 月 7 日退款申请期限及 Telegram 搜索替代入口。
 - [2026 SSONE机场评测：月付10元60G便宜机场推荐｜Netflix/ChatGPT解锁](/article/ssone/index.md): SSONE机场怎么样？本文实测SSONE机场速度、稳定性与流媒体解锁能力，月付仅10元享60G流量、IEPL专线节点，支持Netflix/ChatGPT/YouTube，附购买教程和配置指南。
 - [2026 速界机场评测：90元/年起，IEPL专线与长周期套餐怎么选](/article/sujie/index.md): 速界机场怎么样？本文整理90元/年起步、开业优惠8折、IEPL专线、多档长周期套餐、通用订阅限制、风险边界和购买配置路径，帮你判断是否适合入手。
 - [Chatbox 连接本机 Ollama：本地模型配置指南](/article/tj38tso3/index.md): 在同一台电脑上用 Chatbox 桌面端连接自己的 Ollama，配置 localhost API Host，选择已下载的本地模型，并排查连接和模型列表问题。
@@ -84,7 +84,7 @@ This file contains links to all documentation sections.
 - [TrueNAS虚拟机备份](/article/vgf2ez1r/index.md): TrueNAS Scale 虚拟机备份教程，记录如何找到 ZVOL 虚拟磁盘路径，并使用 dd 命令导出 raw 镜像，适合迁移和灾备前参考。
 - [安卓TV软件推荐与下载](/article/vw1nq52m/index.md): 安卓 TV、电视盒子和平板常用软件推荐与下载整理，包含第三方哔哩哔哩客户端、影视播放、K 歌和家庭影音相关应用说明。
 - [2026 唯兔云机场评测：6元起IPLC专线机场推荐｜不限设备/ChatGPT/TikTok解锁](/article/weituyun/index.md): 唯兔云机场怎么样？本文实测唯兔云(OnlyRabbit)速度、稳定性与流媒体解锁能力，最低6元/月IPLC专线，不限速不限设备数量，测试时可访问Netflix/Disney+/TikTok/ChatGPT/Gemini，附套餐价格与购买教程。
-- [如何在telegram中使用极搜搜索](/article/wwpg9n59/index.md): 目前 telegram 开放了部分 +86 手机号注册，一些没有境外手机号的同学可以尝试注册了。但是 telegram 资源十分丰富，我们该如何在 telegram 中进行搜索呢？ 这边文章教大家如何使用极搜在 telegram 中进行搜索。
+- [Telegram 怎么搜索？极搜关停后用神马和快搜](/article/wwpg9n59/index.md): 极搜关停后，Telegram 怎么搜群组和频道？保留 Telegram 下载、汉化步骤，更新为神马搜索和快搜入口。
 - [2026 星岛梦机场评测：16元100G IEPL专线机场推荐｜不限速/流媒体/ChatGPT解锁](/article/xingdaomeng/index.md): 星岛梦机场怎么样？本文实测星岛梦机场速度、稳定性与流媒体解锁能力，月付仅16元享100G流量、IEPL专线不限速不限设备，支持Netflix/Disney+/ChatGPT/TikTok解锁，另有1T不限时套餐可选，附购买教程。
 - [2026 一翻云机场评测：30元150GB起，轻中度用户怎么选更稳妥](/article/yifanyun/index.md): 一翻云机场怎么样？本文整理30元150GB起步套餐、港日新美常用节点、速度证据、通用订阅限制、套餐建议和风险边界，适合轻中度用户下单前参考。
 - [使用Vim上班看小说](/article/yifph1jd/index.md): 据媒体报导，2022届高校毕业生规模预计达1076万人，同比增加167万人，再创历史新高。 如此大规模的毕业生涌入人才市场，企业该如何消化呢？又有什么办法能够降低就业难度呢？ 以我拙见，这并非老板需要考虑的问题，而是需要我们在职社畜来进行努力。努力的方向也很简单：停止内卷、投身摸鱼事业，降低单人工作量以增加就业岗...
@@ -133,6 +133,7 @@ This file contains links to all documentation sections.
 - [快连（LetsVPN）宣布退出中国大陆：传统VPN时代的眼泪？](/blog/j0qbrzgj/index.md): 知名一键翻墙工具快连（LetsVPN）宣布终止面向中国大陆的业务。为你拆解LetsVPN跑路背后的技术真相，并提供靠谱的订阅机场替代方案。
 - [2026 极连云机场评测：全IPLC专线不限设备机场推荐｜Netflix/ChatGPT解锁](/blog/jilianyun/index.md): 极连云机场怎么样？本文实测极连云(JiLianCloud)速度、稳定性与流媒体解锁能力，全线企业级IPLC/IEPL专线、60+节点、不限设备数量，支持Netflix/Disney+/ChatGPT解锁，附专属8折优惠码JLY888与购买教程。
 - [2026 锦云机场推荐：6 元月付 50GB 起，含不限时流量包](/blog/jinyun-airport/index.md): 锦云机场怎么样？本文整理 6 元月付 50GB 起的小流量套餐、100GB 与 500GB 不限时流量包、通用订阅、付款方式和服务商提供的测速截图信息。
+- [极搜（JISOU）关停了：退款截止 12 月 7 日，Telegram 搜索用什么替代？](/blog/jisou-shutdown/index.md): 极搜为什么打不开？极搜已宣布关闭 Telegram 资源搜索业务，退款申请截止 2026 年 12 月 7 日。本文整理官方退款说明，以及神马搜索、快搜两个替代入口。
 - [2026 可信云机场推荐：9元45GB起，IPLC 专线与不限设备](/blog/kexinyun/index.md): 可信云机场怎么样？本文整理其9元45GB起的月付套餐、96元60GB年付方案、IPLC 专线、流媒体与 AI 服务支持，以及购买和测速截图解读。
 - [2026 跨界云机场推荐：20 元月付 120GB，全专线升级宣传](/blog/kuajiecloud-airport/index.md): 跨界云机场怎么样？本文整理 20 元月付 120GB 起的套餐、全专线升级宣传、通用订阅、微信与支付宝付款，以及服务商提供的测速和流媒体解锁截图。
 - [2026 梯子云机场推荐：25元125GB起，IEPL 与自研客户端](/blog/laddercloud/index.md): 梯子云（LadderCloud）怎么样？本文整理其25元125GB起的周期套餐、89元年付小包、三档一次性不限时流量包、自研客户端、通用订阅与购买建议。

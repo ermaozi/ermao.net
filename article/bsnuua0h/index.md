@@ -1,8 +1,10 @@
 ---
 url: /article/bsnuua0h/index.md
-description: 面向新手与进阶用户的 Telegram 搜索机器人指南，包含使用准备、机器人对比、检索技巧、风险合规提醒与常见问题，帮助你更稳妥地查找频道、群组与文件资源。
+description: 极搜宣布关停后，Telegram 怎么搜索群组、频道和文件？提供神马搜索、快搜入口，介绍关键词搜索和核对来源的方法。
 ---
-这篇文章只回答一个问题：在 Telegram 里，怎样更快找到需要的频道、群组和文件，同时尽量避开诈骗与恶意内容。文中会用可直接访问的机器人做示例：[@soso](https://t.me/soso?start=a_1453425105)、[@smss](https://t.me/smss?start=spread_1453425105)、[@jisou](https://t.me/jisou?start=a_1453425105)。
+想在 Telegram 里找公开频道、群组或文件，可以先用[神马搜索](https://t.me/smss?start=spread_1453425105)、[快搜](https://t.me/kuai?start=a_O1BY2O)搜关键词，再核对结果来源。
+
+**2026 年 12 月 2 日更新：** 极搜已宣布关闭资源搜索业务。原搜索入口不再推荐；找群组和频道可以试试[神马搜索](https://t.me/smss?start=spread_1453425105)、[快搜](https://t.me/kuai?start=a_O1BY2O)。如有余额，见[极搜停服及退款说明](/blog/jisou-shutdown/)。
 
 ## 使用准备
 
@@ -35,14 +37,10 @@ description: 面向新手与进阶用户的 Telegram 搜索机器人指南，包
 2. **神马搜索 [@smss](https://t.me/smss?start=spread_1453425105)**\
    多语言关键词兼容度相对更友好，适合跨中英文关键词检索。
 
-3. **极搜 [@jisou](https://t.me/jisou?start=a_1453425105)**\
-   在频道和群组发现方面更直观，适合找入口和扩展同类资源。
+3. **[快搜（@kuai）](https://t.me/kuai?start=a_O1BY2O)**
+   可以用同一个关键词交叉检索，补看另一边没找到的结果。
 
 实操建议：同一关键词至少交叉两款机器人验证，减少单一索引导致的漏检或误判。
-
-![Telegram搜索机器人界面演示 =245x180](https://image.ermao.net/images/article/bsnuua0h/image.png)
-![Telegram搜索机器人资源展示 =381x195](https://image.ermao.net/images/article/bsnuua0h/image-1.png)
-![Telegram搜索机器人使用效果 =287x191](https://image.ermao.net/images/article/bsnuua0h/image-2.png)
 
 ## 搜索技巧
 
@@ -56,12 +54,10 @@ description: 面向新手与进阶用户的 Telegram 搜索机器人指南，包
    优先看频道活跃度、历史发布时间、置顶说明，再决定是否加入或下载。
 
 4. **交叉验证入口**\
-   可以从 [@soso](https://t.me/soso?start=a_1453425105)、[@smss](https://t.me/smss?start=spread_1453425105)、[@jisou](https://t.me/jisou?start=a_1453425105) 同步检索同一个关键词，选出更稳定的来源。
+   可以从 [@soso](https://t.me/soso?start=a_1453425105)、[@smss](https://t.me/smss?start=spread_1453425105)、[@kuai](https://t.me/kuai?start=a_O1BY2O) 同步检索同一个关键词，选出更稳定的来源。
 
 5. **减少无效跳转**\
    对明显标题党、只留短链不留说明的结果，优先跳过。
-
-![tg搜索 示例图片 =505x670](https://image.ermao.net/images/article/bsnuua0h/image-3.png)
 
 ## 风险提醒
 
@@ -101,4 +97,4 @@ description: 面向新手与进阶用户的 Telegram 搜索机器人指南，包
 
 ## 总结
 
-Telegram 搜索机器人能显著降低找资源的时间成本，但效率和风险始终并存。更稳妥的做法是：明确目标、交叉检索、先筛后下、注意合规。你可以从 [@soso](https://t.me/soso?start=a_1453425105)、[@smss](https://t.me/smss?start=spread_1453425105)、[@jisou](https://t.me/jisou?start=a_1453425105) 开始，逐步建立自己的高质量信息源清单。
+Telegram 搜索机器人能显著降低找资源的时间成本，但效率和风险始终并存。更稳妥的做法是：明确目标、交叉检索、先筛后下、注意合规。你可以从 [@soso](https://t.me/soso?start=a_1453425105)、[@smss](https://t.me/smss?start=spread_1453425105)、[@kuai](https://t.me/kuai?start=a_O1BY2O) 开始，逐步建立自己的高质量信息源清单。

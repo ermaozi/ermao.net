@@ -1,12 +1,13 @@
 ---
 url: /en/article/bsnuua0h/index.md
 description: >-
-  Compare three Telegram search bots, refine multilingual queries, evaluate
-  channels and files, and reduce scam, malware, privacy, and copyright risks.
+  Search Telegram channels and groups with Shenma Search and Kuai Search,
+  compare results, and verify sources. Updated after JiSou announced its
+  closure.
 ---
-This guide answers one question: how can you find relevant Telegram channels, groups, and files more efficiently while reducing exposure to scams and malicious content?
+Looking for a public channel, group, or file in Telegram? Start with [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) and compare results before opening unfamiliar links.
 
-The examples use three third-party bots that were reachable during the source review: [@soso](https://t.me/soso?start=a_1453425105), [@smss](https://t.me/smss?start=spread_1453425105), and [@jisou](https://t.me/jisou?start=a_1453425105).
+**December 2, 2026 update:** JiSou announced that its resource search service is closing. Try [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) instead. For existing balances, see the [closure and refund notice](/blog/jisou-shutdown/) (in Chinese).
 
 ::: warning Third-party services
 These bots are not operated or endorsed by Telegram or this site. Availability, ownership, indexing behavior, data handling, and results can change. Opening a bot link or finding a result is not proof that the service or content is safe.
@@ -40,16 +41,10 @@ The source author observed the following tendencies. They are not independently 
 2. **Shenma Search [@smss](https://t.me/smss?start=spread_1453425105)**\
    Appeared more accommodating of mixed-language queries in the source test.
 
-3. **JiSou [@jisou](https://t.me/jisou?start=a_1453425105)**\
-   Presented channel and group discovery clearly in the tested workflow.
+3. **[Kuai Search (@kuai)](https://t.me/kuai?start=a_O1BY2O)**
+   Try the same keywords here to compare results.
 
 Repeat the same query in at least two indexes. Agreement does not prove authenticity, but it can reveal omissions and ranking differences.
-
-![Telegram search-bot interface =245x180](https://image.ermao.net/images/article/bsnuua0h/image.png)
-
-![Resources shown by a Telegram search bot =381x195](https://image.ermao.net/images/article/bsnuua0h/image-1.png)
-
-![Example Telegram search results =287x191](https://image.ermao.net/images/article/bsnuua0h/image-2.png)
 
 ## Search techniques
 
@@ -75,13 +70,11 @@ A large subscriber count, a verification-like emoji, or a copied logo is not pro
 
 ### Cross-check the entry point
 
-Run the same exact query through [@soso](https://t.me/soso?start=a_1453425105), [@smss](https://t.me/smss?start=spread_1453425105), and [@jisou](https://t.me/jisou?start=a_1453425105). Then verify an important channel through its owner or organization's official website.
+Run the same exact query through [@soso](https://t.me/soso?start=a_1453425105), [@smss](https://t.me/smss?start=spread_1453425105), and [@kuai](https://t.me/kuai?start=a_O1BY2O). Then verify an important channel through its owner or organization's official website.
 
 ### Skip unexplained redirect chains
 
 Treat clickbait titles, unexplained URL shorteners, forced bot chains, and requests to invite contacts before viewing a result as risk signals.
-
-![Filtering Telegram search results =505x670](https://image.ermao.net/images/article/bsnuua0h/image-3.png)
 
 ## Risk boundaries
 
@@ -125,4 +118,4 @@ Look for stable publishing history, primary-source links, transparent correction
 
 ## Summary
 
-Search bots can reduce discovery time, but they also introduce an unverified intermediary. Define the target, vary the query, compare more than one index, verify the source outside the bot, and inspect before downloading. The three examples—[@soso](https://t.me/soso?start=a_1453425105), [@smss](https://t.me/smss?start=spread_1453425105), and [@jisou](https://t.me/jisou?start=a_1453425105)—are starting points, not trust endorsements.
+Search bots can reduce discovery time, but they also introduce an unverified intermediary. Define the target, vary the query, compare more than one index, verify the source outside the bot, and inspect before downloading. The three examples—[@soso](https://t.me/soso?start=a_1453425105), [@smss](https://t.me/smss?start=spread_1453425105), and [@kuai](https://t.me/kuai?start=a_O1BY2O)—are starting points, not trust endorsements.
