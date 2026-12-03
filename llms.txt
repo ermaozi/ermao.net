@@ -133,7 +133,7 @@ This file contains links to all documentation sections.
 - [快连（LetsVPN）宣布退出中国大陆：传统VPN时代的眼泪？](/blog/j0qbrzgj/index.md): 知名一键翻墙工具快连（LetsVPN）宣布终止面向中国大陆的业务。为你拆解LetsVPN跑路背后的技术真相，并提供靠谱的订阅机场替代方案。
 - [2026 极连云机场评测：全IPLC专线不限设备机场推荐｜Netflix/ChatGPT解锁](/blog/jilianyun/index.md): 极连云机场怎么样？本文实测极连云(JiLianCloud)速度、稳定性与流媒体解锁能力，全线企业级IPLC/IEPL专线、60+节点、不限设备数量，支持Netflix/Disney+/ChatGPT解锁，附专属8折优惠码JLY888与购买教程。
 - [2026 锦云机场推荐：6 元月付 50GB 起，含不限时流量包](/blog/jinyun-airport/index.md): 锦云机场怎么样？本文整理 6 元月付 50GB 起的小流量套餐、100GB 与 500GB 不限时流量包、通用订阅、付款方式和服务商提供的测速截图信息。
-- [极搜假号防骗提醒：旧客服已非官方，退款不用交钱](/blog/jisou-scam-warning/index.md): 极搜官方提醒，旧客服 @jisoukfbot 已不属于极搜。退款不用额外登记或付费，公告截止 12 月 7 日。附神马搜索、快搜机器人和两个搜索群入口。
+- [极搜旧客服号被抢注！退款可能被骗！](/blog/jisou-scam-warning/index.md): 极搜退款申请截止 2026 年 12 月 7 日。核对官方退款机器人和清退客服，避开已被抢注的旧号 @jisoukfbot。附神马搜索、快搜机器人和搜索群入口。
 - [极搜（JISOU）关停了：退款截止 12 月 7 日，Telegram 搜索用什么替代？](/blog/jisou-shutdown/index.md): 极搜为什么打不开？极搜已宣布关闭 Telegram 资源搜索业务，退款申请截止 2026 年 12 月 7 日。本文整理官方退款说明，以及神马搜索、快搜两个替代入口。
 - [2026 可信云机场推荐：9元45GB起，IPLC 专线与不限设备](/blog/kexinyun/index.md): 可信云机场怎么样？本文整理其9元45GB起的月付套餐、96元60GB年付方案、IPLC 专线、流媒体与 AI 服务支持，以及购买和测速截图解读。
 - [2026 跨界云机场推荐：20 元月付 120GB，全专线升级宣传](/blog/kuajiecloud-airport/index.md): 跨界云机场怎么样？本文整理 20 元月付 120GB 起的套餐、全专线升级宣传、通用订阅、微信与支付宝付款，以及服务商提供的测速和流媒体解锁截图。
