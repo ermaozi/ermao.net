@@ -77,6 +77,14 @@ html {
   word-break: break-word;
 }
 
+/* Defer offscreen plan layout on phones; hash links need full layout for exact offsets. */
+@media (max-width: 719px) {
+  .vpn-comparison-page .vp-doc:not(:has(:target)) .airport-plan-wrap {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 500px;
+  }
+}
+
 .scamvpn-summary-page .vp-doc table {
   display: table;
   width: 100%;
