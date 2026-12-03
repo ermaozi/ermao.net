@@ -40,6 +40,27 @@ async function main() {
           const path = `${language === 'en' ? '/en' : ''}/${kind === 'comparison' ? 'posts/vpn/' : 'airport/'}`
           await page.goto(`${base}${path}`, { waitUntil: 'networkidle' })
           await page.locator(kind === 'comparison' ? '.airport-ranking-table' : '.airport-card-grid').waitFor()
+          if (kind === 'comparison' && width < 720) {
+            const detail = page.locator('.airport-detail-item').filter({ has: page.locator('#superbiu') })
+            const history = detail.locator('.airport-plan-history')
+            assert.equal(await detail.locator('.airport-plan-wrap').evaluate(el => getComputedStyle(el).contentVisibility), 'auto')
+            // Render the historical note as a reader scrolling the page would, not through a forced layout read.
+            await history.scrollIntoViewIfNeeded()
+            await page.waitForFunction(() => {
+              const section = document.getElementById('superbiu')?.closest('.airport-detail-item')
+              const note = section?.querySelector('.airport-plan-history')
+              return note?.innerText.includes('2026-02-24')
+            })
+            // The exhaustive box checks below need all rows at once. An actual deep link exercises the full-layout fallback.
+            await page.goto(`${base}${path}#superbiu`, { waitUntil: 'networkidle' })
+            await page.waitForFunction(() => {
+              const heading = document.querySelector(':target')
+              if (heading?.id !== 'superbiu') return false
+              const y = heading.getBoundingClientRect().top
+              return y >= 0 && y < innerHeight
+            })
+            assert.equal(await detail.locator('.airport-plan-wrap').evaluate(el => getComputedStyle(el).contentVisibility), 'visible')
+          }
           const result = await page.evaluate(() => {
             const errors = []
             const inside = (rect, box) => rect.left >= box.left - 2 && rect.right <= box.right + 2
