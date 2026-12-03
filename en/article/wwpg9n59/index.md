@@ -5,7 +5,7 @@ description: >-
   with Shenma Search or Kuai, join the Kuai group, or check the JiSou refund
   notice.
 ---
-**Why isn't JiSou responding?** On December 2, 2026, the JiSou team [announced the shutdown of its resource search service](https://t.me/jisou1/306). It said there was no replacement JiSou bot or data migration. If you still have a balance, see the [closure and refund notice](/blog/jisou-shutdown/) (in Chinese). The announced deadline is **December 7**.
+**Why isn't JiSou responding?** On December 2, 2026, the JiSou team [announced the shutdown of its resource search service](https://t.me/jisou1/306). It said there was no replacement JiSou bot or data migration. If you still have a balance, see the [closure and refund notice](/blog/jisou-shutdown/) (in Chinese). The announced deadline is **December 7**. In its [latest fraud warning](https://t.me/jisou1/311), JiSou says its former support account `@jisoukfbot` is no longer official. Refunds do not require extra registration or payment.
 
 ## Telegram search alternatives to JiSou
 
