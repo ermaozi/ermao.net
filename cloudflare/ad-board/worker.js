@@ -233,7 +233,7 @@ async function createNote(request, env, corsHeaders) {
     throw error
   }
 
-  const cleanup = await cleanupBoard(env)
+  const cleanup = await cleanupAfterMutation(env)
   const row = await selectNoteForVisitor(env, id, visitorHash)
   if (!row) throw new HttpError(500, 'NOTE_CREATE_FAILED', '便签写入后未能读取。')
 
@@ -289,7 +289,7 @@ async function likeNote(request, env, noteId, corsHeaders) {
     throw error
   }
 
-  const cleanup = await cleanupBoard(env)
+  const cleanup = await cleanupAfterMutation(env)
   const row = await selectNoteForVisitor(env, noteId, visitorHash)
   if (!row) throw new HttpError(404, 'NOTE_NOT_FOUND', '这张便签已经被清理。')
 
@@ -323,6 +323,17 @@ async function selectNoteForVisitor(env, noteId, visitorHash) {
     WHERE n.id = ?1
     LIMIT 1
   `).bind(noteId, visitorHash).first()
+}
+
+async function cleanupAfterMutation(env) {
+  try {
+    return await cleanupBoard(env)
+  } catch {
+    // The mutation is committed. A maintenance error must not tell the caller
+    // to retry a post or a like that has already been recorded.
+    console.warn('ad_board_cleanup_deferred')
+    return { covered: 0, overflow: 0 }
+  }
 }
 
 async function cleanupBoard(env) {

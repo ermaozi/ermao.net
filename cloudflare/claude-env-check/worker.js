@@ -55,6 +55,13 @@ export default {
       })
     }
 
+    if (request.method === 'HEAD') {
+      return new Response(null, {
+        status: 200,
+        headers: responseHeaders(request),
+      })
+    }
+
     const cf = request.cf ?? {}
     const ip = cleanString(request.headers.get('CF-Connecting-IP'))
 
@@ -130,13 +137,6 @@ export default {
       ...(riskMessage ? { riskMessage } : {}),
     }
 
-    if (request.method === 'HEAD') {
-      return new Response(null, {
-        status: 200,
-        headers: responseHeaders(request),
-      })
-    }
-
     return jsonResponse(request, body)
   },
 }
@@ -162,25 +162,24 @@ async function getIpRisk(ip, apiKey, ctx) {
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS)
 
-  let response
+  let payload
   try {
-    response = await fetch(upstreamUrl, {
+    const response = await fetch(upstreamUrl, {
       method: 'GET',
       headers: {
         Accept: 'application/json',
       },
       signal: controller.signal,
     })
+    if (!response.ok) {
+      throw new Error(`IP risk upstream returned ${response.status}`)
+    }
+    payload = await response.json()
   }
   finally {
     clearTimeout(timeout)
   }
 
-  if (!response.ok) {
-    throw new Error(`IP risk upstream returned ${response.status}`)
-  }
-
-  const payload = await response.json()
   if (payload?.status !== 'ok' && payload?.status !== 'warning') {
     throw new Error('IP risk upstream rejected the request')
   }

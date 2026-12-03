@@ -38,6 +38,8 @@ jobs:
           pnpm test
           pnpm test:data
           python3 scripts/seo-regression.test.py
+          python3 scripts/purge-stale-pages.test.py
+          node --test cloudflare/{stats/rankings.test.mjs,ad-board/worker.test.mjs,claude-env-check/worker.test.mjs}
           python3 scripts/prepare-pages-release.test.py
       - name: Build VuePress site
         run: pnpm build
@@ -165,12 +167,29 @@ jobs:
         run: python3 scripts/seo-regression.py --live
       - name: Check unparameterized public URL cache propagation
         shell: bash
+        env:
+          SOURCE_REVISION: ${{ github.sha }}
+          CF_PAGES_PURGE_ZONE_ID: ${{ vars.CF_PAGES_PURGE_ZONE_ID }}
+          CF_PAGES_PURGE_TOKEN: ${{ secrets.CF_PAGES_PURGE_TOKEN }}
         run: |
           set +e
           python3 scripts/seo-regression.py --canonical-status | tee /tmp/canonical-status.log
           status=${PIPESTATUS[0]}
           set -e
           cat /tmp/canonical-status.log >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -eq 2 ]; then
+            purge_status=0
+            python3 scripts/purge-stale-pages.py /tmp/canonical-status.log || purge_status=$?
+            if [ "$purge_status" -eq 10 ]; then
+              sleep 10
+              set +e
+              python3 scripts/seo-regression.py --canonical-status | tee -a "$GITHUB_STEP_SUMMARY"
+              status=${PIPESTATUS[0]}
+              set -e
+            elif [ "$purge_status" -ne 0 ]; then
+              exit "$purge_status"
+            fi
+          fi
           if [ "$status" -eq 2 ]; then
             echo "::warning::Release files verified; public URL cache propagation remains pending. Follow the per-route status in the job summary."
           elif [ "$status" -ne 0 ]; then

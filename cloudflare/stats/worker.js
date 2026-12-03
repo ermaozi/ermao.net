@@ -1333,6 +1333,58 @@ const buildStatsResponse = (rows, requestConfig, source) => {
     };
 };
 
+const popularPathPatterns = ARTICLE_PATH_PREFIXES.flatMap(prefix => [`${prefix}%`, `/en${prefix}%`]);
+const popularPathExclusions = ARTICLE_PATH_EXCLUSIONS.flatMap(path => [path, `/en${path}`]);
+const popularPathFilter = `
+  (${popularPathPatterns.map(() => 'path LIKE ?').join(' OR ')})
+  AND path NOT IN (${popularPathExclusions.map(() => '?').join(', ')})
+  AND path NOT LIKE '%/page/%'`;
+const popularNormalize = `CASE WHEN path LIKE '/en/%' THEN substr(path, 4) ELSE path END`;
+const popularFilterParams = [...popularPathPatterns, ...popularPathExclusions];
+
+async function queryRawPopular(db, end) {
+    const { results } = await db.prepare(`
+      SELECT ${popularNormalize} AS path, COUNT(*) AS count
+      FROM views WHERE ts >= ? AND ts <= ? AND ${popularPathFilter}
+      GROUP BY ${popularNormalize} ORDER BY count DESC, 1 ASC LIMIT 15
+    `).bind(end - DAY_MS, end, ...popularFilterParams).all();
+    return results;
+}
+
+async function queryHourlyPopular(db, end) {
+    const start = end - DAY_MS;
+    const firstHour = Math.ceil(start / HOUR_MS) * HOUR_MS;
+    const lastHour = Math.floor(end / HOUR_MS) * HOUR_MS;
+    const coverage = await db.prepare('SELECT complete_from FROM popular_hourly_coverage WHERE id = 1').first();
+    if (!coverage || coverage.complete_from > firstHour) return null;
+
+    // Both partial hours still use raw events. A view at exactly lastHour
+    // belongs to the right edge, not the previous complete hour.
+    const { results } = await db.prepare(`
+      WITH buckets AS (
+        SELECT path, count FROM popular_hourly WHERE hour >= ? AND hour < ?
+        UNION ALL SELECT path, 1 FROM views WHERE ts >= ? AND ts < ?
+        UNION ALL SELECT path, 1 FROM views WHERE ts >= ? AND ts <= ?
+      )
+      SELECT ${popularNormalize} AS path, SUM(count) AS count
+      FROM buckets WHERE ${popularPathFilter}
+      GROUP BY ${popularNormalize} ORDER BY count DESC, 1 ASC LIMIT 15
+    `).bind(firstHour, lastHour, start, firstHour, lastHour, end, ...popularFilterParams).all();
+    return results;
+}
+
+async function compareHourlyPopular(db, end, raw) {
+    try {
+        const hourly = await queryHourlyPopular(db, end);
+        if (!hourly) return;
+        console.log(hourly.length === raw.length && hourly.every((item, index) =>
+            item.path === raw[index].path && item.count === raw[index].count)
+            ? 'popular_hourly_shadow_match' : 'popular_hourly_shadow_mismatch');
+    } catch {
+        console.warn('popular_hourly_shadow_error');
+    }
+}
+
 const handler = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -1375,6 +1427,27 @@ const handler = {
 
     if (request.method === 'DELETE' && routePath === '/api/likes') {
       return handleLikeDelete(request, env, corsHeaders);
+    }
+
+    if (url.pathname === '/api/stats/consolidate' && PRIVATE_STATS_HOSTS.has(url.hostname)) {
+      const headers = { 'Cache-Control': 'private, no-store' };
+      if (request.method !== 'POST') {
+        return new Response('Method not allowed', { status: 405, headers: { ...headers, Allow: 'POST' } });
+      }
+      if (!env.ADMIN_SECRET || !env.VIEWS_DB) {
+        return new Response('Unavailable', { status: 503, headers });
+      }
+      if (request.headers.get('Authorization') !== `Bearer ${env.ADMIN_SECRET}`) {
+        return new Response('Unauthorized', { status: 401, headers });
+      }
+      try {
+        const date = url.searchParams.get('date') || new Date(Date.now() - DAY_MS).toISOString().slice(0, 10);
+        const result = await consolidateDailyStats(env, date);
+        return jsonResponse(result, 200, headers);
+      } catch (error) {
+        return jsonResponse({ error: /invalid date/i.test(error.message || '') ? 'Invalid date' : 'Unavailable' },
+          /invalid date/i.test(error.message || '') ? 400 : 500, headers);
+      }
     }
 
     const cacheControlLink = 'public, max-age=60, s-maxage=300'; // 浏览器缓存 60 秒，CDN 缓存 5 分钟
@@ -1449,35 +1522,21 @@ const handler = {
          }
 
          const endTime = Date.now();
-         const startTime = endTime - 24 * 3600 * 1000;
-         const articlePathPatterns = ARTICLE_PATH_PREFIXES.flatMap(prefix => [`${prefix}%`, `/en${prefix}%`]);
-         const articlePathExclusions = ARTICLE_PATH_EXCLUSIONS.flatMap(path => [path, `/en${path}`]);
-
          try {
-            // Using covering index (ts, path)
-            const { results } = await env.VIEWS_DB.prepare(
-                `SELECT
-                   CASE
-                     WHEN path = '/en' OR path = '/en/' THEN '/'
-                     WHEN path LIKE '/en/%' THEN substr(path, 4)
-                     ELSE path
-                   END AS path,
-                   COUNT(*) as count
-                 FROM views
-                 WHERE ts >= ? AND ts <= ?
-                   AND (${articlePathPatterns.map(() => 'path LIKE ?').join(' OR ')})
-                   AND path NOT IN (${articlePathExclusions.map(() => '?').join(', ')})
-                   AND path NOT LIKE '%/page/%'
-                 GROUP BY
-                   CASE
-                     WHEN path = '/en' OR path = '/en/' THEN '/'
-                     WHEN path LIKE '/en/%' THEN substr(path, 4)
-                     ELSE path
-                 END
-                 ORDER BY count DESC
-                 LIMIT 15`
-            ).bind(startTime, endTime, ...articlePathPatterns, ...articlePathExclusions).all();
-            
+            const mode = env.POPULAR_HOUR_MODE;
+            let results;
+            if (mode === 'serve') {
+                try {
+                    results = await queryHourlyPopular(env.VIEWS_DB, endTime);
+                } catch {
+                    console.warn('popular_hourly_query_fallback');
+                }
+            }
+            if (!results) results = await queryRawPopular(env.VIEWS_DB, endTime);
+            if (mode === 'shadow' && Math.random() < 0.1) {
+                ctx.waitUntil(compareHourlyPopular(env.VIEWS_DB, endTime, results));
+            }
+
             if (env.VIEWS_KV) {
                 // Cache for 5 minutes
                 ctx.waitUntil(env.VIEWS_KV.put(cacheKey, JSON.stringify(results), { expirationTtl: 300 }));
@@ -1490,34 +1549,6 @@ const handler = {
          } catch (e) {
              return new Response(JSON.stringify({ error: e.message }), { status: 500, headers: corsHeaders });
          }
-      }
-
-      if (routePath === '/consolidate') {
-          if (!env.VIEWS_DB) return new Response('No DB', { status: 500 });
-          const targetDate = url.searchParams.get('date'); // YYYY-MM-DD
-          const auth = request.headers.get('Authorization');
-          const secret = env.ADMIN_SECRET;
-
-          if (!secret) {
-               return new Response('ADMIN_SECRET is not configured', { status: 503 });
-          }
-          
-          if (auth !== `Bearer ${secret}` && url.searchParams.get('key') !== secret) {
-               return new Response('Unauthorized', { status: 401 });
-          }
-
-          try {
-              const date = targetDate || new Date(Date.now() - DAY_MS).toISOString().split('T')[0];
-              const res = await consolidateDailyStats(env, date);
-              return new Response(JSON.stringify(res), {
-                  headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-              });
-          } catch (error) {
-              return new Response(JSON.stringify({ error: error.message }), {
-                  status: /invalid date/i.test(error.message || '') ? 400 : 500,
-                  headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-              });
-          }
       }
 
       if (routePath === '/stats') {
@@ -1606,31 +1637,40 @@ const handler = {
         // 同一个 IP 访问同一个页面，10分钟内只记录一次
         // 有 KV 时优先用短期键，避免每次访问先读取 D1
         let dedupedWithKV = false;
-        if (env.VIEWS_KV && ip) {
-            const dedupKey = `dedup:${ip}:${path}`;
+        // Store only a daily keyed pseudonym; retain the ten-minute window
+        // across the UTC boundary by also checking the previous day's key.
+        const dedupWindow = 10 * 60 * 1000;
+        const timeScope = new Date(receivedAt).toISOString().slice(0, 10);
+        const previousScope = new Date(receivedAt - dedupWindow).toISOString().slice(0, 10);
+        const visitorKey = ip && env.LIKE_ID_SECRET
+            ? await hmacHex(env.LIKE_ID_SECRET, `view-dedup:${timeScope}:${ip}`) : '';
+        const previousVisitorKey = visitorKey && previousScope !== timeScope
+            ? await hmacHex(env.LIKE_ID_SECRET, `view-dedup:${previousScope}:${ip}`) : visitorKey;
+        if (env.VIEWS_KV && visitorKey) {
+            const dedupKey = `dedup:v2:${visitorKey}:${path}`;
             try {
                 const visited = await env.VIEWS_KV.get(dedupKey);
-                if (visited) {
+                if (visited || (previousVisitorKey !== visitorKey
+                    && await env.VIEWS_KV.get(`dedup:v2:${previousVisitorKey}:${path}`))) {
                     return new Response(null, { status: 204, headers: corsHeaders });
                 }
                 ctx.waitUntil(env.VIEWS_KV.put(dedupKey, '1', { expirationTtl: 600 }));
                 dedupedWithKV = true;
-            } catch (e) {
-                // KV 异常时再回退到 D1 去重
+            } catch {
+                // KV unavailable; fall back to D1.
             }
         }
 
-        if (!dedupedWithKV && env.VIEWS_DB && ip) {
-            const tenMinutesAgo = receivedAt - 10 * 60 * 1000;
+        if (!dedupedWithKV && env.VIEWS_DB && visitorKey) {
             try {
                 const recent = await env.VIEWS_DB.prepare(
-                    'SELECT 1 FROM views WHERE ip = ? AND path = ? AND ts > ? LIMIT 1'
-                ).bind(ip, path, tenMinutesAgo).first();
+                    'SELECT 1 FROM views WHERE ip IN (?, ?) AND path = ? AND ts > ? LIMIT 1'
+                ).bind(visitorKey, previousVisitorKey, path, receivedAt - dedupWindow).first();
                 if (recent) {
                     return new Response(null, { status: 204, headers: corsHeaders });
                 }
-            } catch (e) {
-                // Ignore errors (e.g. missing columns during migration)
+            } catch {
+                // Old schemas may lack the legacy deduplication column.
             }
         }
 
@@ -1646,10 +1686,10 @@ const handler = {
           const insertTask = async () => {
             const createFullInsert = () => env.VIEWS_DB.prepare(
                 'INSERT INTO views (path, ts, ua, ref, ip, country, city, lang, screen, browser) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
-            ).bind(path, ts, ua, ref, ip, country, city, lang, screen, browser);
+            ).bind(path, ts, ua, ref, visitorKey, country, city, lang, screen, browser);
             const createNoBrowserInsert = () => env.VIEWS_DB.prepare(
                 'INSERT INTO views (path, ts, ua, ref, ip, country, city, lang, screen) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
-            ).bind(path, ts, ua, ref, ip, country, city, lang, screen);
+            ).bind(path, ts, ua, ref, visitorKey, country, city, lang, screen);
             const createLegacyInsert = () => env.VIEWS_DB.prepare(
                 'INSERT INTO views (path, ts, ua, ref) VALUES (?, ?, ?, ?)'
             ).bind(path, ts, ua, ref);
@@ -1719,6 +1759,11 @@ const handler = {
     if (!env.VIEWS_DB) return;
     const yesterday = new Date(Date.now() - DAY_MS).toISOString().slice(0, 10);
     ctx.waitUntil(consolidateDailyStats(env, yesterday));
+    if (env.POPULAR_HOUR_MODE === 'shadow' || env.POPULAR_HOUR_MODE === 'serve') {
+      const keepFrom = Math.floor((Date.now() - 3 * DAY_MS) / HOUR_MS) * HOUR_MS;
+      ctx.waitUntil(env.VIEWS_DB.prepare('DELETE FROM popular_hourly WHERE hour < ?')
+        .bind(keepFrom).run().catch(() => console.warn('popular_hourly_cleanup_failed')));
+    }
   }
 };
 

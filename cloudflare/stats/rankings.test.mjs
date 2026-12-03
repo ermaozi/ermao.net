@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { readFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import handler from './worker.js'
 
@@ -19,6 +20,7 @@ class D1Database {
         values = params
         return this
       },
+      async first() { return db.prepare(sql).get(...values) } ,
       async all() {
         owner.queryCount++
         owner.queries.push({ sql, values: [...values] })
@@ -201,4 +203,49 @@ test('private reports use the protected route without exposing legacy or alterna
   assert.equal(alternateHostResponse.status, 404)
   assert.equal(legacyWorkerResponse.status, 404)
   assert.equal(writeResponse.status, 500)
+})
+
+test('hourly popular matches raw including late views, both partial hours and ties', async (t) => {
+  const db = new DatabaseSync(':memory:')
+  const h = 3600000
+  const end = Math.floor(Date.now() / h) * h + 25 * 60000
+  t.mock.method(Date, 'now', () => end)
+  const start = end - 24 * h
+  db.exec('CREATE TABLE views (path TEXT, ts INTEGER); CREATE INDEX v_ts_path ON views(ts,path);')
+  db.exec(readFileSync(new URL('./popular-hourly.sql', import.meta.url), 'utf8'))
+  db.prepare('UPDATE popular_hourly_coverage SET complete_from = ? WHERE id = 1').run(end - 25 * h)
+  const insert = db.prepare('INSERT INTO views (path, ts) VALUES (?, ?)')
+  for (const [path, ts] of [
+    ['/article/a/', start - 1], ['/article/a/', start], ['/en/article/a/', start + 35 * 60000],
+    ['/article/b/', end - 25 * 60000], ['/article/b/', end], ['/article/b/', end + 1],
+    ['/blog/tags/', end - h], ['/article/b/page/2/', end - h], ['/', end - h],
+    ['/article/c/', end - 9 * h], ['/article/d/', end - h],
+  ]) insert.run(path, ts)
+  const request = new Request('https://www.ermao.net/api/stats/popular')
+  const d1 = new D1Database(db)
+  const ctx = { waitUntil() {} }
+  const raw = await handler.fetch(request, { VIEWS_DB: d1 }, ctx).then(r => r.json())
+  assert.deepEqual(raw, [
+    { path: '/article/a/', count: 2 }, { path: '/article/b/', count: 2 },
+    { path: '/article/c/', count: 1 }, { path: '/article/d/', count: 1 },
+  ])
+  const env = { VIEWS_DB: d1, POPULAR_HOUR_MODE: 'serve' }
+  assert.deepEqual(await handler.fetch(request, env, ctx).then(r => r.json()), raw)
+  assert.match(d1.queries.at(-1).sql, /FROM popular_hourly/)
+  db.prepare('UPDATE popular_hourly_coverage SET complete_from = ? WHERE id = 1').run(end)
+  assert.deepEqual(await handler.fetch(request, env, ctx).then(r => r.json()), raw)
+  assert.doesNotMatch(d1.queries.at(-1).sql, /FROM popular_hourly/)
+})
+
+test('manual consolidation accepts only POST and a bearer header', async () => {
+  const url = 'https://www.ermao.net/api/stats/consolidate'
+  const env = { ADMIN_SECRET: 'fixture-key', VIEWS_DB: {} }
+  const read = await handler.fetch(new Request(url), env, {})
+  assert.equal(read.status, 405)
+  assert.equal(read.headers.get('allow'), 'POST')
+  const queryCredential = await handler.fetch(new Request(url + '?key=fixture-key', { method: 'POST' }), env, {})
+  assert.equal(queryCredential.status, 401)
+  assert.equal(queryCredential.headers.get('cache-control'), 'private, no-store')
+  const wrongHost = await handler.fetch(new Request('https://other.example/api/stats/consolidate', { method: 'POST' }), env, {})
+  assert.equal(wrongHost.status, 404)
 })

@@ -58,3 +58,10 @@ pnpm exec wrangler secret put PROXYCHECK_API_KEY --config claude-env-check/wrang
 - `stats/rankings.test.mjs`：热门与点赞排行回归测试。
 
 R2 图片上传仍属于站点内容工具，保留在 `scripts/upload_r2.ts` 与 `scripts/lib/r2Uploader.ts`，不与 Worker 部署混在一起。
+
+## 安全发布与验收
+
+- Pages 仅在生产源站及新资源验收通过后，对普通 URL 审计发现的旧版 HTML 做精确清除。自动清除读取 GitHub Actions 的 `CF_PAGES_PURGE_ZONE_ID` 变量和 `CF_PAGES_PURGE_TOKEN` Secret（只授予本域 Cache Purge）；不设则仅报告滞后，不清任何资源。
+- 热门榜先单独应用 `stats/popular-hourly.sql`，保留现有读路径，设置 Worker 变量 `POPULAR_HOUR_MODE=shadow`。等待覆盖完整的 24 小时窗口后，查看 `popular_hourly_shadow_match`、`popular_hourly_shadow_mismatch` 和 D1 Insights。确认为一致后才设为 `serve`。回退时删掉该变量或切回 `shadow`；不动原始访问表。如需要手动回改最近三天访问记录的路径/时间或删除访问，先切回原读路径并重新建立覆盖。
+- 手工统计归档走 `POST /api/stats/consolidate?date=YYYY-MM-DD`，只认 Authorization Bearer 请求头；原计划任务无需改动。不在日志、链接或命令历史里存放密钥。
+- 访问去重只保存每日带密钥的标识，不再写入原始 IP。旧记录不因部署被删除。
