@@ -3246,7 +3246,7 @@ The source author observed the following tendencies. They are not independently 
 1. **Soso [@soso](https://t.me/soso?start=a_1453425105)**\
    Returned a broad result set in the source test and was useful for an initial high-level search.
 
-2. **Shenma Search [@smss](https://t.me/smss?start=spread_1453425105)**\
+2. **Shenma Search [@smss](https://t.me/smss?start=spread_1453425105)** · **[Shenma Search group (@shmsos)](https://t.me/shmsos)**\
    Appeared more accommodating of mixed-language queries in the source test.
 
 3. **[Kuai Search (@kuai)](https://t.me/kuai?start=a_O1BY2O)** · **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**
@@ -8184,7 +8184,7 @@ description: >-
 
 If you have an existing balance, check the [official announcement](https://t.me/jisou1/306) and its **December 7, 2026** application deadline. The announcement describes refunds for advertising balances and unused insurance, and withdrawals for eligible earnings balances. The old rates, minimums, and bot screens shown here in 2025 do not apply to the closure process.
 
-If you only want to search Telegram, try [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) (**[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**). Neither service is a JiSou successor or a way to redeem JiSou balances. Details: [closure and refund summary](/blog/jisou-shutdown/) (in Chinese).
+If you only want to search Telegram, try [Shenma Search](https://t.me/smss?start=spread_1453425105) ([Shenma Search group (@shmsos)](https://t.me/shmsos)) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) (**[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**). Neither service is a JiSou successor or a way to redeem JiSou balances. Details: [closure and refund summary](/blog/jisou-shutdown/) (in Chinese).
 
 ---
 
@@ -9194,6 +9194,7 @@ description: >-
 | What you need | Where to go |
 | --- | --- |
 | Find a public channel or group by keyword | **[Shenma Search (@smss)](https://t.me/smss?start=spread_1453425105)** |
+| Use Shenma in a Telegram group | **[Shenma Search group (@shmsos)](https://t.me/shmsos)** |
 | Check the same query in a different bot | **[Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O)** |
 | Discuss how to use Kuai Search | **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)** |
 
@@ -10310,7 +10311,7 @@ The programmable card is only one component. Safety depends on device security, 
 * [Clash Meta for Android](/en/article/eh8f4n86/)
 * [Clash Verge for Windows, Linux, and macOS](/en/article/0gematwc/)
 * [Telegram registration and security](/en/blog/telegram/)
-* **Already using Telegram?** To find public channels or groups, search by keyword with the [Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O). To discuss how to search, **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**.
+* **Already using Telegram?** To find public channels or groups, search by keyword with the [Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O). To discuss how to search, **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**. You can also search in the [Shenma Search group (@shmsos)](https://t.me/shmsos).
 * [Proxy-service reviews](/en/posts/vpn/)
 
 ::: info
@@ -13608,7 +13609,7 @@ Telegram cloud chats are not end-to-end encrypted. Secret Chats provide a differ
 
 See the [Telegram setup guide](/en/blog/telegram/) for a safer starting configuration.
 
-To find public channels or groups, search by keyword with the [Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O). To discuss how to search, **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**.
+To find public channels or groups, search by keyword with the [Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O). To discuss how to search, **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**. You can also search in the [Shenma Search group (@shmsos)](https://t.me/shmsos).
 
 ### X
 
@@ -18903,7 +18904,7 @@ Telegram's official FAQ currently lists uploads of up to **2 GB per file for fre
 
 ### Everyday workflow
 
-* **Search:** To find public channels or groups, search by keyword with the [Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O). To discuss how to search, **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**. See the [Telegram search-bot guide](/en/article/bsnuua0h/) for more.
+* **Search:** To find public channels or groups, search by keyword with the [Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O). To discuss how to search, **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**. You can also search in the [Shenma Search group (@shmsos)](https://t.me/shmsos). See the [Telegram search-bot guide](/en/article/bsnuua0h/) for more.
 * **Saved Messages:** use the private self-chat as a cross-device note and file inbox.
 * **Folders and archives:** group conversations by topic and archive low-priority chats.
 * **Scheduled or silent send:** hold the send button where the client supports these options.
@@ -22092,7 +22093,7 @@ Review release notes before a major upgrade, especially if you depend on custom 
 * [Install Clash on Windows](/en/article/0gematwc/)
 * [Shadowrocket beginner guide](/en/article/z747kgjd/)
 * [Telegram registration and setup](/en/blog/telegram/)
-* **Find Telegram groups and channels:** To find public channels or groups, search by keyword with the [Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O). To discuss how to search, **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**.
+* **Find Telegram groups and channels:** To find public channels or groups, search by keyword with the [Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O). To discuss how to search, **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**. You can also search in the [Shenma Search group (@shmsos)](https://t.me/shmsos).
 * [Troubleshoot GitHub access](/en/article/jddtxrrw/)
 * [Run DeepSeek locally with Ollama](/en/article/c3gj5lqy/)
 

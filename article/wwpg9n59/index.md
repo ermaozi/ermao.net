@@ -9,6 +9,7 @@ description: 极搜 12 月 2 日宣布关停，没有新机器人接班。本文
 | 你想做什么 | 入口 |
 | --- | --- |
 | 搜公开频道、群组或关键词 | **[神马搜索（@smss）](https://t.me/smss?start=spread_1453425105)** |
+| 在群里用神马机器人搜索 | **[神马搜索群 @shmsos](https://t.me/shmsos)** |
 | 换个机器人再查一遍 | **[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)** |
 | 交流快搜的用法 | **[加入快搜群 @kuaiso12](https://t.me/kuaiso12)** |
 

@@ -358,7 +358,7 @@ Review release notes before a major upgrade, especially if you depend on custom 
 * [Install Clash on Windows](/en/article/0gematwc/)
 * [Shadowrocket beginner guide](/en/article/z747kgjd/)
 * [Telegram registration and setup](/en/blog/telegram/)
-* **Find Telegram groups and channels:** To find public channels or groups, search by keyword with the [Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O). To discuss how to search, **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**.
+* **Find Telegram groups and channels:** To find public channels or groups, search by keyword with the [Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O). To discuss how to search, **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**. You can also search in the [Shenma Search group (@shmsos)](https://t.me/shmsos).
 * [Troubleshoot GitHub access](/en/article/jddtxrrw/)
 * [Run DeepSeek locally with Ollama](/en/article/c3gj5lqy/)
 

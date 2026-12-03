@@ -3856,7 +3856,7 @@ description: 极搜宣布关停后，Telegram 怎么搜索群组、频道和文�
 1. **搜搜 [@soso](https://t.me/soso?start=a_1453425105)**\
    结果覆盖面较广，适合先做第一轮“粗搜”，快速判断关键词方向是否有效。
 
-2. **神马搜索 [@smss](https://t.me/smss?start=spread_1453425105)**\
+2. **神马搜索 [@smss](https://t.me/smss?start=spread_1453425105)**｜**[神马搜索群 @shmsos](https://t.me/shmsos)**\
    多语言关键词兼容度相对更友好，适合跨中英文关键词检索。
 
 3. **[快搜（@kuai）](https://t.me/kuai?start=a_O1BY2O)**｜**[加入快搜群 @kuaiso12](https://t.me/kuaiso12)**
@@ -9136,7 +9136,7 @@ description: 极搜推广计划停用，旧奖励和提现教程不再适用。�
 
 如果还有推广收益或广告余额，请查看[极搜官方公告](https://t.me/jisou1/306)。公告所列退款申请截止日为 **2026 年 12 月 7 日**；符合条件的收益提现、广告余额退款和未使用保险退款，按公告列出的方式办理，不要继续使用旧推广机器人的提现流程。
 
-如果只是想继续搜 Telegram 频道和群组，可以换成[神马搜索](https://t.me/smss?start=spread_1453425105)、[快搜](https://t.me/kuai?start=a_O1BY2O)（**[加入快搜群 @kuaiso12](https://t.me/kuaiso12)**）。这两个机器人与极搜退款无关。更多细节见[极搜停服及退款说明](/blog/jisou-shutdown/)。
+如果只是想继续搜 Telegram 频道和群组，可以换成[神马搜索](https://t.me/smss?start=spread_1453425105)（[神马搜索群 @shmsos](https://t.me/shmsos)）、[快搜](https://t.me/kuai?start=a_O1BY2O)（**[加入快搜群 @kuaiso12](https://t.me/kuaiso12)**）。这两个机器人与极搜退款无关。更多细节见[极搜停服及退款说明](/blog/jisou-shutdown/)。
 
 ---
 
@@ -10271,6 +10271,7 @@ description: 极搜 12 月 2 日宣布关停，没有新机器人接班。本文
 | 你想做什么 | 入口 |
 | --- | --- |
 | 搜公开频道、群组或关键词 | **[神马搜索（@smss）](https://t.me/smss?start=spread_1453425105)** |
+| 在群里用神马机器人搜索 | **[神马搜索群 @shmsos](https://t.me/shmsos)** |
 | 换个机器人再查一遍 | **[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)** |
 | 交流快搜的用法 | **[加入快搜群 @kuaiso12](https://t.me/kuaiso12)** |
 
@@ -11810,7 +11811,7 @@ A：还取决于设备、写卡工具、套餐供应商及账号恢复设置。�
 
 ## 相关推荐
 
-如果已经注册了 Telegram，想找公开频道或群组，可以用[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)搜关键词；想交流搜索用法，可以\*\*[加入快搜群 @kuaiso12](https://t.me/kuaiso12)\*\*。
+如果已经注册了 Telegram，想找公开频道或群组，可以用[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)搜关键词；想交流搜索用法，可以\*\*[加入快搜群 @kuaiso12](https://t.me/kuaiso12)\*\*。 也可以进[神马搜索群 @shmsos](https://t.me/shmsos)，群里有神马搜索机器人。
 
 * 📱 [Clash for Android 使用教程](https://www.ermao.net/article/eh8f4n86/)
 * 🖥️ [Clash for Windows 配置指南](https://www.ermao.net/article/0gematwc/)
@@ -15298,7 +15299,7 @@ description: >-
   善用 Bot（机器人）功能，如 RSS 订阅机器人、文件转换机器人；注意隐私设置，隐藏手机号码。
   :::
 
-想找公开频道或群组，可以用[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)搜关键词；想交流搜索用法，可以\*\*[加入快搜群 @kuaiso12](https://t.me/kuaiso12)\*\*。
+想找公开频道或群组，可以用[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)搜关键词；想交流搜索用法，可以\*\*[加入快搜群 @kuaiso12](https://t.me/kuaiso12)\*\*。 也可以进[神马搜索群 @shmsos](https://t.me/shmsos)，群里有神马搜索机器人。
 
 ### 2. X (原 Twitter)
 
@@ -17935,6 +17936,7 @@ description: >-
 ## 极搜替代：神马搜索和快搜怎么用？
 
 * **[打开神马搜索（@smss）](https://t.me/smss?start=spread_1453425105)**：之前的 Telegram 搜索指南里已经收录。找公开频道或群组时，可以分别试中文名、英文名和缩写。
+* **[神马搜索群 @shmsos](https://t.me/shmsos)**：群里有神马搜索机器人，也可以在群内搜索。
 * **[打开快搜（@kuai）](https://t.me/kuai?start=a_O1BY2O)**｜**[加入快搜群 @kuaiso12](https://t.me/kuaiso12)**：另一款 Telegram 搜索机器人，可以用同一个关键词再查一遍。两边索引不一样，不一定会给出相同结果。
 
 打开链接后，在 Telegram 点 **Start（开始）**，输入要找的名称。搜不到时，先把长句缩成两三个实词，再换缩写或准确的频道名。要找的是某个产品的官方频道，优先从产品官网核对 Telegram 账号，不要只看搜索结果的排名。
@@ -20951,7 +20953,7 @@ Telegram以**Telegram隐私保护**、跨平台同步和高可用性著称。支
 
 ### 5. Telegram日常效率技巧
 
-* **内容搜索**：想找公开频道或群组，可以用[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)搜关键词；想交流搜索用法，可以\*\*[加入快搜群 @kuaiso12](https://t.me/kuaiso12)\*\*。 也可以看[搜索机器人使用指南](./tg搜索.md)。
+* **内容搜索**：想找公开频道或群组，可以用[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)搜关键词；想交流搜索用法，可以\*\*[加入快搜群 @kuaiso12](https://t.me/kuaiso12)\*\*。 也可以进[神马搜索群 @shmsos](https://t.me/shmsos)，群里有神马搜索机器人。 也可以看[搜索机器人使用指南](./tg搜索.md)。
 * **Saved Messages**：自我对话窗口，充当“云笔记/文件中转站”。
 * **文件夹与存档**：按主题给会话分组；将不常用会话存档以保持清爽。
 * **定时与静默发送**：长按“发送”可选择定时/静音投递。
@@ -24233,7 +24235,7 @@ OpenClaw 能力很强，安全配置不能省：
 * [电脑如何翻墙](../翻墙工具/电脑如何翻墙.md)
 * [手机如何翻墙](../翻墙工具/手机如何翻墙.md)
 * [Telegram 注册使用教程](./telegram注册使用教程.md)
-* **找 Telegram 群和频道**：想找公开频道或群组，可以用[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)搜关键词；想交流搜索用法，可以\*\*[加入快搜群 @kuaiso12](https://t.me/kuaiso12)\*\*。
+* **找 Telegram 群和频道**：想找公开频道或群组，可以用[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)搜关键词；想交流搜索用法，可以\*\*[加入快搜群 @kuaiso12](https://t.me/kuaiso12)\*\*。 也可以进[神马搜索群 @shmsos](https://t.me/shmsos)，群里有神马搜索机器人。
 * [如何解决github无法访问](./如何解决github无法访问.md)
 * [本地部署DeepSeek](./本地部署DeepSeek.md)
 

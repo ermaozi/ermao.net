@@ -85,7 +85,7 @@ description: >-
   善用 Bot（机器人）功能，如 RSS 订阅机器人、文件转换机器人；注意隐私设置，隐藏手机号码。
   :::
 
-想找公开频道或群组，可以用[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)搜关键词；想交流搜索用法，可以\*\*[加入快搜群 @kuaiso12](https://t.me/kuaiso12)\*\*。
+想找公开频道或群组，可以用[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)搜关键词；想交流搜索用法，可以\*\*[加入快搜群 @kuaiso12](https://t.me/kuaiso12)\*\*。 也可以进[神马搜索群 @shmsos](https://t.me/shmsos)，群里有神马搜索机器人。
 
 ### 2. X (原 Twitter)
 
