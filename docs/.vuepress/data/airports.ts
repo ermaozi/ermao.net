@@ -4621,7 +4621,7 @@ export const airportSources: AirportSource[] = [
     rank: 29,
     officialHref: 'https://ermaozi02.tntvipaff.cc/#/register?code=f1EyPwf3',
     universalSubscription: false,
-    minPlanText: '30元 60GB/季',
+    minPlanText: '30元/季，60GB/月',
     hasOneTimePackage: false,
     telegramHref: 'https://t.me/TNTCloud2',
     reviewHref: '/article/4uxesz79/',
