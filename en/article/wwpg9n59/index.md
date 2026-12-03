@@ -21,15 +21,13 @@ Shenma and Kuai are independent tools. They aren't run by JiSou and don't handle
 
 ## Download Telegram
 
-On Windows, you can install Telegram from the [Microsoft Store](ms-windows-store://pdp?launch=true\&mode=full\&hl=zh-cn\&gl=hk\&ocid=bingwebsearch\&referrer=storeforweb\&productid=9nztwsqntd0s\&storecid=sfw-secondary-cta\&webid=395477ea-a7e6-4bfa-ac47-e06e900153a8\&websessionid=9303d2ac-2b4a-48fc-b501-5acf807b00ed).
+On Windows, [download Telegram Desktop from the Microsoft Store](https://apps.microsoft.com/detail/9nztwsqntd0s). For other platforms, choose your client on [Telegram's official downloads page](https://telegram.org/apps).
 
-You can also download an official client from the [Telegram website](https://telegram.org/).
+## Registering an account and receiving the code
 
-## Registering an account
+Use a mobile number you can keep access to, and follow Telegram's in-app instructions for receiving your code. If it doesn't arrive, check the [Telegram registration guide](/en/blog/telegram/) before buying a new SIM.
 
-At the article's April 2025 publication date, Telegram was accepting some `+86` numbers. If a number cannot receive a code or complete registration, an overseas mobile number obtained through an eSIM may be an alternative.
-
-The source article warned that **5ber appeared to have stopped reliably delivering downloadable eSIMs after purchase** and mentioned 9eSIM as an alternative. Verify the current status, device compatibility, refund terms, and the long-term availability of any number before paying. Losing access to the registration number can make account recovery difficult.
+If you're considering an eSIM, check that the plan includes a phone number, can receive SMS, and lets you keep the number when the plan expires. Data-only plans may not include a number. [9eSIM V3](/en/blog/9esim/) is a programmable card that ships blank; you buy the carrier plan separately. Being able to receive texts doesn't guarantee you can receive Telegram's verification code.
 
 ### Another account option (sponsored)
 
