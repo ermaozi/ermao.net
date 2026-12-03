@@ -92,14 +92,10 @@ const versionLazyAssetsPlugin = () => ({
   },
 })
 
-const versionCriticalStyle = (html: string) =>
-  html.replace(/(\/assets\/style-[^"]+\.css)"/g, '$1?v=1"')
-
 const renderBuildTemplate = (template: string, context: any) => templateRenderer(template, {
   ...context,
   scripts: context.scripts
     .replace('<script type="module" src=', '<script data-cfasync="false" type="module" src='),
-  styles: versionCriticalStyle(context.styles),
 }).replace('<head>', `<head><script data-cfasync="false">
 // Resolve legacy query pagination before Vue hydrates static homepage metadata.
 (function () {

@@ -11,6 +11,11 @@ const out = process.env.QA_OUTPUT || 'artifacts/modal-20261004'
     for (const [name, width, height] of [['narrow', 390, 844], ['wide', 1440, 1000]]) {
       const page = await browser.newPage({ viewport: { width, height }, ignoreHTTPSErrors: base.startsWith('https:') })
       const errors = []
+      const toolChunks = new Set()
+      page.on('request', req => {
+        const chunk = new URL(req.url()).pathname.match(/\/Connection(Selector|Troubleshooter)-[^/]+\.js$/)?.[1]
+        if (chunk) toolChunks.add(chunk)
+      })
       page.on('pageerror', e => errors.push(e.message))
       // QA never writes production statistics, including legacy collectors.
       await page.route('**/*', route => {
@@ -24,6 +29,7 @@ const out = process.env.QA_OUTPUT || 'artifacts/modal-20261004'
       const entry = page.locator('.connection-tools').getByRole('button', { name: '筛选与对比套餐' })
       const dialog = page.getByRole('dialog')
       assert.equal(await page.locator('#connection-selector').count(), 0, 'selector must not occupy article')
+      assert.equal(toolChunks.size, 0, 'neither dialog tool should load on the initial article')
       const tableY = await page.locator('#airport-comparison').evaluate(e => Math.round(e.getBoundingClientRect().top + scrollY))
       await page.screenshot({ path: `${out}/article-${name}.png` })
       await entry.scrollIntoViewIfNeeded()
@@ -31,6 +37,8 @@ const out = process.env.QA_OUTPUT || 'artifacts/modal-20261004'
       await entry.focus(); await page.keyboard.press('Enter'); await dialog.waitFor(); await settle()
       assert(await dialog.getByRole('button', { name: '关闭工具' }).evaluate(e => e === document.activeElement))
       const tool = dialog.locator('#connection-selector')
+      await tool.waitFor()
+      assert.deepEqual([...toolChunks], ['Selector'], 'opening the selector should not load the troubleshooter')
       await tool.locator('select').nth(1).selectOption('10'); await tool.locator('select').nth(2).selectOption('2000')
       await tool.getByText('当前条件下没有资料完整的月付套餐。', { exact: false }).waitFor()
       await tool.getByRole('button', { name: '重置筛选' }).click()
@@ -51,6 +59,8 @@ const out = process.env.QA_OUTPUT || 'artifacts/modal-20261004'
       assert(await entry.evaluate(e => e === document.activeElement), 'opener focus restored')
       await entry.dblclick(); await dialog.waitFor(); await settle()
       await dialog.getByRole('button', { name: '连接排错', exact: true }).click(); await settle()
+      await dialog.locator('#help-issue').waitFor()
+      assert(toolChunks.has('Troubleshooter'), 'load the troubleshooter only after opening it')
       await dialog.locator('#help-issue').selectOption('subscription'); await dialog.getByRole('button', { name: '开始排查' }).click(); await settle()
       await dialog.getByRole('button', { name: '取消排查' }).click(); await settle()
       await dialog.getByRole('button', { name: '重新开始' }).click(); await settle()

@@ -221,9 +221,12 @@ for (const file of ['docs/.vuepress/dist/index.html', 'docs/.vuepress/dist/en/in
       addIssue(errors, 'homepage-lazy-asset-version', file, 'Lazy JavaScript assets are missing the cache version')
     }
   }
-  if (!/rel="preload" href="\/assets\/style-[^"]+\.css\?v=1" as="style"/.test(html)
-    || !/rel="stylesheet" href="\/assets\/style-[^"]+\.css\?v=1"/.test(html)) {
-    addIssue(errors, 'homepage-style-cache-version', file, 'Critical CSS preload and stylesheet do not share the cache version')
+  const stylePreload = html.match(/rel="preload" href="(\/assets\/style-[^"]+)" as="style"/)?.[1]
+  const stylesheet = html.match(/rel="stylesheet" href="(\/assets\/style-[^"]+)"/)?.[1]
+  if (!stylesheet || stylePreload !== stylesheet
+    || !/^\/assets\/style-[\w-]{8}\.css$/.test(stylesheet)
+    || !await exists(path.join(docsDir, '.vuepress/dist', stylesheet))) {
+    addIssue(errors, 'homepage-style-cache-version', file, 'Critical CSS preload and stylesheet must share an existing query-free, content-hashed path')
   }
 }
 

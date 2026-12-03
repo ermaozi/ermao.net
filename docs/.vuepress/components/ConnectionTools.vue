@@ -1,8 +1,29 @@
 <script setup lang="ts">
-import { ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { defineAsyncComponent, h, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import ConnectionSelector from './ConnectionSelector.vue'
-import ConnectionTroubleshooter from './ConnectionTroubleshooter.vue'
+// The article and tool buttons render immediately; import each tool when opened.
+const toolLoading = () => h('p', { role: 'status' }, '正在加载工具…')
+const toolError = () => h('p', { role: 'alert' }, [
+  '工具暂时未能加载。可以先看',
+  h('a', { href: '/airport/' }, '机场目录'),
+  '或',
+  h('a', { href: '/connection-help/' }, '排错说明'),
+  '。',
+])
+const ConnectionSelector = defineAsyncComponent({
+  loader: () => import('./ConnectionSelector.vue'),
+  loadingComponent: toolLoading,
+  errorComponent: toolError,
+  delay: 0,
+  timeout: 15000,
+})
+const ConnectionTroubleshooter = defineAsyncComponent({
+  loader: () => import('./ConnectionTroubleshooter.vue'),
+  loadingComponent: toolLoading,
+  errorComponent: toolError,
+  delay: 0,
+  timeout: 15000,
+})
 const route = useRoute()
 const router = useRouter()
 type Tool = 'selector' | 'help'
