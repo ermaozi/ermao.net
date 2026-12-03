@@ -31,17 +31,15 @@ description: 极搜 12 月 2 日宣布关停，没有新机器人接班。本文
 神马和快搜是独立的搜索工具，不是新的极搜，也不处理极搜退款。
 
 
-## telegram 官网下载地址
+## 下载 Telegram
 
-可以在 windows 商店中直接下载安装。点击 [这里](ms-windows-store://pdp?launch=true&mode=full&hl=zh-cn&gl=hk&ocid=bingwebsearch&referrer=storeforweb&productid=9nztwsqntd0s&storecid=sfw-secondary-cta&webid=395477ea-a7e6-4bfa-ac47-e06e900153a8&websessionid=9303d2ac-2b4a-48fc-b501-5acf807b00ed) 下载安装。
+Windows 用户可以从 [Microsoft Store 下载 Telegram Desktop](https://apps.microsoft.com/detail/9nztwsqntd0s)。其他平台到 [Telegram 官方下载页](https://telegram.org/apps) 选对应版本。
 
-也可以从 telegram 官网下载：[telegram 官网](https://telegram.org/)
+## 注册 Telegram 和接收验证码
 
-## telegram 注册方法
+用自己能长期控制的手机号码注册，验证码发到哪里以 Telegram 应用内的提示为准。收不到码，先按 [Telegram 注册教程](/blog/telegram/) 排查，不用急着买卡。
 
-目前 telegram 开放了部分 +86 手机号注册，如果无法收到验证码或是无法注册，可以通过购买 eSIM 卡的方式来获取境外手机号进行注册。
-
-要注意的是 **5ber疑似跑路**，购买后无法下载 eSIM 卡。建议购买5ber平替：9eSIM。具体方法大家感兴趣的话请留言，我后面单独出一篇攻略，这里就不多说了。
+如果打算用 eSIM，先问清套餐有没有手机号、能否收短信、到期后还能不能保留号码。流量包不一定带号码；[9eSIM V3](/blog/9esim/) 是一张出厂空白的可编程卡，运营商套餐要另买。即使套餐能收短信，也不等于能收到 Telegram 验证码。
 
 ### 其他账号选择（推广）
 
