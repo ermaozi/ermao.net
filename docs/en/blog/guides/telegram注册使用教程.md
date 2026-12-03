@@ -134,7 +134,7 @@ Telegram's official FAQ currently lists uploads of up to **2 GB per file for fre
 
 ### Everyday workflow
 
-- **Search:** To find public channels or groups, search by keyword with the [Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O). To discuss how to search, **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**. See the [Telegram search-bot guide](/en/article/bsnuua0h/) for more.
+- **Search:** To find public channels or groups, search by keyword with the [Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O). To discuss how to search, **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**. You can also search in the [Shenma Search group (@shmsos)](https://t.me/shmsos). See the [Telegram search-bot guide](/en/article/bsnuua0h/) for more.
 - **Saved Messages:** use the private self-chat as a cross-device note and file inbox.
 - **Folders and archives:** group conversations by topic and archive low-priority chats.
 - **Scheduled or silent send:** hold the send button where the client supports these options.

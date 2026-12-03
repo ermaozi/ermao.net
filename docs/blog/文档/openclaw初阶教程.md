@@ -311,7 +311,7 @@ OpenClaw 能力很强，安全配置不能省：
 - [电脑如何翻墙](../翻墙工具/电脑如何翻墙.md)
 - [手机如何翻墙](../翻墙工具/手机如何翻墙.md)
 - [Telegram 注册使用教程](./telegram注册使用教程.md)
-- **找 Telegram 群和频道**：想找公开频道或群组，可以用[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)搜关键词；想交流搜索用法，可以**[加入快搜群 @kuaiso12](https://t.me/kuaiso12)**。
+- **找 Telegram 群和频道**：想找公开频道或群组，可以用[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)搜关键词；想交流搜索用法，可以**[加入快搜群 @kuaiso12](https://t.me/kuaiso12)**。 也可以进[神马搜索群 @shmsos](https://t.me/shmsos)，群里有神马搜索机器人。
 - [如何解决github无法访问](./如何解决github无法访问.md)
 - [本地部署DeepSeek](./本地部署DeepSeek.md)
 

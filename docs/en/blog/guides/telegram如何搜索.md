@@ -24,6 +24,7 @@ description: JiSou announced its shutdown on December 2. Find Telegram channels 
 | What you need | Where to go |
 | --- | --- |
 | Find a public channel or group by keyword | **[Shenma Search (@smss)](https://t.me/smss?start=spread_1453425105)** |
+| Use Shenma in a Telegram group | **[Shenma Search group (@shmsos)](https://t.me/shmsos)** |
 | Check the same query in a different bot | **[Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O)** |
 | Discuss how to use Kuai Search | **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)** |
 

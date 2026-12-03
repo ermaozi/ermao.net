@@ -49,7 +49,7 @@ The source author observed the following tendencies. They are not independently 
 1. **Soso [@soso](https://t.me/soso?start=a_1453425105)**  
    Returned a broad result set in the source test and was useful for an initial high-level search.
 
-2. **Shenma Search [@smss](https://t.me/smss?start=spread_1453425105)**  
+2. **Shenma Search [@smss](https://t.me/smss?start=spread_1453425105)** · **[Shenma Search group (@shmsos)](https://t.me/shmsos)**\
    Appeared more accommodating of mixed-language queries in the source test.
 
 3. **[Kuai Search (@kuai)](https://t.me/kuai?start=a_O1BY2O)** · **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**

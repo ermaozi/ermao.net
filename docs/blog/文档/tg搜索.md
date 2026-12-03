@@ -46,7 +46,7 @@ description: 极搜宣布关停后，Telegram 怎么搜索群组、频道和文�
 1. **搜搜 [@soso](https://t.me/soso?start=a_1453425105)**  
    结果覆盖面较广，适合先做第一轮“粗搜”，快速判断关键词方向是否有效。
 
-2. **神马搜索 [@smss](https://t.me/smss?start=spread_1453425105)**  
+2. **神马搜索 [@smss](https://t.me/smss?start=spread_1453425105)**｜**[神马搜索群 @shmsos](https://t.me/shmsos)**\
    多语言关键词兼容度相对更友好，适合跨中英文关键词检索。
 
 3. **[快搜（@kuai）](https://t.me/kuai?start=a_O1BY2O)**｜**[加入快搜群 @kuaiso12](https://t.me/kuaiso12)**
