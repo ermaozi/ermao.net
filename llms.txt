@@ -143,6 +143,7 @@ This file contains links to all documentation sections.
 - [Lumo 机场介绍：Basic / Premium 线路、套餐价格与倍率说明](/blog/lumo/index.md): Lumo 套餐与倍率说明：119元年付365GiB/年、29元起月付，区分 Basic 与 Premium，解读用户提供的测速原图及试用、优惠待确认条件。
 - [2026 梦想云机场评测：8.8元300GB起，直连与BGP跨境专线怎么选](/blog/mengxiangyun/index.md): 梦想云机场怎么样？本文整理8.8元300GB起步套餐、三网直连、BGP跨境专线、流媒体与AI解锁能力、测速观察和购买建议，适合追求稳定主力线路的用户。
 - [2026 秒秒云机场推荐：14 元月付 128GB，含不限时流量包](/blog/miaomiaoyun-airport/index.md): 秒秒云机场怎么样？本文整理 14 元 128GB 月付套餐、79 元年付特惠、100GB 与 300GB 不限时流量包、通用订阅、付款方式和购买建议。
+- [后量子加密是什么？用 RSA 和 ML-KEM 两个实验看懂原理](/blog/post-quantum-cryptography/index.md): 后量子加密为什么要用？用可操作的 RSA 与 ML-KEM 原理实验看懂公钥、私钥、密文和先收集后解密，再对照 HTTPS、SSH、Tailscale 和机场节点。
 - [2026 全球云机场推荐：20元120GB起，VLESS 与 IPLC/IEPL 宣传](/blog/quanqiuyun/index.md): 全球云机场怎么样？本文整理其20元120GB月付、99元59GB年付、三档不限时流量包、VLESS 客户端兼容性，以及服务商宣传的 IPLC/IEPL、70+ 节点和流媒体支持。
 - [2026年软路由搭建教程：ImmortalWRT 刷机 + OpenClash 全屋科学上网](/blog/router-setup-guide/index.md): 2026年软路由搭建保姆级教程，从零刷入 ImmortalWRT，配置 OpenClash 实现全屋设备无感科学上网。含磊科 N60Pro 实战刷机步骤、U-Boot 防砖写入、SSH 备份原厂固件及 OpenClash 订阅配置全流程，约 30 分钟完成。
 - [2026 Runway机场评测：9.9元100G起的Shadowsocks机场推荐｜4K流媒体解锁](/blog/runway/index.md): Runway机场怎么样？本文整理Runway最新套餐价格与核心特点：9.9元100G起，Shadowsocks协议，支持Netflix/YouTube解锁，含商务舱、头等舱与一次性流量包购买建议。
