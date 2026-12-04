@@ -111,7 +111,9 @@ const labels = computed(() => isEnglish.value
               :href="item.officialHref"
               target="_blank"
               rel="sponsored nofollow noopener"
-            >{{ item.promotionReplacement ? (isEnglish ? `Visit ${item.promotionReplacement}` : `前往 ${item.promotionReplacement}`) : labels.official }}</a>
+              :class="{ 'airport-ranking-replacement': item.promotionReplacement }"
+              :aria-label="item.promotionReplacement ? (isEnglish ? `Visit ${item.promotionReplacement}` : `前往 ${item.promotionReplacement}`) : undefined"
+            >{{ item.promotionReplacement ? (isEnglish ? 'Visit' : '前往') : labels.official }}</a>
           </td>
           <td class="airport-ranking-center" :data-label="labels.universal">
             <span v-if="!item.promotionReplacement" class="airport-ranking-bool" :class="boolClass(item.universalSubscription)">
@@ -258,6 +260,10 @@ const labels = computed(() => isEnglish.value
 
 .airport-ranking-link {
   text-align: center;
+}
+
+.airport-ranking-replacement {
+  white-space: nowrap;
 }
 
 .airport-ranking-plan {
