@@ -66,7 +66,7 @@ const labels = computed(() => isEnglish.value
           :href="item.officialHref"
           target="_blank"
           rel="sponsored nofollow noopener"
-        >{{ labels.official }}</a>
+        >{{ item.promotionReplacement ? (isEnglish ? `Visit ${item.promotionReplacement}` : `前往 ${item.promotionReplacement}`) : labels.official }}</a>
         <span>{{ labels.minimum }}: {{ item.minPlanText }}</span>
         <span>{{ labels.universal }}: {{ boolText(item.universalSubscription) }}</span>
         <span>{{ labels.nonExpiring }}: {{ boolText(item.hasOneTimePackage) }}</span>

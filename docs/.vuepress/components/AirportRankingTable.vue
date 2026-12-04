@@ -111,7 +111,7 @@ const labels = computed(() => isEnglish.value
               :href="item.officialHref"
               target="_blank"
               rel="sponsored nofollow noopener"
-            >{{ labels.official }}</a>
+            >{{ item.promotionReplacement ? (isEnglish ? `Visit ${item.promotionReplacement}` : `前往 ${item.promotionReplacement}`) : labels.official }}</a>
           </td>
           <td class="airport-ranking-center" :data-label="labels.universal">
             <span class="airport-ranking-bool" :class="boolClass(item.universalSubscription)">

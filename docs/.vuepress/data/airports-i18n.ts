@@ -373,6 +373,7 @@ const localizeTags = (tags: string[] | undefined) =>
     .filter(Boolean)
 
 const englishDescription = (item: AirportSource | AirportRecord) => {
+  if (item.promotionReplacement) return `We no longer promote ${item.name}. Consider ${item.promotionReplacement} instead.`
   if (item.id === '无忧链接') return 'Wuyou Link supports universal subscriptions and mainstream clients. The table preserves screenshot discounts and earlier records from the August 4, 2026 article version. Check checkout for current plans, prices and one-time package availability.'
   if (item.id === '大哥云') return 'These plans are historical records from the 2026-02-24 article version. Check the checkout page for current plans and prices. For a first purchase, consider a monthly plan before committing to a longer term.'
   if (item.id === 'dalaoyun') return 'New listing without a sales rank. User-supplied images received on 5 November 2026 list CNY 15/month for 50 GB, CNY 96/year for 60 GB/month paid upfront, and CNY 268/200 GB or CNY 498/500 GB one-time packages. Universal subscriptions are reportedly unsupported. Routes, VLESS, service access and support are provider claims; archived images include zero speed and access failures. No independent tests or checkout verification.'
@@ -405,7 +406,7 @@ export const localizeAirportSource = (item: AirportSource): AirportSource => ({
   ...item,
   name: localizeAirportName(item.name),
   description: englishDescription(item),
-  minPlanText: localizeAirportPrice(item.minPlanText),
+  minPlanText: item.promotionReplacement ? 'Promotion ended' : localizeAirportPrice(item.minPlanText),
   rankChangeLabel: item.rankChangeLabel === '新上' ? 'New' : item.rankChangeLabel,
   imageAlt: item.id === 'dalaoyun' ? 'Dalaoyun logo supplied by the submitter' : item.id === 'lumo' ? 'Lumo logo' : `${localizeAirportName(item.name)} review screenshot`,
   tags: localizeTags(item.id === 'huanqiuti'
@@ -417,7 +418,7 @@ export const localizeAirportRecord = (item: AirportRecord): AirportRecord => ({
   ...item,
   name: localizeAirportName(item.name),
   description: englishDescription(item),
-  minPlanText: localizeAirportPrice(item.minPlanText),
+  minPlanText: item.promotionReplacement ? 'Promotion ended' : localizeAirportPrice(item.minPlanText),
   rankChangeLabel: item.rankChangeLabel === '新上' ? 'New' : item.rankChangeLabel,
   plans: item.plans.map((plan, index) => {
     if (item.id === 'dalaoyun') {

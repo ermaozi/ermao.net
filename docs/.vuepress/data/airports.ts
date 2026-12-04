@@ -22,6 +22,7 @@ export interface AirportRecord {
   name: string
   rank?: number
   officialHref: string
+  promotionReplacement?: string
   description: string
   universalSubscription: AirportBoolean
   telegramHref?: string
@@ -4209,17 +4210,18 @@ export const airportSources: AirportSource[] = [
   {
     id: 'danke',
     name: 'Danke',
-    description: '这是一个主打高性价比的中转机场，官方定位是“稳定三年，低至3元/月”。提供 500GB 月付与不限时流量包，支持 AnyTLS 协议，适合想先低成本试用、再按需求升级套餐的用户。',
+    description: '本站已停止推广 Danke，建议选择 FlyBit。',
     rank: 27,
-    officialHref: 'https://www.dankewed.com/#/register?code=a0zksG3J',
+    officialHref: 'https://goflybit.com/#/register?code=7h1NCdM7',
+    promotionReplacement: 'FlyBit',
+    historicalPlansAsOf: '2026-07-22',
     universalSubscription: false,
-    minPlanText: '3元 88GB/月',
+    minPlanText: '已停止推广',
     hasOneTimePackage: true,
-    telegramHref: 'https://t.me/dankewed1',
     reviewHref: '/blog/danke/',
     rankChangeLabel: '↓7',
     image: 'https://image.ermao.net/images/blog/danke/20260403_165913-188225.png',
-    tags: ['AnyTLS', '低价', '流量包'],
+    tags: ['历史资料'],
   },
   {
     id: '影子云',

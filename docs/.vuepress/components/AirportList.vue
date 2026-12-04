@@ -63,7 +63,7 @@ const labels = computed(() => isEnglish.value
             :href="item.officialHref"
             target="_blank"
             rel="sponsored nofollow noopener"
-          >{{ labels.official }}</a>
+          >{{ item.promotionReplacement ? (isEnglish ? `Visit ${item.promotionReplacement}` : `前往 ${item.promotionReplacement}`) : labels.official }}</a>
           <a class="airport-action-secondary" :href="localizedHref(item.reviewHref)">{{ labels.review }}</a>
         </div>
       </div>

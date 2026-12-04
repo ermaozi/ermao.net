@@ -82,8 +82,8 @@ const planMeta = (plan: AirportPlan) => {
   <div v-if="airport && plans.length > 0" class="airport-plan-wrap">
     <p v-if="airport.historicalPlansAsOf" class="airport-plan-history">
       {{ isEnglish
-        ? `Historical prices from the ${airport.historicalPlansAsOf} article version. Current prices and availability are unverified; purchase links open the provider’s current site.`
-        : `${airport.historicalPlansAsOf}版文章的历史价目；现价与是否仍在售待核实，购买链接用于查看商家当前套餐。` }}
+        ? `Historical prices from the ${airport.historicalPlansAsOf} article version. Current prices and availability are unverified; ${airport.promotionReplacement ? "See the recommended alternative above." : "Purchase links open the provider’s current site."}`
+        : `${airport.historicalPlansAsOf}版文章的历史价目；现价与是否仍在售待核实，${airport.promotionReplacement ? "替代推荐见上方。" : "购买链接用于查看商家当前套餐。"}` }}
     </p>
     <table class="airport-plan-table">
       <thead>
@@ -93,19 +93,19 @@ const planMeta = (plan: AirportPlan) => {
           <th>{{ labels.traffic }}</th>
           <th>{{ labels.cycle }}</th>
           <th>{{ labels.features }}</th>
-          <th>{{ labels.purchase }}</th>
+          <th v-if="!airport.promotionReplacement">{{ labels.purchase }}</th>
         </tr>
       </thead>
       <tbody>
         <tr
           v-for="plan in plans"
           :key="plan.name || plan.text"
-          :class="{ 'is-recommended': plan.recommended }"
+          :class="{ 'is-recommended': plan.recommended && !airport.promotionReplacement }"
         >
           <td class="plan-name" :data-label="labels.plan">
             <span class="plan-name-content">
               <strong>{{ plan.name || plan.text }}</strong>
-              <span v-if="plan.recommended" class="plan-badge">{{ labels.recommended }}</span>
+              <span v-if="plan.recommended && !airport.promotionReplacement" class="plan-badge">{{ labels.recommended }}</span>
             </span>
           </td>
           <td :data-label="labels.price">{{ planPrice(plan) }}</td>
@@ -119,7 +119,7 @@ const planMeta = (plan: AirportPlan) => {
           <td class="plan-meta" :data-label="labels.features">
             {{ planMeta(plan) }}
           </td>
-          <td :data-label="labels.purchase">
+          <td v-if="!airport.promotionReplacement" :data-label="labels.purchase">
             <a
               :href="plan.purchaseHref || airport.officialHref"
               target="_blank"
