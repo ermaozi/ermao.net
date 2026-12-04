@@ -114,17 +114,19 @@ const labels = computed(() => isEnglish.value
             >{{ item.promotionReplacement ? (isEnglish ? `Visit ${item.promotionReplacement}` : `前往 ${item.promotionReplacement}`) : labels.official }}</a>
           </td>
           <td class="airport-ranking-center" :data-label="labels.universal">
-            <span class="airport-ranking-bool" :class="boolClass(item.universalSubscription)">
+            <span v-if="!item.promotionReplacement" class="airport-ranking-bool" :class="boolClass(item.universalSubscription)">
               {{ boolText(item.universalSubscription) }}
             </span>
+            <span v-else class="airport-ranking-muted">{{ labels.none }}</span>
           </td>
           <td class="airport-ranking-plan" :data-label="labels.minimum">
             {{ item.minPlanText }}
           </td>
           <td class="airport-ranking-center" :data-label="labels.nonExpiring">
-            <span class="airport-ranking-bool" :class="boolClass(item.hasOneTimePackage)">
+            <span v-if="!item.promotionReplacement" class="airport-ranking-bool" :class="boolClass(item.hasOneTimePackage)">
               {{ boolText(item.hasOneTimePackage) }}
             </span>
+            <span v-else class="airport-ranking-muted">{{ labels.none }}</span>
           </td>
           <td class="airport-ranking-link" :data-label="labels.group">
             <a

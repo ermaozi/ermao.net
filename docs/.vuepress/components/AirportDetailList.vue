@@ -61,15 +61,21 @@ const labels = computed(() => isEnglish.value
         {{ item.name }}
       </h3>
 
+      <p v-if="item.promotionReplacement" class="airport-detail-description">
+        <strong>{{ item.description }}</strong>
+      </p>
+
       <div class="airport-detail-meta" :aria-label="labels.meta">
         <a
           :href="item.officialHref"
           target="_blank"
           rel="sponsored nofollow noopener"
         >{{ item.promotionReplacement ? (isEnglish ? `Visit ${item.promotionReplacement}` : `前往 ${item.promotionReplacement}`) : labels.official }}</a>
-        <span>{{ labels.minimum }}: {{ item.minPlanText }}</span>
-        <span>{{ labels.universal }}: {{ boolText(item.universalSubscription) }}</span>
-        <span>{{ labels.nonExpiring }}: {{ boolText(item.hasOneTimePackage) }}</span>
+        <template v-if="!item.promotionReplacement">
+          <span>{{ labels.minimum }}: {{ item.minPlanText }}</span>
+          <span>{{ labels.universal }}: {{ boolText(item.universalSubscription) }}</span>
+          <span>{{ labels.nonExpiring }}: {{ boolText(item.hasOneTimePackage) }}</span>
+        </template>
         <a
           v-if="item.telegramHref"
           :href="item.telegramHref"
@@ -79,11 +85,11 @@ const labels = computed(() => isEnglish.value
         <a v-if="item.reviewHref" :href="localizedHref(item.reviewHref)">{{ labels.review }}</a>
       </div>
 
-      <p class="airport-detail-description">
+      <p v-if="!item.promotionReplacement" class="airport-detail-description">
         {{ item.description }}
       </p>
 
-      <AirportPlanTable :airport-id="item.id" />
+      <AirportPlanTable v-if="!item.promotionReplacement" :airport-id="item.id" />
     </article>
   </section>
 </template>

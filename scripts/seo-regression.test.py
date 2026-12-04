@@ -44,7 +44,30 @@ for route, contract in seo.ACCESS_TUTORIALS.items():
         '<a href="' + url + '">Source</a>' for url in contract['sources'] + contract['preservedLinks'])
 
 
+DANKE_FIXTURES = {}
+for route in seo.DANKE_ROUTES:
+    notice = 'We no longer promote Danke' if route.startswith('/en/') else '本站已停止推广 Danke'
+    DANKE_FIXTURES[route] = (
+        f' <strong>{notice}</strong><a href="https://goflybit.com/#/register?code=7h1NCdM7">FlyBit</a>')
+
+
+def canonical_fixture(route):
+    return TUTORIAL_FIXTURES.get(route, '') + DANKE_FIXTURES.get(route, '')
+
+
 class SeoContracts(unittest.TestCase):
+    def test_retired_danke_has_replacement_without_old_link(self):
+        for route in seo.DANKE_ROUTES:
+            with self.subTest(route=route):
+                self.assertIn(route, seo.CORE_ROUTES)
+                html = DANKE_FIXTURES[route]
+                seo.validate_danke_promotion(route, seo.Document(html))
+                with self.assertRaisesRegex(AssertionError, 'retired Danke link'):
+                    seo.validate_danke_promotion(route, seo.Document(
+                        html + '<a href="https://www.dankewed.com/#/register?code=a0zksG3J">Old</a>'))
+                with self.assertRaisesRegex(AssertionError, 'invitation not preserved'):
+                    seo.validate_danke_promotion(route, seo.Document(html.replace('7h1NCdM7', 'wrong')))
+
     def test_router_and_github_reject_old_body_and_preserve_links(self):
         for route, contract in seo.ACCESS_TUTORIALS.items():
             self.assertIn(route, seo.CORE_ROUTES)
@@ -59,7 +82,7 @@ class SeoContracts(unittest.TestCase):
                     seo.validate_content_freshness(route, seo.Document(good.replace(required, 'missing')))
             def response(url):
                 path = urlsplit(url).path
-                return 200, {'content-type': 'text/html'}, HEAD.replace(ROUTE, path) + ('Old body' if path == route else TUTORIAL_FIXTURES.get(path, ''))
+                return 200, {'content-type': 'text/html'}, HEAD.replace(ROUTE, path) + ('Old body' if path == route else canonical_fixture(path))
             with redirect_stdout(StringIO()) as output:
                 self.assertEqual(seo.canonical_status(SHA, set(), response), 1)
             self.assertIn(route + ': missing corrected content', output.getvalue())
@@ -120,7 +143,7 @@ class SeoContracts(unittest.TestCase):
             route = urlsplit(url).path
             if route.startswith('/assets/'):
                 return 200, {'content-type': 'text/html' if asset_error else 'text/javascript'}, 'export default 1'
-            html = HEAD.replace(ROUTE, route) + '<p>' + TUTORIAL_FIXTURES.get(route, '') + '</p>'
+            html = HEAD.replace(ROUTE, route) + '<p>' + canonical_fixture(route) + '</p>'
             if stale:
                 html = html.replace(SHA, '0' * 40)
             return 503 if error else 200, {'content-type': 'text/html', 'age': '45', 'cache-control': 'max-age=7200'}, html
@@ -188,7 +211,7 @@ class SeoContracts(unittest.TestCase):
                     seo.validate_content_freshness(target, seo.Document(TUTORIAL_FIXTURES[target].replace(url, 'https://example.com/')))
             def response(url):
                 route = urlsplit(url).path
-                html = HEAD.replace(ROUTE, route) + ('<p>Old tutorial</p>' if route == target else TUTORIAL_FIXTURES.get(route, ''))
+                html = HEAD.replace(ROUTE, route) + ('<p>Old tutorial</p>' if route == target else canonical_fixture(route))
                 return 200, {'content-type': 'text/html'}, html
             with self.subTest(target=target), redirect_stdout(StringIO()) as output:
                 self.assertEqual(seo.canonical_status(SHA, set(), response), 1)
@@ -202,7 +225,7 @@ class SeoContracts(unittest.TestCase):
                 seo.validate_content_freshness(target, seo.Document(TUTORIAL_FIXTURES[target] + '<p>' + obsolete + '</p>'))
         def response(url):
             route = urlsplit(url).path
-            html = HEAD.replace(ROUTE, route) + ('<p>Old tutorial</p>' if route == target else TUTORIAL_FIXTURES.get(route, ''))
+            html = HEAD.replace(ROUTE, route) + ('<p>Old tutorial</p>' if route == target else canonical_fixture(route))
             return 200, {'content-type': 'text/html'}, html
         with redirect_stdout(StringIO()) as output:
             self.assertEqual(seo.canonical_status(SHA, set(), response), 1)
@@ -229,7 +252,7 @@ class SeoContracts(unittest.TestCase):
         for target in ('/article/6vxkmmuh/', '/en/article/6vxkmmuh/', '/posts/vpn/', '/en/posts/vpn/'):
             def response(url):
                 route = urlsplit(url).path
-                html = HEAD.replace(ROUTE, route) + ('<p>Old tutorial</p>' if route == target else TUTORIAL_FIXTURES.get(route, ''))
+                html = HEAD.replace(ROUTE, route) + ('<p>Old tutorial</p>' if route == target else canonical_fixture(route))
                 return 200, {'content-type': 'text/html'}, html
             with self.subTest(target=target), redirect_stdout(StringIO()) as output:
                 self.assertEqual(seo.canonical_status(SHA, set(), response), 1)

@@ -123,7 +123,7 @@ def validate_asset(url, status, content_type, body):
 CORE_ROUTES = tuple(
     prefix + suffix
     for prefix in ('/', '/en/')
-    for suffix in ('', 'page/2/', 'posts/vpn/', 'airport/', 'blog/freeappleid/', 'article/z747kgjd/', 'blog/flybit/', 'blog/guangsuyun/', 'blog/asspp-download-guide/', 'blog/superbiu/', 'blog/telegram/', 'blog/9esim/', 'blog/shadowrocket-rules-config/', 'blog/clashmi/', 'article/anytls-guide/', 'article/6vxkmmuh/', 'article/fanqiang/', 'article/github/')
+    for suffix in ('', 'page/2/', 'posts/vpn/', 'airport/', 'blog/freeappleid/', 'article/z747kgjd/', 'blog/flybit/', 'blog/danke/', 'blog/guangsuyun/', 'blog/asspp-download-guide/', 'blog/superbiu/', 'blog/telegram/', 'blog/9esim/', 'blog/shadowrocket-rules-config/', 'blog/clashmi/', 'article/anytls-guide/', 'article/6vxkmmuh/', 'article/fanqiang/', 'article/github/')
 ) + ('/article/choose-good-airport/', '/article/0gematwc/', '/article/eh8f4n86/')
 
 
@@ -160,6 +160,7 @@ def canonical_status(expected_revision, assets, fetcher=fetch):
                 validate_indexable(route, doc, expected_revision)
                 if tutorial:
                     validate_content_freshness(route, doc)
+                validate_danke_promotion(route, doc)
             else:
                 pending = True
             results.append({'route': route, 'revision': actual, 'current': current,
@@ -183,6 +184,22 @@ def canonical_status(expected_revision, assets, fetcher=fetch):
     print('Public URL cache propagation is still pending; release verification does not establish propagation.'
           if pending else 'PASS public URLs and their critical assets have reached the expected release.', flush=True)
     return 2 if pending else 0
+
+
+DANKE_ROUTES = (
+    '/posts/vpn/', '/en/posts/vpn/', '/airport/', '/en/airport/',
+    '/blog/danke/', '/en/blog/danke/',
+)
+
+
+def validate_danke_promotion(route, doc):
+    if route in DANKE_ROUTES:
+        visible = re.sub(r'\s+', ' ', ' '.join(doc.text))
+        links = [attrs.get('href', '') for tag, attrs in doc.tags if tag == 'a']
+        notice = 'no longer promote Danke' if route.startswith('/en/') else '已停止推广 Danke'
+        assert notice in visible, f'{route}: missing Danke promotion status'
+        assert not any('dankewed.com' in href or 'a0zksG3J' in href for href in links), f'{route}: retired Danke link'
+        assert 'https://goflybit.com/#/register?code=7h1NCdM7' in links, f'{route}: FlyBit invitation not preserved'
 
 
 def validate_content_freshness(route, doc):
@@ -328,6 +345,7 @@ def validate(read, *, verify_git_dates=False):
         doc = Document(read(route))
         validate_indexable(route, doc, expected_revision)
         validate_content_freshness(route, doc)
+        validate_danke_promotion(route, doc)
         if route in TUTORIAL_SOURCES:
             validate_article_dates(route, doc, expected_article_date(route, verify_git_dates))
     for prefix in ('/', '/en/'):
