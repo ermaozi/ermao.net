@@ -13,6 +13,7 @@ export default defineClientConfig({
     onUnmounted(() => stop?.())
   },
   enhance({ app, router }) {
+    app.component('PqcExperiment', defineAsyncComponent(() => import('./components/PqcExperiment.vue')))
     app.component('AffiliateLink', AffiliateLink)
     app.component('ConnectionTools', defineAsyncComponent(() => import('./components/ConnectionTools.vue')))
     app.component('ConnectionSelector', defineAsyncComponent(() => import('./components/ConnectionSelector.vue')))
