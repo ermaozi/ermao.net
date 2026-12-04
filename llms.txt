@@ -109,7 +109,7 @@ This file contains links to all documentation sections.
 - [跨境网络与 AI 服务周报（2026-07-24 至 2026-07-30）：旧式 VPN 网关、GitHub 故障与区域链路拥塞](/blog/cross-border-network-ai-weekly-2026-07-30/index.md): 本期核验美国联邦旧式 VPN 网关淘汰提案、sing-box 配置校验更新、GitHub 多组件故障、Cloudflare 区域链路拥塞与 Claude 模型错误，并追踪德里停网诉讼和英国年龄验证政策边界，重点区分已确认事实、官方提案与仍待核实的影响范围。
 - [大哥云怎么样？套餐怎么选，专线有新消息吗？](/blog/dageyun/index.md): 大哥云套餐怎么选？对照旧套餐的价格与每月流量，说明换档前要确认的事项、11 月底专线预告的跟进，以及购买后的订阅导入与验证步骤。
 - [大佬云套餐整理：15元月付50GB、96元年付与不限时流量包](/blog/dalaoyun/index.md): 根据2026年11月5日投稿套餐截图整理大佬云八档价格，区分15元月付、96元年付折合8元和一次性流量包，并说明历史测速、解锁失败及核验边界。
-- [2026 Danke机场评测：稳定三年，低至3元/月｜500GB与不限时套餐](/blog/danke/index.md): Danke机场主打稳定三年与低门槛套餐，体验套餐3元/月，主力套餐9.9元起，提供500GB-1000GB月流量与不限时流量包，支持AnyTLS协议与Telegram频道公告。
+- [Danke 机场：已停止推广，建议选择 FlyBit](/blog/danke/index.md): 本站已停止推广 Danke，建议选择 FlyBit。保留 Danke 历史套餐和测速记录，供已有用户参考。
 - [2026年抖音直播礼物感谢助手：自动感谢插件安装与使用教程](/blog/douyin-live-gift-thanks-assistant/index.md): 抖音直播礼物感谢助手安装与使用教程：介绍礼物监听、自动感谢、话术规则和统计功能，并说明 Chrome、Edge 侧载安装、授权激活及账号安全注意事项。
 - [2026 二猫云机场评测：20元100GB起，IPLC/IEPL新站怎么选](/blog/ermaoyun/index.md): 二猫云机场怎么样？本文整理20元100GB起步套餐、IPLC/IEPL线路、自研客户端、测速样本、通用订阅限制和选购风险，适合想低成本观察新开机场的用户。
 - [2026 Firefly 机场推荐：年付折合8元/月，IPLC 与 VLESS](/blog/firefly-airport/index.md): Firefly 机场怎么样？本文整理其96元年付、25元150GB起的月付套餐、100元100GB一次性流量包，以及 IPLC、VLESS、通用订阅、流媒体和 AI 工具支持情况。
