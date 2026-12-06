@@ -1,6 +1,6 @@
 ---
 title: "Firefly Review—CNY 96 Annual Plan, IPLC and VLESS Claims"
-description: A dated Firefly review covering its annual and monthly plans, a one-time 100 GB package, IPLC, VLESS, native-IP and service-access claims, and subscription-access limitations.
+description: A dated Firefly review covering its annual and monthly plans, a one-time 100 GB package, IPLC, VLESS, native-IP and service-access claims, and its required apps.
 date: 2026-07-23
 createTime: 2026/07/23 17:00:00
 updateTime: 2026/07/23 17:00:00
@@ -33,7 +33,7 @@ These are provider claims. Native-IP and IPLC labels are not standardized proof 
 | --- | --- |
 | Launch | 2026 |
 | Payments | USDT, WeChat Pay, Alipay |
-| Device and client rule | Provider says no limit; fair-use and concurrency terms missing |
+| Device and client rule | Provider advertises no device limit; official apps required |
 | Telegram | [fireflyjichang](https://t.me/fireflyjichang) |
 
 ## Recurring plans
@@ -58,9 +58,9 @@ Confirm account expiry, inactivity, and closure rules. "No expiry" describes the
 
 ## Universal-subscription limitation
 
-The source says customers can request a standard subscription URL from support, but the dashboard did not yet expose a direct copy function. A buyer who requires Shadowrocket, Clash, or another third-party client should confirm the format and delivery process **before** purchase.
+Under [Firefly's current terms](https://fireflyyun.org/terms), Windows, macOS, and Android use the Firefly app; iPhone and iPad use Nextin. Firefly does not provide a subscription URL for Clash, Shadowrocket, or v2rayN.
 
-The provider also says devices and clients are unlimited, but no concurrency or acceptable-use policy was included.
+The provider advertises no device limit but does not specify how many devices may connect at once.
 
 ## Archived test
 
@@ -74,8 +74,8 @@ This speed screenshot does not test the advertised streaming or AI platforms.
 
 ## Purchase guidance
 
-- Use Lite for one month.
-- Confirm the subscription URL can be imported into your chosen client.
+- Start with Lite if you want to test it. Firefly offers no free trial, and the standard 20% new-user discount does not apply to the CNY 96 annual plan or the CNY 100 one-time package.
+- Check that your device supports the required app before paying.
 - Obtain concurrency and fair-use rules for multi-device or team use.
 - Treat USDT as an irreversible payment.
 - Test required regions and platforms during the evening peak.
@@ -89,7 +89,7 @@ The annual plan averages CNY 8 per month but costs CNY 96 up front. Lite is the 
 
 ### Is a universal subscription supported?
 
-The source says support can provide one, but it was not directly copyable in the dashboard. Confirm before purchase.
+No. The current terms say Firefly does not provide a universal subscription URL.
 
 ### Are devices unlimited?
 
@@ -100,6 +100,8 @@ That is a provider claim. Concurrency and fair-use rules were not supplied.
 No. The supplied image is a speed test, not a platform-access test.
 
 ## Client guides
+
+These guides are for other services that provide subscription links, not Firefly.
 
 - [Android Clash guide](/en/article/eh8f4n86/)
 - [iOS Shadowrocket guide](/en/article/z747kgjd/)
