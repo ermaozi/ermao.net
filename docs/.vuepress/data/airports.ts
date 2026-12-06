@@ -4104,10 +4104,10 @@ export const airportSources: AirportSource[] = [
   {
     id: 'firefly',
     name: 'Firefly',
-    description: 'Firefly 是海外团队在 2026 年新开的机场，服务商主打 IPLC、VLESS、原生 IP 与不限设备；月付最低 25 元 150GB，也有年付和一次性不限时流量包。',
+    description: 'Firefly 是海外团队在 2026 年新开的机场，服务商主打 IPLC、VLESS、原生 IP 与不限设备；月付最低 25 元 150GB，也有年付和一次性不限时流量包。仅支持官方客户端，iPhone/iPad 使用 Nextin，不提供通用订阅。',
     rank: 48,
     officialHref: 'https://ermaozi01.fireflyaff.com/#/?code=BUtf2Bj2',
-    universalSubscription: true,
+    universalSubscription: false,
     minPlanText: '96元 60GB/月（年付）',
     hasOneTimePackage: true,
     telegramHref: 'https://t.me/fireflyjichang',
