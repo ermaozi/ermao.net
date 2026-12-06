@@ -112,7 +112,7 @@ This file contains links to all documentation sections.
 - [Danke 机场：已停止推广，建议选择 FlyBit](/blog/danke/index.md): 本站已停止推广 Danke，建议选择 FlyBit。保留 Danke 历史套餐和测速记录，供已有用户参考。
 - [2026年抖音直播礼物感谢助手：自动感谢插件安装与使用教程](/blog/douyin-live-gift-thanks-assistant/index.md): 抖音直播礼物感谢助手安装与使用教程：介绍礼物监听、自动感谢、话术规则和统计功能，并说明 Chrome、Edge 侧载安装、授权激活及账号安全注意事项。
 - [2026 二猫云机场评测：20元100GB起，IPLC/IEPL新站怎么选](/blog/ermaoyun/index.md): 二猫云机场怎么样？本文整理20元100GB起步套餐、IPLC/IEPL线路、自研客户端、测速样本、通用订阅限制和选购风险，适合想低成本观察新开机场的用户。
-- [2026 Firefly 机场推荐：年付折合8元/月，IPLC 与 VLESS](/blog/firefly-airport/index.md): Firefly 机场怎么样？本文整理其96元年付、25元150GB起的月付套餐、100元100GB一次性流量包，以及 IPLC、VLESS、通用订阅、流媒体和 AI 工具支持情况。
+- [2026 Firefly 机场推荐：年付折合8元/月，IPLC 与 VLESS](/blog/firefly-airport/index.md): Firefly 机场怎么样？本文整理其96元年付、25元150GB起的月付套餐、100元100GB一次性流量包，以及 IPLC、VLESS、专用客户端、流媒体和 AI 工具支持情况。
 - [2026 flybit机场评测：15元128G高性价比IEPL专线机场推荐｜解锁ChatGPT](/blog/flybit/index.md): flybit机场怎么样？本文整理flybit历史套餐、服务商线路与解锁宣传，以及存档测速图的证据限制；历史入门档为15元/月128G，现价和服务条款以下单页为准。
 - [飞牛OS虚拟机安装openwrt作为旁路由](/blog/fnoswrt/index.md): 飞牛OS虚拟机安装OpenWrt作为旁路由的详细教程，帮助你在飞牛OS上轻松搭建OpenWrt旁路由，实现家庭网络管理与优化。
 - [免费美区 Apple ID 共享账号：App Store 使用与风险说明（2026）](/blog/freeappleid/index.md): 查看免费共享美区及其他地区 Apple ID 列表和数据更新时间，了解 App Store 登录、账号失效与应用更新问题；共享账号不能登录 iCloud。
