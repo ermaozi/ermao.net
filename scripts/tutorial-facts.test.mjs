@@ -24,7 +24,7 @@ test('Telegram verification channels follow current prompts rather than a mandat
 test('9eSIM hardware, separate carrier service and registration limits remain explicit', () => {
   for (const fact of ['实体可编程卡', '实体 SIM 卡槽', '卡片出厂不含号码、流量或预装配置', '通信服务需向其他供应商另购', '第三方验证码均不保证成功', '不能据此保证 Telegram']) assert.ok(esim.includes(fact), fact)
   assert.doesNotMatch(esim, /无需实体 SIM 卡|完美支持|有效期内可无限使用|2026年实测|号码可长期使用/)
-  assert.match(esim, /https:\/\/www\.9esim\.com\/en\/faq/)
+  assert.match(esim, /https:\/\/www\.9esim\.com\/pages\/faq/)
 })
 
 test('Worldwide plan has a term and metered charges; regional data plans do not include numbers', () => {
@@ -34,8 +34,8 @@ test('Worldwide plan has a term and metered charges; regional data plans do not 
   assert.match(esim, /https:\/\/esimplus\.me\/terms/)
 })
 
-test('Historical costs, delivery and verification examples retain attribution without current promises', () => {
-  for (const fact of ['2025 年 10 月的费用记录', '原文曾写预计 3–5 天', '预计约两周', '运费按目的地在结账计算', '本次没有重新购买或注册测试']) assert.ok(esim.includes(fact), fact)
+test('Historical costs are attributed and current delivery estimates cite the store policy', () => {
+  for (const fact of ['2025 年 10 月的费用记录', '预计中国大陆 1–3 个工作日', '其他地区 5–25 个工作日', '运费看结账页', '本次没有重新购买或注册测试']) assert.ok(esim.includes(fact), fact)
   assert.match(esim, /https:\/\/www\.9esim\.com\/\?coupon=ermao/)
   assert.match(esim, /https:\/\/esimplus\.onelink\.me\/WxwP\/c7eggfvh/)
   assert.match(esim, /推广码 `ermao`/)
@@ -57,4 +57,17 @@ test('Article identity, historical screenshots and existing English factual boun
   assert.match(enEsim, /physical, SIM-shaped programmable eUICC card/)
   assert.match(enEsim, /does not prove future support/)
   assert.match(enEsim, /permanent number or lifetime service/)
+})
+
+test('9eSIM purchasing instructions and devices and software links use the current storefront', () => {
+  const en = read('docs/en/blog/guides/9esim使用指南.md')
+  for (const [source, count, coupon] of [[esim, 1, '以实际显示的折扣为准'], [en, 2, 'only if the checkout still recognizes it']]) {
+    assert.match(source, /Add to cart/)
+    assert.match(source, /https:\/\/www\.9esim\.com\/policies\/shipping-policy/)
+    assert.match(source, /https:\/\/www\.9esim\.com\/pages\/supported-devices/)
+    assert.match(source, /https:\/\/www\.9esim\.com\/pages\/software/)
+    assert.doesNotMatch(source, /https:\/\/www\.9esim\.com\/en\/(?:faq|devices|software)/)
+    assert.ok(source.includes(coupon))
+    assert.equal((source.match(/https:\/\/www\.9esim\.com\/\?coupon=ermao/g) || []).length, count)
+  }
 })

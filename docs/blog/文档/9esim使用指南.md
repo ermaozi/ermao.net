@@ -21,7 +21,7 @@ description: 9esim使用指南：了解实体可编程卡与另购eSIM套餐的�
 
 9esim V3 是可写入 eSIM 配置的实体可编程卡，需要兼容手机的实体 SIM 卡槽。卡片出厂不含号码、流量或预装配置，通信服务需向其他供应商另购。本文保留原先使用 eSIM Plus 套餐的购买、写卡与 Google 验证截图。
 
-2026-10-09 对照 [9eSIM 官方 FAQ](https://www.9esim.com/en/faq) 与 [eSIM Plus 条款](https://esimplus.me/terms)复核：本次没有重新购买或注册测试，历史体验不代表当前价格、到货时间或验证码成功率。
+2026-10-09 对照 [9eSIM 官方 FAQ](https://www.9esim.com/pages/faq) 与 [eSIM Plus 条款](https://esimplus.me/terms)复核：本次没有重新购买或注册测试，历史体验不代表当前价格、到货时间或验证码成功率。
 
 <!-- more -->
 
@@ -53,17 +53,17 @@ description: 9esim使用指南：了解实体可编程卡与另购eSIM套餐的�
 
 ## 如何购买 9esim v3 卡
 
-1. **访问官网**：前往 [9esim 官网](https://www.9esim.com/?coupon=ermao)，注册并登录账号。
+1. **访问官网**：打开 [9eSIM 官网](https://www.9esim.com/?coupon=ermao)，选择 9eSIM V3。下方是 2025 年 10 月的购买截图，按钮以当前页面为准。
 
-2. **选择产品**：点击 "Buy now"。
+2. **选好配件**：如果你的写卡方式需要外置读卡器，下单时一并选好。
 
 ![9esim buy now =1338x878](https://image.ermao.net/images/blog/9esim/image-1.png)
 
-3. **添加购物车**：点击 "Add to basket"。
+3. **加入购物车**：在商品页点击「Add to cart」。
 
 ![9esim Add to basket =1510x632](https://image.ermao.net/images/blog/9esim/image-3.png)
 
-4. **结账**：原文点击 "Proceed to checkout" 后填写收货信息并选择微信支付。当前付款方式以结账页为准，可在 "Add coupons" 输入 `ermao`，核对实际折扣与含运费总价后再付款。
+4. **结账**：核对收货地址、付款方式、运费和总价。结账页若支持输入优惠码，可试填 `ermao`，以实际显示的折扣为准。
 
 :::tip
 原文记录优惠码 `ermao` 为 9 折，是否仍适用以当前结账结果为准。
@@ -71,7 +71,7 @@ description: 9esim使用指南：了解实体可编程卡与另购eSIM套餐的�
 
 ![9esim Proceed to checkout =1580x702](https://image.ermao.net/images/blog/9esim/image-4.png)
 
-5. **完成付款**：确认订单并保存物流信息。原文曾写预计 3–5 天，该时效未重新核实；目前官方 FAQ 预计约两周送达，运费按目的地在结账计算，实际时效可能变化。
+5. **收货**：保存订单和物流单号。[官方配送政策](https://www.9esim.com/policies/shipping-policy)预计中国大陆 1–3 个工作日，港澳台 2–5 个工作日，德国发往欧盟的订单 2–5 个工作日，其他地区 5–25 个工作日。运费看结账页。
 
 ![9esim 付款 =1571x1151](https://image.ermao.net/images/blog/9esim/image-5.png)
 
@@ -107,9 +107,9 @@ description: 9esim使用指南：了解实体可编程卡与另购eSIM套餐的�
 
 ## 激活 eSIM：写卡教程
 
-1. **安装物理卡**：收到 9esim v3 卡后，放入兼容手机的实体 SIM 卡槽。仅支持内置 eSIM、没有卡槽的手机无法插入该卡；iPhone 使用 V3 写入配置还需外部读卡器等兼容方式，购买前核对[官方设备说明](https://www.9esim.com/en/devices)。
+1. **安装物理卡**：收到 9esim v3 卡后，放入兼容手机的实体 SIM 卡槽。仅支持内置 eSIM、没有卡槽的手机无法插入该卡；iPhone 使用 V3 写入配置还需外部读卡器等兼容方式，购买前核对[官方设备说明](https://www.9esim.com/pages/supported-devices)。
 
-2. **下载写卡应用**：访问 [9eSIM 官方软件下载页](https://www.9esim.com/en/software)，按设备选择当前应用。官方当前 Android 应用要求 **Android 10 或更新版本**，可使用页面提供的应用商店或直接 APK 入口；满足系统版本不代表所有机型都兼容，仍需核对[官方设备说明](https://www.9esim.com/en/devices)。页面另列的 **9eSIM Legacy（NekokoLPA 1）** 是旧版，不要把下方历史截图中的名称或界面当成当前版本。本文使用的 V3 卡在 iOS 写入配置仍需外部读卡器或兼容 Android 设备，不能仅安装 iOS 应用后直接写卡。
+2. **下载写卡应用**：访问 [9eSIM 官方软件下载页](https://www.9esim.com/pages/software)，按设备选择当前应用。官方当前 Android 应用要求 **Android 10 或更新版本**，可使用页面提供的应用商店或直接 APK 入口；满足系统版本不代表所有机型都兼容，仍需核对[官方设备说明](https://www.9esim.com/pages/supported-devices)。页面另列的 **9eSIM Legacy** 是旧版，不要把下方历史截图中的名称或界面当成当前版本。本文使用的 V3 卡在 iOS 写入配置仍需外部读卡器或兼容 Android 设备，不能仅安装 iOS 应用后直接写卡。
 
 ![9esim 应用下载 =1448x907](https://image.ermao.net/images/blog/9esim/image-14.png)
 

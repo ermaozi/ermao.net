@@ -59,7 +59,7 @@ Confirm the price shown by checkout before paying.
 
 ## Check compatibility before purchase
 
-9eSIM's [supported-device guidance](https://www.9esim.com/en/devices) says the device needs a physical SIM tray. An eSIM-only phone cannot accept the card.
+9eSIM's [supported-device guidance](https://www.9esim.com/pages/supported-devices) says the device needs a physical SIM tray. An eSIM-only phone cannot accept the card.
 
 Also check how profiles will be written:
 
@@ -72,11 +72,11 @@ Use the official compatibility checker or LPA before ordering. Exact model, regi
 ## Purchase the 9eSIM V3 hardware
 
 1. Open the [official 9eSIM website](https://www.9esim.com/?coupon=ermao) and sign in if checkout requires it.
-2. Select the V3 or another card only after comparing capacity and compatibility.
+2. Select the V3 or another card after comparing capacity and compatibility. The October 2025 screenshots below show the old store.
 
 ![Selecting Buy now on the source checkout =1338x878](https://image.ermao.net/images/blog/9esim/image-1.png)
 
-3. Add the card and, when required by the intended workflow, a compatible card reader.
+3. Select “Add to cart” on the product page. Include a compatible card reader if your setup needs one.
 
 ![Adding 9eSIM V3 to the basket =1510x632](https://image.ermao.net/images/blog/9esim/image-3.png)
 
@@ -84,7 +84,7 @@ Use the official compatibility checker or LPA before ordering. Exact model, regi
 
 ![Proceeding to checkout =1580x702](https://image.ermao.net/images/blog/9esim/image-4.png)
 
-5. Save the order confirmation and track the shipment. The source received its order after an estimated three to five days; international delivery is not guaranteed to match that result.
+5. Save the order confirmation and tracking number. The [official shipping policy](https://www.9esim.com/policies/shipping-policy) gives estimated delivery times in business days: 1–3 for mainland China, 2–5 for Hong Kong, Macao and Taiwan, 2–5 for EU orders shipped from Germany, and 5–25 for other destinations. Check the shipping charge at checkout.
 
 ![9eSIM payment screen in the source test =1571x1151](https://image.ermao.net/images/blog/9esim/image-5.png)
 
@@ -131,7 +131,7 @@ Power down the phone if its manufacturer requires it, insert the 9eSIM V3 into t
 
 ### 2. Install a compatible LPA
 
-Use 9eSIM's current [official software page](https://www.9esim.com/en/software). The current Android app requires **Android 10 or later**; use its linked store or direct APK entry. Meeting the OS requirement does not guarantee device compatibility, so also check the [official device guidance](https://www.9esim.com/en/devices). The separately listed **9eSIM Legacy (NekokoLPA 1)** is the previous build; the historical screenshot below may show a different name or interface. For the V3 card used in this guide, writing profiles for iOS still requires an external reader or a compatible Android device; installing the iOS app alone is insufficient.
+Use 9eSIM's current [official software page](https://www.9esim.com/pages/software). The current Android app requires **Android 10 or later**; use its linked store or direct APK entry. Meeting the OS requirement does not guarantee device compatibility, so also check the [official device guidance](https://www.9esim.com/pages/supported-devices). The separately listed **9eSIM Legacy** is the previous build; the historical screenshot below may show a different name or interface. For the V3 card used in this guide, writing profiles for iOS still requires an external reader or a compatible Android device; installing the iOS app alone is insufficient.
 
 ![9eSIM software download page =1448x907](https://image.ermao.net/images/blog/9esim/image-14.png)
 
