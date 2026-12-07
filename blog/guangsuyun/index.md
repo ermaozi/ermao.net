@@ -105,8 +105,8 @@ description: >-
 
 1. **注册账号**：点击 [光速云官网](https://ermaozi01.gsyvipaff.com/#/?code=d1eMb3ku) 进行注册。
 2. **选择套餐**：根据您的流量需求选择合适的套餐（推荐年付轻量版或月付极速版）。
-3. **支付订单**：完成支付。
-4. **导入订阅**：在仪表盘复制订阅链接，导入 Clash / Shadowrocket / V2Ray 等客户端即可。
+3. **确认接入方式再付款**：如果你想继续用 Clash、Shadowrocket 或 v2rayN，先问商家是否提供对应订阅。确认支持后再付款。
+4. **连接线路**：按商家提供的方式设置客户端。
 
 ## 下单前提醒 {#risks}
 
@@ -155,9 +155,9 @@ description: >-
 
 ## 📱 客户端下载与使用教程 {#client-usage}
 
-为方便用户快速上手，我们整理了详细的各平台客户端使用教程：
+下表是通用教程。只有商家确认提供对应订阅时，才适用。
 
-| 平台 | 推荐客户端 | 详细教程 |
+| 平台 | 客户端示例 | 详细教程 |
 | :--- | :--- | :--- |
 | **Android** | Clash for Android | [安卓 Clash 使用教程](/article/eh8f4n86/) |
 | **iOS** | Shadowrocket | [小火箭(Shadowrocket)使用教程](/article/z747kgjd/) |
