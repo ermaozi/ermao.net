@@ -11,7 +11,7 @@ description: >-
 * **申请退款、收益提现：** [@jisoutuikuanBOT](https://t.me/jisoutuikuanBOT)
 * **清退或退款遇到问题：** [@jisouAdminBot](https://t.me/jisouAdminBot)
 
-[极搜原退款公告](https://t.me/jisou1/306)没有写 12 月 7 日当天几点截止。有款项要处理，别等到最后一天。广告余额、收益提现和未使用的防封保险分别怎么办，见[极搜关停与退款说明](/blog/jisou-shutdown/)。
+[极搜原退款公告](https://t.me/jisou1/306)没有注明 12 月 7 日当天几点截止。截至 12 月 8 日，暂未查到延期公告。历史退款安排和未处理完的款项怎么核对，见[极搜关停与退款说明](/blog/jisou-shutdown/)。
 
 ## 怎么辨别极搜假客服？
 
