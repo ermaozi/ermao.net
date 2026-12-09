@@ -60,7 +60,7 @@ The interface below loads account data and its update timestamp, not a live sign
 
 <section class="account-options" aria-labelledby="account-options-title">
   <h3 id="account-options-title">Free Apple ID list and purchase options</h3>
-  <p>Refresh to retrieve the free list below. If an entry is unavailable, you can also review third-party purchase options.</p>
+  <p>Refresh the list below. If shared accounts are unavailable, <a href="https://support.apple.com/en-us/108647">follow Apple’s guide to create your own account</a> for long-term use.</p>
   <p v-if="!loading && !error && unavailableCount > 0" class="account-unavailable" role="status">Some free account entries are temporarily unavailable.</p>
   <a class="account-offer-link" href="https://hxlacc.com/?aff=76RSGSX9" rel="sponsored nofollow noopener" aria-label="View Apple ID purchase options — hxlacc.com">View Apple ID purchase options</a>
   <p class="account_warring">App Store only. Do not sign in to device Settings or iCloud.</p>

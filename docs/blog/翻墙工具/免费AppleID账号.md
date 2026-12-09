@@ -67,7 +67,7 @@ description: 查看免费共享美区及其他地区 Apple ID 列表和数据更
 
 <section class="account-options" aria-labelledby="account-options-title">
   <h3 id="account-options-title">免费 Apple ID 列表与购买选项</h3>
-  <p>下方提供免费账号列表，可刷新获取；部分条目暂不可用时，也可了解第三方购买选项。</p>
+  <p>可刷新下方列表。共享账号用不了？长期使用可<a href="https://support.apple.com/zh-cn/108647">按 Apple 官方指引创建自己的账户</a>。</p>
   <p v-if="!loading && !error && unavailableCount > 0" class="account-unavailable" role="status">部分免费账号暂不可用。</p>
   <a class="account-offer-link" href="https://hxlacc.com/?aff=76RSGSX9" rel="sponsored nofollow noopener" aria-label="查看 Apple ID 购买选项 — hxlacc.com">查看 Apple ID 购买选项</a>
   <p class="account_warring">仅用于 App Store，请勿登录设备设置或 iCloud。</p>
