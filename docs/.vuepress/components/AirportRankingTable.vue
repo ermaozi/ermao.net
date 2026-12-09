@@ -62,7 +62,7 @@ const labels = computed(() => isEnglish.value
       official: '官网',
       universal: '通用订阅',
       universalShort: '通用订阅',
-      minimum: '最便宜订阅',
+      minimum: '入门套餐记录',
       nonExpiring: '不限时',
       group: '群组',
       details: '详情',

@@ -15,7 +15,7 @@ test('Selection guide distinguishes sources and retained self-testing from site-
   assert.match(guide, /href="\/posts\/vpn\/#airport-comparison"/)
 })
 
-test('Existing desktop and Android links reach comparison with subscription context', () => {
+test('Client guides link to the comparison section relevant to their readers', () => {
   for (const filename of ['windows下载安装clash.md', 'Android手机使用clash.md']) {
     const source = read(`docs/blog/翻墙工具/${filename}`)
     assert.equal((source.match(/\]\(\/posts\/vpn\/#airport-comparison\)/g) || []).length, 1)
@@ -23,5 +23,5 @@ test('Existing desktop and Android links reach comparison with subscription cont
     assert.doesNotMatch(source, /\]\((?:https:\/\/www\.ermao\.net)?\/posts\/vpn\)/)
   }
   const ios = read('docs/blog/翻墙工具/Shadowrocket新手使用教程.md')
-  assert.match(ios, /\/posts\/vpn\/#ios-subscription/)
+  assert.match(ios, /\/posts\/vpn\/#monthly-airport-plans/)
 })

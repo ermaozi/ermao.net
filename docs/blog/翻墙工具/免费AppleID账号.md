@@ -28,7 +28,7 @@ description: 查看免费共享美区及其他地区 Apple ID 列表和数据更
 3. **账号可用性不保证：** 共享账号可能被锁定、停用或要求双重认证，不能仅凭提示认定是异地登录导致。遇到无法登录的账号请停止尝试，不要修改他人的密码或安全设置；具体提示区别见下方 FAQ。
 :::
 
-<LinkCard title="小火箭已下载，但没有节点？先看机场订阅怎么选" href="/posts/vpn/#ios-subscription" description="Apple ID 只用于下载应用，小火箭和 Clash Mi 还需要兼容的节点订阅。对比套餐价格、订阅格式和风险记录，第一次购买先选短周期。" />
+<LinkCard title="没有节点？对比小火箭可用的月付套餐" href="/posts/vpn/#monthly-airport-plans" description="小火箭装好后还需要节点订阅。先看首次要付多少、每月有多少流量。" />
 
 <LinkCard title="🚀 iOS Clash Mi 使用教程：免费且好用的节点订阅与配置指南" href="/blog/clashmi/" description="最新 iOS Clash Mi 新手使用教程。详细介绍如何在 iPhone/iPad 上下载免费的 Clash Mi，以及如何配置节点订阅链接进行科学上网。" />
 
