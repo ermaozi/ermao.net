@@ -25102,7 +25102,6 @@ description: >-
 
 | 机场 | 首次支付 | 每月流量 |
 |---|---:|---:|
-| [uuone](/blog/uuone/) | 12 元／1 个月 | 150 GB |
 | [光年梯](/blog/guangnianti/) | 18 元／1 个月 | 110 GB |
 | [一翻云](/article/yifanyun/) | 30 元／1 个月 | 150 GB |
 
