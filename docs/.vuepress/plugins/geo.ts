@@ -153,11 +153,6 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
-# GPTBot is controlled separately because model training and search discovery
-# are different purposes. Change this rule if the editorial policy changes.
-User-agent: GPTBot
-Disallow: /
-
 User-agent: *
 Allow: /
 
