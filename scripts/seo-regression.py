@@ -124,7 +124,8 @@ CORE_ROUTES = tuple(
     prefix + suffix
     for prefix in ('/', '/en/')
     for suffix in ('', 'page/2/', 'posts/vpn/', 'airport/', 'blog/freeappleid/', 'article/z747kgjd/', 'blog/flybit/', 'blog/danke/', 'blog/guangsuyun/', 'blog/asspp-download-guide/', 'blog/superbiu/', 'blog/telegram/', 'blog/9esim/', 'blog/shadowrocket-rules-config/', 'blog/clashmi/', 'article/anytls-guide/', 'article/6vxkmmuh/', 'article/fanqiang/', 'article/github/')
-) + ('/article/choose-good-airport/', '/article/0gematwc/', '/article/eh8f4n86/')
+) + ('/article/choose-good-airport/', '/article/0gematwc/', '/article/eh8f4n86/',
+     '/blog/telegram-ios-update/', '/article/bsnuua0h/')
 
 
 def probe_url(url, expected_revision, nonce):
@@ -148,6 +149,23 @@ def canonical_status(expected_revision, assets, fetcher=fetch):
     try:
         for route in CORE_ROUTES:
             status, headers, body = fetcher(HOST + route)
+            cache_status = headers.get('cf-cache-status', '').upper()
+            if status == 404 and cache_status in {'HIT', 'STALE', 'UPDATING'}:
+                # A cached negative response is eligible only if a distinct
+                # cache key proves this exact public route is in this release.
+                fresh_status, fresh_headers, fresh_body = fetcher(
+                    probe_url(HOST + route, expected_revision, time.time_ns()))
+                assert fresh_status == 200, f'{route}: cached HTTP 404; fresh HTTP {fresh_status}'
+                validate_http_indexability(route, fresh_headers)
+                fresh_doc = Document(fresh_body)
+                validate_indexable(route, fresh_doc, expected_revision)
+                public_assets.update(critical_assets(fresh_doc))
+                pending = True
+                results.append({'route': route, 'revision': None, 'current': False,
+                                'http_status': 404, 'fresh_release_verified': True,
+                                'age': headers.get('age'), 'cache_control': headers.get('cache-control'),
+                                'cf_cache_status': cache_status})
+                continue
             assert status == 200, f'{route}: HTTP {status}'
             validate_http_indexability(route, headers)
             doc = Document(body)

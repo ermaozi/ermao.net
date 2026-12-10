@@ -337,6 +337,31 @@ class SeoContracts(unittest.TestCase):
             self.assertEqual(seo.canonical_status(SHA, {'/assets/new-app.js'}, response), 1)
         self.assertIn(seo.HOST + '/assets/old-app.js', requested)
 
+    def test_cached_not_found_requires_same_route_at_expected_release(self):
+        target = '/blog/telegram-ios-update/'
+        self.assertIn(target, seo.CORE_ROUTES)
+        self.assertIn('/article/bsnuua0h/', seo.CORE_ROUTES)
+        for cache, fresh_status, fresh_revision, expected in [
+            ('HIT', 200, SHA, 2), ('HIT', 404, SHA, 1), ('HIT', 200, '0' * 40, 1),
+            ('MISS', 200, SHA, 1),
+        ]:
+            def response(url):
+                parts = urlsplit(url)
+                route = parts.path
+                if route.startswith('/assets/'):
+                    return 200, {'content-type': 'text/javascript'}, 'export default 1'
+                if route == target and not parts.query:
+                    return 404, {'content-type': 'text/html', 'cf-cache-status': cache}, '<p>404</p>'
+                html = HEAD.replace(ROUTE, route) + '<p>' + canonical_fixture(route) + '</p>'
+                if route == target:
+                    self.assertEqual(parse_qs(parts.query)['ermao_release'], [SHA])
+                    return fresh_status, {'content-type': 'text/html'}, html.replace(SHA, fresh_revision)
+                return 200, {'content-type': 'text/html'}, html
+            with self.subTest(cache=cache, fresh_status=fresh_status, fresh_revision=fresh_revision), redirect_stdout(StringIO()) as out:
+                self.assertEqual(seo.canonical_status(SHA, {'/assets/app.js'}, response), expected)
+            if expected == 2:
+                self.assertIn('"fresh_release_verified": true', out.getvalue())
+
     def test_http_robots_block_is_not_treated_as_cache_propagation(self):
         for value in ('noindex', 'googlebot: noindex, nofollow'):
             with self.subTest(value=value), self.assertRaisesRegex(AssertionError, 'X-Robots-Tag'):

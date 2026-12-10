@@ -20,6 +20,15 @@ class PurgeTests(unittest.TestCase):
         report['status'] = 'error'
         self.assertEqual(candidates(report, SHA), [])
 
+    def test_cached_404_requires_verified_fresh_copy(self):
+        route = {'route': '/blog/new/', 'current': False, 'http_status': 404, 'cf_cache_status': 'HIT'}
+        report = {'status': 'pending', 'expected_revision': SHA, 'routes': [route]}
+        self.assertEqual(candidates(report, SHA), [])
+        route['fresh_release_verified'] = True
+        self.assertEqual(candidates(report, SHA), ['https://www.ermao.net/blog/new/'])
+        route['http_status'] = 503
+        self.assertEqual(candidates(report, SHA), [])
+
     def test_caps_exact_purge_size(self):
         report = {'status': 'pending', 'expected_revision': SHA, 'routes': [
             {'route': f'/post{i}/', 'current': False, 'cf_cache_status': 'HIT'}

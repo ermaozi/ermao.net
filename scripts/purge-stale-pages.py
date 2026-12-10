@@ -18,6 +18,8 @@ def candidates(report, revision):
     return list(dict.fromkeys(
         HOST + entry['route'] for entry in report['routes']
         if entry.get('current') is False
+        and (entry.get('http_status', 200) == 200
+             or (entry.get('http_status') == 404 and entry.get('fresh_release_verified') is True))
         and entry.get('revision') != revision
         and entry.get('cf_cache_status') in {'HIT', 'STALE', 'UPDATING'}
         and re.fullmatch(r'/(?:[a-z0-9_-]+/)*', entry.get('route', ''))
