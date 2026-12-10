@@ -41,6 +41,8 @@ Telegram以**Telegram隐私保护**、跨平台同步和高可用性著称。支
 * **桌面端**：访问官方页面<http://desktop.telegram.org> 下载Windows/macOS/Linux版本。
 * **网页版**：访问<https://web.telegram.org>使用网页版（部分地区可能无法登录）。
 
+iPhone 已经装了 Telegram，但一打开就提示更新？先看 [Telegram 更新排错指南](/blog/telegram-ios-update/)，不用急着删除 App。
+
 ### 步骤2：注册并登录Telegram账号
 
 以下截图记录的是原文当时的操作流程。当前步骤可能因客户端、地区和账号状态而不同，请跟随官方应用提示。

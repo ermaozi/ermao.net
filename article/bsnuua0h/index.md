@@ -12,6 +12,8 @@ description: 极搜宣布关停后，Telegram 怎么搜索群组、频道和文�
 
 2. 安装并登录 Telegram 客户端，注册流程可参考：[telegram（电报、飞机）注册使用教程](https://www.ermao.net/blog/telegram/)
 
+   iPhone 上的 Telegram 如果被更新弹窗挡住，先按 [Telegram 更新排错指南](/blog/telegram-ios-update/) 恢复使用。
+
 3. 明确你的检索目标。建议按三类区分：
    * 频道/群组：用于找长期更新的信息源；
    * 文件：用于找资料或历史归档；
