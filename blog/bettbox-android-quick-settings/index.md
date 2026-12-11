@@ -2,11 +2,11 @@
 url: /blog/bettbox-android-quick-settings/index.md
 description: Bettbox 1.20.3 把安卓冷启动移到原生层。本文说明如何添加快捷磁贴、判断连接是否真的启动，以及安卓升级后磁贴无反应时该查什么。
 ---
-Bettbox 更新到 **1.20.3** 后，安卓用户可以在下拉快捷设置里开关连接，不用先打开 Bettbox 主界面。这次最值得检查的，就是平时只按磁贴、很少进 App 的那条启动路径。
+Bettbox 更新到 [**1.20.3**](https://github.com/appshubcc/Bettbox/releases/tag/v1.20.3) 后，安卓用户可以在下拉快捷设置里开关连接，不用先打开 Bettbox 主界面。这次最值得检查的，就是平时只按磁贴、很少进 App 的那条启动路径。
 
 ## 第一次先在 App 里连通
 
-从 [Bettbox 1.20.3 官方发布页](https://github.com/appshubcc/Bettbox/releases/tag/v1.20.3) 下载与设备和原有版本对应的 APK。升级前留好配置备份，不要为了换安装包先卸载旧版。不确定 APK 架构时，先在发布页找文件名带 `universal` 的通用包。
+从 [Bettbox 官方最新版](https://github.com/appshubcc/Bettbox/releases/latest) 下载适合设备的 APK。不确定普通版、Standard 或设备架构，先看 [AFQKit 安装包对照](https://afqkit.com/tools/bettbox/)；不确定 APK 架构时，可选文件名带 `universal` 的通用包。升级前先备份配置，沿用原包型，不用先卸载旧版。
 
 打开 Bettbox，选好已经导入的配置，启动一次。首次出现 Android 的 VPN 授权时，确认是 Bettbox 发起的再允许。先访问一个你平时用来核对连接的页面，确认配置本身能用，然后在 Bettbox 里断开。**不要把第一次授权留给磁贴**，否则磁贴没连上时，分不清是权限还是配置的问题。
 
