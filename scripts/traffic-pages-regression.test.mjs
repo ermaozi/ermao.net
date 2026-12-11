@@ -105,5 +105,5 @@ test('Apple ID and Shadowrocket guides link directly to the monthly plan compari
     assert.equal(summary.split(`{#${id}}`).length - 1, 1, id)
   }
   assert.match(summary, /306 元.*25\.50 元\/月/)
-  assert.doesNotMatch(summary.split('### 一次性不限时流量包')[0].split('### 小火箭与 Clash 月付套餐')[1].split('年付另算')[0], /年付|折合|Firefly/)
+  assert.doesNotMatch(summary.split('### 一次性不限时流量包')[0].split('### 月付套餐记录')[1].split('年付另算')[0], /年付|折合|Firefly/)
 })
