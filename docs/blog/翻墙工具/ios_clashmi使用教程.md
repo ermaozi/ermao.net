@@ -56,7 +56,7 @@ Clash Mi 只是客户端，连接外网还需要可用的 Clash 订阅。
 ### iOS / iPadOS
 
 iPhone 和 iPad 用户可以选择以下下载渠道：
-- **求稳就选它（App Store 正式版）**：[点击前往 App Store 下载](https://apps.apple.com/us/app/clash-mi/id6744321968)。2026 年 11 月 27 日核对，美区正式版为 1.0.33.1905，需 iOS / iPadOS 15 或以上。
+- **求稳就选它（App Store 正式版）**：[点击前往 App Store 下载](https://apps.apple.com/us/app/clash-mi/id6744321968)。2026 年 12 月 11 日核对，美区正式版为 1.0.34.2003，需 iOS / iPadOS 15 或以上。
 - **喜欢尝鲜（TestFlight Beta 版）**：[查看 TestFlight 测试名额](https://testflight.apple.com/join/bjHXktB3)
 
 测试名额可能已满，以 TestFlight 页面显示为准；满员时优先使用上方 App Store 正式版。
@@ -137,20 +137,15 @@ Mac 版通过官方 **DMG 安装包**安装和更新，要求 **macOS 12（Monte
 排查顺序：
 
 - 订阅链接要返回 Clash 兼容的 YAML 配置；sing-box 或 V2Ray 订阅不能直接导入。
-- 先在浏览器验证订阅链接是否可打开
-- 某些机场需要指定 `User-Agent`，可在应用设置中修改
+- 公开的 GitHub 配置可以在浏览器里确认能否访问。个人订阅请在 Clash Mi 里更新或重试，不要把完整链接发到聊天、截图或第三方转换网站。
+- 浏览器能打开，不代表返回的是 Clash 配置。先确认服务商提供 Clash/Mihomo 格式；如需指定 `User-Agent`，按服务商说明在应用设置里修改。
 - 若订阅域名被拦截，先临时使用其他代理打开再导入
 
 提示：若要关闭默认覆写，可在订阅链接参数加 `overwrite=false`。
 
 ### 4 iOS 点击连接后立刻断开
 
-原因通常是 iOS 对 VPN 扩展的内存限制（约 50MB）触发。
-
-解决：
-
-- 减少 `geosite/geoip/ip-asn` 规则数量
-- 优先使用 `mrs` 格式规则集
+先看 Clash Mi 显示的报错。没有明确提示时，换一份已知可用的精简配置再试。如果小配置能连、原配置一连就断，再检查规则过多或内存占用；可以先减少 `geosite/geoip/ip-asn` 规则，配置支持时再试 `mrs` 格式规则集。
 
 ### 5 Windows 报错 `configure tun interface: Access is denied`
 

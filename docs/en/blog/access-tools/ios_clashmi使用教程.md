@@ -57,7 +57,7 @@ If you do not have one, consult the [proxy-service selection and review guide](/
 
 iPhone and iPad users can obtain the app through either channel:
 
-- **Stable App Store release:** [Open Clash Mi in the App Store](https://apps.apple.com/us/app/clash-mi/id6744321968). On November 27, 2026, the U.S. listing showed version 1.0.33.1905 for iOS and iPadOS 15 or later.
+- **Stable App Store release:** [Open Clash Mi in the App Store](https://apps.apple.com/us/app/clash-mi/id6744321968). On December 11, 2026, the U.S. listing showed version 1.0.34.2003 for iOS and iPadOS 15 or later.
 - **TestFlight beta:** [Check TestFlight beta availability](https://testflight.apple.com/join/bjHXktB3)
 
 The beta may be full; check the TestFlight page for current availability. If it is full, use the App Store release linked above.
@@ -135,18 +135,15 @@ The **Dashboard** section in Clash Mi provides most of the controls that experie
 Check in this order:
 
 - The subscription URL must return a Clash-compatible YAML profile. The URL itself does not need a `.yml` or `.yaml` suffix. Clash Mi does not directly accept sing-box or raw V2Ray subscriptions.
-- Open the subscription URL in a browser to confirm that it responds.
-- Some providers require a particular `User-Agent`, which can be changed in app settings.
+- You can check whether a public GitHub profile is reachable in a browser. Update or retry a private subscription inside Clash Mi. Don't share the full URL in chats, screenshots, or online converters.
+- A URL that opens in a browser may still return the wrong format. Check that your provider offers a Clash/Mihomo profile. If the provider requires a specific `User-Agent`, follow its instructions in the app settings.
 - If the subscription domain is blocked on the current network, use another temporary connection before importing it.
 
 To disable the default override where supported, append `overwrite=false` as a subscription URL parameter.
 
 ### 4) The connection closes immediately on iOS
 
-A common cause is iOS terminating the VPN extension when its memory use exceeds the platform's limit, reported by the source as approximately 50 MB.
-
-- Reduce the number of `geosite`, `geoip`, and `ip-asn` rules.
-- Prefer `mrs` rule-set files where the profile supports them.
+Check the error in Clash Mi first. If there is no clear error, try a small profile that you know works. If the small profile connects but the original drops immediately, check rule-set size and memory use. Try reducing `geosite`, `geoip`, and `ip-asn` rules, or use `mrs` rule sets if the profile supports them.
 
 ### 5) Windows reports `configure tun interface: Access is denied`
 
