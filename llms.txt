@@ -164,7 +164,7 @@ This file contains links to all documentation sections.
 - [国内购买vpn违法吗？](/blog/vpnhefa/index.md): 解析在中国购买 VPN 的法律界限，阐明“私自搭建违法、普通购买通常不违法”的逻辑，并给出合规使用建议。
 - [VS Code 接入 DeepSeek V4：十分钟搭好，比订阅制省钱多了](/blog/vscode-deepseek-v4/index.md): 手把手教你把 DeepSeek V4 接进 VS Code：接入有什么好处、十分钟可行的配置步骤、token 预算怎么算（含本文自己的成本）、日常使用场景，以及适合什么人用。
 - [2026 网际快车官网入口与评测：套餐价格、住宅IP机场推荐｜6.8元起](/blog/wangjikuaiche-review-price/index.md): 网际快车机场怎么样？这是一家主打住宅IP、永久流量、不限设备数量的高性价比机场，支持万能订阅和四端专用VPN，覆盖40+国家节点，最低6.8元起，适合AI工具访问、4K流媒体和多设备长期使用。
-- [2026 浪网机场推荐：30元150GB起，VLESS 与自研客户端更适合新手](/blog/wangwang-airport/index.md): 浪网机场怎么样？浪网主打高性能 VLESS、BGP 智能调度和专线出口，提供自研客户端，30元/月含150GB，另有年付和不限时流量包可选。
+- [2026 浪网机场推荐：30元150GB起，VLESS 与自研客户端更适合新手](/blog/wangwang-airport/index.md): 浪网机场新用户首单6折，入门档150GB首单18元，常规价30元/月。了解IEPL专线、VLESS、自研客户端及优惠适用范围。
 - [OKX虚拟币入门教程：注册、USDT充值、转账与提现全流程攻略](/blog/web3okx/index.md): 虚拟币入门：快速理解数字货币、Web3、USDT、交易所分类（CEX与DEX），以及OKX开户、充值、交易与基础风险提示。
 - [钱包旧密钥不能靠升级修复：npm 蠕虫、Wan3.0 与 12306 国庆预约周报](/blog/weekly-news-2026-08-06/index.md): 复盘 7 月 31 日至 8 月 6 日的钱包弱随机数、npm 供应链蠕虫、Wan3.0 公测与 12306 国庆预约，并解释真正需要行动的边界、时间线和未确认事实。
 - [免费 VPN 扩展接管流量，AI 推理日志泄密：DeepSeek Harness、平台审计与数学进展周报](/blog/weekly-news-2026-08-13/index.md): 本期覆盖 DeepSeek Harness 开源、仿冒 VPN 扩展代理浏览流量、AI 推理日志泄密、SharePoint 攻击、车牌数据库审计与 Claude 数学研究，区分已确认事实、行动优先级和仍待验证边界。
