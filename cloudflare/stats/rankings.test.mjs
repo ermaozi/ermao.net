@@ -249,3 +249,87 @@ test('manual consolidation accepts only POST and a bearer header', async () => {
   const wrongHost = await handler.fetch(new Request('https://other.example/api/stats/consolidate', { method: 'POST' }), env, {})
   assert.equal(wrongHost.status, 404)
 })
+
+test('dashboard reports consecutive Beijing days without dropping trend or grouping domains after ranking', async () => {
+  const db = new DatabaseSync(':memory:')
+  db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'))
+  const add = db.prepare('INSERT INTO views (path, ts, country, browser, ref) VALUES (?, ?, ?, ?, ?)')
+  const start = Date.parse('2026-11-01T00:00:00+08:00')
+  const day = 86400000
+  add.run('/article/test/', start - 1, 'CN', 'Chrome', 'https://excluded.example/')
+  add.run('/article/test/', start, 'CN', 'Chrome', 'https://www.google.com/search')
+  add.run('/article/test/', start + 3600000, 'CN', 'Chrome', 'https://google.com/?q=example')
+  add.run('/article/test/', start + day, 'CN', 'Chrome', 'https://www.ermao.net/posts/vpn/')
+  add.run('/article/test/', start + day + 1, 'CN', 'Chrome', '')
+  add.run('/article/test/', start + 2 * day, 'CN', 'Chrome', 'https://excluded.example/')
+  const response = await handler.fetch(
+    new Request('https://www.ermao.net/stats/api?view=dashboard&from=2026-11-01&through=2026-11-02'),
+    { VIEWS_DB: new D1Database(db) }, { waitUntil() {} }
+  )
+  const data = await response.json()
+  assert.equal(response.status, 200, JSON.stringify(data))
+  assert.equal(data.meta.timeZone, 'Asia/Shanghai')
+  assert.equal(data.meta.granularity, 'hour')
+  assert.equal(data.total, 4)
+  assert.equal(data.timeSeries.length, 48)
+  assert.deepEqual(data.timeSeries.filter(p => p.count), [
+    { label: '2026-11-01 00:00', count: 1 },
+    { label: '2026-11-01 01:00', count: 1 },
+    { label: '2026-11-02 00:00', count: 2 }
+  ])
+  assert.deepEqual(data.sources, { external: [{ name: 'google.com', count: 2 }], internal: 1, unknown: 1, otherExternal: 0 })
+  assert.equal(data.refs, undefined)
+  assert.equal(response.headers.get('cache-control'), 'private, no-store')
+})
+
+test('dashboard monthly boundaries combine daily aggregates and raw, keeping only exact Beijing-window days', async () => {
+  const db = new DatabaseSync(':memory:')
+  db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'))
+  const add = db.prepare('INSERT INTO views (path, ts, country, browser, ref) VALUES (?, ?, ?, ?, ?)')
+  const stamp = x => Date.parse(x)
+  add.run('/', stamp('2026-07-31T15:59:59Z'), 'CN', 'Chrome', 'https://a.test/1')
+  add.run('/', stamp('2026-07-31T16:00:00Z'), 'CN', 'Chrome', 'https://www.a.test/2')
+  add.run('/', stamp('2026-08-20T16:00:00Z'), 'CN', 'Chrome', 'https://a.test/3')
+  db.exec(`INSERT INTO daily_stats VALUES
+    ('2026-08-22','total','total',5),('2026-08-22','ref','https://www.a.test/4',3),
+    ('2026-08-22','ref','https://api.ermao.net/a',2),
+    ('2026-08-22','path','/',5);`)
+  add.run('/', stamp('2026-08-31T15:59:59Z'), 'CN', 'Chrome', 'https://a.test/5')
+  add.run('/', stamp('2026-08-31T16:00:00Z'), 'CN', 'Chrome', 'https://b.test/6')
+  add.run('/', stamp('2026-11-30T16:00:00Z'), 'CN', 'Chrome', '')
+  const response = await handler.fetch(
+    new Request('https://www.ermao.net/stats/api?view=dashboard&from=2026-08-01&through=2026-11-30'),
+    { VIEWS_DB: new D1Database(db) }, { waitUntil() {} }
+  )
+  const data = await response.json()
+  assert.equal(response.status, 200, JSON.stringify(data))
+  assert.deepEqual(data.timeSeries, [
+    { label: '2026-08', count: 8 },
+    { label: '2026-09', count: 1 },
+    { label: '2026-10', count: 0 },
+    { label: '2026-11', count: 0 }
+  ])
+  assert.deepEqual(data.sources, { external: [{ name: 'a.test', count: 6 }, { name: 'b.test', count: 1 }], internal: 2, unknown: 0, otherExternal: 0 })
+})
+
+test('completed-day dashboard uses the same Beijing-length window and rejects invalid dates', async () => {
+  const { dashboardConfig } = await import('./dashboard-report.js')
+  const date = Date.parse('2026-12-12T09:30:00Z')
+  const config = dashboardConfig(new URLSearchParams('period=7d'), date)
+  assert.deepEqual(config.current, { start: Date.parse('2026-12-05T00:00:00+08:00'), end: Date.parse('2026-12-12T00:00:00+08:00') })
+  assert.equal(config.previous.end, config.current.start)
+  assert.equal(config.current.end - config.current.start, config.previous.end - config.previous.start)
+  assert.throws(() => dashboardConfig(new URLSearchParams('from=2026-11-31&through=2026-12-11'), date))
+  assert.throws(() => dashboardConfig(new URLSearchParams('from=2026-12-12&through=2026-12-12'), date))
+  assert.throws(() => dashboardConfig(new URLSearchParams('period=constructor'), date))
+  const boundary = dashboardConfig(new URLSearchParams('period=24h'), date)
+  assert.equal(boundary.current.end, Date.parse('2026-12-12T09:00:00Z'))
+})
+
+test('the current and legacy private report are scoped to the documented protected path', async () => {
+  const env = { VIEWS_DB: { prepare() { throw new Error('Do not query the database') } } }
+  for (const path of ['/api/stats/stats', '/api/stats/stats?view=dashboard', '/stats/api/?view=dashboard']) {
+    const response = await handler.fetch(new Request('https://www.ermao.net' + path), env, { waitUntil() {} })
+    assert.equal(response.status, 404)
+  }
+})

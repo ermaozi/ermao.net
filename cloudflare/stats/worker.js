@@ -1,3 +1,4 @@
+import { dashboardConfig, dashboardTrend, dashboardSourceSQL, dashboardSourceColumns } from './dashboard-report.js';
 import { handleToolEvent } from './tool-events.js';
 
 /*
@@ -754,7 +755,7 @@ const resolveStatsRequest = (url) => {
     };
 };
 
-const RAW_STATS_SQL = (timeFormat) => `
+const RAW_STATS_SQL = (timeFormat, dashboard) => `
     WITH
     bounds(current_start, current_end, previous_start, previous_end) AS (
       VALUES (?, ?, ?, ?)
@@ -771,6 +772,8 @@ const RAW_STATS_SQL = (timeFormat) => `
       WHERE views.ts >= bounds.previous_start
         AND views.ts < bounds.current_end
     )
+    ${dashboard ? dashboardSourceSQL(`SELECT ref, COUNT(*) AS count FROM source
+         WHERE period_key = 'current' AND ref IS NOT NULL AND ref != '' GROUP BY ref`) : ''}
     SELECT
       (
         SELECT json_group_array(json_object('name', name, 'count', count))
@@ -838,9 +841,10 @@ const RAW_STATS_SQL = (timeFormat) => `
         )
       ) AS previous_series_json,
       (SELECT COUNT(*) FROM source WHERE period_key = 'previous') AS previous_total
+    ${dashboard ? dashboardSourceColumns : ''}
 `;
 
-const HYBRID_STATS_SQL = (timeFormat) => `
+const HYBRID_STATS_SQL = (timeFormat, dashboard) => `
     WITH
     bounds(
       current_start,
@@ -988,6 +992,11 @@ const HYBRID_STATS_SQL = (timeFormat) => `
         ON views.ts >= raw_ranges.range_start
        AND views.ts < raw_ranges.range_end
     )
+    ${dashboard ? dashboardSourceSQL(`SELECT name AS ref, SUM(count) AS count FROM daily_source
+         WHERE period_key = 'current' AND type = 'ref' GROUP BY name
+         UNION ALL
+         SELECT ref, COUNT(*) AS count FROM raw_source
+         WHERE period_key = 'current' AND ref IS NOT NULL AND ref != '' GROUP BY ref`) : ''}
     SELECT
       (
         SELECT json_group_array(json_object('name', name, 'count', count))
@@ -1129,6 +1138,7 @@ const HYBRID_STATS_SQL = (timeFormat) => `
         WHERE period_key = 'previous' AND type = 'total'
       ) AS daily_previous_total,
       (SELECT COUNT(*) FROM raw_source WHERE period_key = 'previous') AS raw_previous_total
+    ${dashboard ? dashboardSourceColumns : ''}
 `;
 
 const parseJsonArray = (value) => {
@@ -1164,14 +1174,23 @@ const mergeMetricLists = (first, second, limit) => {
     return limit ? merged.slice(0, limit) : merged;
 };
 
+const getDashboardSourceRows = (row, enabled) => enabled ? [
+    ...toMetricRows(parseJsonArray(row.dashboard_external_json), 'current', 'external'),
+    ...toMetricRows([
+        { name: 'known', count: row.dashboard_known },
+        { name: 'internal', count: row.dashboard_internal }
+    ], 'current', 'source-total')
+] : [];
+
 const queryRawStats = async (env, requestConfig) => {
-    const { current, previous, timeFormat } = requestConfig;
-    const result = await env.VIEWS_DB.prepare(RAW_STATS_SQL(timeFormat))
+    const { current, previous, timeFormat, dashboard } = requestConfig;
+    const result = await env.VIEWS_DB.prepare(RAW_STATS_SQL(timeFormat, dashboard))
         .bind(current.start, current.end, previous.start, previous.end)
         .all();
     const row = getResultRow(result);
 
     return [
+        ...getDashboardSourceRows(row, dashboard),
         ...toMetricRows(parseJsonArray(row.pages_json), 'current', 'path'),
         ...toMetricRows(parseJsonArray(row.countries_json), 'current', 'country'),
         ...toMetricRows(parseJsonArray(row.browsers_json), 'current', 'browser'),
@@ -1194,11 +1213,11 @@ const queryRawStats = async (env, requestConfig) => {
 };
 
 const queryHybridStats = async (env, requestConfig) => {
-    const { current, previous, timeFormat } = requestConfig;
+    const { current, previous, timeFormat, dashboard } = requestConfig;
     const currentFull = getFullDayRange(current.start, current.end);
     const previousFull = getFullDayRange(previous.start, previous.end);
 
-    const result = await env.VIEWS_DB.prepare(HYBRID_STATS_SQL(timeFormat))
+    const result = await env.VIEWS_DB.prepare(HYBRID_STATS_SQL(timeFormat, dashboard))
         .bind(
             current.start,
             current.end,
@@ -1246,6 +1265,7 @@ const queryHybridStats = async (env, requestConfig) => {
     );
 
     return [
+        ...getDashboardSourceRows(row, dashboard),
         ...toMetricRows(pages, 'current', 'path'),
         ...toMetricRows(countries, 'current', 'country'),
         ...toMetricRows(browsers, 'current', 'browser'),
@@ -1552,6 +1572,7 @@ const handler = {
       }
 
       if (routePath === '/stats') {
+        if (url.pathname !== '/stats/api') return new Response('Not Found', { status: 404 });
         if (!env.VIEWS_DB) {
            return new Response(JSON.stringify({ error: 'Database not configured' }), { 
              status: 500, 
@@ -1560,7 +1581,8 @@ const handler = {
         }
 
         try {
-            const requestConfig = resolveStatsRequest(url);
+            const requestConfig = url.searchParams.get('view') === 'dashboard'
+                ? dashboardConfig(url.searchParams) : resolveStatsRequest(url);
 
             if (env.VIEWS_KV) {
                 const cachedData = await env.VIEWS_KV.get(requestConfig.cacheKey, { type: 'json' });
@@ -1578,6 +1600,31 @@ const handler = {
 
             const { rows, source } = await queryStats(env, requestConfig);
             const result = buildStatsResponse(rows, requestConfig, source);
+            if (requestConfig.dashboard) {
+                const trend = await dashboardTrend(env.VIEWS_DB, requestConfig);
+                const series = key => trend.filter(item => item.period_key === key)
+                    .map(({ label, count }) => ({ label, count: Number(count) }));
+                result.timeSeries = series('current');
+                if (result.previousPeriod) result.previousPeriod.timeSeries = series('previous');
+                // Never turn an inconsistent read into a misleading graph. A later
+                // retry can reconcile if a completed UTC day was being consolidated.
+                const sumsMatch = stats => stats.timeSeries.reduce((sum, item) => sum + item.count, 0) === stats.total;
+                if (!sumsMatch(result) || (result.previousPeriod && !sumsMatch(result.previousPeriod))) {
+                    throw new Error('Report totals do not reconcile');
+                }
+                const external = rows.filter(row => row.type === 'external').map(({ name, count }) => ({ name, count }));
+                const sourceTotal = name => rows.find(row => row.type === 'source-total' && row.name === name)?.count || 0;
+                const known = sourceTotal('known');
+                const internal = sourceTotal('internal');
+                result.sources = {
+                    external,
+                    internal,
+                    unknown: Math.max(0, result.total - known),
+                    otherExternal: Math.max(0, known - internal - external.reduce((sum, item) => sum + item.count, 0))
+                };
+                delete result.refs;
+                Object.assign(result.meta, { granularity: requestConfig.granularity, timeZone: 'Asia/Shanghai' });
+            }
 
             // Write to KV
             if (env.VIEWS_KV) {

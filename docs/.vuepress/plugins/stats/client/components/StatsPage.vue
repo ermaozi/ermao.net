@@ -3,7 +3,7 @@
     <div class="overview-card">
       <section class="total-panel" aria-labelledby="stats-total-title">
         <span class="eyebrow">PRIVATE INSIGHTS</span>
-        <h2 id="stats-total-title">{{ pick('当前访问量', 'Current visits') }}</h2>
+        <h2 id="stats-total-title">{{ pick('去重浏览量', 'Deduplicated page views') }}</h2>
 
         <div class="total-orbit" :class="{ 'is-loading': loading }" aria-live="polite">
           <svg viewBox="0 0 200 200" aria-hidden="true">
@@ -34,7 +34,7 @@
           <i aria-hidden="true" />
           {{ currentRangeLabel }}
         </span>
-        <p>{{ pick('仅向授权账号展示站内访问趋势，不呈现可识别个人身份的信息。', 'Traffic trends are available only to authorized accounts and do not display personally identifiable information.') }}</p>
+        <p>{{ pick('旧版报表 · 长周期按 UTC 分组，不是独立访客数。', 'Legacy report · longer periods are grouped in UTC. Counts are not unique visitors.') }}</p>
       </section>
 
       <section class="insights-panel" aria-labelledby="stats-insights-title">
@@ -534,7 +534,7 @@ const DAY_MS = 24 * HOUR_MS
 
 const getSeriesResolution = range => {
   const difference = safeCount(range?.end) - safeCount(range?.start)
-  if (difference <= 2 * DAY_MS) return 'hour'
+  if (difference <= DAY_MS + 1000) return 'hour'
   if (difference > 180 * DAY_MS) return 'month'
   return 'day'
 }
@@ -1008,7 +1008,7 @@ const fetchCustom = async () => {
     error.value = pick('请选择有效的开始与结束日期。', 'Select valid start and end dates.')
     return
   }
-  if (start > end) {
+  if (start >= end) {
     error.value = pick('开始日期不能晚于结束日期。', 'The start date cannot be later than the end date.')
     return
   }

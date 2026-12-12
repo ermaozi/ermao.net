@@ -1,6 +1,6 @@
 ---
-title: Ermao Blog Content Statistics
-description: View article counts, category distribution, update activity, and site-wide content trends for Ermao Blog.
+title: Ermao Blog Traffic
+description: Private report for deduplicated page views, top pages, and referrers.
 pageClass: custom-page-class
 layout: Layout
 sidebar: false
@@ -12,7 +12,7 @@ lang: en-US
 translationOf: /stats/
 ---
 
-<StatsPage />
+<StatsDashboard />
 
 <style>
 .custom-page-class .vp-doc,
@@ -32,5 +32,5 @@ translationOf: /stats/
 }
 </style>
 <script setup>
-import StatsPage from '@stats/StatsPage.vue'
+import StatsDashboard from '@stats/StatsDashboard.vue'
 </script>

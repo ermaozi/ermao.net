@@ -1,6 +1,6 @@
 ---
-title: 二毛博客内容统计
-description: 查看二毛博客的文章数量、分类分布、更新情况和站内内容变化趋势。
+title: 二毛博客访问统计
+description: 查看去重浏览量、热门页面和流量来源。
 pageClass: custom-page-class
 layout: Layout
 sidebar: false
@@ -10,7 +10,7 @@ stats: false
 permalink: /stats/
 ---
 
-<StatsPage />
+<StatsDashboard />
 
 <style>
 .custom-page-class .vp-doc,
@@ -30,5 +30,5 @@ permalink: /stats/
 }
 </style>
 <script setup>
-import StatsPage from '@stats/StatsPage.vue'
+import StatsDashboard from '@stats/StatsDashboard.vue'
 </script>

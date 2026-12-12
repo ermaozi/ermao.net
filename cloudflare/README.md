@@ -65,3 +65,10 @@ R2 图片上传仍属于站点内容工具，保留在 `scripts/upload_r2.ts` �
 - 热门榜先单独应用 `stats/popular-hourly.sql`，保留现有读路径，设置 Worker 变量 `POPULAR_HOUR_MODE=shadow`。等待覆盖完整的 24 小时窗口后，查看 `popular_hourly_shadow_match`、`popular_hourly_shadow_mismatch` 和 D1 Insights。确认为一致后才设为 `serve`。回退时删掉该变量或切回 `shadow`；不动原始访问表。如需要手动回改最近三天访问记录的路径/时间或删除访问，先切回原读路径并重新建立覆盖。
 - 手工统计归档走 `POST /api/stats/consolidate?date=YYYY-MM-DD`，只认 Authorization Bearer 请求头；原计划任务无需改动。不在日志、链接或命令历史里存放密钥。
 - 访问去重只保存每日带密钥的标识，不再写入原始 IP。旧记录不因部署被删除。
+
+### 简版访问报表
+
+- `GET /stats/api?view=dashboard&period=7d` 使用北京时间的 7 个已完成自然日；老调用不加 `view`，保留原口径。简版的自选日期使用 `from`、`through`（含结束日），不跨入今天。
+- 报表先对趋势合计与总数，不一致返回 503，不显示假零。每日归档、采集、公开热门和点赞的口径不改。长区间继续用 UTC 日聚合，只对每个北京时间趋势桶的边界或缺失聚合的日子读取原始计数。
+- 先上线 Worker，再验收已登录的同源 API、两天区间、7 天对比及来源总和；未登录的中英文页面和 API 必须保持登录保护。然后发布 Pages。单独更新 Pages 时旧 Worker 仍会进入旧版报表，不会把 UTC 数据误标为北京时间。
+- 这项改动不需要 D1 迁移。用原有 Worker 授权运行 Wrangler 严格 dry-run 后，仅部署 stats Worker 并保留 Worker 变量（`--keep-vars`），不要用 Pages 缓存清理令牌替代部署授权。回退前端可恢复旧版，回退 Worker 可用前一版本。两者均不需修改 Access、域名路由或数据库。
