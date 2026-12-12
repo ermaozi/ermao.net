@@ -4884,7 +4884,7 @@ export const airportSources: AirportSource[] = [
   {
     id: '浪网',
     name: '浪网',
-    description: '浪网主打高性能 VLESS、BGP 多线路智能调度和专线出口，并提供自研客户端降低配置门槛。套餐覆盖月付、年付、一次性不限时流量包与独立 IP 定制线路，适合从新手日常使用到大流量、直播和跨境业务等不同场景。',
+    description: '浪网主打企业级 IEPL 专线和 VLESS 协议，提供自研客户端。150GB 入门档常规价 ¥30/月，新用户首单 6 折、实付 ¥18。年付标准、流量包和定制包不参加。',
     rank: 49,
     officialHref: 'https://ermaozi01.wavenetaff.com/#/?code=hghwewpc',
     universalSubscription: false,

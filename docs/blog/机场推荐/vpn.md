@@ -1,5 +1,5 @@
 ---
-createTime: 2026/11/09 00:00:00
+createTime: 2026/12/12 11:40:57
 sticky: 100
 tags:
   - 科学上网
@@ -18,7 +18,7 @@ tags:
   - 翻墙VPN
   - 梯子
 title: 2026机场推荐与VPN评测：套餐价格、节点订阅与风险对比
-updateTime: 2026/11/09 05:12:41
+updateTime: 2026/12/12 11:40:57
 permalink: /posts/vpn/
 pageClass: vpn-comparison-page
 description: 对比2026年机场套餐价格、月付与不限时流量包、Clash和Shadowrocket订阅兼容性，查看单篇评测与跑路风险记录；首次购买先用短周期验证自己的网络。
@@ -115,6 +115,8 @@ head:
 |---|---:|---:|
 | [光年梯](/blog/guangnianti/) | 18 元／1 个月 | 110 GB |
 | [一翻云](/article/yifanyun/) | 30 元／1 个月 | 150 GB |
+
+**浪网新用户首单 6 折：** [150GB 入门档](/blog/wangwang-airport/)首单 **¥18**，常规价 **¥30/月**。年付标准、流量包和定制包不参加。
 
 年付另算。比如一翻云 VIP1 年付记录为一次支付 **306 元**，折合 **25.50 元/月**，不能按 25.50 元逐月购买。
 

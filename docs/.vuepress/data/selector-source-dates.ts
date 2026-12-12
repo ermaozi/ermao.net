@@ -65,7 +65,7 @@ export const selectorSourceDates: Record<string, string> = {
   "/blog/mengxiangyun/": "2026-07-22",
   "/blog/laddercloud/": "2026-07-23",
   "/blog/liulianyun/": "2026-10-08",
-  "/blog/wangwang-airport/": "2026-07-23",
+  "/blog/wangwang-airport/": "2026-12-12",
   "/blog/lingdongyun/": "2026-07-23",
   "/blog/civetnet-airport/": "2026-07-28",
   "/blog/huanqiuti/": "2026-10-02",
