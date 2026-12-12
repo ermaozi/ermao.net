@@ -22,7 +22,8 @@ updateTime: 2026/12/12 11:40:57
 permalink: /posts/vpn/
 pageClass: vpn-comparison-page
 description: 对比2026年机场套餐价格、月付与不限时流量包、Clash和Shadowrocket订阅兼容性，查看单篇评测与跑路风险记录；首次购买先用短周期验证自己的网络。
-excerpt: 完整机场汇总表：对比套餐价格、月付与不限时流量包、通用订阅和官网入口。
+excerpt: >-
+  对比月付、年付和不限时流量包。<a href="/posts/vpn/#airport-comparison">完整汇总表</a> · <a href="/posts/vpn/#ios-subscription">小火箭与 Clash 订阅</a>
 head:
   - - link
     - rel: canonical
