@@ -1,96 +1,60 @@
 ---
 url: /en/article/0gematwc/index.md
 description: >-
-  Install Clash Verge on Windows, macOS, or Linux, import a subscription, enable
-  service and TUN modes, set the system proxy, and test nodes.
+  Choose an official Clash Verge Rev installer by OS and architecture, import a
+  Clash subscription, and verify the connection without enabling TUN by default.
 ---
-This guide provides direct and GitHub downloads for Clash Verge, installation notes for Windows, macOS, and Linux, subscription import steps, TUN and system-proxy configuration, and basic troubleshooting.
+New to Clash Verge Rev? **Choose the right installer, import a subscription, then test one browser with System Proxy.** The app doesn't include servers. Have a Clash/Mihomo-compatible subscription URL or a local Clash YAML file ready.
 
-## Download and install
+## 1. Download the installer for your computer {#download-and-install}
 
-::: tabs
+Open the [latest stable Clash Verge Rev release](https://github.com/clash-verge-rev/clash-verge-rev/releases/latest) and expand **Assets**. Choose an installer, not one of the **Source code** archives.
 
-@tab Windows
+| System | Installer |
+| --- | --- |
+| Windows 10 or 11 | Go to **Settings → System → About** and check **System type**. Choose `x64-setup.exe` for x64 or `arm64-setup.exe` for ARM64. Both are 64-bit architectures, but the installers aren't interchangeable. |
+| macOS 12 or later | Open **Apple menu → About This Mac**. An Apple chip needs `aarch64.dmg`; an Intel processor needs `x64.dmg`. |
+| Debian, Ubuntu, or Deepin | Run `dpkg --print-architecture`. Choose `amd64.deb` for `amd64` or `arm64.deb` for `arm64`. |
+| Fedora and other RPM-based systems | Run `uname -m` and pick the matching `.rpm`, such as `x86_64.rpm` or `aarch64.rpm`. |
 
-* Clash Verge for Windows x64, with system-proxy and TUN support:
-  * [Windows x64 direct download](https://file.ermao.net/files/clash-verge-rev/Clash.Verge.Windows.x64.exe)
-  * [Windows ARM64 direct download](https://file.ermao.net/files/clash-verge-rev/Clash.Verge.Windows.arm64.exe)
+The Windows installers marked `fixed_webview2` bundle WebView2. Skip them if the normal installer opens the app correctly. For Arch, see the [official installation guide](https://www.clashverge.dev/install.html) for the AUR route, which uses community packages.
 
-@tab macOS
+## 2. Install and open Clash Verge {#platform-notes}
 
-* Clash Verge for Intel and Apple Silicon Macs:
-  * [Intel x64 download](https://file.ermao.net/files/clash-verge-rev/Clash.Verge.Mac.x64.dmg)
-  * [Apple Silicon download](https://file.ermao.net/files/clash-verge-rev/Clash.Verge.Mac.aarch64.dmg)
+* **Windows**: Run the `.exe` and follow the installer. If WinGet is available, you can run `winget install --id ClashVergeRev.ClashVergeRev --exact --source winget`.
+* **macOS**: Open the `.dmg`, drag Clash Verge to **Applications**, and open it there. If the OS blocks the app, verify the download source rather than disabling system security.
+* **Linux**: Open a terminal in the download folder and run the command for your distribution. Replace the example filename with the one you downloaded:
 
-@tab Linux
+```bash
+# Debian / Ubuntu / Deepin: .deb example
+sudo apt install ./Clash.Verge_2.5.10_amd64.deb
 
-* Debian / Ubuntu / Deepin: choose a `.deb` package matching your system architecture:
-  * [Linux x64 `.deb`](https://file.ermao.net/files/clash-verge-rev/Clash.Verge.Linux.x64.deb)
-  * [Linux ARM64 `.deb`](https://file.ermao.net/files/clash-verge-rev/Clash.Verge.Linux.arm64.deb)
+# Fedora: .rpm example
+sudo dnf install ./Clash.Verge-2.5.10-1.x86_64.rpm
+```
 
-* CentOS / Fedora / SUSE: choose a matching `.rpm` package from [GitHub Releases](https://github.com/clash-verge-rev/clash-verge-rev/releases).
+Open **Clash Verge** from the application menu.
 
-* Arch Linux / Manjaro / SteamOS: follow the AUR route in the [official installation guide](https://www.clashverge.dev/install.html). AUR is a community packaging channel, not a binary installer published directly by the project.
+## 3. Import your subscription and choose a server {#import-and-configure-a-subscription}
 
-@tab GitHub
+1. Open **Profiles** (or **Subscriptions**), paste the URL into the input at the top, and select **Import**. For a local YAML file, select **New → Local**, choose the file, and save.
+2. Select the new profile card. Open **Proxies**, confirm that servers appear, and choose a server in the appropriate group. Select **Rule** mode.
+3. For a browser, start by enabling **System Proxy** in **Settings** and leave TUN off. If macOS reports insufficient privileges, follow the app’s prompt to install its system service, then retry. Under Rule mode, your profile determines which sites use the proxy.
 
-* [Clash Verge Rev releases](https://github.com/clash-verge-rev/clash-verge-rev/releases)
-* [Chinese-localized Clash for Windows releases](https://github.com/Z-Siqi/Clash-for-Windows_Chinese/releases/)
+If you don't have a subscription, see the [proxy plan comparison](/en/posts/vpn/) and check that the provider offers a Clash-compatible link. Subscription URLs often contain account tokens. Keep them out of comments, screenshots, and online converters.
 
-:::
+## 4. Verify the connection {#test-the-connection}
 
-Install the package appropriate for your platform. This guide recommends Clash Verge because it has a graphical interface and integrated TUN support.
+Open the site that originally failed. Then look up its domain under **Connections** and check **Chains**. Check **Closed** if the connection has already ended. **The page loads and its connection shows the intended proxy group or server** when the request uses the proxy. A successful latency test alone doesn't prove the site works.
 
-## Platform notes
+If an application that ignores the system proxy still fails, TUN may help. Follow the [official quick start](https://www.clashverge.dev/guide/quickstart.html) and the service prompts for your version, then retry that application. You don't need both switches to test a browser.
 
-* **Windows:** Start with System Proxy for ordinary browser use. Configure service mode and TUN when an application does not use the system proxy; enabling both entry methods is not a universal installation requirement.
-* **macOS:** Move the app to Applications, grant network permissions on first launch, and enable either the required proxy or TUN settings.
-* **Linux:** Match the package to your distribution and architecture: `.deb` for Debian / Ubuntu / Deepin, `.rpm` for CentOS / Fedora / SUSE, and the AUR route for Arch-based systems. Then start the service and configure TUN according to the distribution's requirements.
-* **Subscription:** Have a valid proxy-service subscription URL ready to import.
+## Frequently asked questions {#frequently-asked-questions}
 
-## Import and configure a subscription
+* **Can’t import the subscription:** Check that you copied the full Clash/Mihomo URL and your plan is active. For a certificate error, check the system clock and contact the subscription provider rather than disabling certificate verification.
+* **Browser works but another app doesn't:** Check whether that app uses the system proxy before reinstalling. Test TUN only if needed.
+* **Sites that normally work stop loading:** Disable the system proxy or TUN option you just enabled and retry. Then check routing rules, server availability, or conflicts with other proxy apps.
 
-![Clash Verge subscription-import screen =1377x1002](https://image.ermao.net/images/article/0gematwc/image.png)
+## Official help {#questions-and-updates}
 
-Open **Profiles** or **Subscriptions**, paste the subscription URL into the input, and select **Import**.
-
-If you do not have a subscription URL, consult the [proxy-service selection and review guide](/en/posts/vpn/).
-
-![Imported subscription in the profile list =1374x485](https://image.ermao.net/images/article/0gematwc/image-1.png)
-
-After a successful import, the subscription appears in the list.
-
-The default update interval shown in the source guide is 1,440 minutes, or 24 hours. Adjust it if needed.
-
-![Editing the subscription name, URL, and update interval =462x553](https://image.ermao.net/images/article/0gematwc/image-2.png)
-
-Right-click and select **Edit Profile** to change the update interval, URL, or name.
-
-![Enabling service mode and TUN mode =1377x978](https://image.ermao.net/images/article/0gematwc/image-3.png)
-
-Choose the entry method for the application you need to use. The [official quick-start guide](https://www.clashverge.dev/guide/quickstart.html) distinguishes System Proxy for most browser use from TUN for applications that do not support the system proxy. Both switches do not have to be enabled to consider installation complete.
-
-If TUN is needed, follow the current version and platform instructions to install and start the service, then enable TUN. Record the original settings, change one entry method at a time, and repeat the original operation in the target application. Restore the previous value if it does not help.
-
-![Confirming Rule mode on the Proxies page =588x298](https://image.ermao.net/images/article/0gematwc/image-4.png)
-
-Finally, open **Proxies** and confirm that the mode is set to **Rule**.
-
-## Test the connection
-
-![Clash Verge latency and connectivity test =1381x541](https://image.ermao.net/images/article/0gematwc/image-5.png)
-
-Open the test section and select **Test All**. Confirm that at least one intended node responds and that the websites you need actually open.
-
-## Frequently asked questions
-
-* **Download fails or is slow:** Try the direct links above, use a different network, or use an existing working proxy to access GitHub.
-* **Subscription will not import:** Confirm that the URL has not expired. Ask the provider for a current subscription URL if necessary.
-* **TUN will not start:** Run with administrator or root privileges and close other VPN or proxy programs before retrying.
-* **Rule mode does not work:** Confirm that **Rule** is selected on the Proxies page, then refresh the subscription.
-
-## Questions and updates
-
-You may leave a comment with questions. If a reply is delayed, email <admin@ermao.net>.
-
-For the most recent version of this guide, visit <https://ermao.net/en/>.
+[Install](https://www.clashverge.dev/install.html) · [Import a subscription](https://www.clashverge.dev/guide/profile.html) · [Quick start and interface examples](https://www.clashverge.dev/guide/quickstart.html)
