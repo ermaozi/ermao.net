@@ -1,4 +1,4 @@
-import { dashboardConfig, dashboardTrend, dashboardSourceSQL, dashboardSourceColumns } from './dashboard-report.js';
+import { dashboardConfig, dashboardTrend, dashboardSourceSQL, dashboardSourceColumns, dashboardMovementColumns } from './dashboard-report.js';
 import { handleToolEvent } from './tool-events.js';
 
 /*
@@ -755,7 +755,7 @@ const resolveStatsRequest = (url) => {
     };
 };
 
-const RAW_STATS_SQL = (timeFormat, dashboard) => `
+const RAW_STATS_SQL = (timeFormat, dashboard, movement) => `
     WITH
     bounds(current_start, current_end, previous_start, previous_end) AS (
       VALUES (?, ?, ?, ?)
@@ -769,8 +769,8 @@ const RAW_STATS_SQL = (timeFormat, dashboard) => `
         views.ref,
         views.ts
       FROM views, bounds
-      WHERE views.ts >= bounds.previous_start
-        AND views.ts < bounds.current_end
+      WHERE (views.ts >= bounds.current_start AND views.ts < bounds.current_end)
+         OR (views.ts >= bounds.previous_start AND views.ts < bounds.previous_end)
     )
     ${dashboard ? dashboardSourceSQL(`SELECT ref, COUNT(*) AS count FROM source
          WHERE period_key = 'current' AND ref IS NOT NULL AND ref != '' GROUP BY ref`) : ''}
@@ -842,9 +842,12 @@ const RAW_STATS_SQL = (timeFormat, dashboard) => `
       ) AS previous_series_json,
       (SELECT COUNT(*) FROM source WHERE period_key = 'previous') AS previous_total
     ${dashboard ? dashboardSourceColumns : ''}
+    ${movement ? dashboardMovementColumns(`SELECT period_key, path, COUNT(*) AS count
+         FROM source GROUP BY period_key, path`) : ''}
+
 `;
 
-const HYBRID_STATS_SQL = (timeFormat, dashboard) => `
+const HYBRID_STATS_SQL = (timeFormat, dashboard, movement) => `
     WITH
     bounds(
       current_start,
@@ -1139,6 +1142,11 @@ const HYBRID_STATS_SQL = (timeFormat, dashboard) => `
       ) AS daily_previous_total,
       (SELECT COUNT(*) FROM raw_source WHERE period_key = 'previous') AS raw_previous_total
     ${dashboard ? dashboardSourceColumns : ''}
+    ${movement ? dashboardMovementColumns(`SELECT period_key, name AS path, count
+         FROM daily_source WHERE type = 'path'
+         UNION ALL SELECT period_key, path, COUNT(*) AS count
+         FROM raw_source GROUP BY period_key, path`) : ''}
+
 `;
 
 const parseJsonArray = (value) => {
@@ -1175,6 +1183,7 @@ const mergeMetricLists = (first, second, limit) => {
 };
 
 const getDashboardSourceRows = (row, enabled) => enabled ? [
+    ...(row.dashboard_movement_json ? [{ type: 'movement', value: JSON.parse(row.dashboard_movement_json) }] : []),
     ...toMetricRows(parseJsonArray(row.dashboard_external_json), 'current', 'external'),
     ...toMetricRows([
         { name: 'known', count: row.dashboard_known },
@@ -1184,7 +1193,7 @@ const getDashboardSourceRows = (row, enabled) => enabled ? [
 
 const queryRawStats = async (env, requestConfig) => {
     const { current, previous, timeFormat, dashboard } = requestConfig;
-    const result = await env.VIEWS_DB.prepare(RAW_STATS_SQL(timeFormat, dashboard))
+    const result = await env.VIEWS_DB.prepare(RAW_STATS_SQL(timeFormat, dashboard, requestConfig.details))
         .bind(current.start, current.end, previous.start, previous.end)
         .all();
     const row = getResultRow(result);
@@ -1217,7 +1226,7 @@ const queryHybridStats = async (env, requestConfig) => {
     const currentFull = getFullDayRange(current.start, current.end);
     const previousFull = getFullDayRange(previous.start, previous.end);
 
-    const result = await env.VIEWS_DB.prepare(HYBRID_STATS_SQL(timeFormat, dashboard))
+    const result = await env.VIEWS_DB.prepare(HYBRID_STATS_SQL(timeFormat, dashboard, requestConfig.details))
         .bind(
             current.start,
             current.end,
@@ -1622,6 +1631,15 @@ const handler = {
                     unknown: Math.max(0, result.total - known),
                     otherExternal: Math.max(0, known - internal - external.reduce((sum, item) => sum + item.count, 0))
                 };
+                if (requestConfig.details) {
+                    const report = rows.find(row => row.type === 'movement')?.value;
+                    if (report) {
+                        result.articleTagsInput = { pages: report.articles, pathCount: report.pathCount };
+                        if (requestConfig.includeComparison) {
+                            result.articleMovement = { rising: report.rising, falling: report.falling };
+                        }
+                    }
+                }
                 delete result.refs;
                 Object.assign(result.meta, { granularity: requestConfig.granularity, timeZone: 'Asia/Shanghai' });
             }

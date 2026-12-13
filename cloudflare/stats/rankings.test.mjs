@@ -333,3 +333,79 @@ test('the current and legacy private report are scoped to the documented protect
     assert.equal(response.status, 404)
   }
 })
+
+test('dashboard today starts at Beijing midnight and 30-day comparison aligns weekdays without overlap', async () => {
+  const { dashboardConfig } = await import('./dashboard-report.js')
+  const date = Date.parse('2026-12-13T10:48:00+08:00')
+  const today = dashboardConfig(new URLSearchParams('period=today&detail=1'), date)
+  assert.equal(today.current.start, Date.parse('2026-12-13T00:00:00+08:00'))
+  assert.equal(today.current.end, Date.parse('2026-12-13T10:00:00+08:00'))
+  assert.equal(today.previous.end, Date.parse('2026-12-12T10:00:00+08:00'))
+  const empty = dashboardConfig(new URLSearchParams('period=today&detail=1'), today.current.start)
+  assert.equal(empty.current.start, empty.current.end)
+  assert.equal(empty.includeComparison, false)
+  const long = dashboardConfig(new URLSearchParams('period=30d&detail=1'), date)
+  assert.equal((long.current.start - long.previous.start) / 86400000, 35)
+  assert.equal(long.current.end-long.current.start, long.previous.end-long.previous.start)
+  assert.ok(long.previous.end <= long.current.start)
+})
+
+test('article movement includes new and disappeared pages and merges historical and raw visits before ranking', async () => {
+  const { dashboardConfig } = await import('./dashboard-report.js')
+  const config = dashboardConfig(new URLSearchParams('period=7d&detail=1'))
+  const db = new DatabaseSync(':memory:')
+  db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'))
+  const add = db.prepare("INSERT INTO views(path,ts) VALUES (?,?)")
+  const hour = 3600000
+  const day = 24*hour
+  const daily = db.prepare("INSERT INTO daily_stats(date,type,name,count) VALUES (?,?,?,?)")
+  const dataDay = new Date(config.current.start + day).toISOString().slice(0,10)
+  daily.run(dataDay, 'total', 'total', 8)
+  daily.run(dataDay, 'path', '/article/gain/', 8)
+  for (let i=0;i<8;i++) add.run('/article/gain/', Date.parse(dataDay+'T00:00:00Z') + i)
+  for (let i=0;i<7;i++) add.run('/article/drop/', config.previous.start + i)
+  for (let i=0;i<15;i++) add.run('/stats/', config.current.start + i)
+  for (let i=0;i<4;i++) add.run('/article/noise/', config.current.start + i)
+  add.run('/article/gain/', config.current.start)
+  add.run('/article/gain/', config.previous.start)
+  for (let i=0;i<5;i++) add.run('/en/blog/new/', config.current.start + i)
+  const response = await handler.fetch(
+    new Request('https://www.ermao.net/stats/api?view=dashboard&period=7d&detail=1'),
+    { VIEWS_DB: new D1Database(db) }, { waitUntil() {} },
+  )
+  const data = await response.json()
+  assert.equal(response.status, 200, JSON.stringify(data))
+  assert.deepEqual(data.articleMovement, {
+    rising: [{ path:'/article/gain/', current:9, previous:1 }, { path:'/en/blog/new/', current:5, previous:0 }],
+    falling: [{ path:'/article/drop/', current:0, previous:7 }],
+  })
+  assert.equal(data.timeSeries.map(x=>x.count).reduce((a,b)=>a+b),data.total)
+})
+
+test('weekday-aligned report ignores the gap and leaves old reports on the original window', async () => {
+  const { dashboardConfig } = await import('./dashboard-report.js')
+  const modern = dashboardConfig(new URLSearchParams('period=30d&detail=1'))
+  const db = new DatabaseSync(':memory:')
+  db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'))
+  const add = db.prepare('INSERT INTO views (path, ts) VALUES (?,?)')
+  add.run('/article/hit/', modern.current.start)
+  add.run('/article/hit/', modern.previous.start)
+  add.run('/article/gap/', modern.previous.end)
+  const get = async query => {
+    const response = await handler.fetch(new Request('https://www.ermao.net/stats/api?view=dashboard&'+query),
+      { VIEWS_DB: new D1Database(db) }, { waitUntil() {} })
+    const report = await response.json()
+    assert.equal(response.status, 200, JSON.stringify(report))
+    return report
+  }
+  const detail = await get('period=30d&detail=1')
+  assert.equal(detail.total, 1)
+  assert.equal(detail.previousPeriod.total, 1)
+  assert.deepEqual(detail.articleTagsInput.pages.map(p=>p.path), ['/article/hit/'])
+  assert.equal(detail.timeSeries.length, 30)
+  assert.equal(detail.previousPeriod.timeSeries.length, 30)
+  assert.equal(Date.parse(detail.timeSeries[0].label) - Date.parse(detail.previousPeriod.timeSeries[0].label), 35*86400000)
+  const legacy = await get('period=30d')
+  assert.equal(legacy.previousPeriod.range.end, legacy.range.start)
+  assert.equal(legacy.articleTagsInput, undefined)
+})

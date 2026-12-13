@@ -157,6 +157,40 @@
     </section>
 
     <div v-else class="stats-content" :class="{ 'is-refreshing': loading }">
+      <section v-if="stats.articleTagsInput" class="chart-card quick-read" aria-labelledby="quick-read-title">
+        <h2 id="quick-read-title">{{ pick('本期看点', 'At a glance') }}</h2>
+        <div class="quick-read-grid">
+          <p v-if="movementBoards[0].rows[0]">
+            <small>{{ pick('涨得最多', 'Biggest gain') }}</small>
+            <a :href="movementBoards[0].rows[0].path">{{ getPageTitle(movementBoards[0].rows[0].path) }}</a>
+            <strong>+{{ formatCount(movementBoards[0].rows[0].current-movementBoards[0].rows[0].previous) }}</strong>
+          </p>
+          <p v-if="movementBoards[1].rows[0]">
+            <small>{{ pick('降得最多', 'Biggest drop') }}</small>
+            <a :href="movementBoards[1].rows[0].path">{{ getPageTitle(movementBoards[1].rows[0].path) }}</a>
+            <strong>−{{ formatCount(movementBoards[1].rows[0].previous-movementBoards[1].rows[0].current) }}</strong>
+          </p>
+          <p v-if="featuredTag">
+            <small>{{ featuredTag.isRising ? pick('升温标签', 'Rising tag') : pick('最热标签', 'Top tag') }}</small>
+            <span>{{ featuredTag.title }}</span>
+            <strong>{{ featuredTag.isRising ? '+' + formatCount(featuredTag.delta) : formatCount(featuredTag.current) }}</strong>
+          </p>
+          <p v-if="!featuredTag && !movementBoards.some(b => b.rows.length)">{{ pick('本期暂无可总结的变化。', 'Not enough data for a summary.') }}</p>
+        </div>
+        <details v-if="tagSummary.length" class="tag-details">
+          <summary>{{ pick('标签数据', 'Tag breakdown') }}</summary>
+          <p>{{ pick('按已发布文章的标签汇总；一篇文章可计入多个标签。', 'Based on published article tags. One article can contribute to multiple tags.') }}
+            <span v-if="tagsTruncated">{{ pick('仅覆盖访问量靠前的文章。', 'Limited to the most viewed articles.') }}</span>
+          </p>
+          <ul class="movement-list">
+            <li v-for="tag in tagSummary.slice(0, 8)" :key="tag.title">
+              <span>{{ tag.title }}</span>
+              <strong>{{ formatCount(tag.current) }}</strong>
+              <small v-if="hasComparison">{{ pick('上期', 'Previous') }} {{ formatCount(tag.previous) }}</small>
+            </li>
+          </ul>
+        </details>
+      </section>
       <section class="chart-card trend-card" aria-labelledby="trend-title">
         <div class="chart-heading">
           <div>
@@ -167,7 +201,8 @@
           <span class="chart-badge">{{ trendPointCount }} {{ pick('个数据点', 'data points') }}</span>
         </div>
         <div class="chart-container line-chart-height" :data-series-total="sumCounts(lineChartData.datasets[0].data)">
-          <Line :data="lineChartData" :options="lineOptions" />
+          <Line v-if="trendPointCount" :data="lineChartData" :options="lineOptions" />
+          <p v-else class="movement-empty">{{ pick('今天还没有走完一个整点。', 'No full hours have elapsed yet today.') }}</p>
         </div>
       </section>
 
@@ -182,7 +217,7 @@
             <span class="chart-index">01</span>
           </div>
           <div v-if="hasPages" class="chart-container bar-chart-height">
-            <Bar :data="pagesChartData" :options="barOptions" />
+            <Bar :data="pagesChartData" :options="barOptions" :aria-label="barSummary(pagesChartData)" />
           </div>
           <div v-else class="empty-chart">{{ pick('当前范围暂无页面访问记录', 'No page visits in this range') }}</div>
         </section>
@@ -197,9 +232,29 @@
             <span class="chart-index">02</span>
           </div>
           <div v-if="hasRefs" class="chart-container bar-chart-height" :data-source-total="sumCounts(refsChartData.datasets[0].data)">
-            <Bar :data="refsChartData" :options="refsBarOptions" />
+            <Bar :data="refsChartData" :options="refsBarOptions" :aria-label="barSummary(refsChartData)" />
           </div>
           <div v-else class="empty-chart">{{ pick('当前范围暂无来源记录', 'No referrer records in this range') }}</div>
+        </section>
+      </div>
+
+      <div v-if="stats.articleMovement" class="chart-grid movement-grid">
+        <section v-for="board in movementBoards" :key="board.key" class="chart-card" :aria-labelledby="'movement-' + board.key">
+          <div class="chart-heading compact">
+            <div>
+              <span class="eyebrow">{{ board.eyebrow }}</span>
+              <h2 :id="'movement-' + board.key">{{ board.title }}</h2>
+              <p>{{ pick('按去重浏览增减排序，至少相差 5 次。', 'Ranked by change in views; minimum difference: 5.') }}</p>
+            </div>
+          </div>
+          <ol v-if="board.rows.length" class="movement-list">
+            <li v-for="row in board.rows" :key="row.path">
+              <a :href="row.path" :title="getPageTitle(row.path)">{{ getPageTitle(row.path) }}</a>
+              <strong :class="board.key">{{ row.current > row.previous ? '+' : '−' }}{{ formatCount(Math.abs(row.current - row.previous)) }}</strong>
+              <small>{{ pick('上期', 'Previous') }} {{ formatCount(row.previous) }} → {{ pick('本期', 'Current') }} {{ formatCount(row.current) }}</small>
+            </li>
+          </ol>
+          <p v-else class="movement-empty">{{ pick('没有达到门槛的文章。', 'No articles met the threshold.') }}</p>
         </section>
       </div>
 
@@ -251,7 +306,8 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useLang } from 'vuepress/client'
 import { useRouter } from 'vue-router'
 // @ts-ignore
-import { pageMap } from '@stats/page-map'
+import { pageMap, pageTags } from '@stats/page-map'
+import { summarizeTags, findRisingTag } from '../tag-summary.mjs'
 import {
   ArcElement,
   BarElement,
@@ -292,6 +348,7 @@ const emptyStats = () => ({
   timeSeries: [],
   refs: [],
   previousPeriod: null,
+  articleMovement: null,
 })
 
 const stats = ref(emptyStats())
@@ -313,12 +370,12 @@ let activeRequest = null
 let themeObserver = null
 
 const periods = computed(() => [
-  { label: pick('24 小时', '24 hours'), value: '24h' },
+  { label: pick('今天', 'Today'), value: 'today' },
   { label: pick('7 天', '7 days'), value: '7d' },
   { label: pick('30 天', '30 days'), value: '30d' },
   { label: pick('1 年', '1 year'), value: '1y' },
 ])
-const COMPARABLE_PERIODS = new Set(['24h', '7d', '30d'])
+const COMPARABLE_PERIODS = new Set(['today', '7d', '30d'])
 
 const chartTheme = ref({
   text: '#64748b',
@@ -457,11 +514,43 @@ const comparisonSummary = computed(() => {
   return { icon: '→', label: pick('与上周期持平', 'No change from previous period'), tone: 'neutral' }
 })
 
-const trendDescription = computed(() =>
-  hasComparison.value
-    ? pick('实线为本周期，虚线为紧邻的上一周期，时间点按相同位置对齐。', 'The solid line is the current period; the dashed line is the immediately preceding period aligned by relative time.')
-    : pick('观察当前时间范围内的访问波动与内容热度变化。', 'Observe traffic changes and content activity across the selected range.'),
-)
+const sameWeekdayOffset = computed(() => {
+  const currentStart = stats.value.range?.start
+  const previousStart = stats.value.previousPeriod?.range?.start
+  const days = (currentStart - previousStart) / DAY_MS
+  return currentPeriod.value === '30d' && days > 0 && days % 7 === 0 ? days : 0
+})
+
+const trendDescription = computed(() => {
+  if (currentPeriod.value === 'today') return pick('北京时间 00:00 起，对照昨天同一时段。', 'From midnight in Beijing; compared with the same hours yesterday.')
+  if (sameWeekdayOffset.value) return pick(
+    `按星期对齐，虚线为 ${sameWeekdayOffset.value / 7} 周前的同一天。`,
+    `Aligned by weekday; the dashed line is the same weekday ${sameWeekdayOffset.value / 7} weeks earlier.`,
+  )
+  if (hasComparison.value) return pick('实线是本期，虚线是上期。', 'Solid: current period. Dashed: previous period.')
+  return pick('按北京时间统计。', 'Times shown in Beijing time.')
+})
+
+const movementBoards = computed(() => [
+  { key: 'rising', title: pick('文章热度飙升', 'Rising articles'), eyebrow: 'RISING ARTICLES' },
+  { key: 'falling', title: pick('文章热度下降', 'Falling articles'), eyebrow: 'FALLING ARTICLES' },
+].map(board => ({
+  ...board,
+  rows: (Array.isArray(stats.value.articleMovement?.[board.key]) ? stats.value.articleMovement[board.key] : [])
+    .filter(row => typeof row.path === 'string' && /^\/(?![\/\\])/.test(row.path) && !/[\\\u0000-\u001f]/.test(row.path)),
+})))
+
+const tagSummary = computed(() => summarizeTags(
+  Array.isArray(stats.value.articleTagsInput?.pages) ? stats.value.articleTagsInput.pages : [], pageTags,
+))
+const tagsTruncated = computed(() => safeCount(stats.value.articleTagsInput?.pathCount) > (stats.value.articleTagsInput?.pages?.length || 0))
+const featuredTag = computed(() => {
+  if (tagsTruncated.value) return null
+  const rising = hasComparison.value ? findRisingTag(tagSummary.value) : null
+  if (rising) return { ...rising, isRising: true }
+  const top = tagSummary.value.find(tag => tag.current > 0)
+  return top ? { ...top, isRising: false } : null
+})
 
 const currentRangeLabel = computed(() => {
   if (isCustomMode.value && startDate.value && endDate.value) {
@@ -552,7 +641,7 @@ const lineChartData = computed(() => {
       pointHoverRadius: 5,
       borderWidth: 3,
       fill: true,
-      tension: 0.36,
+      tension: 0,
     },
   ]
 
@@ -561,7 +650,7 @@ const lineChartData = computed(() => {
     const previousBuckets = reportBuckets(previous.timeSeries)
     datasets.push({
       label: pick('上周期', 'Previous period'),
-      data: currentBuckets.map((_bucket, index) => previousBuckets[index]?.value || 0),
+      data: currentBuckets.map((_bucket, index) => previousBuckets[index]?.value ?? null),
       borderColor: chartTheme.value.muted,
       backgroundColor: 'transparent',
       pointBackgroundColor: chartTheme.value.muted,
@@ -572,7 +661,7 @@ const lineChartData = computed(() => {
       borderWidth: 2,
       borderDash: [7, 5],
       fill: false,
-      tension: 0.3,
+      tension: 0,
     })
   }
 
@@ -585,7 +674,7 @@ const lineChartData = computed(() => {
 const pagesChartData = computed(() => {
   const pages = (stats.value.pages || []).slice(0, 12)
   return {
-    labels: pages.map(page => shorten(getPageTitle(page.path), 18)),
+    labels: pages.map(page => getPageTitle(page.path)),
     datasets: [
       {
         label: pick('访问次数', 'Visits'),
@@ -603,7 +692,7 @@ const pagesChartData = computed(() => {
 const refsChartData = computed(() => {
   const refs = (stats.value.refs || []).slice(0, 12)
   return {
-    labels: refs.map(ref => shorten(getRefLabel(ref.ref), 24)),
+    labels: refs.map(ref => getRefLabel(ref.ref)),
     datasets: [
       {
         label: pick('访问次数', 'Visits'),
@@ -617,6 +706,10 @@ const refsChartData = computed(() => {
     ],
   }
 })
+
+const barSummary = data => data.labels
+  .map((label, index) => `${label}: ${formatCount(data.datasets[0].data[index])}`)
+  .join('; ')
 
 const countryChartData = computed(() => {
   const countries = (stats.value.countries || []).slice(0, 10)
@@ -651,6 +744,19 @@ const uaChartData = computed(() => {
     ],
   }
 })
+
+const shortTrendTick = (label, longRange) => {
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:00$/.test(label)) {
+    const hour = label.slice(11)
+    return isCustomMode.value && hour === '00:00' ? `${label.slice(5, 10)} ${hour}` : hour
+  }
+  if (/^\d{4}-\d{2}-\d{2}$/.test(label)) {
+    const day = new Date(label + 'T00:00:00Z')
+    const weekday = new Intl.DateTimeFormat(getCurrentLang(), { weekday: 'short', timeZone: 'UTC' }).format(day)
+    return longRange ? `${label.slice(5)} ${weekday}` : weekday
+  }
+  return label
+}
 
 const tooltipOptions = () => ({
   backgroundColor: chartTheme.value.tooltip,
@@ -693,7 +799,16 @@ const lineOptions = computed(() => ({
       },
     },
     datalabels: { display: false },
-    tooltip: tooltipOptions(),
+    tooltip: {
+      ...tooltipOptions(),
+      callbacks: {
+        ...tooltipOptions().callbacks,
+        label: context => {
+          const date = context.datasetIndex ? stats.value.previousPeriod?.timeSeries?.[context.dataIndex]?.label : context.label
+          return `${context.dataset.label} · ${date || ''} · ${formatCount(context.raw)} ${pick('次浏览', 'views')}`
+        },
+      },
+    },
   },
   scales: {
     y: {
@@ -713,7 +828,11 @@ const lineOptions = computed(() => ({
       ticks: {
         color: chartTheme.value.text,
         maxRotation: 0,
-        autoSkipPadding: 20,
+        autoSkipPadding: 14,
+        includeBounds: true,
+        callback(value) {
+          return shortTrendTick(this.getLabelForValue(value), stats.value.timeSeries.length > 7)
+        },
         padding: 10,
       },
       border: { display: false },
@@ -738,13 +857,13 @@ const createBarOptions = (itemsGetter, openItem) => computed(() => ({
     if (item) openItem(item)
   },
   layout: {
-    padding: { right: 40 },
+    padding: { right: 64 },
   },
   plugins: {
     legend: { display: false },
     tooltip: tooltipOptions(),
     datalabels: {
-      display: context => context.chart.width > 430,
+      display: true,
       anchor: 'end',
       align: 'end',
       clamp: true,
@@ -769,6 +888,10 @@ const createBarOptions = (itemsGetter, openItem) => computed(() => ({
     y: {
       ticks: {
         color: chartTheme.value.text,
+        callback(value) {
+          const label = this.getLabelForValue(value)
+          return shorten(label, this.chart.width < 370 ? 10 : 16)
+        },
         font: { size: 11, weight: '600' },
       },
       border: { display: false },
@@ -922,7 +1045,7 @@ const fetchStats = async period => {
   isCustomMode.value = false
   startDate.value = ''
   endDate.value = ''
-  await requestStats(`${reportUrl}?view=dashboard&period=${encodeURIComponent(period)}`)
+  await requestStats(`${reportUrl}?view=dashboard&period=${encodeURIComponent(period)}&detail=1`)
 }
 
 const fetchCustom = async () => {
@@ -935,7 +1058,7 @@ const fetchCustom = async () => {
   }
   currentPeriod.value = ''
   isCustomMode.value = true
-  const query = new URLSearchParams({ view: 'dashboard', from: startDate.value, through: endDate.value })
+  const query = new URLSearchParams({ view: 'dashboard', detail: '1', from: startDate.value, through: endDate.value })
   await requestStats(`${reportUrl}?${query}`)
 }
 
@@ -1657,6 +1780,40 @@ onBeforeUnmount(() => {
   min-width: 0;
   padding: 23px;
 }
+
+.quick-read { margin-top: 18px; }
+.quick-read-grid { display: grid; gap: 8px; }
+.quick-read-grid p { display: flex; align-items: baseline; gap: 8px; margin: 0; min-width: 0; }
+.quick-read-grid p :is(a, span) { flex: 1; overflow-wrap: anywhere; }
+.quick-read-grid small { flex: none; color: var(--vp-c-text-2); }
+.quick-read-grid strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tag-details { margin-top: 9px; border-top: 1px solid var(--vp-c-divider); padding-top: 9px; }
+.tag-details summary { cursor: pointer; }
+.tag-details p { color: var(--vp-c-text-2); font-size: 12px; }
+
+.movement-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.movement-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.movement-list li:last-child { border-bottom: 0; }
+.movement-list a { min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
+.movement-list strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.movement-list strong.rising { color: #197451; }
+.movement-list strong.falling { color: #ab4059; }
+:global(html[data-theme="dark"]) .movement-list strong.rising { color: #72cfa8; }
+:global(html[data-theme="dark"]) .movement-list strong.falling { color: #f091a9; }
+.movement-list small, .movement-empty { color: var(--vp-c-text-2); font-size: 12px; }
+.movement-list small { grid-column: 1 / -1; }
 
 .trend-card {
   margin-top: 22px;

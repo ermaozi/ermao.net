@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
-import { join, extname, resolve } from 'node:path'
+import { join, extname, resolve, relative, isAbsolute, sep } from 'node:path'
 import { chromium } from 'playwright'
 import { DatabaseSync } from 'node:sqlite'
 import worker from '../cloudflare/stats/worker.js'
@@ -15,6 +15,8 @@ const insert = database.prepare('INSERT INTO views(path,ts,ref,country,browser) 
 for (const [index, ref] of ['https://www.google.com/one', 'https://google.com/two', '', 'https://www.ermao.net/blog/freeappleid/'].entries()) {
   insert.run('/posts/vpn/', now.current.end - (index + 1) * 3600000, ref, 'CN', 'Chrome')
 }
+for (let i=0;i<6;i++)
+  insert.run('/article/0gematwc/', now.previous.end - (i+1)*3600000, '', 'CN', 'Chrome')
 const env = {
   VIEWS_DB: {
     prepare(sql) {
@@ -33,7 +35,8 @@ const server = createServer(async (req, res) => {
       return
     }
     const path = join(root, decodeURIComponent(url.pathname), url.pathname.endsWith('/') ? 'index.html' : '')
-    if (!path.startsWith(root + '/')) throw new Error('invalid path')
+    const rel = relative(root, path)
+    if (rel === '..' || rel.startsWith('..' + sep) || isAbsolute(rel)) throw new Error('invalid path')
     const value = await readFile(path)
     res.writeHead(200, { 'Content-Type': mimetypes[extname(path)] || 'application/octet-stream' })
     res.end(value)
@@ -66,6 +69,7 @@ try {
     assert.equal(await page.locator('[data-source-total]').getAttribute('data-source-total'), '4')
     assert.ok(await page.getByText('google.com', { exact: true }).isVisible())
     assert.ok(await page.locator('.period-comparison').isVisible())
+    assert.equal(await page.locator('.movement-list .falling').textContent(), '−6')
     if (process.env.STATS_SCREENSHOT_DIR) {
       await page.screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `stats-${width}.png`)})
     }
@@ -84,6 +88,14 @@ try {
     assert.equal(await page.locator('[data-source-total]').getAttribute('data-source-total'), '4')
     assert.equal(await page.locator('.total-value strong').textContent(), '4')
     assert.equal(await page.locator('.period-comparison').count(), 0)
+    const thirty = page.waitForResponse(response => response.url().includes('period=30d&detail=1'))
+    await page.getByRole('button', { name: locale === 'zh-CN' ? '30 天' : '30 days', exact: true }).click()
+    assert.equal((await thirty).status(), 200)
+    await page.locator('.trend-card').getByText(/按星期对齐|Aligned by weekday/).waitFor()
+    const today = page.waitForResponse(response => response.url().includes('period=today&detail=1'))
+    await page.getByRole('button', { name: locale === 'zh-CN' ? '今天' : 'Today', exact: true }).click()
+    const todayReport = await (await today).json()
+    if (todayReport.timeSeries.length) assert.match(todayReport.timeSeries[0].label, / 00:00$/)
     assert.deepEqual(errors, [])
     await browserContext.close()
   }

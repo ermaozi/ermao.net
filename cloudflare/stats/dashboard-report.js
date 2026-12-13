@@ -15,6 +15,7 @@ function dateBoundary(value) {
 export function dashboardConfig(params, now = Date.now()) {
   const today = dayStart(now);
   const period = params.get('period') ?? '7d';
+  const details = params.get('detail') === '1';
   const first = params.get('from');
   const last = params.get('through');
   let start, end, granularity, previous = null, ttl = 900;
@@ -24,6 +25,12 @@ export function dashboardConfig(params, now = Date.now()) {
     if (end <= start || end > today || start < 0) throw new Error('Invalid report date range');
     if (end - start > 366 * DAY) throw new Error('Report date range cannot exceed 366 days');
     granularity = end - start <= 2 * DAY ? 'hour' : end - start > 90 * DAY ? 'month' : 'day';
+  } else if (period === 'today' && details) {
+    start = today;
+    end = Math.floor(now / HOUR) * HOUR;
+    granularity = 'hour';
+    ttl = 300;
+    if (end > start) previous = { start: start - DAY, end: end - DAY };
   } else if (period === '24h') {
     // Exactly 24 completed hours, with aligned same-size comparison.
     end = Math.floor(now / HOUR) * HOUR;
@@ -37,13 +44,16 @@ export function dashboardConfig(params, now = Date.now()) {
     end = today;
     start = end - days * DAY;
     granularity = days > 90 ? 'month' : 'day';
-    if (period !== '1y') previous = { start: start - days * DAY, end: start };
+    if (period !== '1y') {
+      const offset = (details ? Math.ceil(days / 7) * 7 : days) * DAY;
+      previous = { start: start - offset, end: end - offset };
+    }
   }
   const format = { hour: '%Y-%m-%d %H:00', day: '%Y-%m-%d', month: '%Y-%m' }[granularity];
   return {
-    dashboard: true, period: first === null ? period : 'custom', granularity, timeFormat: format,
+    dashboard: true, details, period: first === null ? period : 'custom', granularity, timeFormat: format,
     current: { start, end }, previous: previous || { start, end: start }, includeComparison: Boolean(previous),
-    useAggregated: end - start > 2 * DAY, ttl, cacheKey: `stats:dashboard:v1:${period}:${start}:${end}`
+    useAggregated: end - start > 2 * DAY, ttl, cacheKey: `stats:dashboard:${details ? "v2" : "v1"}:${period}:${start}:${end}`
   };
 }
 
@@ -142,3 +152,35 @@ export const dashboardSourceColumns = `
   , (SELECT COALESCE(SUM(count),0) FROM grouped_sources) AS dashboard_known
   , (SELECT COALESCE(SUM(count),0) FROM grouped_sources WHERE name = 'internal') AS dashboard_internal
 `;
+
+
+// Compare all article paths before ranking, not merely both top lists.
+// Input is internal SQL built from the report's existing date-bounded CTEs.
+export const dashboardMovementColumns = input => `
+  , (WITH article_counts AS (
+      SELECT path,
+        SUM(CASE WHEN period_key = 'current' THEN count ELSE 0 END) AS current,
+        SUM(CASE WHEN period_key = 'previous' THEN count ELSE 0 END) AS previous
+      FROM (${input})
+      WHERE (path GLOB '/article/*' OR path GLOB '/blog/*' OR path GLOB '/posts/*'
+          OR path GLOB '/en/article/*' OR path GLOB '/en/blog/*' OR path GLOB '/en/posts/*')
+        AND path NOT GLOB '*/page/*'
+        AND path NOT GLOB '*/blog/tags/*'
+        AND path NOT GLOB '*/blog/categories/*'
+        AND path NOT GLOB '*/blog/archives/*'
+        AND RTRIM(path, '/') NOT IN ('/article','/blog','/posts','/en/article','/en/blog','/en/posts')
+      GROUP BY path
+    ), changes AS (
+      SELECT *, current - previous AS delta FROM article_counts
+      WHERE ABS(current - previous) >= 5
+    )
+    SELECT json_object(
+      'articles', json((SELECT json_group_array(json_object('path', path, 'current', current, 'previous', previous))
+        FROM (SELECT * FROM article_counts ORDER BY current + previous DESC, path LIMIT 1000))),
+      'pathCount', (SELECT COUNT(*) FROM article_counts),
+      'rising', json((SELECT json_group_array(json_object('path', path, 'current', current, 'previous', previous))
+        FROM (SELECT * FROM changes WHERE delta > 0 ORDER BY delta DESC, path LIMIT 6))),
+      'falling', json((SELECT json_group_array(json_object('path', path, 'current', current, 'previous', previous))
+        FROM (SELECT * FROM changes WHERE delta < 0 ORDER BY delta ASC, path LIMIT 6)))
+    )
+  ) AS dashboard_movement_json`;
