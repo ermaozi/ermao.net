@@ -27,7 +27,7 @@ This file contains links to all documentation sections.
 - [✈️机场推荐【掌中世界】 - 7天免费试用](/article/7eogfldo/index.md): 掌中世界机场有7天免费试用、24小时客服在线、一键加速、YouTube、三网5G加持、iOS专享福利、Netflix热门剧集解锁、全家设备通用 掌中世界官网地址：https://qq.zjs2025.com
 - [SSONE低价机场评测：10元100GB套餐、节点与适合人群](/article/8jxmo76u/index.md): SSONE低价机场评测，介绍10元100GB月付套餐、Clash与Shadowrocket客户端、节点使用场景及购买前的风险检查项。
 - [大哥云机场官网与评测（2026）：19.9元套餐、测速与订阅风险](/article/994p0u8j/index.md): 大哥云机场官网、套餐与风险核验页，记录19.9元100GB月付等历史价格、Trojan节点测速截图、当前注册入口及订阅地址异常提醒。
-- [软路由安装openwrt](/article/9zktdhyx/index.md): 最近有朋友找我帮忙给他的软路由装个 openwrt，顺手写个教程，后面有想要装 openwrt 的朋友可以参考一下。
+- [小主机安装 OpenWrt：选择 x86 镜像、写盘与启动](/article/9zktdhyx/index.md): 用备用盘在 x86-64 小主机上安装 OpenWrt，核对 UEFI 或传统 BIOS、验证 SHA-256、确认写盘目标并保留原系统。
 - [AnyTLS协议是什么？AnyTLS原理、sing-box部署与客户端配置完整指南（2026）](/article/anytls-guide/index.md): 2026年 AnyTLS 协议完整指南：从协议原理、填充机制、会话管理到 sing-box 服务端部署、Windows/macOS/Linux/Android/iOS 客户端配置与常见问题排查，帮助你快速上手 AnyTLS。
 - [飞牛 OS 用 Docker 同步到 OneDrive：单向上传与恢复验证](/article/aofygutj/index.md): 在飞牛 OS 用 Docker 将指定目录单向上传到 OneDrive，不让容器改写源文件。按预演、少量上传和恢复验证的顺序操作。
 - [docker 部署 aria2](/article/b06gglcq/index.md): Docker 部署 Aria2 下载器教程，包含 Aria2 服务配置、Aria2 Explorer 浏览器插件连接、WebSocket 访问和内网穿透场景下的性能排查。
@@ -49,7 +49,7 @@ This file contains links to all documentation sections.
 - [2026 Edge-X机场评测：IEPL专线+低倍率策略，22.8元档到底值不值](/article/edge-x/index.md): Edge-X主打IEPL专线与闲时0.5倍率策略，直连节点0.2倍率，支持流媒体和AI工具解锁。本文基于已公开信息整理核心事实、套餐建议、风险边界与购买配置路径。
 - [Clash for Android 下载与安装：Clash Meta 安卓订阅教程（2026）](/article/eh8f4n86/index.md): Clash for Android 下载与安装指南：找到 Clash Meta 官方 APK，选择 universal 或 arm64 版本，导入订阅并排查 Android 连接问题。
 - [2026 翻墙工具推荐：Clash、小火箭、v2rayNG 下载与配置](/article/fanqiang-tools/index.md): 按 Windows、macOS、Linux、Android、iOS 选择 Clash Verge Rev、Clash Mi、Shadowrocket 或 v2rayNG。附官方下载、订阅导入和连接排查步骤。
-- [路由器翻墙详细教程：2026年最佳路由器VPN配置指南](/article/fanqiang/index.md): 路由器翻墙是实现全家设备科学上网的最佳解决方案。通过在路由器上配置VPN，智能电视、游戏机、手机、电脑等所有设备都能自动获得翻墙能力，无需单独安装VPN软件。 本教程包含华为、小米、TP-Link路由器的VPN配置方法，推荐2026年最佳路由器VPN（SSONE机场、CocoDuck机场），提供路由器选择指南和性...
+- [路由器怎么配置 VPN？原厂客户端与 OpenWrt 旁路由](/article/fanqiang/index.md): 先确认路由器能否导入 OpenVPN 或 WireGuard 配置，再选原厂客户端或 OpenWrt 旁路由。附连接验证与回退步骤。
 - [什么是翻墙？2026年最新Clash代理工具完整指南](/article/fanqiang2/index.md): 2026年最新翻墙指南，详细介绍Clash、V2Ray等代理工具的使用方法，科学上网、网络安全、跨区解锁一次搞懂！
 - [✈️【机场推荐】小牛云 - 老牌机场、稳定可靠](/article/fhvr729f/index.md): ~~小牛云于2024年正式上线，依托母公司小牛VPN近5年的行业经验，拥有深厚的技术积淀和良好的品牌信誉，用户无需担心跑路风险~~。 小牛云官网地址：xiaoniuyun.cc
 - [GitHub无法访问？2026年最新6种解决方法（含DNS修改与加速工具）](/article/github/index.md): GitHub 连接超时、无法打开或下载缓慢，可能来自服务故障、DNS、路由、防火墙、代理或本地配置。本文按故障层次说明 Hosts、代理、镜像与加密 DNS 的适用边界，先定位原因再选择处理方法。
@@ -151,7 +151,7 @@ This file contains links to all documentation sections.
 - [2026 闪电鼠机场推荐：96元年付60GB/月，VLESS专线与sd88优惠](/blog/shandianshu/index.md): 闪电鼠机场套餐怎么选？本文整理96元年付60GB/月、22元起月付、新用户sd88七折优惠，以及服务商提供的VLESS节点测速和解锁截图，说明5.6元月均价的年付条件与订阅兼容限制。
 - [2026 神行加速机场推荐：96元年付60GB/月，sx0077七折与VLESS节点](/blog/shenxing/index.md): 神行加速套餐怎么选？本文整理96元年付小包、23元起月付及季付至三年付报价，说明sx0077新用户七折、客服获取订阅的限制，并解读服务商提供的VLESS测速与流媒体、AI检测原图。
 - [2026 瞬云机场评测：年付99元起，30+节点与全平台流媒体解锁](/blog/shunyun/index.md): 瞬云机场怎么样？本文基于公开套餐与服务信息，整理其节点布局、解锁能力、客服保障和购买建议。最低年付99元，主打ANYCAST高速节点，支持Netflix、Disney+、TikTok、ChatGPT等场景。
-- [2026年软路由全屋翻墙指南：OpenWrt安装配置与旁路由教程](/blog/softrouter/index.md): 想要实现全屋设备（手机、电视、PS5/Switch）自动翻墙？最强方案是使用软路由。本文从零开始，详细介绍软路由硬件选择、OpenWrt系统刷机、旁路由模式配置及OpenClash/PassWall插件使用教程，助你打造极致的家庭科学上网环境。
+- [OpenWrt 软路由教程：主路由、旁路由怎么接和怎么设](/blog/softrouter/index.md): 区分 OpenWrt 主路由与旁路由，从接线、固定地址到 OpenClash 或 PassWall 配置。先用一台设备验证，再决定是否扩大范围。
 - [2026 Sogo云机场评测：20元120GB起，自研客户端与通用订阅怎么选](/blog/sogoyun/index.md): Sogo云机场怎么样？本文整理20元120GB活动档、周期订阅、一次性流量包、自研客户端、通用订阅、TG频道和购买建议，适合想先短周期验证的新手参考。
 - [2026 随便云机场评测：10元68G多线BGP回源机场推荐｜IEPL专线/Netflix解锁](/blog/suibian/index.md): 随便云机场怎么样？本文实测随便云(SuiBian)速度、稳定性与流媒体解锁能力，月付仅10元享68G流量、多线BGP回源+IEPL专线，晚高峰不跳延迟，支持Netflix/Disney+解锁，附不限时流量包与客户端配置教程。
 - [2026 SuperBiu机场评测：套餐变价、CN2入口与历史测速参考](/blog/superbiu/index.md): SuperBiu机场评测资料更新：核对官方价格调整、CN2入口与AnyTLS协议公告，保留2026-02-24版套餐价格及历史测速记录，附购买前核对事项和客户端使用提醒；现价与一次性套餐状态以官网为准。
