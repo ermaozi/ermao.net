@@ -35,6 +35,8 @@ description: >-
 
 ![9esim价格 =1515x809](https://image.ermao.net/images/blog/9esim/image.png)
 
+只有一台 iPhone，又不想另配读卡器？[B1 可以通过蓝牙写卡](https://www.9esim.com/pages/software)，但手机仍要有实体 SIM 卡槽，[9eSIM App](https://apps.apple.com/us/app/9esim/id6746965678) 要求 iOS 15.6 或更新版本。下文仍以 V3 为例。
+
 ## 如何购买 9esim v3 卡
 
 1. **访问官网**：打开 [9eSIM 官网](https://www.9esim.com/?coupon=ermao)，选择 9eSIM V3。下方是 2025 年 10 月的购买截图，按钮以当前页面为准。
@@ -112,6 +114,8 @@ description: >-
 ![9esim 写卡 =497x994](https://image.ermao.net/images/blog/9esim/image-19.png)
 
 5. **完成激活**：启用写入的配置，按套餐说明检查网络；若套餐含号码与短信，再单独测试这些功能，不能仅凭写卡成功判断可接收验证码。
+
+停用或切换卡里的 eSIM 配置，用 9eSIM App 或 SIM 工具包。[9eSIM 官方提醒](https://www.9esim.com/pages/faq)：部分 Android 13/14 或三星 One UI 6.1 设备，如果在系统设置里关掉这张实体卡的卡槽，之后可能无法重新开启。
 
 ## 测试 9esim：注册 Google 账号
 

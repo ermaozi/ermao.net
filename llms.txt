@@ -120,7 +120,7 @@ This file contains links to all documentation sections.
 - [翻墙之后可以做什么？2026年科学上网必备国外网站清单](/blog/gfwwebstie/index.md): 翻墙后能访问的网站完整指南：按类别深度介绍 GitHub、YouTube、Google、Netflix 等国外主流网站。包含官网链接、核心功能、使用场景与独家实用技巧，适合新手与进阶用户阅读。
 - [GKD 下载与使用：自动跳过开屏广告，4 步上手](/blog/gkd-guide/index.md): 点这里下载 GKD 安卓安装包，跟着 4 步完成安装、无障碍授权、添加规则和验证自动跳过开屏广告。附李跳跳对比与常见问题。
 - [Google官方SEO入门指南完整版：从零开始优化网站排名](/blog/googleseo/index.md): Google官方教你如何做好SEO（搜索引擎优化），提升网站在搜索结果中的排名和流量。本文详细解读Google的SEO入门指南，帮助你优化网站内容和结构。
-- [2026 光年梯机场评测：18元110G IEPL Trojan专线机场推荐｜Netflix/ChatGPT全解锁](/blog/guangnianti/index.md): 光年梯机场怎么样？本文实测光年梯机场速度、稳定性与流媒体解锁能力，月付仅18元享110G流量、IEPL Trojan专线，新加坡海外团队运营，支持Netflix/Disney+/YouTube 4K/ChatGPT解锁，晚高峰不限速。
+- [2026 光年梯机场评测：套餐价格、客户端与晚高峰怎么试](/blog/guangnianti/index.md): 光年梯历史入门档为 18 元／月、110 GB。对照月付套餐记录，确认客户端兼容性，再用自己的网络试连。
 - [2026 光速云机场评测：年付99元高速专线机场推荐｜Netflix/ChatGPT解锁](/blog/guangsuyun/index.md): 光速云机场怎么样？本文实测光速云(Lightspeed Cloud)速度、稳定性与流媒体解锁能力，最低年付99元（约8.25元/月），高速专线2Gbps+带宽冗余，支持Netflix/Disney+/ChatGPT解锁，附历史优惠记录与购买教程；ok88八折活动已到原定截止日期，当前优惠待商家确认。
 - [2026 GW云洞机场推荐：15元100GB起，通用订阅与不限时流量包](/blog/gw-cloud-tunnel/index.md): GW云洞机场怎么样？本文整理其15元100GB起的四档月付、100元1300GB年付、260元1500GB不限时套餐、通用订阅，以及服务商提供的节点延迟与解锁截图。
 - [【新闻】海南新增SEA-H2X与ALC海缆：海口出入口局助力跃居全国第二，解析中国流量出海新枢纽](/blog/hainanguanlan/index.md): 海南新增 SEA-H2X 与 ALC 两条国际海缆，总设定容量约 498Tb；海口三网出入口局叠加自贸港与中国—东盟政策红利，或使海南超越上海、仅次于香港。文内附海缆容量排名、数据口径说明与产业影响解读。
@@ -163,7 +163,7 @@ This file contains links to all documentation sections.
 - [2026年第27周翻墙相关新闻周报：VPN封锁、快连动态与全球网络管制](/blog/vpn-weekly-2026-w27/index.md): 2026年第27周翻墙相关新闻周报，整理公开媒体与研究机构发布的VPN、科学上网、网络审查和全球互联网管制动态，包括中国大陆VPN可用性、LetsVPN快连动态、俄罗斯VPN与Telegram管制、App Store下架数据、全球互联网断网趋势，并逐条标明新闻出处。
 - [国内购买vpn违法吗？](/blog/vpnhefa/index.md): 解析在中国购买 VPN 的法律界限，阐明“私自搭建违法、普通购买通常不违法”的逻辑，并给出合规使用建议。
 - [VS Code 接入 DeepSeek V4：十分钟搭好，比订阅制省钱多了](/blog/vscode-deepseek-v4/index.md): 手把手教你把 DeepSeek V4 接进 VS Code：接入有什么好处、十分钟可行的配置步骤、token 预算怎么算（含本文自己的成本）、日常使用场景，以及适合什么人用。
-- [2026 网际快车官网入口与评测：套餐价格、住宅IP机场推荐｜6.8元起](/blog/wangjikuaiche-review-price/index.md): 网际快车机场怎么样？这是一家主打住宅IP、永久流量、不限设备数量的高性价比机场，支持万能订阅和四端专用VPN，覆盖40+国家节点，最低6.8元起，适合AI工具访问、4K流媒体和多设备长期使用。
+- [2026 网际快车机场：官网入口、套餐价格与不限时流量包](/blog/wangjikuaiche-review-price/index.md): 网际快车旧套餐曾有 6.8 元／20 GB 的一次性流量包。对照套餐记录，核对有效期、订阅格式和同时在线限制。
 - [2026 浪网机场推荐：30元150GB起，VLESS 与自研客户端更适合新手](/blog/wangwang-airport/index.md): 浪网机场新用户首单6折，入门档150GB首单18元，常规价30元/月。了解IEPL专线、VLESS、自研客户端及优惠适用范围。
 - [OKX虚拟币入门教程：注册、USDT充值、转账与提现全流程攻略](/blog/web3okx/index.md): 虚拟币入门：快速理解数字货币、Web3、USDT、交易所分类（CEX与DEX），以及OKX开户、充值、交易与基础风险提示。
 - [钱包旧密钥不能靠升级修复：npm 蠕虫、Wan3.0 与 12306 国庆预约周报](/blog/weekly-news-2026-08-06/index.md): 复盘 7 月 31 日至 8 月 6 日的钱包弱随机数、npm 供应链蠕虫、Wan3.0 公测与 12306 国庆预约，并解释真正需要行动的边界、时间线和未确认事实。

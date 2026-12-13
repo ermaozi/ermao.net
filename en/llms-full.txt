@@ -9113,6 +9113,8 @@ Also check how profiles will be written:
 
 Use the official compatibility checker or LPA before ordering. Exact model, regional firmware, Android version, and card revision can affect support.
 
+If you only have an iPhone and do not want a reader, the [B1 can load profiles over Bluetooth](https://www.9esim.com/pages/software). It still needs a physical SIM slot. The [9eSIM app](https://apps.apple.com/us/app/9esim/id6746965678) requires iOS 15.6 or later. The steps below cover the V3.
+
 ## Purchase the 9eSIM V3 hardware
 
 1. Open the [official 9eSIM website](https://www.9esim.com/?coupon=ermao) and sign in if checkout requires it.
@@ -9206,6 +9208,8 @@ Keep the device connected and powered during the download. If it fails, do not r
 ### 5. Enable and test the profile
 
 Select the new profile, enable roaming only when the plan requires it, enter any required APN, and test data. If the plan claims a number with voice or SMS, test those separately.
+
+Use the 9eSIM app or SIM Toolkit to switch off a profile or switch to another one. On some Android 13/14 and Samsung One UI 6.1 devices, [9eSIM warns](https://www.9esim.com/pages/faq) that turning off the physical slot in system settings can prevent it from turning back on.
 
 ## Verification test shown in the source
 
