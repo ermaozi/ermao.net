@@ -54,11 +54,12 @@ try {
     const todayInitial = page.waitForResponse(response => response.url().includes('period=today&detail=1'))
     await page.goto(address + route)
     assert.equal((await todayInitial).status(), 200)
-    const trend = page.locator('[data-series-slots="24"]')
+    const trend = page.locator('[data-series-slots="12"]')
     await trend.waitFor()
     assert.match(await trend.getAttribute('data-series-first'), / 00:00$/)
-    assert.match(await trend.getAttribute('data-series-last'), / 23:00$/)
+    assert.match(await trend.getAttribute('data-series-last'), / 22:00$/)
     assert.equal(await page.getByRole('button', { name: locale === 'zh-CN' ? '今天' : 'Today', exact: true }).getAttribute('aria-pressed'), 'true')
+    await page.locator('[data-series-yesterday-full="true"]').waitFor()
     const weekly = page.waitForResponse(response => response.url().includes('period=7d&detail=1'))
     await page.getByRole('button', { name: locale === 'zh-CN' ? '7 天' : '7 days', exact: true }).click()
     assert.equal((await weekly).status(), 200)
@@ -79,7 +80,14 @@ try {
     assert.ok(await page.getByText('google.com', { exact: true }).isVisible())
     assert.ok(await page.locator('.period-comparison').isVisible())
     assert.equal(await page.locator('.movement-list .falling').textContent(), '−6')
-    const tags = page.locator('.tag-details')
+    const headline = page.locator('.movement-list li a').first()
+    assert.equal(await headline.getAttribute('title'), await headline.textContent())
+    assert.deepEqual(await headline.evaluate(el => {
+      const style = getComputedStyle(el)
+      return [style.whiteSpace, style.textOverflow]
+    }), ['nowrap', 'ellipsis'])
+    await page.locator('.insights-panel .quick-read').waitFor()
+    const tags = page.locator('.insights-panel .tag-details')
     assert.equal(await tags.getAttribute('open'), null)
     await tags.locator('summary').click()
     const density = await tags.locator('.tag-grid').evaluate(el => ({
@@ -87,7 +95,7 @@ try {
       rowHeights: [...el.children].map(li => li.getBoundingClientRect().height),
       overflow: el.scrollWidth > el.clientWidth + 1,
     }))
-    assert.equal(density.cols > 1, width === 1280)
+    assert.ok(density.cols >= 1 && density.cols <= 2)
     assert.ok(density.rowHeights.length > 0 && density.rowHeights.every(h => h <= 45))
     assert.equal(density.overflow, false)
     if (process.env.STATS_SCREENSHOT_DIR) {

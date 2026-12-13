@@ -121,6 +121,40 @@
           </time>
           <span v-else>{{ pick('等待首次同步', 'Waiting for the first sync') }}</span>
         </div>
+        <section v-if="stats.articleTagsInput" class="quick-read" aria-labelledby="quick-read-title">
+          <h3 id="quick-read-title">{{ pick('本期热点', 'Hot topics') }}</h3>
+          <div class="quick-read-grid">
+            <p v-if="movementBoards[0].rows[0]">
+              <small>{{ pick('涨得最多', 'Biggest gain') }}</small>
+              <a :href="movementBoards[0].rows[0].path" :title="getPageTitle(movementBoards[0].rows[0].path)">{{ getPageTitle(movementBoards[0].rows[0].path) }}</a>
+              <strong class="heat-up">+{{ formatCount(movementBoards[0].rows[0].current-movementBoards[0].rows[0].previous) }}</strong>
+            </p>
+            <p v-if="movementBoards[1].rows[0]">
+              <small>{{ pick('降得最多', 'Biggest drop') }}</small>
+              <a :href="movementBoards[1].rows[0].path" :title="getPageTitle(movementBoards[1].rows[0].path)">{{ getPageTitle(movementBoards[1].rows[0].path) }}</a>
+              <strong class="heat-down">−{{ formatCount(movementBoards[1].rows[0].previous-movementBoards[1].rows[0].current) }}</strong>
+            </p>
+            <p v-if="featuredTag">
+              <small>{{ featuredTag.isRising ? pick('升温标签', 'Rising tag') : pick('最热标签', 'Top tag') }}</small>
+              <span>{{ featuredTag.title }}</span>
+              <strong>{{ featuredTag.isRising ? '+' + formatCount(featuredTag.delta) : formatCount(featuredTag.current) }}</strong>
+            </p>
+            <p v-if="!featuredTag && !movementBoards.some(b => b.rows.length)">{{ pick('本期暂无可总结的变化。', 'Not enough data for a summary.') }}</p>
+          </div>
+          <details v-if="tagSummary.length" class="tag-details">
+            <summary>{{ pick('标签数据', 'Tag breakdown') }}</summary>
+            <ul class="tag-grid">
+              <li v-for="tag in tagSummary.slice(0, 8)" :key="tag.title">
+                <span class="tag-name">{{ tag.title }}</span>
+                <strong :aria-label="pick('本期 ' + formatCount(tag.current), 'Current ' + formatCount(tag.current))">{{ formatCount(tag.current) }}</strong>
+                <small v-if="hasComparison">{{ pick('上期', 'Prev.') }} {{ formatCount(tag.previous) }}</small>
+              </li>
+            </ul>
+            <small class="tag-note">{{ pick('单篇可计入多个标签。', 'Articles may count toward multiple tags.') }}
+              <span v-if="tagsTruncated">{{ pick('仅覆盖访问量靠前的文章。', 'Limited to the most viewed articles.') }}</span>
+            </small>
+          </details>
+        </section>
       </section>
     </div>
 
@@ -164,49 +198,15 @@
             <h2 id="trend-title">{{ pick('访问趋势', 'Traffic trend') }}</h2>
             <p>{{ trendDescription }}</p>
           </div>
-          <span class="chart-badge" v-if="currentPeriod === 'today'">{{ pick('已完成 ' + stats.timeSeries.length + ' / 24 小时', stats.timeSeries.length + ' of 24 hours') }}</span>
+          <span class="chart-badge" v-if="currentPeriod === 'today'">{{ pick('实测 ' + stats.timeSeries.length + ' / 24 小时', stats.timeSeries.length + ' of 24 hours measured') }}</span>
           <span class="chart-badge" v-else>{{ trendPointCount }} {{ pick('个数据点', 'data points') }}</span>
         </div>
-        <div class="chart-container line-chart-height" :data-series-total="sumCounts(lineChartData.datasets[0].data)" :data-series-slots="trendPointCount" :data-series-first="lineChartData.labels[0]" :data-series-last="lineChartData.labels.at(-1)">
+        <div class="chart-container line-chart-height" :data-series-total="sumCounts(lineChartData.datasets[0].data)" :data-series-slots="trendPointCount" :data-series-first="lineChartData.labels[0]" :data-series-last="lineChartData.labels.at(-1)" :data-series-yesterday-full="currentPeriod === 'today' && todayChart.completePrior" :data-series-forecast="lineChartData.datasets.some(set => set.forecastStart != null)">
           <Line v-if="trendPointCount" :data="lineChartData" :options="lineOptions" />
           <p v-else class="movement-empty">{{ pick('今天还没有走完一个整点。', 'No full hours have elapsed yet today.') }}</p>
         </div>
       </section>
 
-      <section v-if="stats.articleTagsInput" class="chart-card quick-read" aria-labelledby="quick-read-title">
-        <h2 id="quick-read-title">{{ pick('本期热点', 'Hot topics') }}</h2>
-        <div class="quick-read-grid">
-          <p v-if="movementBoards[0].rows[0]">
-            <small>{{ pick('涨得最多', 'Biggest gain') }}</small>
-            <a :href="movementBoards[0].rows[0].path">{{ getPageTitle(movementBoards[0].rows[0].path) }}</a>
-            <strong>+{{ formatCount(movementBoards[0].rows[0].current-movementBoards[0].rows[0].previous) }}</strong>
-          </p>
-          <p v-if="movementBoards[1].rows[0]">
-            <small>{{ pick('降得最多', 'Biggest drop') }}</small>
-            <a :href="movementBoards[1].rows[0].path">{{ getPageTitle(movementBoards[1].rows[0].path) }}</a>
-            <strong>−{{ formatCount(movementBoards[1].rows[0].previous-movementBoards[1].rows[0].current) }}</strong>
-          </p>
-          <p v-if="featuredTag">
-            <small>{{ featuredTag.isRising ? pick('升温标签', 'Rising tag') : pick('最热标签', 'Top tag') }}</small>
-            <span>{{ featuredTag.title }}</span>
-            <strong>{{ featuredTag.isRising ? '+' + formatCount(featuredTag.delta) : formatCount(featuredTag.current) }}</strong>
-          </p>
-          <p v-if="!featuredTag && !movementBoards.some(b => b.rows.length)">{{ pick('本期暂无可总结的变化。', 'Not enough data for a summary.') }}</p>
-        </div>
-        <details v-if="tagSummary.length" class="tag-details">
-          <summary>{{ pick('标签数据', 'Tag breakdown') }}</summary>
-          <ul class="tag-grid">
-            <li v-for="tag in tagSummary.slice(0, 8)" :key="tag.title">
-              <span class="tag-name">{{ tag.title }}</span>
-              <strong :aria-label="pick('本期 ' + formatCount(tag.current), 'Current ' + formatCount(tag.current))">{{ formatCount(tag.current) }}</strong>
-              <small v-if="hasComparison">{{ pick('上期', 'Prev.') }} {{ formatCount(tag.previous) }}</small>
-            </li>
-          </ul>
-          <small class="tag-note">{{ pick('单篇可计入多个标签。', 'Articles may count toward multiple tags.') }}
-            <span v-if="tagsTruncated">{{ pick('仅覆盖访问量靠前的文章。', 'Limited to the most viewed articles.') }}</span>
-          </small>
-        </details>
-      </section>
       <div class="chart-grid">
         <section class="chart-card" aria-labelledby="pages-title">
           <div class="chart-heading compact">
@@ -309,7 +309,7 @@ import { useRouter } from 'vue-router'
 // @ts-ignore
 import { pageMap, pageTags } from '@stats/page-map'
 import { summarizeTags, findRisingTag } from '../tag-summary.mjs'
-import { todayDisplayBuckets } from '../trend-display.mjs'
+import { todayTrend } from '../trend-display.mjs'
 import {
   ArcElement,
   BarElement,
@@ -358,6 +358,7 @@ const loading = ref(false)
 const error = ref('')
 const hasLoaded = ref(false)
 const lastUpdated = ref(null)
+const yesterdayHours = ref(null)
 const currentPeriod = ref('today')
 const startDate = ref('')
 const endDate = ref('')
@@ -524,7 +525,9 @@ const sameWeekdayOffset = computed(() => {
 })
 
 const trendDescription = computed(() => {
-  if (currentPeriod.value === 'today') return pick('北京时间 00:00 起，未完成的小时留空；虚线为昨天同期。', 'From midnight in Beijing. Unfinished hours are blank; dashed line: yesterday.')
+  if (currentPeriod.value === 'today') return todayChart.value.completePrior
+    ? pick('北京时间全天，每两小时一组。预测按今天已过时段与昨天同期的比例估算。', 'Full day Beijing time, in two-hour blocks. Forecast scales yesterday by today’s pace so far.')
+    : pick('北京时间全天，每两小时一组。昨天全天数据暂未取得。', 'Full day Beijing time, in two-hour blocks. Yesterday’s full data is not available yet.')
   if (sameWeekdayOffset.value) return pick(
     `按星期对齐，虚线为 ${sameWeekdayOffset.value / 7} 周前的同一天。`,
     `Aligned by weekday; the dashed line is the same weekday ${sameWeekdayOffset.value / 7} weeks earlier.`,
@@ -626,15 +629,17 @@ const reportBuckets = rows => (rows || []).map(({ label, count }) => ({
   value: safeCount(count),
 }))
 
+const todayChart = computed(() => todayTrend(
+  stats.value.range?.start,
+  stats.value.timeSeries,
+  yesterdayHours.value || stats.value.previousPeriod?.timeSeries || [],
+))
 const lineChartData = computed(() => {
-  // The API already fills Beijing-time buckets; rebucketing in the browser
-  // can silently drop a calendar day or half of a two-day view.
-  const currentBuckets = currentPeriod.value === 'today'
-    ? todayDisplayBuckets(stats.value.range?.start, stats.value.timeSeries)
-    : reportBuckets(stats.value.timeSeries)
+  const isToday = currentPeriod.value === 'today'
+  const currentBuckets = isToday ? todayChart.value.bins : reportBuckets(stats.value.timeSeries)
   const datasets = [
     {
-      label: hasComparison.value ? pick('本周期', 'Current period') : pick('访问次数', 'Visits'),
+      label: isToday ? pick('今天实测', 'Today actual') : hasComparison.value ? pick('本周期', 'Current period') : pick('访问次数', 'Visits'),
       data: currentBuckets.map(bucket => bucket.value),
       borderColor: '#2f7f98',
       backgroundColor: 'rgba(47, 127, 152, 0.14)',
@@ -651,12 +656,11 @@ const lineChartData = computed(() => {
     },
   ]
 
-  if (hasComparison.value) {
-    const previous = stats.value.previousPeriod
-    const previousBuckets = reportBuckets(previous.timeSeries)
+  if (hasComparison.value || (isToday && todayChart.value.completePrior)) {
+    const previousBuckets = reportBuckets(stats.value.previousPeriod?.timeSeries)
     datasets.push({
-      label: pick('上周期', 'Previous period'),
-      data: currentBuckets.map((_bucket, index) => previousBuckets[index]?.value ?? null),
+      label: isToday ? (todayChart.value.completePrior ? pick('昨天全天', 'Yesterday') : pick('昨天同期', 'Yesterday so far')) : pick('上周期', 'Previous period'),
+      data: currentBuckets.map((bucket, index) => isToday ? bucket.previous : previousBuckets[index]?.value ?? null),
       borderColor: chartTheme.value.muted,
       backgroundColor: 'transparent',
       pointBackgroundColor: chartTheme.value.muted,
@@ -666,6 +670,25 @@ const lineChartData = computed(() => {
       pointHoverRadius: 4,
       borderWidth: 2,
       borderDash: [7, 5],
+      fill: false,
+      tension: 0.35,
+      cubicInterpolationMode: 'monotone',
+      spanGaps: false,
+    })
+  }
+
+  if (isToday && currentBuckets.some(bucket => bucket.forecast !== null)) {
+    const firstForecast = currentBuckets.findIndex(bucket => bucket.forecast !== null)
+    datasets.push({
+      label: pick('今天预测', 'Today forecast'),
+      data: currentBuckets.map((bucket, index) => index === firstForecast - 1 ? bucket.value : bucket.forecast),
+      borderColor: '#168c79',
+      pointBackgroundColor: '#168c79',
+      forecastStart: firstForecast,
+      pointRadius: 0,
+      pointHoverRadius: 4,
+      borderWidth: 2,
+      borderDash: [2, 5],
       fill: false,
       tension: 0.35,
       cubicInterpolationMode: 'monotone',
@@ -793,7 +816,7 @@ const lineOptions = computed(() => ({
   },
   plugins: {
     legend: {
-      display: hasComparison.value,
+      display: lineChartData.value.datasets.length > 1,
       position: 'top',
       align: 'end',
       labels: {
@@ -812,8 +835,13 @@ const lineOptions = computed(() => ({
       callbacks: {
         ...tooltipOptions().callbacks,
         label: context => {
-          const date = context.datasetIndex ? stats.value.previousPeriod?.timeSeries?.[context.dataIndex]?.label : context.label
-          return `${context.dataset.label} · ${date || ''} · ${formatCount(context.raw)} ${pick('次浏览', 'views')}`
+          if (context.dataset.forecastStart != null && context.dataIndex < context.dataset.forecastStart) return ''
+          const isToday = currentPeriod.value === 'today'
+          const date = context.datasetIndex === 1
+            ? (isToday ? todayChart.value.bins[context.dataIndex]?.previousLabel : stats.value.previousPeriod?.timeSeries?.[context.dataIndex]?.label)
+            : context.label
+          const range = isToday && date ? date + '–' + String((context.dataIndex + 1) * 2).padStart(2, '0') + ':00' : date
+          return `${context.dataset.label} · ${range || ''} · ${formatCount(context.raw)} ${pick('次浏览', 'views')}`
         },
       },
     },
@@ -835,12 +863,13 @@ const lineOptions = computed(() => ({
     x: {
       ticks: {
         color: chartTheme.value.text,
+        font: { size: 12 },
         maxRotation: 0,
         autoSkip: currentPeriod.value !== 'today',
         autoSkipPadding: 14,
         includeBounds: true,
         callback(value) {
-          if (currentPeriod.value === 'today' && value % 4 !== 0 && value !== 23) return null
+          if (currentPeriod.value === 'today' && value % 2 !== 0 && value !== 11) return null
           return shortTrendTick(this.getLabelForValue(value), stats.value.timeSeries.length > 7)
         },
         padding: 10,
@@ -998,6 +1027,7 @@ const requestStats = async url => {
   activeRequest = controller
   loading.value = true
   error.value = ''
+  yesterdayHours.value = null
 
   const timeout = window.setTimeout(() => controller.abort(), 10000)
 
@@ -1033,6 +1063,23 @@ const requestStats = async url => {
     hasLoaded.value = true
     const generatedAt = Number(data?.meta?.generatedAt)
     lastUpdated.value = new Date(Number.isFinite(generatedAt) ? generatedAt : Date.now())
+    if (currentPeriod.value === 'today' && Number.isFinite(data.range?.start)) {
+      // Reuse the existing protected report; keep the summary on matched hours.
+      const day = new Date(data.range.start + 8 * 3600000 - DAY_MS).toISOString().slice(0, 10)
+      const query = new URLSearchParams({ view: 'dashboard', detail: '1', from: day, through: day })
+      try {
+        const prior = await fetch(`${reportUrl}?${query}`, {
+          credentials: 'same-origin', headers: { Accept: 'application/json' }, redirect: 'manual', signal: controller.signal,
+        })
+        if (prior.ok && prior.headers.get('content-type')?.includes('application/json')) {
+          const payload = await prior.json()
+          if (activeRequest === controller && payload.meta?.timeZone === 'Asia/Shanghai'
+            && payload.range?.start === data.range.start - DAY_MS && payload.range?.end === data.range.start
+            && Array.isArray(payload.timeSeries)) yesterdayHours.value = payload.timeSeries
+        }
+      }
+      catch { /* Yesterday is optional; the primary report remains usable. */ }
+    }
   }
   catch (reason) {
     if (activeRequest !== controller) return
@@ -1792,27 +1839,28 @@ onBeforeUnmount(() => {
 }
 
 .stats-dashboard > .filter-card { margin: 0 0 16px; }
-.quick-read { margin-top: 16px; }
-.quick-read h2 { margin: 0 0 9px; }
-.quick-read-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; }
+.quick-read { margin-top: 14px; }
+.quick-read h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+.quick-read-grid { display: grid; gap: 2px; }
 .quick-read-grid p {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px 8px;
-  align-items: start;
+  grid-template-columns: minmax(4em, max-content) minmax(0, 1fr) auto;
+  gap: 4px 9px;
+  align-items: baseline;
   margin: 0;
-  min-width: 0;
-  padding: 8px 10px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  background: var(--vp-c-bg-soft);
+  padding: 3px 0;
+  font-size: 13px;
+  line-height: 1.4;
 }
-.quick-read-grid p :is(a, span) { min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
-.quick-read-grid small { grid-column: 1 / -1; color: var(--vp-c-text-2); line-height: 1.25; }
+.quick-read-grid p :is(a, span) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quick-read-grid p:not(:has(small)) { display: block; color: var(--vp-c-text-2); }
+.quick-read-grid small { color: var(--vp-c-text-2); }
 .quick-read-grid strong { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--vp-c-brand-1); }
+.quick-read-grid strong.heat-up { color: var(--stats-accent); }
+.quick-read-grid strong.heat-down { color: var(--stats-warning); }
 
-.tag-details { margin-top: 12px; border-top: 1px solid var(--vp-c-divider); padding-top: 8px; }
-.tag-details summary { cursor: pointer; width: fit-content; font-size: 13px; color: var(--vp-c-text-2); }
+.tag-details { margin-top: 6px; }
+.tag-details summary { cursor: pointer; width: fit-content; font-size: 12px; color: var(--vp-c-text-2); }
 .tag-grid {
   list-style: none;
   display: grid;
@@ -1853,7 +1901,7 @@ onBeforeUnmount(() => {
 }
 
 .movement-list li:last-child { border-bottom: 0; }
-.movement-list a { min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
+.movement-list a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.4; }
 .movement-list strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .movement-list strong.rising { color: #197451; }
 .movement-list strong.falling { color: #ab4059; }
