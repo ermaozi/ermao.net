@@ -13,7 +13,7 @@
           </svg>
           <div class="total-value">
             <strong>{{ formattedTotal }}</strong>
-            <span>{{ pick('次访问', 'visits') }}</span>
+            <span>{{ pick('次浏览', 'views') }}</span>
           </div>
         </div>
 
@@ -26,7 +26,7 @@
           <span aria-hidden="true">{{ comparisonSummary.icon }}</span>
           <div>
             <strong>{{ comparisonSummary.label }}</strong>
-            <small>{{ pick('上周期', 'Previous period') }} {{ formattedPreviousTotal }} {{ pick('次访问', 'visits') }}</small>
+            <small>{{ pick('上周期', 'Previous period') }} {{ formattedPreviousTotal }} {{ pick('次浏览', 'views') }}</small>
           </div>
         </div>
 
@@ -34,7 +34,7 @@
           <i aria-hidden="true" />
           {{ currentRangeLabel }}
         </span>
-        <p>{{ pick('旧版报表 · 长周期按 UTC 分组，不是独立访客数。', 'Legacy report · longer periods are grouped in UTC. Counts are not unique visitors.') }}</p>
+        <p>{{ pick('北京时间 · 去重浏览量，不是独立访客数。', 'Beijing time · Deduplicated page views, not unique visitors.') }}</p>
       </section>
 
       <section class="insights-panel" aria-labelledby="stats-insights-title">
@@ -166,7 +166,7 @@
           </div>
           <span class="chart-badge">{{ trendPointCount }} {{ pick('个数据点', 'data points') }}</span>
         </div>
-        <div class="chart-container line-chart-height">
+        <div class="chart-container line-chart-height" :data-series-total="sumCounts(lineChartData.datasets[0].data)">
           <Line :data="lineChartData" :options="lineOptions" />
         </div>
       </section>
@@ -196,7 +196,7 @@
             </div>
             <span class="chart-index">02</span>
           </div>
-          <div v-if="hasRefs" class="chart-container bar-chart-height">
+          <div v-if="hasRefs" class="chart-container bar-chart-height" :data-source-total="sumCounts(refsChartData.datasets[0].data)">
             <Bar :data="refsChartData" :options="refsBarOptions" />
           </div>
           <div v-else class="empty-chart">{{ pick('当前范围暂无来源记录', 'No referrer records in this range') }}</div>
@@ -299,7 +299,7 @@ const loading = ref(false)
 const error = ref('')
 const hasLoaded = ref(false)
 const lastUpdated = ref(null)
-const currentPeriod = ref('24h')
+const currentPeriod = ref('7d')
 const startDate = ref('')
 const endDate = ref('')
 const isCustomMode = ref(false)
@@ -341,18 +341,15 @@ const chartPalette = [
   '#8a755d',
 ]
 
-const maxDate = computed(() => {
-  const now = new Date()
-  const year = now.getFullYear()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  const day = String(now.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
-})
+const DAY_MS = 86400000
+const maxDate = computed(() => new Date(Date.now() + 8 * 3600000 - DAY_MS).toISOString().slice(0, 10))
 
 const safeCount = value => {
   const number = Number(value)
   return Number.isFinite(number) ? number : 0
 }
+
+const sumCounts = values => values.reduce((sum, value) => sum + safeCount(value), 0)
 
 const getCurrentLang = () => lang.value || 'zh-CN'
 
@@ -400,7 +397,10 @@ const getCountryName = code => {
 }
 
 const getRefLabel = value => {
-  if (!value) return pick('直接访问', 'Direct')
+  if (value === 'source:internal') return pick('站内跳转', 'Internal')
+  if (value === 'source:unknown') return pick('无来源信息', 'No referrer available')
+  if (value === 'source:other') return pick('其他外部来源', 'Other external sources')
+  if (!value) return pick('无来源信息', 'No referrer available')
 
   try {
     const url = new URL(value)
@@ -486,6 +486,7 @@ const lastUpdatedLabel = computed(() => {
     minute: '2-digit',
     second: '2-digit',
     hour12: false,
+    timeZone: 'Asia/Shanghai',
   }).format(lastUpdated.value)
 })
 
@@ -500,25 +501,25 @@ const summaryItems = computed(() => {
       icon: '↗',
       label: pick('热门内容', 'Popular content'),
       value: topPage ? getPageTitle(topPage.path) : pick('暂无数据', 'No data'),
-      meta: topPage ? `${formatCount(topPage.count)} ${pick('次访问', 'visits')}` : pick('等待访问记录', 'Waiting for visits'),
+      meta: topPage ? `${formatCount(topPage.count)} ${pick('次浏览', 'views')}` : pick('等待访问记录', 'Waiting for visits'),
     },
     {
       icon: '◎',
       label: pick('主要地区', 'Top region'),
       value: topCountry ? getCountryName(topCountry.country) : pick('暂无数据', 'No data'),
-      meta: topCountry ? `${formatCount(topCountry.count)} ${pick('次访问', 'visits')}` : pick('等待地区记录', 'Waiting for region data'),
+      meta: topCountry ? `${formatCount(topCountry.count)} ${pick('次浏览', 'views')}` : pick('等待地区记录', 'Waiting for region data'),
     },
     {
       icon: '⌘',
       label: pick('主要终端', 'Top browser'),
       value: topUa?.ua_group || pick('暂无数据', 'No data'),
-      meta: topUa ? `${formatCount(topUa.count)} ${pick('次访问', 'visits')}` : pick('等待终端记录', 'Waiting for browser data'),
+      meta: topUa ? `${formatCount(topUa.count)} ${pick('次浏览', 'views')}` : pick('等待终端记录', 'Waiting for browser data'),
     },
     {
       icon: '⌁',
       label: pick('主要来源', 'Top referrer'),
       value: topRef ? getRefLabel(topRef.ref) : pick('暂无数据', 'No data'),
-      meta: topRef ? `${formatCount(topRef.count)} ${pick('次访问', 'visits')}` : pick('等待来源记录', 'Waiting for referrer data'),
+      meta: topRef ? `${formatCount(topRef.count)} ${pick('次浏览', 'views')}` : pick('等待来源记录', 'Waiting for referrer data'),
     },
   ]
 })
@@ -529,96 +530,15 @@ const hasCountries = computed(() => Boolean(stats.value.countries?.length))
 const hasUserAgents = computed(() => Boolean(stats.value.uas?.length))
 const trendPointCount = computed(() => lineChartData.value.labels.length)
 
-const HOUR_MS = 60 * 60 * 1000
-const DAY_MS = 24 * HOUR_MS
-
-const getSeriesResolution = range => {
-  const difference = safeCount(range?.end) - safeCount(range?.start)
-  if (difference <= DAY_MS + 1000) return 'hour'
-  if (difference > 180 * DAY_MS) return 'month'
-  return 'day'
-}
-
-const floorBucket = (timestamp, resolution) => {
-  const date = new Date(timestamp)
-  if (resolution === 'hour') return Math.floor(timestamp / HOUR_MS) * HOUR_MS
-  if (resolution === 'month') {
-    return Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1)
-  }
-  return Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate())
-}
-
-const nextBucket = (timestamp, resolution) => {
-  if (resolution === 'hour') return timestamp + HOUR_MS
-  if (resolution === 'day') return timestamp + DAY_MS
-  const date = new Date(timestamp)
-  return Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 1)
-}
-
-const getBucketKey = (timestamp, resolution) => {
-  const iso = new Date(timestamp).toISOString()
-  if (resolution === 'hour') return `${iso.slice(0, 13).replace('T', ' ')}:00`
-  if (resolution === 'month') return iso.slice(0, 7)
-  return iso.slice(0, 10)
-}
-
-const getBucketLabel = (timestamp, resolution, includeWeekday = false) => {
-  const date = new Date(timestamp)
-  if (resolution === 'hour') {
-    return `${String(date.getHours()).padStart(2, '0')}:00`
-  }
-  if (resolution === 'month') {
-    return `${date.getUTCFullYear()}-${date.getUTCMonth() + 1}`
-  }
-  const dateLabel = `${date.getUTCMonth() + 1}-${date.getUTCDate()}`
-  if (!includeWeekday) return dateLabel
-
-  const weekday = new Intl.DateTimeFormat(getCurrentLang(), {
-    weekday: 'short',
-    timeZone: 'UTC',
-  }).format(date)
-  return `${dateLabel} ${weekday}`
-}
-
-const buildSeriesBuckets = (range, rawData, resolution, includeWeekday = false) => {
-  const start = Number(range?.start)
-  const end = Number(range?.end)
-  const dataMap = new Map(
-    (rawData || []).map(item => [item.label, safeCount(item.count)]),
-  )
-
-  if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) {
-    return (rawData || []).map(item => ({
-      key: item.label,
-      displayLabel: item.label,
-      value: safeCount(item.count),
-    }))
-  }
-
-  const buckets = []
-  const first = floorBucket(start, resolution)
-  const last = floorBucket(Math.max(start, end - 1), resolution)
-  for (let cursor = first; cursor <= last; cursor = nextBucket(cursor, resolution)) {
-    const key = getBucketKey(cursor, resolution)
-    buckets.push({
-      key,
-      displayLabel: getBucketLabel(cursor, resolution, includeWeekday),
-      value: dataMap.get(key) || 0,
-    })
-  }
-  return buckets
-}
+const reportBuckets = rows => (rows || []).map(({ label, count }) => ({
+  displayLabel: label,
+  value: safeCount(count),
+}))
 
 const lineChartData = computed(() => {
-  const resolution = getSeriesResolution(stats.value.range)
-  const includeWeekday = !isCustomMode.value
-    && (currentPeriod.value === '7d' || currentPeriod.value === '30d')
-  const currentBuckets = buildSeriesBuckets(
-    stats.value.range,
-    stats.value.timeSeries,
-    resolution,
-    includeWeekday,
-  )
+  // The API already fills Beijing-time buckets; rebucketing in the browser
+  // can silently drop a calendar day or half of a two-day view.
+  const currentBuckets = reportBuckets(stats.value.timeSeries)
   const datasets = [
     {
       label: hasComparison.value ? pick('本周期', 'Current period') : pick('访问次数', 'Visits'),
@@ -638,12 +558,7 @@ const lineChartData = computed(() => {
 
   if (hasComparison.value) {
     const previous = stats.value.previousPeriod
-    const previousBuckets = buildSeriesBuckets(
-      previous.range,
-      previous.timeSeries,
-      resolution,
-      includeWeekday,
-    )
+    const previousBuckets = reportBuckets(previous.timeSeries)
     datasets.push({
       label: pick('上周期', 'Previous period'),
       data: currentBuckets.map((_bucket, index) => previousBuckets[index]?.value || 0),
@@ -747,7 +662,7 @@ const tooltipOptions = () => ({
   cornerRadius: 9,
   displayColors: false,
   callbacks: {
-    label: context => ` ${formatCount(context.raw)} ${pick('次访问', 'visits')}`,
+    label: context => ` ${formatCount(context.raw)} ${pick('次浏览', 'views')}`,
   },
 })
 
@@ -865,15 +780,16 @@ const createBarOptions = (itemsGetter, openItem) => computed(() => ({
 const barOptions = createBarOptions(
   () => (stats.value.pages || []).slice(0, 12),
   page => {
-    if (page.path && typeof window !== 'undefined') window.open(page.path, '_blank', 'noopener')
+    if (typeof page.path === 'string' && /^\/(?![\/\\])/.test(page.path) && !/[\\\u0000-\u001f]/.test(page.path)
+      && typeof window !== 'undefined') window.open(page.path, '_blank', 'noopener')
   },
 )
 
 const refsBarOptions = createBarOptions(
   () => (stats.value.refs || []).slice(0, 12),
-  ref => {
-    if (ref.ref?.startsWith('http') && typeof window !== 'undefined') {
-      window.open(ref.ref, '_blank', 'noopener,noreferrer')
+  ({ ref }) => {
+    if (/^[a-z0-9.-]+\.[a-z0-9-]+$/i.test(ref) && typeof window !== 'undefined') {
+      window.open(`https://${ref}/`, '_blank', 'noopener,noreferrer')
     }
   },
 )
@@ -924,7 +840,14 @@ const normalizeStats = data => ({
   countries: Array.isArray(data?.countries) ? data.countries : [],
   uas: Array.isArray(data?.uas) ? data.uas : [],
   timeSeries: Array.isArray(data?.timeSeries) ? data.timeSeries : [],
-  refs: Array.isArray(data?.refs) ? data.refs : [],
+  refs: (() => {
+    const { external, internal, unknown, otherExternal } = data.sources
+    const listed = external.slice(0, 9).map(row => ({ ref: row.name, count: row.count }))
+    const remaining = otherExternal + external.slice(9).reduce((sum, row) => sum + row.count, 0)
+    return [...listed, { ref: 'source:other', count: remaining },
+      { ref: 'source:internal', count: internal }, { ref: 'source:unknown', count: unknown }]
+      .filter(row => row.count > 0)
+  })(),
   previousPeriod: data?.previousPeriod
     ? {
         ...data.previousPeriod,
@@ -953,9 +876,10 @@ const requestStats = async url => {
       signal: controller.signal,
     })
 
-    if (response.type === 'opaqueredirect' || (response.status >= 300 && response.status < 400)) {
-      window.location.assign(window.location.href)
-      return
+    if (activeRequest !== controller) return
+    if (response.type === 'opaqueredirect' || (response.status >= 300 && response.status < 400)
+      || response.status === 401 || response.status === 403) {
+      throw new Error(pick('登录已失效，请重新打开统计页登录。', 'Sign-in has expired. Reopen the report to sign in.'))
     }
 
     const contentType = response.headers.get('content-type') || ''
@@ -967,13 +891,18 @@ const requestStats = async url => {
     }
 
     const data = await response.json()
+    if (activeRequest !== controller) return
+    if (data.meta?.timeZone !== 'Asia/Shanghai' || !Array.isArray(data.sources?.external)
+      || !Array.isArray(data.timeSeries)) {
+      throw new Error(pick('暂时无法读取北京时间报表。', 'The Beijing-time report is unavailable.'))
+    }
     stats.value = normalizeStats(data)
     hasLoaded.value = true
     const generatedAt = Number(data?.meta?.generatedAt)
     lastUpdated.value = new Date(Number.isFinite(generatedAt) ? generatedAt : Date.now())
   }
   catch (reason) {
-    if (reason?.name === 'AbortError' && activeRequest !== controller) return
+    if (activeRequest !== controller) return
 
     error.value = reason?.name === 'AbortError'
       ? pick('请求等待时间过长，请稍后重试。', 'The request timed out. Please try again.')
@@ -993,29 +922,21 @@ const fetchStats = async period => {
   isCustomMode.value = false
   startDate.value = ''
   endDate.value = ''
-  await requestStats(`${reportUrl}?period=${encodeURIComponent(period)}`)
+  await requestStats(`${reportUrl}?view=dashboard&period=${encodeURIComponent(period)}`)
 }
 
 const fetchCustom = async () => {
   if (!startDate.value || !endDate.value) return
 
-  const start = new Date(`${startDate.value}T00:00:00`).getTime()
-  const exclusiveEndDate = new Date(`${endDate.value}T00:00:00`)
-  exclusiveEndDate.setDate(exclusiveEndDate.getDate() + 1)
-  const end = exclusiveEndDate.getTime()
-
-  if (!Number.isFinite(start) || !Number.isFinite(end)) {
-    error.value = pick('请选择有效的开始与结束日期。', 'Select valid start and end dates.')
+  const duration = Date.parse(endDate.value) - Date.parse(startDate.value)
+  if (!Number.isFinite(duration) || duration < 0 || duration >= 366 * DAY_MS || endDate.value > maxDate.value) {
+    error.value = pick('请选择不超过 366 天的已完成日期。', 'Choose up to 366 completed calendar days.')
     return
   }
-  if (start >= end) {
-    error.value = pick('开始日期不能晚于结束日期。', 'The start date cannot be later than the end date.')
-    return
-  }
-
   currentPeriod.value = ''
   isCustomMode.value = true
-  await requestStats(`${reportUrl}?start=${start}&end=${end}`)
+  const query = new URLSearchParams({ view: 'dashboard', from: startDate.value, through: endDate.value })
+  await requestStats(`${reportUrl}?${query}`)
 }
 
 const refreshCurrent = () => {
@@ -1023,7 +944,7 @@ const refreshCurrent = () => {
     fetchCustom()
   }
   else {
-    fetchStats(currentPeriod.value || '24h')
+    fetchStats(currentPeriod.value || '7d')
   }
 }
 
@@ -1052,11 +973,13 @@ onMounted(() => {
     attributes: true,
     attributeFilter: ['class', 'data-theme'],
   })
-  fetchStats('24h')
+  fetchStats('7d')
 })
 
 onBeforeUnmount(() => {
-  activeRequest?.abort()
+  const controller = activeRequest
+  activeRequest = null
+  controller?.abort()
   themeObserver?.disconnect()
 })
 </script>
@@ -1080,7 +1003,7 @@ onBeforeUnmount(() => {
 .overview-card {
   display: grid;
   overflow: hidden;
-  grid-template-columns: minmax(300px, 0.82fr) minmax(440px, 1.25fr);
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.25fr);
   border: 1px solid var(--vp-c-border);
   border-radius: 18px;
   background: var(--vp-c-bg);
@@ -1867,7 +1790,7 @@ input:focus-visible {
 
 @media (max-width: 960px) {
   .overview-card {
-    grid-template-columns: minmax(270px, 0.75fr) minmax(370px, 1.25fr);
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
   }
 
   .total-panel,

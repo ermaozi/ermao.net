@@ -48,33 +48,44 @@ try {
     const page = await browserContext.newPage()
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
+    const initial = page.waitForResponse(response => response.url().includes('/stats/api?view=dashboard&period=7d'))
     await page.goto(address + route)
-    await page.getByRole('heading', { name: locale === 'zh-CN' ? '流量来源' : 'Traffic sources' }).waitFor()
-    assert.equal(await page.locator('.summary-total').textContent(), '4')
-    const geo = await page.locator('.traffic-report').evaluate(element => ({ overflow: element.scrollWidth - element.clientWidth, flows: getComputedStyle(element.querySelector('.ranking-grid')).gridTemplateColumns.split(' ').length }))
-    assert.equal(geo.flows, width === 390 ? 1 : 2)
-    assert.ok(geo.overflow <= 1)
-    assert.equal(await page.getByText('google.com', { exact: true }).count(), 1)
-    await page.locator('.extra summary').click()
-    assert.ok(await page.getByText('Chrome', { exact: true }).isVisible())
-    await page.locator('.extra summary').click()
-    await page.getByRole('button', { name: locale === 'zh-CN' ? '自选日期' : 'Custom dates' }).click()
+    assert.equal((await initial).status(), 200)
+    await page.locator('.stats-dashboard .trend-card canvas').waitFor()
+    assert.equal(await page.locator('.total-value strong').textContent(), '4')
+    const layout = await page.locator('.overview-card').evaluate(el => {
+      const panel = el.querySelector('.insights-panel').getBoundingClientRect()
+      const card = el.getBoundingClientRect()
+      const grid = getComputedStyle(el).gridTemplateColumns.split(' ').length
+      return { clip: panel.right - card.right, grid }
+    })
+    assert.equal(layout.grid, width === 390 ? 1 : 2)
+    assert.ok(layout.clip <= 1)
+    assert.equal(await page.locator('.trend-card .chart-badge').textContent(), locale === 'zh-CN' ? '7 个数据点' : '7 data points')
+    assert.equal(await page.locator('[data-series-total]').getAttribute('data-series-total'), '4')
+    assert.equal(await page.locator('[data-source-total]').getAttribute('data-source-total'), '4')
+    assert.ok(await page.getByText('google.com', { exact: true }).isVisible())
+    assert.ok(await page.locator('.period-comparison').isVisible())
+    if (process.env.STATS_SCREENSHOT_DIR) {
+      await page.screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `stats-${width}.png`)})
+    }
     const next = new Date(now.current.end + 8*3600000 - 86400000).toISOString().slice(0,10)
     const prev = new Date(now.current.end + 8*3600000 - 2*86400000).toISOString().slice(0,10)
     await page.locator('input[type=date]').nth(0).fill(prev)
     await page.locator('input[type=date]').nth(1).fill(next)
-    await page.getByRole('button', { name: locale === 'zh-CN' ? '查看' : 'Apply', exact: true }).click()
-    await page.locator('.summary-total').waitFor()
-    await page.locator('.trend-details summary').click()
-    assert.equal(await page.locator('.trend-details tbody tr').count(), 48)
-    assert.equal(await page.locator('.summary-total').textContent(), '4')
-    assert.ok(await page.locator('.trend-current').getAttribute('d'))
+    const requested = page.waitForResponse(response => {
+      const url = new URL(response.url())
+      return url.pathname === '/stats/api' && url.searchParams.get('from') === prev && url.searchParams.get('through') === next
+    })
+    await page.getByRole('button', { name: locale === 'zh-CN' ? '查询' : 'Apply', exact: true }).click()
+    assert.equal((await requested).status(), 200)
+    await page.waitForFunction(() => document.querySelector('.trend-card .chart-badge')?.textContent.includes('48'))
+    assert.equal(await page.locator('[data-series-total]').getAttribute('data-series-total'), '4')
+    assert.equal(await page.locator('[data-source-total]').getAttribute('data-source-total'), '4')
+    assert.equal(await page.locator('.total-value strong').textContent(), '4')
+    assert.equal(await page.locator('.period-comparison').count(), 0)
     assert.deepEqual(errors, [])
-    if (process.env.STATS_SCREENSHOT_DIR) {
-      await page.locator('.trend-details summary').click()
-      await page.locator('.traffic-report').screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `stats-${width}.png`)})
-    }
     await browserContext.close()
   }
 } finally { await browser.close(); server.close(); database.close() }
-console.log('Dashboard desktop and phone: totals, grouped sources, disclosure, two-day chart, no clipping, no runtime errors.')
+console.log('Classic dashboard desktop and phone: original overview, no clipping, grouped sources and exact Beijing-time two-day totals.')

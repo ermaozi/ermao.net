@@ -12,7 +12,7 @@ lang: en-US
 translationOf: /stats/
 ---
 
-<StatsDashboard />
+<StatsPage />
 
 <style>
 .custom-page-class .vp-doc,
@@ -32,5 +32,5 @@ translationOf: /stats/
 }
 </style>
 <script setup>
-import StatsDashboard from '@stats/StatsDashboard.vue'
+import StatsPage from '@stats/StatsPage.vue'
 </script>
