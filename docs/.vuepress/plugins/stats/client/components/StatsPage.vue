@@ -1,5 +1,5 @@
 <template>
-  <section class="stats-dashboard" :aria-label="pick('网站访问数据', 'Site traffic data')">
+  <section class="stats-dashboard stats-refined" :class="{ 'stats-english': isEnglish }" :aria-label="pick('网站访问数据', 'Site traffic data')">
     <section class="filter-card" aria-labelledby="stats-filter-title">
       <div class="filter-heading">
         <div>
@@ -194,12 +194,19 @@
       <section class="chart-card trend-card" aria-labelledby="trend-title">
         <div class="chart-heading">
           <div>
-            <span class="eyebrow">TRAFFIC TREND</span>
             <h2 id="trend-title">{{ pick('访问趋势', 'Traffic trend') }}</h2>
             <p>{{ trendDescription }}</p>
           </div>
           <span class="chart-badge" v-if="currentPeriod === 'today'">{{ pick('实测 ' + stats.timeSeries.length + ' / 24 小时', stats.timeSeries.length + ' of 24 hours measured') }}</span>
           <span class="chart-badge" v-else>{{ trendPointCount }} {{ pick('个数据点', 'data points') }}</span>
+        </div>
+        <div v-if="lineChartData.datasets.length > 1" class="series-key" role="group" :aria-label="pick('趋势图图例', 'Trend chart legend')">
+          <button v-for="entry in lineChartData.datasets" :key="entry.seriesKey" type="button"
+            :class="'key-' + entry.seriesKey" :aria-pressed="!entry.hidden"
+            :title="entry.seriesKey === 'forecast' ? pick('按今天已过时段与昨天同期的比例估算', 'Scales yesterday by today’s pace so far') : undefined"
+            @click="toggleTrendSeries(entry.seriesKey)">
+            <i aria-hidden="true" />{{ entry.label }}
+          </button>
         </div>
         <div class="chart-container line-chart-height" :data-series-total="sumCounts(lineChartData.datasets[0].data)" :data-series-slots="trendPointCount" :data-series-first="lineChartData.labels[0]" :data-series-last="lineChartData.labels.at(-1)" :data-series-yesterday-full="currentPeriod === 'today' && todayChart.completePrior" :data-series-forecast="lineChartData.datasets.some(set => set.forecastStart != null)">
           <Line v-if="trendPointCount" :data="lineChartData" :options="lineOptions" />
@@ -359,6 +366,12 @@ const error = ref('')
 const hasLoaded = ref(false)
 const lastUpdated = ref(null)
 const yesterdayHours = ref(null)
+const hiddenTrendSeries = ref([])
+const toggleTrendSeries = key => {
+  hiddenTrendSeries.value = hiddenTrendSeries.value.includes(key)
+    ? hiddenTrendSeries.value.filter(item => item !== key)
+    : [...hiddenTrendSeries.value, key]
+}
 const currentPeriod = ref('today')
 const startDate = ref('')
 const endDate = ref('')
@@ -526,7 +539,7 @@ const sameWeekdayOffset = computed(() => {
 
 const trendDescription = computed(() => {
   if (currentPeriod.value === 'today') return todayChart.value.completePrior
-    ? pick('北京时间全天，每两小时一组。预测按今天已过时段与昨天同期的比例估算。', 'Full day Beijing time, in two-hour blocks. Forecast scales yesterday by today’s pace so far.')
+    ? pick('北京时间 · 每两小时一组', 'Beijing time · Two-hour blocks')
     : pick('北京时间全天，每两小时一组。昨天全天数据暂未取得。', 'Full day Beijing time, in two-hour blocks. Yesterday’s full data is not available yet.')
   if (sameWeekdayOffset.value) return pick(
     `按星期对齐，虚线为 ${sameWeekdayOffset.value / 7} 周前的同一天。`,
@@ -639,6 +652,8 @@ const lineChartData = computed(() => {
   const currentBuckets = isToday ? todayChart.value.bins : reportBuckets(stats.value.timeSeries)
   const datasets = [
     {
+      seriesKey: 'actual',
+      hidden: hiddenTrendSeries.value.includes('actual'),
       label: isToday ? pick('今天实测', 'Today actual') : hasComparison.value ? pick('本周期', 'Current period') : pick('访问次数', 'Visits'),
       data: currentBuckets.map(bucket => bucket.value),
       borderColor: '#2f7f98',
@@ -659,6 +674,8 @@ const lineChartData = computed(() => {
   if (hasComparison.value || (isToday && todayChart.value.completePrior)) {
     const previousBuckets = reportBuckets(stats.value.previousPeriod?.timeSeries)
     datasets.push({
+      seriesKey: 'previous',
+      hidden: hiddenTrendSeries.value.includes('previous'),
       label: isToday ? (todayChart.value.completePrior ? pick('昨天全天', 'Yesterday') : pick('昨天同期', 'Yesterday so far')) : pick('上周期', 'Previous period'),
       data: currentBuckets.map((bucket, index) => isToday ? bucket.previous : previousBuckets[index]?.value ?? null),
       borderColor: chartTheme.value.muted,
@@ -680,10 +697,12 @@ const lineChartData = computed(() => {
   if (isToday && currentBuckets.some(bucket => bucket.forecast !== null)) {
     const firstForecast = currentBuckets.findIndex(bucket => bucket.forecast !== null)
     datasets.push({
+      seriesKey: 'forecast',
+      hidden: hiddenTrendSeries.value.includes('forecast'),
       label: pick('今天预测', 'Today forecast'),
       data: currentBuckets.map((bucket, index) => index === firstForecast - 1 ? bucket.value : bucket.forecast),
-      borderColor: '#168c79',
-      pointBackgroundColor: '#168c79',
+      borderColor: '#30a88f',
+      pointBackgroundColor: '#30a88f',
       forecastStart: firstForecast,
       pointRadius: 0,
       pointHoverRadius: 4,
@@ -815,20 +834,7 @@ const lineOptions = computed(() => ({
     easing: 'easeOutQuart',
   },
   plugins: {
-    legend: {
-      display: lineChartData.value.datasets.length > 1,
-      position: 'top',
-      align: 'end',
-      labels: {
-        color: chartTheme.value.text,
-        usePointStyle: true,
-        pointStyle: 'line',
-        boxWidth: 24,
-        boxHeight: 7,
-        padding: 16,
-        font: { size: 11, weight: '700' },
-      },
-    },
+    legend: { display: false },
     datalabels: { display: false },
     tooltip: {
       ...tooltipOptions(),
@@ -869,7 +875,10 @@ const lineOptions = computed(() => ({
         autoSkipPadding: 14,
         includeBounds: true,
         callback(value) {
-          if (currentPeriod.value === 'today' && value % 2 !== 0 && value !== 11) return null
+          if (currentPeriod.value === 'today') {
+            const step = this.chart.width < 420 ? 3 : 2
+            if (value !== 11 && (value % step !== 0 || value === 10)) return null
+          }
           return shortTrendTick(this.getLabelForValue(value), stats.value.timeSeries.length > 7)
         },
         padding: 10,
@@ -1028,6 +1037,7 @@ const requestStats = async url => {
   loading.value = true
   error.value = ''
   yesterdayHours.value = null
+  hiddenTrendSeries.value = []
 
   const timeout = window.setTimeout(() => controller.abort(), 10000)
 
@@ -2227,5 +2237,101 @@ input:focus-visible {
   .insight-card {
     transition: none;
   }
+}
+
+/* Shared spacing and contrast without changing the dashboard's structure. */
+.stats-refined {
+  --stats-gain: #197451;
+  --stats-loss: #ab4059;
+  --stats-muted-line: #8290a3;
+  --stats-panel-edge: color-mix(in srgb, var(--vp-c-border) 76%, var(--vp-c-text-1) 5%);
+}
+:global(html[data-theme="dark"]) .stats-refined {
+  --stats-gain: #72cfa8;
+  --stats-loss: #f091a9;
+  --stats-muted-line: #a0aaba;
+}
+.stats-refined :is(.overview-card, .filter-card, .chart-card) {
+  border-color: var(--stats-panel-edge);
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--vp-c-text-1) 4%, transparent);
+}
+.stats-refined .insight-card { align-items: center; transition: border-color .18s ease; }
+.stats-refined .insight-card:hover { transform: none; }
+.stats-refined .update-line {
+  padding: 10px 0 1px;
+  font-size: 11px;
+  color: var(--vp-c-text-2);
+  border-top-style: solid;
+}
+.stats-refined .update-line time { font-variant-numeric: tabular-nums; }
+.stats-refined .quick-read {
+  margin-top: 13px;
+  padding: 11px 13px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+}
+.stats-refined .quick-read h3 { color: var(--vp-c-text-1); line-height: 1.3; }
+.stats-refined .quick-read-grid { gap: 0; }
+.stats-refined .quick-read-grid p {
+  grid-template-columns: 4.5em minmax(0, 1fr) max-content;
+  padding: 5px 0;
+  gap: 8px;
+}
+.stats-refined.stats-english .quick-read-grid p { grid-template-columns: 6.25em minmax(0, 1fr) max-content; }
+.stats-refined .quick-read-grid p + p { border-top: 1px solid var(--vp-c-divider); }
+.stats-refined .quick-read-grid strong { text-align: right; }
+.stats-refined .quick-read-grid .heat-up { color: var(--stats-gain); }
+.stats-refined .quick-read-grid .heat-down { color: var(--stats-loss); }
+.stats-refined .tag-details summary { min-height: 24px; line-height: 24px; }
+.stats-refined .tag-details summary:hover { color: var(--vp-c-text-1); }
+.stats-refined .tag-grid li { background: var(--vp-c-bg); }
+.stats-refined .trend-card { margin-top: 18px; background: var(--vp-c-bg); }
+.stats-refined .trend-card .chart-heading h2 { margin-top: 0; }
+.stats-refined .trend-card .chart-heading p { color: var(--vp-c-text-2); }
+.stats-refined .trend-card .chart-container { margin-top: 10px; }
+.series-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 13px;
+  row-gap: 4px;
+  margin-top: 13px;
+}
+.series-key button {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 3px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--vp-c-text-2);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.series-key button:hover, .series-key button:focus-visible { background: var(--vp-c-bg-soft); color: var(--vp-c-text-1); }
+.series-key button:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
+.series-key button[aria-pressed="false"] { text-decoration: line-through; opacity: .62; }
+.series-key i { width: 17px; border-top: 2px solid var(--stats-brand); }
+.series-key .key-previous i { border-color: var(--stats-muted-line); border-top-style: dashed; }
+.series-key .key-forecast i { border-color: #30a88f; border-top-style: dotted; }
+.stats-refined .movement-list li { padding: 8px 0; row-gap: 2px; }
+.stats-refined .movement-list a,
+.stats-refined .quick-read-grid a { text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); text-underline-offset: 3px; }
+.stats-refined .movement-list a:hover,
+.stats-refined .quick-read-grid a:hover { text-decoration-color: currentColor; }
+@media (min-width: 360px) and (max-width: 520px) {
+  .stats-refined .insight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .stats-refined .insight-card { grid-template-columns: 26px minmax(0, 1fr); padding: 8px; gap: 6px; }
+  .stats-refined .insight-icon { width: 26px; height: 26px; border-radius: 7px; font-size: 13px; }
+}
+@media (max-width: 520px) {
+  .stats-refined .update-line { flex-flow: row wrap; gap: 4px 8px; }
+  .stats-refined .total-orbit { width: 156px; height: 156px; margin-block: 13px 12px; }
+  .stats-refined .trend-card .line-chart-height { height: 250px; }
+  .stats-refined .series-key { column-gap: 8px; }
 }
 </style>

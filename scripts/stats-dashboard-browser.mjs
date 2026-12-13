@@ -60,6 +60,27 @@ try {
     assert.match(await trend.getAttribute('data-series-last'), / 22:00$/)
     assert.equal(await page.getByRole('button', { name: locale === 'zh-CN' ? '今天' : 'Today', exact: true }).getAttribute('aria-pressed'), 'true')
     await page.locator('[data-series-yesterday-full="true"]').waitFor()
+    const legend = page.locator('.series-key')
+    const actual = legend.locator('button.key-actual')
+    assert.equal(await actual.getAttribute('aria-pressed'), 'true')
+    await actual.click()
+    assert.equal(await actual.getAttribute('aria-pressed'), 'false')
+    await actual.click()
+    assert.equal(await actual.getAttribute('aria-pressed'), 'true')
+    assert.ok(await legend.locator('button.key-previous').isVisible())
+    if (width === 390) {
+      const grid = await page.locator('.insight-grid').evaluate(el => ({
+        cols: getComputedStyle(el).gridTemplateColumns.split(' ').length,
+        overflow: el.scrollWidth > el.clientWidth + 1,
+      }))
+      assert.equal(grid.cols, 2)
+      assert.equal(grid.overflow, false)
+    }
+    if (process.env.STATS_SCREENSHOT_DIR) {
+      if (width === 390) await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
+      await page.locator('.overview-card').screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `overview-${width}.png`)})
+      await page.locator('.trend-card').screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `trend-${width}.png`)})
+    }
     const weekly = page.waitForResponse(response => response.url().includes('period=7d&detail=1'))
     await page.getByRole('button', { name: locale === 'zh-CN' ? '7 天' : '7 days', exact: true }).click()
     assert.equal((await weekly).status(), 200)
@@ -130,4 +151,4 @@ try {
     await browserContext.close()
   }
 } finally { await browser.close(); server.close(); database.close() }
-console.log('Stats desktop and phone: default Beijing midnight, 24 fixed slots, compact labels, and exact two-day totals.')
+console.log('Stats desktop and phone: Beijing midnight, two-hour groups, accessible legend, compact layout, and exact two-day totals.')
