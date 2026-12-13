@@ -123,7 +123,7 @@ def validate_asset(url, status, content_type, body):
 CORE_ROUTES = tuple(
     prefix + suffix
     for prefix in ('/', '/en/')
-    for suffix in ('', 'page/2/', 'posts/vpn/', 'airport/', 'blog/freeappleid/', 'article/z747kgjd/', 'blog/flybit/', 'blog/danke/', 'blog/guangsuyun/', 'blog/asspp-download-guide/', 'blog/superbiu/', 'blog/telegram/', 'blog/9esim/', 'blog/shadowrocket-rules-config/', 'blog/clashmi/', 'article/anytls-guide/', 'article/6vxkmmuh/', 'article/fanqiang/', 'article/github/')
+    for suffix in ('', 'page/2/', 'posts/vpn/', 'airport/', 'blog/freeappleid/', 'article/z747kgjd/', 'blog/flybit/', 'blog/danke/', 'blog/guangsuyun/', 'blog/asspp-download-guide/', 'blog/superbiu/', 'blog/telegram/', 'blog/9esim/', 'blog/shadowrocket-rules-config/', 'blog/clashmi/', 'article/anytls-guide/', 'article/6vxkmmuh/', 'article/fanqiang/', 'article/github/', 'blog/softrouter/', 'article/9zktdhyx/')
 ) + ('/article/choose-good-airport/', '/article/0gematwc/', '/article/eh8f4n86/',
      '/blog/telegram-ios-update/', '/article/bsnuua0h/')
 

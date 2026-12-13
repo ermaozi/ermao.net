@@ -1,6 +1,7 @@
 ---
-title: Installing OpenWrt on a Software Router
+title: "Install OpenWrt on an x86 Mini PC: Image, Drive and First Boot"
 createTime: '2024/10/14 19:35:47'
+updateTime: 2026/12/13 09:51:13
 permalink: /en/article/9zktdhyx/
 lang: en-US
 translationOf: /article/9zktdhyx/
@@ -9,89 +10,46 @@ tags:
   - routers
   - software routers
   - firmware installation
-description: Install OpenWrt on an x86 mini PC by writing a USB image, booting it, uploading firmware, copying it with dd, and rebooting.
+description: "Choose the OpenWrt x86-64 image for UEFI or legacy BIOS, verify its checksum, write it to a spare drive and test before joining your network."
 ---
 
-A friend recently asked me to install OpenWrt on a software router. I wrote down the process for anyone who wants to do the same.
+Use this procedure for an **x86-64 mini PC** that can boot from a USB drive or removable disk. Start with a spare drive and leave the original system disk untouched. For ARM devices such as the R2S and R4S, follow the exact model's instructions in the [OpenWrt hardware table](https://openwrt.org/toh/start).
 
 <!-- more -->
 
-## Process in one sentence
+<span id="process-in-one-sentence"></span>
+<span id="what-you-need"></span>
+<span id="download-the-openwrt-firmware-and-imaging-tool"></span>
+<span id="download-openwrt"></span>
+<span id="download-an-imaging-tool"></span>
 
-Write the system image to a USB drive, insert it into the small computer, boot from USB, upload the OpenWrt firmware, write it to the system disk with `dd`, and reboot.
+## Choose and verify the image
 
-## What you need
+1. Check whether the device boots in UEFI or legacy BIOS mode. Have a blank USB drive, a computer for writing it, a display, and an Ethernet cable ready.
+2. Choose a stable **Generic x86/64** release in the [OpenWrt Firmware Selector](https://firmware-selector.openwrt.org/?id=generic&target=x86%2F64). Use **COMBINED-EFI (EXT4)** for UEFI or **COMBINED (EXT4)** for legacy BIOS. A standalone ROOTFS image is not a complete bootable disk. If you are upgrading an existing installation, follow the [x86 upgrade instructions](https://openwrt.org/docs/guide-user/installation/openwrt_x86) instead.
+3. Compare the SHA-256 of the downloaded `.img.gz` with the official value for that exact build and file. Replace the quoted path in `Get-FileHash -Algorithm SHA256 -LiteralPath "full path to image"` (PowerShell), `shasum -a 256 "full path to image"` (macOS), or `sha256sum "full path to image"` (Linux). Do not use the image if they differ.
 
-- A USB drive
-- A small computer
-- Another computer
-- An Ethernet cable
+<span id="create-the-bootable-drive"></span>
+<span id="upload-the-openwrt-firmware"></span>
+<span id="write-the-firmware"></span>
 
-## Download the OpenWrt firmware and imaging tool
+## Write to a spare drive
 
-### Download OpenWrt
+Open the verified image in [Etcher](https://github.com/balena-io/etcher/releases). Disconnect unrelated removable drives, select the spare USB drive, and confirm its model and capacity before starting. Let verification finish. **Writing erases the target's partitions and data.** If the target is unclear or the tool identifies it as a system disk, stop rather than forcing it. Cancel any prompt from Windows to format the resulting partitions.
 
-Official downloads: [https://downloads.openwrt.org/](https://downloads.openwrt.org/)
+<span id="install-openwrt"></span>
+<span id="connect-the-small-computer"></span>
+<span id="boot-the-small-computer"></span>
+<span id="reboot"></span>
 
-Download the firmware for your device model. The example here uses an `x86_64` image.
+## Boot and test without joining your home network
 
-### Download an imaging tool
+1. Boot the mini PC from the USB drive using its one-time boot menu. Leave the original disk alone. If the drive does not boot, recheck the image checksum, the UEFI or legacy selection, and the device's boot requirements.
+2. Connect one computer directly to the OpenWrt LAN port, turn off its Wi-Fi, and let it obtain an address automatically. A fresh official image normally uses `192.168.1.1`; after confirming that the computer has an address on that subnet, open `http://192.168.1.1/`. Check the local console and the documented port mapping if the page does not open. Do not guess which Ethernet jack is LAN.
+3. Set a unique administrator password and confirm you can sign in after a reboot. If the router boots but the page does not load, check the LAN address and DHCP, then confirm that LuCI is included in that particular image.
 
-This guide uses `Rufus`: [https://rufus.ie/](https://rufus.ie/)
+<span id="closing-note"></span>
 
-## Create the bootable drive
+## Join the network or roll back
 
-Insert the USB drive, open `Rufus`, select the downloaded OpenWrt image, and click **Start**.
-
-## Install OpenWrt
-
-### Connect the small computer
-
-Insert the USB drive into the small computer and connect power and Ethernet. Connect the other end of the Ethernet cable to your computer.
-
-### Boot the small computer
-
-Press `F2`, `F12`, or `Del` during startup to enter the BIOS, then select the USB drive as the boot device.
-
-### Upload the OpenWrt firmware
-
-After the system boots successfully, upload the downloaded firmware with `scp`.
-
-```bash
-cd path-to-the-firmware
-scp firmware-file root@your-router-ip:/tmp/
-```
-
-### Write the firmware
-
-::: danger Confirm the destination disk before writing
-Writing an image overwrites the selected disk's partition table and data. Back up anything you need to retain to another device and verify that it can be restored. `/dev/sda` is not a fixed name for the internal disk: it may be the USB boot drive or another disk. Do not infer the destination from the device name alone.
-:::
-
-From the USB-booted system, identify the intended **whole disk** by its capacity, model, serial number, and mount points; distinguish it from the boot USB and any data disks. `lsblk` can help if installed; otherwise use the available disk-management tools. Do not write to a mounted destination or a partition such as `/dev/sda1`. If the disk identity or image compatibility is uncertain, stop here.
-
-The following is a template for a gzip-compressed image. Replace the image path and set `TARGET_DISK` to the verified whole-disk path. The empty default deliberately prevents writing; the block-device check does not prove that you selected the correct disk.
-
-```bash
-ssh root@your-router-ip
-cd /tmp
-IMAGE='replace-with-image.img.gz'
-TARGET_DISK='' # Set only after identifying the intended whole disk
-
-if [ -n "$TARGET_DISK" ] && [ -b "$TARGET_DISK" ] && gzip -t "$IMAGE"; then
-    gzip -dc "$IMAGE" | dd of="$TARGET_DISK"
-    sync
-else
-    echo 'Stopped: verify the image and destination disk.'
-fi
-```
-
-`gzip -t` checks compressed-file integrity, not authenticity or hardware compatibility. Compare the download against the official checksum separately. Check both decompression and write output for errors; do not reboot after an error. `sync` flushes pending writes but does not verify the installed system. See the [GNU dd manual](https://www.gnu.org/software/coreutils/manual/html_node/dd-invocation.html) for the meaning of `of=`; the tools included in OpenWrt may be BusyBox versions with different optional flags.
-
-### Reboot
-
-When the write finishes, run `reboot`. Wait briefly, then connect to OpenWrt.
-
-## Closing note
-
-This is a high-level guide. If something is unclear, leave a comment and I will try to answer and expand the documentation.
+Pick the [main-router or side-router layout](/en/blog/softrouter/) before joining the existing network. Configure the LAN address, DHCP, and cabling for that layout first. To move to an SSD, verify the disk model and recovery plan, then use a separate SSD you are prepared to erase; keep the original system disk. To undo a USB-only trial, shut down, remove the USB drive, and boot from the original disk.

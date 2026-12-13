@@ -10,7 +10,7 @@ for (const [route, c] of Object.entries(contracts)) {
     assert.equal(data.permalink, route)
     assert.ok(source.includes(`title: ${c.title}`))
     assert.ok(source.includes(`createTime: ${c.createTime}`))
-    assert.equal(data.updateTime, '2026/10/11 00:55:00')
+    assert.equal(data.updateTime, c.updateTime ?? '2026/10/11 00:55:00')
     assert.deepEqual(source.match(/^#{2,6} .+$/gm), c.headings)
     for (const target of [...c.preservedLinks, ...c.sources]) assert.ok(source.includes(target), target)
     const plain = source.replaceAll('`', '').replace(/\s+/g, '')

@@ -28,14 +28,18 @@ async function main() {
       const text = (await article.innerText()).replace(/\s+/g, '')
       for (const required of contracts[route]?.required || ['FINAL,PROXY']) assert.ok(text.includes(required.replace(/\s+/g, '')), route + ': ' + required)
       for (const forbidden of contracts[route]?.forbidden || []) assert.ok(!text.includes(forbidden.replace(/\s+/g, '')), route + ': ' + forbidden)
-      const result = await page.evaluate(() => {
+      const expected = contracts[route]?.legacyAnchors || []
+      const result = await page.evaluate(expected => {
         const article = document.querySelector('.vp-doc')
         const missingAnchors = [...article.querySelectorAll('a[href^="#"]')].map(a => decodeURIComponent(a.hash.slice(1))).filter(id => id && !document.getElementById(id))
-        return { overflow: document.documentElement.scrollWidth > innerWidth + 2, missingAnchors }
-      })
+        const ids = [...article.querySelectorAll('[id]')].map(el => el.id)
+        const mismatchedLegacyAnchors = expected.filter(id => ids.filter(actual => actual === id).length !== 1)
+        return { overflow: document.documentElement.scrollWidth > innerWidth + 2, missingAnchors, mismatchedLegacyAnchors }
+      }, expected)
       results.push({ route, width, ...result })
       assert.equal(result.overflow, false, route + ': viewport overflow')
       assert.deepEqual(result.missingAnchors, [], route + ': broken deep links')
+      assert.deepEqual(result.mismatchedLegacyAnchors, [], route + ': missing or duplicate legacy anchors')
       await page.screenshot({ path: `${output}/${route.replaceAll('/', '_')}-${width}.png` })
       await page.close()
     }
