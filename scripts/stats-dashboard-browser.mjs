@@ -51,10 +51,19 @@ try {
     const page = await browserContext.newPage()
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
-    const initial = page.waitForResponse(response => response.url().includes('/stats/api?view=dashboard&period=7d'))
+    const todayInitial = page.waitForResponse(response => response.url().includes('period=today&detail=1'))
     await page.goto(address + route)
-    assert.equal((await initial).status(), 200)
+    assert.equal((await todayInitial).status(), 200)
+    const trend = page.locator('[data-series-slots="24"]')
+    await trend.waitFor()
+    assert.match(await trend.getAttribute('data-series-first'), / 00:00$/)
+    assert.match(await trend.getAttribute('data-series-last'), / 23:00$/)
+    assert.equal(await page.getByRole('button', { name: locale === 'zh-CN' ? '今天' : 'Today', exact: true }).getAttribute('aria-pressed'), 'true')
+    const weekly = page.waitForResponse(response => response.url().includes('period=7d&detail=1'))
+    await page.getByRole('button', { name: locale === 'zh-CN' ? '7 天' : '7 days', exact: true }).click()
+    assert.equal((await weekly).status(), 200)
     await page.locator('.stats-dashboard .trend-card canvas').waitFor()
+    await page.waitForFunction(() => document.querySelector('[data-series-slots="7"]'))
     assert.equal(await page.locator('.total-value strong').textContent(), '4')
     const layout = await page.locator('.overview-card').evaluate(el => {
       const panel = el.querySelector('.insights-panel').getBoundingClientRect()
@@ -70,7 +79,20 @@ try {
     assert.ok(await page.getByText('google.com', { exact: true }).isVisible())
     assert.ok(await page.locator('.period-comparison').isVisible())
     assert.equal(await page.locator('.movement-list .falling').textContent(), '−6')
+    const tags = page.locator('.tag-details')
+    assert.equal(await tags.getAttribute('open'), null)
+    await tags.locator('summary').click()
+    const density = await tags.locator('.tag-grid').evaluate(el => ({
+      cols: getComputedStyle(el).gridTemplateColumns.split(' ').length,
+      rowHeights: [...el.children].map(li => li.getBoundingClientRect().height),
+      overflow: el.scrollWidth > el.clientWidth + 1,
+    }))
+    assert.equal(density.cols > 1, width === 1280)
+    assert.ok(density.rowHeights.length > 0 && density.rowHeights.every(h => h <= 45))
+    assert.equal(density.overflow, false)
     if (process.env.STATS_SCREENSHOT_DIR) {
+      if (width === 390) await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
+      await page.locator('.quick-read').screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `hotspots-${width}.png`)})
       await page.screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `stats-${width}.png`)})
     }
     const next = new Date(now.current.end + 8*3600000 - 86400000).toISOString().slice(0,10)
@@ -100,4 +122,4 @@ try {
     await browserContext.close()
   }
 } finally { await browser.close(); server.close(); database.close() }
-console.log('Classic dashboard desktop and phone: original overview, no clipping, grouped sources and exact Beijing-time two-day totals.')
+console.log('Stats desktop and phone: default Beijing midnight, 24 fixed slots, compact labels, and exact two-day totals.')

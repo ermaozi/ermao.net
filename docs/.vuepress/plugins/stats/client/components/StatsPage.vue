@@ -1,5 +1,50 @@
 <template>
   <section class="stats-dashboard" :aria-label="pick('网站访问数据', 'Site traffic data')">
+    <section class="filter-card" aria-labelledby="stats-filter-title">
+      <div class="filter-heading">
+        <div>
+          <span class="eyebrow">TIME RANGE</span>
+          <h2 id="stats-filter-title">{{ pick('选择统计范围', 'Select a time range') }}</h2>
+        </div>
+        <span class="range-badge">{{ currentRangeLabel }}</span>
+      </div>
+
+      <div class="filter-controls">
+        <div class="period-switch" :aria-label="pick('快捷时间范围', 'Quick time ranges')">
+          <button
+            v-for="period in periods"
+            :key="period.value"
+            type="button"
+            :class="{ active: currentPeriod === period.value }"
+            :aria-pressed="currentPeriod === period.value"
+            :disabled="loading"
+            @click="fetchStats(period.value)"
+          >
+            {{ period.label }}
+          </button>
+        </div>
+
+        <form class="date-picker-group" @submit.prevent="fetchCustom">
+          <label>
+            <span>{{ pick('开始日期', 'Start date') }}</span>
+            <input v-model="startDate" type="date" :max="maxDate" />
+          </label>
+          <span class="date-separator" aria-hidden="true">→</span>
+          <label>
+            <span>{{ pick('结束日期', 'End date') }}</span>
+            <input v-model="endDate" type="date" :max="maxDate" />
+          </label>
+          <button
+            type="submit"
+            class="query-button"
+            :disabled="loading || !startDate || !endDate"
+          >
+            {{ pick('查询', 'Apply') }}
+          </button>
+        </form>
+      </div>
+    </section>
+
     <div class="overview-card">
       <section class="total-panel" aria-labelledby="stats-total-title">
         <span class="eyebrow">PRIVATE INSIGHTS</span>
@@ -79,51 +124,6 @@
       </section>
     </div>
 
-    <section class="filter-card" aria-labelledby="stats-filter-title">
-      <div class="filter-heading">
-        <div>
-          <span class="eyebrow">TIME RANGE</span>
-          <h2 id="stats-filter-title">{{ pick('选择统计范围', 'Select a time range') }}</h2>
-        </div>
-        <span class="range-badge">{{ currentRangeLabel }}</span>
-      </div>
-
-      <div class="filter-controls">
-        <div class="period-switch" :aria-label="pick('快捷时间范围', 'Quick time ranges')">
-          <button
-            v-for="period in periods"
-            :key="period.value"
-            type="button"
-            :class="{ active: currentPeriod === period.value }"
-            :aria-pressed="currentPeriod === period.value"
-            :disabled="loading"
-            @click="fetchStats(period.value)"
-          >
-            {{ period.label }}
-          </button>
-        </div>
-
-        <form class="date-picker-group" @submit.prevent="fetchCustom">
-          <label>
-            <span>{{ pick('开始日期', 'Start date') }}</span>
-            <input v-model="startDate" type="date" :max="maxDate" />
-          </label>
-          <span class="date-separator" aria-hidden="true">→</span>
-          <label>
-            <span>{{ pick('结束日期', 'End date') }}</span>
-            <input v-model="endDate" type="date" :max="maxDate" />
-          </label>
-          <button
-            type="submit"
-            class="query-button"
-            :disabled="loading || !startDate || !endDate"
-          >
-            {{ pick('查询', 'Apply') }}
-          </button>
-        </form>
-      </div>
-    </section>
-
     <div v-if="error && hasLoaded" class="inline-notice" role="alert">
       <span aria-hidden="true">!</span>
       <p>{{ error }}</p>
@@ -157,8 +157,24 @@
     </section>
 
     <div v-else class="stats-content" :class="{ 'is-refreshing': loading }">
+      <section class="chart-card trend-card" aria-labelledby="trend-title">
+        <div class="chart-heading">
+          <div>
+            <span class="eyebrow">TRAFFIC TREND</span>
+            <h2 id="trend-title">{{ pick('访问趋势', 'Traffic trend') }}</h2>
+            <p>{{ trendDescription }}</p>
+          </div>
+          <span class="chart-badge" v-if="currentPeriod === 'today'">{{ pick('已完成 ' + stats.timeSeries.length + ' / 24 小时', stats.timeSeries.length + ' of 24 hours') }}</span>
+          <span class="chart-badge" v-else>{{ trendPointCount }} {{ pick('个数据点', 'data points') }}</span>
+        </div>
+        <div class="chart-container line-chart-height" :data-series-total="sumCounts(lineChartData.datasets[0].data)" :data-series-slots="trendPointCount" :data-series-first="lineChartData.labels[0]" :data-series-last="lineChartData.labels.at(-1)">
+          <Line v-if="trendPointCount" :data="lineChartData" :options="lineOptions" />
+          <p v-else class="movement-empty">{{ pick('今天还没有走完一个整点。', 'No full hours have elapsed yet today.') }}</p>
+        </div>
+      </section>
+
       <section v-if="stats.articleTagsInput" class="chart-card quick-read" aria-labelledby="quick-read-title">
-        <h2 id="quick-read-title">{{ pick('本期看点', 'At a glance') }}</h2>
+        <h2 id="quick-read-title">{{ pick('本期热点', 'Hot topics') }}</h2>
         <div class="quick-read-grid">
           <p v-if="movementBoards[0].rows[0]">
             <small>{{ pick('涨得最多', 'Biggest gain') }}</small>
@@ -179,33 +195,18 @@
         </div>
         <details v-if="tagSummary.length" class="tag-details">
           <summary>{{ pick('标签数据', 'Tag breakdown') }}</summary>
-          <p>{{ pick('按已发布文章的标签汇总；一篇文章可计入多个标签。', 'Based on published article tags. One article can contribute to multiple tags.') }}
-            <span v-if="tagsTruncated">{{ pick('仅覆盖访问量靠前的文章。', 'Limited to the most viewed articles.') }}</span>
-          </p>
-          <ul class="movement-list">
+          <ul class="tag-grid">
             <li v-for="tag in tagSummary.slice(0, 8)" :key="tag.title">
-              <span>{{ tag.title }}</span>
-              <strong>{{ formatCount(tag.current) }}</strong>
-              <small v-if="hasComparison">{{ pick('上期', 'Previous') }} {{ formatCount(tag.previous) }}</small>
+              <span class="tag-name">{{ tag.title }}</span>
+              <strong :aria-label="pick('本期 ' + formatCount(tag.current), 'Current ' + formatCount(tag.current))">{{ formatCount(tag.current) }}</strong>
+              <small v-if="hasComparison">{{ pick('上期', 'Prev.') }} {{ formatCount(tag.previous) }}</small>
             </li>
           </ul>
+          <small class="tag-note">{{ pick('单篇可计入多个标签。', 'Articles may count toward multiple tags.') }}
+            <span v-if="tagsTruncated">{{ pick('仅覆盖访问量靠前的文章。', 'Limited to the most viewed articles.') }}</span>
+          </small>
         </details>
       </section>
-      <section class="chart-card trend-card" aria-labelledby="trend-title">
-        <div class="chart-heading">
-          <div>
-            <span class="eyebrow">TRAFFIC TREND</span>
-            <h2 id="trend-title">{{ pick('访问趋势', 'Traffic trend') }}</h2>
-            <p>{{ trendDescription }}</p>
-          </div>
-          <span class="chart-badge">{{ trendPointCount }} {{ pick('个数据点', 'data points') }}</span>
-        </div>
-        <div class="chart-container line-chart-height" :data-series-total="sumCounts(lineChartData.datasets[0].data)">
-          <Line v-if="trendPointCount" :data="lineChartData" :options="lineOptions" />
-          <p v-else class="movement-empty">{{ pick('今天还没有走完一个整点。', 'No full hours have elapsed yet today.') }}</p>
-        </div>
-      </section>
-
       <div class="chart-grid">
         <section class="chart-card" aria-labelledby="pages-title">
           <div class="chart-heading compact">
@@ -308,6 +309,7 @@ import { useRouter } from 'vue-router'
 // @ts-ignore
 import { pageMap, pageTags } from '@stats/page-map'
 import { summarizeTags, findRisingTag } from '../tag-summary.mjs'
+import { todayDisplayBuckets } from '../trend-display.mjs'
 import {
   ArcElement,
   BarElement,
@@ -356,7 +358,7 @@ const loading = ref(false)
 const error = ref('')
 const hasLoaded = ref(false)
 const lastUpdated = ref(null)
-const currentPeriod = ref('7d')
+const currentPeriod = ref('today')
 const startDate = ref('')
 const endDate = ref('')
 const isCustomMode = ref(false)
@@ -522,7 +524,7 @@ const sameWeekdayOffset = computed(() => {
 })
 
 const trendDescription = computed(() => {
-  if (currentPeriod.value === 'today') return pick('北京时间 00:00 起，对照昨天同一时段。', 'From midnight in Beijing; compared with the same hours yesterday.')
+  if (currentPeriod.value === 'today') return pick('北京时间 00:00 起，未完成的小时留空；虚线为昨天同期。', 'From midnight in Beijing. Unfinished hours are blank; dashed line: yesterday.')
   if (sameWeekdayOffset.value) return pick(
     `按星期对齐，虚线为 ${sameWeekdayOffset.value / 7} 周前的同一天。`,
     `Aligned by weekday; the dashed line is the same weekday ${sameWeekdayOffset.value / 7} weeks earlier.`,
@@ -627,7 +629,9 @@ const reportBuckets = rows => (rows || []).map(({ label, count }) => ({
 const lineChartData = computed(() => {
   // The API already fills Beijing-time buckets; rebucketing in the browser
   // can silently drop a calendar day or half of a two-day view.
-  const currentBuckets = reportBuckets(stats.value.timeSeries)
+  const currentBuckets = currentPeriod.value === 'today'
+    ? todayDisplayBuckets(stats.value.range?.start, stats.value.timeSeries)
+    : reportBuckets(stats.value.timeSeries)
   const datasets = [
     {
       label: hasComparison.value ? pick('本周期', 'Current period') : pick('访问次数', 'Visits'),
@@ -641,7 +645,9 @@ const lineChartData = computed(() => {
       pointHoverRadius: 5,
       borderWidth: 3,
       fill: true,
-      tension: 0,
+      tension: 0.35,
+      cubicInterpolationMode: 'monotone',
+      spanGaps: false,
     },
   ]
 
@@ -661,7 +667,9 @@ const lineChartData = computed(() => {
       borderWidth: 2,
       borderDash: [7, 5],
       fill: false,
-      tension: 0,
+      tension: 0.35,
+      cubicInterpolationMode: 'monotone',
+      spanGaps: false,
     })
   }
 
@@ -828,9 +836,11 @@ const lineOptions = computed(() => ({
       ticks: {
         color: chartTheme.value.text,
         maxRotation: 0,
+        autoSkip: currentPeriod.value !== 'today',
         autoSkipPadding: 14,
         includeBounds: true,
         callback(value) {
+          if (currentPeriod.value === 'today' && value % 4 !== 0 && value !== 23) return null
           return shortTrendTick(this.getLabelForValue(value), stats.value.timeSeries.length > 7)
         },
         padding: 10,
@@ -1067,7 +1077,7 @@ const refreshCurrent = () => {
     fetchCustom()
   }
   else {
-    fetchStats(currentPeriod.value || '7d')
+    fetchStats(currentPeriod.value || 'today')
   }
 }
 
@@ -1096,7 +1106,7 @@ onMounted(() => {
     attributes: true,
     attributeFilter: ['class', 'data-theme'],
   })
-  fetchStats('7d')
+  fetchStats('today')
 })
 
 onBeforeUnmount(() => {
@@ -1781,15 +1791,52 @@ onBeforeUnmount(() => {
   padding: 23px;
 }
 
-.quick-read { margin-top: 18px; }
-.quick-read-grid { display: grid; gap: 8px; }
-.quick-read-grid p { display: flex; align-items: baseline; gap: 8px; margin: 0; min-width: 0; }
-.quick-read-grid p :is(a, span) { flex: 1; overflow-wrap: anywhere; }
-.quick-read-grid small { flex: none; color: var(--vp-c-text-2); }
-.quick-read-grid strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.tag-details { margin-top: 9px; border-top: 1px solid var(--vp-c-divider); padding-top: 9px; }
-.tag-details summary { cursor: pointer; }
-.tag-details p { color: var(--vp-c-text-2); font-size: 12px; }
+.stats-dashboard > .filter-card { margin: 0 0 16px; }
+.quick-read { margin-top: 16px; }
+.quick-read h2 { margin: 0 0 9px; }
+.quick-read-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; }
+.quick-read-grid p {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  align-items: start;
+  margin: 0;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+}
+.quick-read-grid p :is(a, span) { min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
+.quick-read-grid small { grid-column: 1 / -1; color: var(--vp-c-text-2); line-height: 1.25; }
+.quick-read-grid strong { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--vp-c-brand-1); }
+
+.tag-details { margin-top: 12px; border-top: 1px solid var(--vp-c-divider); padding-top: 8px; }
+.tag-details summary { cursor: pointer; width: fit-content; font-size: 13px; color: var(--vp-c-text-2); }
+.tag-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 5px 8px;
+  padding: 0;
+  margin: 8px 0 4px;
+}
+.tag-grid li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 7px;
+  align-items: baseline;
+  margin: 0;
+  padding: 3px 8px;
+  min-width: 0;
+  border-radius: 5px;
+  background: var(--vp-c-bg-soft);
+  line-height: 1.45;
+}
+.tag-grid .tag-name { overflow-wrap: anywhere; }
+.tag-grid strong { font-size: .9rem; font-variant-numeric: tabular-nums; }
+.tag-grid small { font-size: .75rem; white-space: nowrap; color: var(--vp-c-text-2); }
+.tag-note { color: var(--vp-c-text-2); font-size: 11px; }
 
 .movement-list {
   margin: 12px 0 0;
