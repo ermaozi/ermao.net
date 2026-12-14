@@ -61,6 +61,47 @@ async function main() {
             })
             assert.equal(await detail.locator('.airport-plan-wrap').evaluate(el => getComputedStyle(el).contentVisibility), 'visible')
           }
+          if (kind === 'comparison') {
+            const filters = page.getByRole('search', { name: '筛选机场汇总表' })
+            assert.equal(await filters.count(), language === 'zh' ? 1 : 0)
+            if (language === 'zh') {
+              const input = filters.getByRole('searchbox')
+              const rows = page.locator('.airport-ranking-table tbody tr:visible')
+              const more = page.getByRole('button', { name: '展开全部 71 家' })
+              assert.equal(await rows.count(), 8)
+              await input.fill('云界线')
+              assert.equal(await rows.count(), 1)
+              assert.equal(await rows.locator('.airport-ranking-rank').innerText(), '12')
+              await input.press('Escape')
+              assert.equal(await rows.count(), 8)
+              await more.click()
+              assert.equal(await rows.count(), 71)
+              assert.equal(await page.evaluate(() => document.activeElement.closest('tr')?.rowIndex), 9)
+              await page.getByRole('button', { name: '收起列表' }).click()
+              assert.equal(await rows.count(), 8)
+              await more.click()
+              const original = await rows.count()
+              assert.equal(original, 71)
+              const provider = rows.filter({ has: page.locator('a[href="#flybit"]') })
+              const index = await provider.locator('.airport-ranking-rank').innerText()
+              await input.fill(' Ｆly Bit ')
+              assert.equal(await rows.count(), 1)
+              assert.equal(await provider.locator('.airport-ranking-rank').innerText(), index)
+              await filters.getByLabel('有不限时包').check()
+              await filters.getByLabel('通用订阅').check()
+              assert.equal(await provider.count(), 1)
+              await input.fill('一翻云')
+              assert.equal(await rows.count(), 0)
+              assert(await page.locator('.ranking-empty').isVisible())
+              await filters.getByLabel('通用订阅').uncheck()
+              assert.equal(await rows.count(), 1)
+              await input.press('Escape')
+              assert.equal(await rows.count(), original)
+              await input.fill('does-not-exist')
+              await filters.getByRole('button', { name: '重置' }).click()
+              assert.equal(await rows.count(), original)
+            }
+          }
           const result = await page.evaluate(() => {
             const errors = []
             const inside = (rect, box) => rect.left >= box.left - 2 && rect.right <= box.right + 2

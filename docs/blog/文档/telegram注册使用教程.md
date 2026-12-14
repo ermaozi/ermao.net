@@ -1,10 +1,11 @@
 ---
 title: 2026年最新 telegram（电报、飞机）注册使用教程
 createTime: 2025/10/15 01:31:07
-updateTime: 2026/10/27 14:18:34
+updateTime: 2026/12/14 23:19:37
 sticky: 98
+pageClass: reader-page
 permalink: /blog/telegram/
-description: Telegram注册使用教程：学习Telegram隐私保护、跨平台同步、群组频道创建和机器人使用。适合新手，包含完整注册流程、核心功能和安全建议。
+description: Telegram 注册收不到短信？按页面提示找到验证码，分清登录邮箱、两步验证和本机密码锁，再学换机、切换中文、建群和申诉账号限制。
 tags:
   - Telegram
   - 电报
@@ -17,146 +18,167 @@ tags:
   - Telegram机器人
 ---
 
-Telegram注册使用教程：本指南适合新手学习Telegram（电报、飞机）注册、隐私保护设置、群组频道创建和机器人使用。掌握跨平台同步、端到端加密聊天和高效沟通技巧，快速上手科学上网工具。
+登录 Telegram（电报、飞机）一直收不到短信？**先看验证码发到了哪儿。** 如果提示发到了 Telegram，去旧手机或电脑里找。换手机时，先别退出旧设备。
 
 <!-- more -->
 
-## Telegram是什么
+<nav class="reader-jumps" aria-label="本文导航">
 
-![Telegram应用图标与隐私保护功能介绍，Telegram注册使用教程 =1200x630](https://image.ermao.net/images/blog/telegram/image-8.png)
+[第一次注册](#telegram注册流程-步骤详解-以移动端为例) [找验证码](#login-code) [换手机或换号](#步骤0-准备工作) [保护账号](#步骤3-隐私与安全设置-强烈建议)
 
-Telegram 又名电报，也被称作“飞机”，是一款注重隐私保护和高效沟通的即时通讯应用。由俄罗斯企业家 Pavel Durov 于 2013 年创立，现由 Telegram FZ-LLC 公司运营，总部位于阿联酋迪拜。
+</nav>
 
-Telegram以**Telegram隐私保护**、跨平台同步和高可用性著称。支持消息云端同步、端到端加密聊天、超大**Telegram群组**和频道、强大的**Telegram机器人**生态，以及大文件传输能力，非常适合个人和团队协作。
+## 第一次注册 Telegram {#telegram注册流程-步骤详解-以移动端为例}
 
-此外，Telegram对内容的限制较少，能有效避免因“违禁词”导致的沟通不畅，这也是许多用户选择它的重要原因。
+### 1. 下载官方应用 {#步骤1-下载与安装telegram}
 
-## Telegram注册流程：步骤详解（以移动端为例）
+在 [Telegram 官方下载页](https://telegram.org/apps)选 Android 或 iPhone。第一次注册，我建议用手机，有些短信验证方式只有官方移动端支持。
 
-### 步骤0：准备工作
+iPhone 一打开就要求更新，连填手机号的页面都进不去？先看 [Telegram 强制更新排错](/blog/telegram-ios-update/)，别急着删 App。
 
-![Telegram注册准备工作，准备手机和虚拟号码，Telegram使用指南 =593x412](https://image.ermao.net/images/blog/telegram/image.png)
+::: details 看图辨认 Telegram 和注册准备页
 
-建议先准备一台安装好官方 Telegram 客户端的手机，具体注册入口与验证方式以当前客户端提示为准。
+![Telegram 应用图标与界面示例 =1200x630](https://image.ermao.net/images/blog/telegram/image-8.png)
 
-同时，准备一个由你持续控制、能接收当前验证方式的手机号。部分号码可能无法收到验证码；海外号码或 eSIM 号码也不保证能通过验证，临时租用或回收号码还可能导致以后失去账号访问权。
+![注册前准备手机和能由自己长期控制的号码 =593x412](https://image.ermao.net/images/blog/telegram/image.png)
 
-- 不清楚如何获取虚拟号码？参考：[9esim使用指南 - 获取国外手机号，注册Google、Telegram等账号](./9esim使用指南.md)
-- 不了解如何访问Telegram？参考：[便宜好用的翻墙机场推荐评测](/posts/vpn/)
+:::
 
-### 其他账号选择（推广）
+### 2. 输入手机号，核对区号 {#步骤2-注册并登录telegram账号}
 
-如果不想自己完成注册，也可以了解一下 <AffiliateLink href="https://tghaogm.com/?ref=ermao">Telegram账号购买</AffiliateLink>，先按自己的使用需求查看账号选项与交付说明，再决定是否购买。付款前确认登录方式、关联号码能否由你持续控制、是否存在他人登录会话，以及两步验证和恢复邮箱的交接方式。购买账号不保证长期访问或免受限制；无法核清控制权时，不建议付款。
+打开应用，选手机号所属的国家或地区，输入自己能长期使用的号码，再看一眼确认框。比如左边已经有 **+86**，右边直接填 11 位手机号，别再加一次 86。
 
-[Telegram 官方 FAQ](https://telegram.org/faq#q-i-have-a-new-phone-number-what-do-i-do)提醒用户保持对关联号码的访问权。以上是推广入口，本站未购买或验证该平台的账号交付，不代表 Telegram 官方认证。
+临时租的号码可能会被收回，海外号码或 eSIM 也不保证能收到验证码。准备买卡的朋友可以先看 [9eSIM 卡和号码套餐的区别](./9esim使用指南.md)。
 
-**另一个可比较的渠道（推广）：** <a href="https://hxlacc.com/?aff=76RSGSX9" rel="sponsored nofollow noopener" class="hxl-offer-link">查看 Telegram 商品类别（推广）</a>。所提供的商品图片列有 Telegram 账号与会员类别，具体商品尚未经本站核实。普通账号与 Premium 会员不是同一种商品，使用搜索机器人也不要求先买 Premium。购买前先确认登录方式、绑定号码的持续控制权、其他登录会话及两步验证交接；无法确认时先不要购买。自行注册可参考文中的注册教程。
+::: details 区号和手机号分别填在哪儿？
 
-### 步骤1：下载与安装Telegram
+![Telegram 手机号输入页，区号和号码分开填写 =503x1054](https://image.ermao.net/images/blog/telegram/image-1.png)
 
-- **移动端**：在App Store或Google Play搜索“Telegram”并安装。
-- **桌面端**：访问官方页面[http://desktop.telegram.org](http://desktop.telegram.org) 下载Windows/macOS/Linux版本。
-- **网页版**：访问[https://web.telegram.org](https://web.telegram.org)使用网页版（部分地区可能无法登录）。
+![提交前核对完整手机号 =489x350](https://image.ermao.net/images/blog/telegram/image-2.png)
 
-iPhone 已经装了 Telegram，但一打开就提示更新？先看 [Telegram 更新排错指南](/blog/telegram-ios-update/)，不用急着删除 App。
+:::
 
-### 步骤2：注册并登录Telegram账号
+### 3. 收不到验证码，看屏幕上的提示 {#login-code}
 
-以下截图记录的是原文当时的操作流程。当前步骤可能因客户端、地区和账号状态而不同，请跟随官方应用提示。
+| 看到的字样 | 该去哪里找 |
+| --- | --- |
+| **Telegram** | 打开已登录的手机或电脑，找带认证标记的 **Telegram** 官方会话。 |
+| **SMS** | 核对号码和接收短信的手机卡。等倒计时结束，再看有没有其他验证选项。 |
+| **Email** | 核对邮箱提示，查收件箱和垃圾邮件。如果应用要求提供邮箱，填自己能长期使用的地址。 |
+| **Password** | 这里要填你设的两步验证密码。忘了就点「忘记密码」查看恢复选项，不用继续等短信。 |
 
-1. 打开Telegram应用，输入你的手机号码（从国家区号开始输入），点击“→”进入下一步。
+验证码不一定同时发送到邮箱和手机号。登录邮箱与两步验证的恢复邮箱用途不同。遇到「SMS Fee」或 Premium 提示，可以先看[短信收费说明](#sms-fee)。[官方验证流程](https://core.telegram.org/api/auth)
 
-![Telegram注册输入手机号界面，Telegram隐私保护设置 =503x1054](https://image.ermao.net/images/blog/telegram/image-1.png)
+**登录码只填在你自己发起登录的官方应用或网页版里。** 群管理员、客服、机器人找你要验证码，都别给。如果没有可用的验证方式，可以向 [Telegram 官方支持](https://telegram.org/support)描述问题。
 
-2. 确认手机号码无误。
+::: details 对照邮箱和验证码界面，按手机上实际出现的步骤操作
 
-![Telegram注册确认手机号步骤，Telegram群组频道创建 =489x350](https://image.ermao.net/images/blog/telegram/image-2.png)
+![客户端提示设置登录邮箱 =492x1045](https://image.ermao.net/images/blog/telegram/image-3.png)
 
-3. 如果应用要求提供邮箱，再填写你能长期访问的邮箱。登录邮箱与两步验证的恢复邮箱用途不同，不要把截图中的邮箱步骤当成所有账号的必经流程。
+![按界面提示输入收到的验证码 =487x574](https://image.ermao.net/images/blog/telegram/image-4.png)
 
-![Telegram注册输入邮箱验证，Telegram机器人使用 =492x1045](https://image.ermao.net/images/blog/telegram/image-3.png)
+![确认登录邮箱的验证码 =492x403](https://image.ermao.net/images/blog/telegram/image-5.png)
 
-4. 按应用显示的渠道接收并输入验证码。验证码可能通过短信、已登录设备内的 Telegram 消息或邮箱等方式送达，不一定同时发送到邮箱和手机号。不要向客服、机器人或其他人提供登录验证码及两步验证密码。
+:::
 
-![Telegram注册验证码输入，科学上网VPN工具 =487x574](https://image.ermao.net/images/blog/telegram/image-4.png)
+### 4. 填名字，切换中文 {#能看到聊天列表-就登录成功了}
 
-![Telegram注册邮箱验证码确认，Telegram即时通讯 =492x403](https://image.ermao.net/images/blog/telegram/image-5.png)
+新用户按提示填显示名称，头像可以以后再设。看到聊天列表就登录成功了。如果以前有聊天记录，现在却让你创建新号，先返回核对手机号。
 
-5. 设置你的名字和头像，完成注册。
+想用中文，在已登录的设备上打开[简体中文语言包](https://t.me/setlanguage/zh-hans-beta)，看到切换语言的提示再确认。换语言用不着提供验证码。
 
-![Telegram注册设置姓名头像，Telegram跨平台同步 =499x1045](https://image.ermao.net/images/blog/telegram/image-6.png)
+::: details 看设置姓名和切换语言的截图
 
-6. 注册成功后可以点击这个链接完成汉化：[https://t.me/setlanguage/zh-hans-beta](https://t.me/setlanguage/zh-hans-beta)，移动端桌面端都可以使用。
+![首次注册时填写显示名称 =499x1045](https://image.ermao.net/images/blog/telegram/image-6.png)
 
-![Telegram汉化设置界面，Telegram日常效率技巧 =540x437](https://image.ermao.net/images/blog/telegram/image-7.png)
+![在 Telegram 内确认切换为简体中文 =540x437](https://image.ermao.net/images/blog/telegram/image-7.png)
 
-### 步骤3：隐私与安全设置（强烈建议）
+:::
 
-进入设置 → 隐私与安全：
-- **两步验证（Two-Step Verification）**：在“隐私与安全 → 两步验证”设置额外的账号登录密码，并可添加恢复邮箱。它用于加强登录验证，不能阻止验证码本身被盗。
-- **本机密码锁（Passcode Lock / App Passcode）**：锁住当前设备上的 Telegram 应用，与账号两步验证密码分别设置。
-- **手机号可见范围**：仅联系人或仅自己。
-- 控制最后上线时间、在线状态、头像、转发来源等。
-- **设备管理**：在“设备”列表中可查看所有登录设备，建议定期清理陌生会话，一键登出其他设备。
+## 想保留原来的群和聊天，怎么换机或换号？ {#步骤0-准备工作}
 
-![telegram注册使用教程 示例图片 =580x432](https://image.ermao.net/images/blog/telegram/image-9.png)
+- **只换手机**，新手机用原号码登录。如果验证码发到了旧设备，就在旧设备上查看。
+- **要换号码**，先在已登录的旧账号里点 **设置 → 手机号 → 更换号码**，按提示验证新号码。直接拿新号码注册会得到另一个账号。[官方换号说明](https://telegram.org/faq#q-i-have-a-new-phone-number-what-do-i-do)
+- **手机和号码都换**，趁旧设备还在手边，先在原账号里完成换号，再用新号码登录新手机。
 
-## Telegram核心功能与使用技巧
+<div class="reader-checkpoint">
 
-### 1. Telegram群组与频道
+**旧手机先别清空。** 在新手机的「设置」里核对手机号，再打开一个熟悉的群，看看以前的消息能不能翻到。秘密聊天不会同步，退出旧设备会丢失那台设备上的秘密聊天。
 
-- **群组（Group）**：适合讨论协作，支持主题、回复串、投票、文件共享，规模最高可达数十万人。
-- **频道（Channel）**：单向广播，适合公告/媒体/社群发布，支持定时发送、草稿、多管理员分权与基础统计。
+</div>
 
-### 2. 秘密聊天（Secret Chat）
+## 登录后，先把账号保护好 {#步骤3-隐私与安全设置-强烈建议}
 
-基于端到端加密，仅限单聊；消息可设定自动销毁，不走云端同步，**Telegram隐私保护**更高。
+打开 **设置 → 隐私与安全**，按你想保护的内容选。
 
-### 3. Telegram机器人（Bot）
+- **怕别人拿到验证码就能登录？** 在两步验证（Two-Step Verification）里设置额外的账号登录密码，添加并验证自己的恢复邮箱。
+- **手机会借给别人用？** 本机密码锁（Passcode Lock / App Passcode）只锁住当前设备上的应用，不能替代账号两步验证。
+- **不想群友看到手机号？** 点「手机号码（Phone Number）」调整可见范围。对方已经存在通讯录里的号码不会因此消失。
 
-通过@BotFather创建与管理机器人；可实现自动回复、表单收集、内容推送、群管等。消息下方添加Inline Keyboard（内联按钮）以引导操作或跳转链接。
+经常收不到短信，可以提前在「隐私与安全」里设置[通行密钥（Passkeys）](https://telegram.org/blog/passkeys-and-gift-offers)。以后在支持的设备上可以用指纹、面容或设备密码登录，关联的手机号仍然要保留。
 
-### 4. 文件与多媒体传输
+::: details 看隐私与安全设置界面
 
-支持原图/原视频发送（不压缩）；单文件上限通常为2GB。历史消息与文件云端保存，跨设备随取随用。
+![Telegram 隐私与安全设置示例 =580x432](https://image.ermao.net/images/blog/telegram/image-9.png)
 
-### 5. Telegram日常效率技巧
+:::
 
-- **内容搜索**：想找公开频道或群组，可以用[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)搜关键词；想交流搜索用法，可以**[加入快搜群 @kuaiso12](https://t.me/kuaiso12)**。 也可以进[神马搜索群 @shmsos](https://t.me/shmsos)，群里有神马搜索机器人。 也可以看[搜索机器人使用指南](./tg搜索.md)。
-- **Saved Messages**：自我对话窗口，充当“云笔记/文件中转站”。
-- **文件夹与存档**：按主题给会话分组；将不常用会话存档以保持清爽。
-- **定时与静默发送**：长按“发送”可选择定时/静音投递。
-- **消息撤回与编辑**：支持修改与撤回已发送的消息（但对方可能已保存副本）。
+### 已经把验证码发给别人了，怎么办？ {#telegram安全使用指南}
 
-## Telegram常见问题（FAQ）
+用自己仍能登录的设备打开 **设置 → 设备**，结束陌生会话。检查[两步验证](https://telegram.org/faq#q-how-does-2-step-verification-work)和恢复邮箱是否还由自己控制，给账号和邮箱分别设置不同的密码。别先退出唯一还能用的设备。
 
-**Q1：没有手机号能用Telegram吗？**  
-A：账号通常关联手机号，应使用自己能持续控制的号码。登录时的验证码不一定通过手机短信送达，也可能出现在已登录设备或邮箱中，具体以官方客户端提示为准。
+## 注册和登录常见问题 {#telegram常见问题-faq}
 
-**Q2：Telegram与WhatsApp有什么区别？**  
-A：Telegram在**隐私可控**、自定义程度、**机器人生态**与文件大小上限方面更灵活；频道/群规模也更大。
+### 刚注册就被限制，怎么申诉？
 
-**Q3：Telegram消息能否跨设备同步？**  
-A：可以。手机、电脑可同时在线，消息在云端同步；但“秘密聊天”除外，其内容仅保存在本地设备。
+在 Telegram 里找官方的 [@SpamBot](https://t.me/SpamBot) 查看限制。号码前任用户的行为或部分虚拟号码都可能影响判断。认为是误判，可以按提示申诉。别给声称能「付费解封」的人发钱或验证码。[官方反垃圾信息说明](https://telegram.org/faq_spam)
 
-**Q4：Telegram网页端为什么登录不了？**  
-A：部分地区或账号可能因策略限制无法登录网页版。建议使用官方桌面客户端。
+### 为什么会提示短信费用或 Premium？ {#sms-fee}
 
-**Q5：为什么我的新号容易受限？**  
-A：新账号受限不一定由你刚才的操作导致。[Telegram 官方反垃圾信息 FAQ](https://telegram.org/faq_spam)说明，一些号码可能因前任持有者的活动，或属于某些虚拟／VoIP 号码而触发过严的限制，即使刚注册、尚未发送消息也可能遇到。可在 Telegram 中联系官方机器人 @SpamBot 查看账号提示；认为限制有误时，按提示说明情况并申诉，不保证立即解除。日常使用应避免给陌生人发送对方未期待的消息、未经同意拉人入群或发送垃圾信息；不要把完善资料或通过邀请链接加群当作降低受限风险的保证。
+[Telegram 的验证文档](https://core.telegram.org/api/auth)提到，部分国家或运营商的短信费用较高，官方应用可能要求订阅 Premium 才能继续。先看清官方应用里显示的金额和续费条款。群里的收款码和私聊代付请求都别理会。
 
-## Telegram安全使用指南
+### 网页版登录不了，还能在电脑上用吗？
 
-- **开启两步验证（Two-Step Verification）**：设置额外的账号登录密码，并妥善保护恢复邮箱。
-- **开启本机密码锁（App Passcode）**：保护当前设备上的应用访问；它不能替代账号两步验证。
-- **管理设备列表**：定期检查在线设备，及时清理陌生或不再使用的会话。
-- **善用秘密聊天**：在讨论敏感内容时，优先使用端到端加密的秘密聊天功能，并设置消息自动销毁。
-- **遵守社区规则**：避免骚扰式加群或群发广告，遵守平台规则与当地法律政策。
+可以试试[官方桌面版](https://desktop.telegram.org/)。如果[网页版](https://web.telegram.org/)停在输入验证码那一步，回到[验证码对照表](#login-code)。连登录页面都打不开，先检查网络，再按需看[网络服务对比](/posts/vpn/)。
 
-本次于 2026-10-09 对照 [Telegram 官方 FAQ](https://telegram.org/faq#q-how-does-2-step-verification-work) 与[官方登录验证说明](https://core.telegram.org/api/auth)复核了两步验证和验证码流程，未重新注册账号。
+## Telegram 可以用来做什么？ {#telegram是什么}
 
-## 最后
+在手机和电脑上登录同一个 Telegram 账号，就能聊天、订阅频道、收发文件。下面几项是我建议新用户先试的。
 
-有任何问题欢迎在评论区留言，或通过邮件联系我：[admin@ermao.net](mailto:admin@ermao.net)。
+### 先给自己的另一台设备传个文件 {#telegram核心功能与使用技巧}
 
-我很乐意在能力范围内为大家提供帮助，这是我创作的动力，也是我的兴趣所在。
+打开「收藏夹（Saved Messages）」，发一张图片，再到电脑的收藏夹里找它。这样既能检查两端是否登录了同一个账号，也省得给朋友发测试消息。
+
+### 建群讨论，开频道发公告 {#_1-telegram群组与频道}
+
+在聊天列表点写消息的铅笔图标。想让大伙一起聊，选 **新建群组（New Group）**。只想让管理员发通知，选 **新建频道（New Channel）**。建好后先核对公开范围，再分享邀请链接。[频道说明](https://telegram.org/faq_channels)
+
+### 分清普通聊天和秘密聊天 {#_2-秘密聊天-secret-chat}
+
+普通私聊会在同一账号的手机和电脑上同步。想要端到端加密的单聊，在手机上打开对方资料页，从更多操作里选择「开始秘密聊天」。它只保留在参与对话的设备上。[官方说明](https://telegram.org/faq#q-how-do-i-log-out)
+
+### 用机器人查信息 {#_3-telegram机器人-bot}
+
+机器人开发者能收到你发给它的内容，搜索词里别带个人信息。想自己做机器人，可以从 [BotFather 官方教程](https://core.telegram.org/bots/tutorial)开始。
+
+### 发原图，别让照片被压缩 {#_4-文件与多媒体传输}
+
+传截图或设计图时，从附件里选「文件」发送。收到后下载原文件，再放大查看细节。
+
+### 找频道，整理聊天列表 {#_5-telegram日常效率技巧}
+
+先在 Telegram 里搜频道名或用户名。公开频道不好找，可以看[搜索机器人使用指南](./tg搜索.md)。[快搜机器人](https://t.me/kuai?start=a_O1BY2O)、[快搜群](https://t.me/kuaiso12)和[神马搜索群](https://t.me/shmsos)都是第三方服务。
+
+群多了，把工作、订阅和朋友分到不同文件夹。不常看的群可以先存档。
+
+## 关于第三方账号（推广） {#其他账号选择-推广}
+
+我建议用自己控制的号码注册。下列为第三方推广链接，本站未验证账号交付。即使能登录，原持有人也可能仍能访问账号。无法确认号码、登录设备和恢复邮箱归属时，请勿购买。
+
+<AffiliateLink href="https://tghaogm.com/?ref=ermao">Telegram 账号商品说明（推广）</AffiliateLink> · <a href="https://hxlacc.com/?aff=76RSGSX9" rel="sponsored nofollow noopener" class="hxl-offer-link">查看 Telegram 商品类别（推广）</a>
+
+## 还有问题？ {#最后}
+
+留言时告诉我用的是 iPhone、安卓还是电脑，卡在哪一步，屏幕上具体写了什么。也可以[发邮件给我](mailto:admin@ermao.net)。截图记得遮住手机号、邮箱、二维码和验证码。
+
+*2026 年 12 月 14 日对照 [Telegram 官方 FAQ](https://telegram.org/faq) 和登录文档复核。截图沿用原教程，本次未重新注册账号。*

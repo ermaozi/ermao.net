@@ -76,6 +76,7 @@ for (const component of ['AirportRankingTable', 'AirportDetailList']) {
     const source = read(`docs/.vuepress/components/${component}.vue`).split('<script setup lang="ts">')[1].split('</script>')[0]
     for (const includeNewListings of [false, true]) {
       const result = evaluate(source, ['airports'], {
+        ref: value => ({ value }),
         computed: callback => ({ get value() { return callback() } }),
         defineProps: () => ({ includeNewListings }),
         useLang: () => ({ value: 'zh-CN' }),
@@ -93,7 +94,7 @@ for (const component of ['AirportRankingTable', 'AirportDetailList']) {
 test('Only the Chinese comparison page opts in; existing English detail routes are untouched', () => {
   const chinese = read('docs/blog/机场推荐/vpn.md')
   const english = read('docs/en/blog/proxy-reviews/vpn.md')
-  assert.match(chinese, /<AirportRankingTable include-new-listings \/>/)
+  assert.match(chinese, /<AirportRankingTable include-new-listings filterable \/>/)
   assert.match(chinese, /<AirportDetailList include-new-listings \/>/)
   assert.match(chinese, /新收录条目可按编辑展示顺序排列，不代表销量排名/)
   assert.doesNotMatch(english, /include-new-listings/)
