@@ -82,7 +82,7 @@ export type AirportSource = Omit<AirportRecord, 'plans'> & {
 // uuone: docs/blog/机场推荐/2026/机场推荐uuone.md — 💳 uuone 价格套餐与最新优惠码
 // 山水云: docs/blog/机场推荐/2026/机场推荐山水云.md — 价格表
 // 星岛梦: docs/blog/机场推荐/2026/机场推荐星岛梦.md — 💳 星岛梦机场套餐价格
-// 唯兔云: docs/blog/机场推荐/2026/机场推荐唯兔云.md — 💳 唯兔云套餐价格表
+// 唯兔云: docs/blog/机场推荐/2026/机场推荐唯兔云.md — 唯兔云历史套餐
 // 灵动云: docs/blog/机场推荐/2026/机场推荐灵动云.md — 周期套餐 / 一次性不限时流量包
 // superbiu: docs/blog/机场推荐/2026/机场推荐superbiu.md — 📦 按量一次性流量包（2026-02-24版不限时套餐记录）
 // 极连云: docs/blog/机场推荐/2026/机场推荐极连云.md — 💳 极连云套餐价格与优惠码
@@ -2068,68 +2068,44 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
     {
       "name": "入门年付",
       "priceText": "¥79.9/年",
-      "traffic": "45G/月",
+      "traffic": "45GB/月",
       "type": "周期订阅",
-      "features": [
-        "说明：平均仅需6.6元/月，性价比极高"
-      ],
-      "purchaseHref": "https://a01.v2cvipaff.cc/#/?code=iaD6AgSx",
-      "text": "入门年付，¥79.9/年，45G/月"
+      "text": "入门年付，¥79.9/年，45GB/月"
     },
     {
       "name": "基础套餐",
-      "priceText": "¥14.9/月  ¥40.9/季  ¥142.9/年",
-      "traffic": "100G/月",
+      "priceText": "¥14.9/月、¥40.9/季、¥142.9/年",
+      "traffic": "100GB/月",
       "type": "周期订阅",
-      "features": [
-        "说明：适合日常轻度使用"
-      ],
-      "purchaseHref": "https://a01.v2cvipaff.cc/#/?code=iaD6AgSx",
-      "text": "基础套餐，¥14.9/月  ¥40.9/季  ¥142.9/年，100G/月"
+      "text": "基础套餐，¥14.9/月、¥40.9/季、¥142.9/年，100GB/月"
     },
     {
       "name": "进阶套餐",
-      "priceText": "¥29.9/月  ¥80.9/季  ¥286.9/年",
-      "traffic": "200G/月",
+      "priceText": "¥29.9/月、¥80.9/季、¥286.9/年",
+      "traffic": "200GB/月",
       "type": "周期订阅",
-      "features": [
-        "说明：适合主力使用"
-      ],
-      "purchaseHref": "https://a01.v2cvipaff.cc/#/?code=iaD6AgSx",
-      "text": "进阶套餐，¥29.9/月  ¥80.9/季  ¥286.9/年，200G/月"
+      "text": "进阶套餐，¥29.9/月、¥80.9/季、¥286.9/年，200GB/月"
     },
     {
       "name": "高级套餐",
-      "priceText": "¥59.9/月  ¥161.9/季  ¥547.9/年",
-      "traffic": "500G/月",
+      "priceText": "¥59.9/月、¥161.9/季、¥547.9/年",
+      "traffic": "500GB/月",
       "type": "周期订阅",
-      "features": [
-        "说明：适合重度视频用户"
-      ],
-      "purchaseHref": "https://a01.v2cvipaff.cc/#/?code=iaD6AgSx",
-      "text": "高级套餐，¥59.9/月  ¥161.9/季  ¥547.9/年，500G/月"
+      "text": "高级套餐，¥59.9/月、¥161.9/季、¥547.9/年，500GB/月"
     },
     {
       "name": "尊享套餐",
-      "priceText": "¥119.9/月  ¥323.9/季  ¥1150.9/年",
-      "traffic": "1000G/月",
+      "priceText": "¥119.9/月、¥323.9/季、¥1150.9/年",
+      "traffic": "1000GB/月",
       "type": "周期订阅",
-      "features": [
-        "说明：团队/工作室首选"
-      ],
-      "purchaseHref": "https://a01.v2cvipaff.cc/#/?code=iaD6AgSx",
-      "text": "尊享套餐，¥119.9/月  ¥323.9/季  ¥1150.9/年，1000G/月"
+      "text": "尊享套餐，¥119.9/月、¥323.9/季、¥1150.9/年，1000GB/月"
     },
     {
-      "name": "不限时套餐",
-      "priceText": "首次¥340",
-      "traffic": "500G",
+      "name": "旧不限时套餐",
+      "priceText": "首次 ¥340",
+      "traffic": "500GB 总量",
       "type": "不限时流量包",
-      "features": [
-        "说明：后续续费9折，流量不过期"
-      ],
-      "purchaseHref": "https://a01.v2cvipaff.cc/#/?code=iaD6AgSx",
-      "text": "不限时套餐，首次¥340，500G",
+      "text": "旧不限时套餐，首次 ¥340，500GB 总量",
       "oneTime": true
     }
   ],
@@ -4332,6 +4308,7 @@ export const airportSources: AirportSource[] = [
     officialHref: 'https://a01.v2cvipaff.cc/#/?code=iaD6AgSx',
     universalSubscription: false,
     minPlanText: '现价待核实',
+    historicalPlansAsOf: '2026-02-24',
     hasOneTimePackage: true,
     telegramHref: 'https://t.me/v2yun_v2',
     reviewHref: '/article/weituyun/',
