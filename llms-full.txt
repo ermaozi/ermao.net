@@ -436,33 +436,21 @@ sudo dnf install ./Clash.Verge-2.5.10-1.x86_64.rpm
 
 ---
 url: /article/106izvxs/index.md
-description: >-
-  传统的 Bash 功能相对简陋且不美观。本文将带你通过 Debian 系统(Ubuntu 也一样)，安装 Zsh 以及 Oh My
-  Zsh，对终端进行美化。Oh My Zsh 是 Zsh 的一个扩展工具集，提供了丰富的功能和主题，让终端界面更加个性化和高效。
+description: 在 Debian 或 Ubuntu 安装 Zsh 和 Oh My Zsh，先备份配置、试用主题和插件，再决定是否更换默认 Shell。
 ---
-传统的 Bash 功能相对简陋且不美观。本文将带你通过 Debian 系统(Ubuntu 也一样)，安装 Zsh 以及 Oh My Zsh，对终端进行美化。Oh My Zsh 是 Zsh 的一个扩展工具集，提供了丰富的功能和主题，让终端界面更加个性化和高效。
+在 Debian 或 Ubuntu 上安装 Zsh 和 Oh My Zsh，不需要先换掉 Bash。先在当前终端试用，确认配置正常，再决定新登录时要不要默认进入 Zsh。
 
 ## 1. 环境配置
 
 ### 1.1 安装基本工具
 
-首先，更新系统并安装必要的工具：
+只安装本教程需要的三个软件包：
 
 ```bash
-# 更新软件源
-sudo apt update && sudo apt upgrade -y
-
-# 安装 Zsh、Git 和 Curl
-sudo apt install zsh git curl -y
+sudo apt update
+sudo apt install zsh git curl
+zsh --version
 ```
-
-设置当前用户的登录 shell（记得不要加 `sudo`）：
-
-```bash
-chsh -s /bin/zsh
-```
-
-`chsh` 不会把当前正在运行的 Bash 变成 Zsh；登录 shell 的更改需要重新登录才会生效。
 
 ### 1.2 安装 Oh My Zsh
 
@@ -471,10 +459,15 @@ chsh -s /bin/zsh
 先为已有配置建立独立备份，记下输出的备份目录；任何一步失败都先停止，不继续安装：
 
 ```bash
-zsh_backup_dir=$(mktemp -d "$HOME/zsh-backup.XXXXXX") &&
-if [ -e "$HOME/.zshrc" ] || [ -L "$HOME/.zshrc" ]; then
-  cp -p "$HOME/.zshrc" "$zsh_backup_dir/zshrc"
-fi && printf '%s\n' "$zsh_backup_dir"
+if [ -L "$HOME/.zshrc" ]; then
+  printf '%s\n' '发现 .zshrc 是符号链接：请先备份实际配置文件，再继续。' >&2
+  false
+else
+  zsh_backup_dir=$(mktemp -d "$HOME/zsh-backup.XXXXXX") &&
+  if [ -e "$HOME/.zshrc" ]; then
+    cp -p "$HOME/.zshrc" "$zsh_backup_dir/zshrc"
+  fi && printf '%s\n' "$zsh_backup_dir"
+fi
 ```
 
 下载官方脚本并阅读，确认后才执行。脚本具有当前用户的文件操作权限，不使用 `sudo`：
@@ -503,7 +496,16 @@ source "$ZSH/oh-my-zsh.sh"
 
 不要依赖 `curl ... | sh` 的覆盖确认提示：官方脚本检测到标准输入不是终端时，会关闭覆盖确认、修改登录 shell 和自动启动 Zsh。已有配置若未显式要求保留，可能被备份后替换，而不是等待你同意。
 
-配置准备好后，运行 `zsh` 进入 Zsh，再进行下面的加载操作。若新配置有问题，退出这次 Zsh 会话，在原 shell 中用刚才备份的 `zshrc` 恢复 `~/.zshrc`；没有旧文件时不要误用其他备份。
+保留原来的 Bash 窗口，运行 `zsh`。后三行在新出现的 Zsh 提示符下逐行执行；`exit` 只退出试用的 Zsh，回到原终端。
+
+```bash
+zsh
+print -r -- "Zsh $ZSH_VERSION"
+test -r "$ZSH/oh-my-zsh.sh" && whence omz
+exit
+```
+
+能看到版本号和 `omz` 就说明框架已经加载。如果启动报错，回到 Bash 后用 `cp -p -- "$zsh_backup_dir/zshrc" "$HOME/.zshrc"` 恢复原配置。原来没有 `.zshrc` 的话，把新文件改名为 `.zshrc.disabled`，别覆盖其他备份。
 
 ### 1.3 从 `.bashrc` 迁移配置（可选）
 
@@ -520,29 +522,13 @@ nano ~/.zshrc
 source ~/.zshrc
 ```
 
-如果是 root 用户，执行 `sudo su` 后再次进行上述操作。
+只迁移自己实际用到的别名和变量，不要把整份 `.bashrc` 放进 Zsh。
 
 ## 2. 配置主题
 
 ### 2.1 自定义主题
 
-你可以下载自定义的 Zsh 主题：
-
-```bash
-# 下载主题文件
-sudo wget -O $ZSH_CUSTOM/themes/haoomz.zsh-theme https://cdn.haoyep.com/gh/leegical/Blog_img/zsh/haoomz.zsh-theme
-
-# 编辑 .zshrc 文件，设置主题
-nano ~/.zshrc
-
-# 设置主题为 haoomz
-ZSH_THEME="haoomz"
-
-# 使配置生效
-source ~/.zshrc
-```
-
-你也可以选择其他主题，例如 `lukerandall` 或 `robbyrussell`。
+在 `~/.zshrc` 修改 `ZSH_THEME` 的值，例如 `robbyrussell` 或 `lukerandall`。另开一个 Zsh 窗口即可看到效果，不需要用 `sudo`。
 
 ### 2.2 推荐主题
 
@@ -554,17 +540,7 @@ cd ~/.oh-my-zsh/themes && ls
 
 #### 2.2.1 Powerlevel10k
 
-根据许多用户推荐，`powerlevel10k` 主题非常美观且自定义性强，强烈推荐使用：
-
-```bash
-# 克隆 Powerlevel10k 主题
-git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
-
-# 设置主题
-ZSH_THEME="powerlevel10k/powerlevel10k"
-```
-
-完成后，终端会自动引导你配置 `powerlevel10k` 主题。
+内置主题已经够用。如果想试更复杂的提示符，可以看 [Powerlevel10k 的安装与字体说明](https://github.com/romkatv/powerlevel10k#powerlevel10k)。它仍可用，但作者目前只提供有限支持。
 
 ## 3. 安装插件
 
@@ -628,19 +604,7 @@ plugins=(
 
 ### 4.1 Root 用户配置
 
-如果你想让 root 用户也使用 Zsh，建议在 root 的环境中安装 Oh My Zsh，并设置不同的主题以便区分：
-
-```bash
-ZSH_THEME="ys"
-plugins=(
-  git
-  zsh-autosuggestions
-  z
-  extract
-  web-search
-  zsh-syntax-highlighting
-)
-```
+建议 root 保留简单配置。主题和插件装在自己的普通账号下，需要管理权限时再用 `sudo`。
 
 ### 4.2 配置本地代理
 
@@ -662,11 +626,15 @@ unproxy () {
 
 ### 4.3 卸载 Oh My Zsh
 
-如果你想卸载 Oh My Zsh，使用以下命令：
+手动把 Zsh 设成默认后，如果想切回原来的登录 Shell，先按文末步骤切回，并另开一个登录会话确认。旧安装若留下 `~/.shell.pre-oh-my-zsh`，卸载脚本可能在询问是否删除前就尝试切换到文件里的路径；先确认该路径符合预期，不一致就先别运行。
+
+在已加载 Oh My Zsh 的 Zsh 窗口运行：
 
 ```bash
 uninstall_oh_my_zsh
 ```
+
+如果保留的 `~/.zshrc` 仍在加载已删除的框架，只注释加载 `oh-my-zsh.sh` 的那一行，不用删整份配置。
 
 ### 4.4 手动更新 Oh My Zsh
 
@@ -675,6 +643,22 @@ uninstall_oh_my_zsh
 ```bash
 omz update
 ```
+
+## 5. 可选：设为默认登录 Shell
+
+确认上面的试用没问题，再决定是否切换。不想改默认值，以后需要时直接运行 `zsh` 即可。
+
+在原来的 Bash 窗口执行。这段会先记录改动前的登录 shell，再确认 Zsh 路径在 `/etc/shells` 中；核对不通过就不会切换。不用 `sudo`。
+
+```bash
+old_login_shell="$(getent passwd "$(id -un)" | cut -d: -f7)"
+zsh_path="$(command -v zsh)"
+printf 'Previous login shell: %s\n' "$old_login_shell"
+[ -n "$old_login_shell" ] && [ -n "$zsh_path" ] &&
+  grep -Fxq -- "$zsh_path" /etc/shells && chsh -s "$zsh_path"
+```
+
+切换成功后另开一个登录会话（SSH 就新连一次），确认新会话确实运行 Zsh（`echo "$ZSH_VERSION"` 应显示版本），并用 `getent passwd "$(id -un)" | cut -d: -f7` 核对账号里的路径。确认前保留原窗口。如果需要回退，在原窗口运行 `chsh -s "$old_login_shell"`；另开窗口执行时，用刚才记下的完整路径替换变量。切回后同样核对账号路径，再另开一个登录会话验证。仅恢复 `.zshrc` 不会改回登录 Shell。
 
 ---
 

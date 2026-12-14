@@ -8,7 +8,7 @@
 
 - [A Detailed Guide to Python Decorators](/en/article/0de7lze1/index.md): Learn Python decorators for extending functions without editing their bodies, including logging, timing, access control, caching, and advanced patterns.
 - [Install Clash Verge Rev on Windows, macOS, or Linux](/en/article/0gematwc/index.md): Choose an official Clash Verge Rev installer by OS and architecture, import a Clash subscription, and verify the connection without enabling TUN by default.
-- [Install and Configure Zsh with Oh My Zsh](/en/article/106izvxs/index.md): Install Zsh and Oh My Zsh on Debian or Ubuntu, migrate shell settings, add Powerlevel10k and useful plugins, and manage updates safely.
+- [Install and Configure Zsh with Oh My Zsh](/en/article/106izvxs/index.md): Install Zsh and Oh My Zsh on Debian or Ubuntu, keep your existing configuration, and try them before changing your default shell.
 - [Proxy-Service Coupon Code Index](/en/article/23w1svxa/index.md): A dated index of proxy-service coupon codes, stated discount terms, plan restrictions, review links, and warnings for providers with shutdown risk.
 - [CyberGuard Review—Recorded Plans from CNY 18 and Provider Claims](/en/article/4m7fg8r9/index.md): A dated CyberGuard review recording monthly and non-expiring data plans, platform and node claims, screenshots, and checks required before purchase.
 - [✈️ TNT Review—A New Proxy Service Advertising IPLC Routes](/en/article/4uxesz79/index.md): TNT's lightweight quarterly plan averages CNY 10 per month. Check its IPLC, speed, media, AI-service, support, and device claims.

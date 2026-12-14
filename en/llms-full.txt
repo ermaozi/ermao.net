@@ -435,8 +435,8 @@ If an application that ignores the system proxy still fails, TUN may help. Follo
 ---
 url: /en/article/106izvxs/index.md
 description: >-
-  Install Zsh and Oh My Zsh on Debian or Ubuntu, migrate shell settings, add
-  Powerlevel10k and useful plugins, and manage updates safely.
+  Install Zsh and Oh My Zsh on Debian or Ubuntu, keep your existing
+  configuration, and try them before changing your default shell.
 ---
 # Install and Configure Zsh with Oh My Zsh
 Zsh offers interactive completion, globbing, prompt customization, and many other shell features. Oh My Zsh is an optional community framework that organizes Zsh configuration, themes, and plugins.
@@ -461,13 +461,7 @@ command -v zsh
 zsh --version
 ```
 
-Set it as the current user's login shell. Do not use `sudo` here:
-
-```bash
-chsh -s "$(command -v zsh)"
-```
-
-Log out and back in for the login-shell change to take effect. You can also run `zsh` to test it immediately.
+Keep your existing terminal open. Changing the login shell can wait until you’ve tested the new setup.
 
 ## 2. Install Oh My Zsh
 
@@ -476,10 +470,15 @@ Use the [official installer](https://github.com/ohmyzsh/ohmyzsh/blob/master/tool
 Back up an existing configuration **before installation** and record the printed directory. Stop if any step fails:
 
 ```bash
-zsh_backup_dir=$(mktemp -d "$HOME/zsh-backup.XXXXXX") &&
-if [ -e "$HOME/.zshrc" ] || [ -L "$HOME/.zshrc" ]; then
-  cp -p "$HOME/.zshrc" "$zsh_backup_dir/zshrc"
-fi && printf '%s\n' "$zsh_backup_dir"
+if [ -L "$HOME/.zshrc" ]; then
+  printf '%s\n' 'Symlink detected: back up its target before continuing.' >&2
+  false
+else
+  zsh_backup_dir=$(mktemp -d "$HOME/zsh-backup.XXXXXX") &&
+  if [ -e "$HOME/.zshrc" ]; then
+    cp -p "$HOME/.zshrc" "$zsh_backup_dir/zshrc"
+  fi && printf '%s\n' "$zsh_backup_dir"
+fi
 ```
 
 Download and inspect the official script. It runs with your user permissions; do not use `sudo`:
@@ -508,7 +507,16 @@ source "$ZSH/oh-my-zsh.sh"
 
 Do not rely on an overwrite prompt with `curl ... | sh`: when standard input is not a terminal, the official script disables overwrite confirmation, login-shell changes, and automatic Zsh startup. Unless explicitly preserved, an existing configuration can be backed up and replaced without asking.
 
-Run `zsh` explicitly after preparing the configuration. `chsh` changes the login shell, not the shell already running in this terminal. If the new configuration fails, exit that Zsh session and restore `~/.zshrc` from the `zshrc` file in your recorded backup directory using the original shell. Do not restore an unrelated backup if there was no old file.
+Leave the original Bash window open and run `zsh`. Run the remaining lines one at a time at the new Zsh prompt. `exit` returns to the original shell.
+
+```bash
+zsh
+print -r -- "Zsh $ZSH_VERSION"
+test -r "$ZSH/oh-my-zsh.sh" && whence omz
+exit
+```
+
+A version number and `omz` confirm that the framework loaded. If startup fails, return to Bash and restore the backup with `cp -p -- "$zsh_backup_dir/zshrc" "$HOME/.zshrc"`. If you had no `.zshrc` before, rename the new file to `.zshrc.disabled` instead; do not overwrite another backup.
 
 ## 3. Migrate Settings from Bash
 
@@ -545,7 +553,7 @@ find ~/.oh-my-zsh/themes -maxdepth 1 -name '*.zsh-theme' -printf '%f\n' | sort
 
 ### Powerlevel10k
 
-Powerlevel10k is a highly configurable third-party Zsh theme. Follow its [official installation instructions](https://github.com/romkatv/powerlevel10k):
+Powerlevel10k is an optional theme. It still works, but upstream now provides limited support. Use a bundled theme if you do not need a custom prompt. Follow its [official installation instructions](https://github.com/romkatv/powerlevel10k):
 
 ```bash
 git clone --depth=1 https://github.com/romkatv/powerlevel10k.git \
@@ -666,17 +674,31 @@ time zsh -i -c exit
 
 Disable recently added plugins one at a time and restart Zsh to isolate the cause.
 
-Uninstall Oh My Zsh with:
+If you made Zsh your default and want to switch back, follow the steps at the end of this guide first, then verify in a new login session. If an earlier install left `~/.shell.pre-oh-my-zsh`, the uninstaller may try the path in that file before asking whether to remove anything. Check the path first; if it is not the shell you want, do not run the uninstaller yet.
+
+Run this from a Zsh session with Oh My Zsh loaded:
 
 ```bash
 uninstall_oh_my_zsh
 ```
 
-Review any restored or retained dotfiles afterward. To change the login shell back to Bash:
+If your retained `~/.zshrc` still loads the removed framework, comment out just the line that sources `oh-my-zsh.sh`, not the whole file.
+
+## 8. Optional: Make Zsh Your Login Shell
+
+Once the trial works, you can make Zsh your default. If you prefer to keep Bash, skip this step and run `zsh` whenever you need it.
+
+Run the following in the original Bash window. It prints the previous login shell and changes it only if the Zsh path is listed in `/etc/shells`. Do not use `sudo`.
 
 ```bash
-chsh -s "$(command -v bash)"
+old_login_shell="$(getent passwd "$(id -un)" | cut -d: -f7)"
+zsh_path="$(command -v zsh)"
+printf 'Previous login shell: %s\n' "$old_login_shell"
+[ -n "$old_login_shell" ] && [ -n "$zsh_path" ] &&
+  grep -Fxq -- "$zsh_path" /etc/shells && chsh -s "$zsh_path"
 ```
+
+Open a new login session (reconnect if using SSH) and check that `echo "$ZSH_VERSION"` prints a version. Verify the path saved for your account with `getent passwd "$(id -un)" | cut -d: -f7`. Keep the old window open until the new session works. To undo the change, run `chsh -s "$old_login_shell"` in the original window, or use the exact recorded path if you are in another window. Check the saved path again and open a new login session to verify the rollback. Restoring `.zshrc` does not change the login shell.
 
 ---
 

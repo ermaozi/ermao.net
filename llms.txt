@@ -16,7 +16,7 @@ This file contains links to all documentation sections.
 
 - [python装饰器详解](/article/0de7lze1/index.md): 通过示例学习 Python 装饰器的工作方式，掌握参数与返回值传递、functools.wraps、带参数的装饰器，以及缓存等常见用法。
 - [Clash Verge Rev 下载与安装：Windows、macOS、Linux 选包和订阅导入](/article/0gematwc/index.md): 从官方 Releases 下载 Clash Verge Rev，按 Windows、macOS、Linux 和 x64/ARM64 选安装包，导入 Clash 订阅并验证连接。
-- [Zsh 安装与配置 - 使用 Oh My Zsh 美化终端](/article/106izvxs/index.md): 传统的 Bash 功能相对简陋且不美观。本文将带你通过 Debian 系统(Ubuntu 也一样)，安装 Zsh 以及 Oh My Zsh，对终端进行美化。Oh My Zsh 是 Zsh 的一个扩展工具集，提供了丰富的功能和主题，让终端界面更加个性化和高效。
+- [Zsh 安装与配置 - 使用 Oh My Zsh 美化终端](/article/106izvxs/index.md): 在 Debian 或 Ubuntu 安装 Zsh 和 Oh My Zsh，先备份配置、试用主题和插件，再决定是否更换默认 Shell。
 - [💸各大机场优惠券汇总](/article/23w1svxa/index.md): 各大翻墙机场优惠券汇总，整理常见机场折扣码、活动说明、适用套餐和对应评测入口，帮助购买 VPN 机场订阅时少花冤枉钱。
 - [✈️机场推荐【CyberGuard】 - 质量高、稳定运营两年](/article/4m7fg8r9/index.md): CyberGuard 是一家提供高速稳定 VPN 服务的机场，支持多种设备和平台，适合需要翻墙的用户。 CyberGuard机场官网地址：cyberguard.best
 - [✈️机场推荐【TNT】 - 新机场、IPLC专线](/article/4uxesz79/index.md): TNT机场，近期新上季付轻量包，专门为用量小的用户设计，10元/月。新机场、IPLC专线。 TNT官网地址：https://ermaozi02.tntvipaff.cc
