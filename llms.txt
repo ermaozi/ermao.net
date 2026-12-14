@@ -83,7 +83,7 @@ This file contains links to all documentation sections.
 - [wsl将ubuntu换成debian](/article/ubm5k5vn/index.md): 因为 debian 更稳定、更轻量，所以想把 wsl2 中的 ubuntu 换成 debian。 本文记录一下过程。
 - [TrueNAS虚拟机备份](/article/vgf2ez1r/index.md): TrueNAS Scale 虚拟机备份教程，记录如何找到 ZVOL 虚拟磁盘路径，并使用 dd 命令导出 raw 镜像，适合迁移和灾备前参考。
 - [安卓TV软件推荐与下载](/article/vw1nq52m/index.md): 安卓 TV、电视盒子和平板常用软件推荐与下载整理，包含第三方哔哩哔哩客户端、影视播放、K 歌和家庭影音相关应用说明。
-- [2026 唯兔云机场评测：6元起IPLC专线机场推荐｜不限设备/ChatGPT/TikTok解锁](/article/weituyun/index.md): 唯兔云机场怎么样？本文实测唯兔云(OnlyRabbit)速度、稳定性与流媒体解锁能力，最低6元/月IPLC专线，不限速不限设备数量，测试时可访问Netflix/Disney+/TikTok/ChatGPT/Gemini，附套餐价格与购买教程。
+- [唯兔云（OnlyRabbit）现状：官网入口、历史套餐与连接排查](/article/weituyun/index.md): 唯兔云（OnlyRabbit）当前价格与服务状态尚未核实。整理原官网入口和历史套餐，说明网页打不开、客户端连不上时怎样排查。
 - [极搜跑路了吗？Telegram 搜索平替：神马、快搜和快搜群](/article/wwpg9n59/index.md): 极搜 12 月 2 日宣布关停，没有新机器人接班。本文整理 Telegram 搜索平替：神马搜索、快搜机器人、快搜群，以及极搜退款入口和基本用法。
 - [2026 星岛梦机场评测：16元100G IEPL专线机场推荐｜不限速/流媒体/ChatGPT解锁](/article/xingdaomeng/index.md): 星岛梦机场怎么样？本文实测星岛梦机场速度、稳定性与流媒体解锁能力，月付仅16元享100G流量、IEPL专线不限速不限设备，支持Netflix/Disney+/ChatGPT/TikTok解锁，另有1T不限时套餐可选，附购买教程。
 - [2026 一翻云机场评测：30元150GB起，轻中度用户怎么选更稳妥](/article/yifanyun/index.md): 一翻云机场怎么样？本文整理30元150GB起步套餐、港日新美常用节点、速度证据、通用订阅限制、套餐建议和风险边界，适合轻中度用户下单前参考。
