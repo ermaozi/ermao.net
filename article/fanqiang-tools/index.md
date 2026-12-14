@@ -1,50 +1,61 @@
 ---
 url: /article/fanqiang-tools/index.md
 description: >-
-  按 Windows、macOS、Linux、Android、iOS 选择 Clash Verge Rev、Clash Mi、Shadowrocket 或
-  v2rayNG。附官方下载、订阅导入和连接排查步骤。
+  按订阅格式与设备找到 Clash Verge Rev、Clash Mi、Shadowrocket、v2rayN 或 v2rayNG
+  的官方下载与图解，分步处理导入失败、节点超时和连接异常。
 ---
-第一次装翻墙工具，先看你手上的**订阅格式**，再按设备选客户端。服务商给的是 Clash 订阅，就用支持 Clash 的应用；给的是 v2rayN、v2rayNG 或 sing-box 专用订阅，就按对应名称选。只有一条节点链接的，找客户端里的「导入节点」，不要粘到「订阅」里。
+服务商给的是 **Clash / Mihomo** 订阅，就按设备选软件。指定了小火箭或 v2rayNG，直接找同名客户端。
 
-## 电脑和手机分别装什么？
+## Clash 订阅用哪个客户端？ {#电脑和手机分别装什么}
 
-| 设备 | 客户端与安装教程 |
-| --- | --- |
-| Windows | [Clash Verge Rev 安装教程](/article/0gematwc/)；服务商只提供 v2rayN 格式时，装 v2rayN（见下方官方下载） |
-| macOS | [Clash Verge Rev 安装与使用](/article/6vxkmmuh/)，下载时分清 Apple 芯片版和 Intel 版 |
-| Linux 桌面 | [Linux 客户端选择与安装](/blog/how-to-vpn-on-computer/)；已拿到 Clash 订阅可选 Clash Verge Rev |
-| Android | Clash 订阅用 [Clash Meta for Android](/article/eh8f4n86/)；v2rayNG 专用订阅用 v2rayNG |
-| iPhone／iPad | Clash 订阅可用 [Clash Mi](/blog/clashmi/)（iOS／iPadOS 15 起）；已有小火箭或拿到专用订阅，按 [Shadowrocket 教程](/article/z747kgjd/) 导入 |
-| 路由器／电视 | 要给多台设备联网，再看[软路由全屋指南](/blog/softrouter/)；只是手机或电脑用，先不用改路由器 |
+| 设备 | 官方下载 | 安装与配置 |
+| --- | --- | --- |
+| Windows | [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases/latest) | [选 x64 或 ARM64](/article/0gematwc/#下载安装-直链与镜像) |
+| Mac | [Clash Verge Rev](https://www.clashverge.dev/install.html) | [按芯片选包](/article/6vxkmmuh/) |
+| Linux | [Clash Verge Rev](https://www.clashverge.dev/install.html) | [选 deb 或 rpm](/article/0gematwc/#下载安装-直链与镜像) |
+| Android | [Clash Meta for Android](https://github.com/MetaCubeX/ClashMetaForAndroid/releases/latest) | [选 APK、加订阅](/article/eh8f4n86/) |
+| iPhone / iPad | [Clash Mi 美区商店](https://apps.apple.com/us/app/clash-mi/id6744321968) | [添加并选中配置](/blog/clashmi/) |
 
-如果服务商只允许用自己的 App，按它给的客户端安装。连不上时不要挨个下载表里的工具，先确认订阅格式是否匹配。还没准备订阅，可以先读[机场订阅新手指南](/article/jichang-subscription-guide/)或直接看[机场套餐汇总](/posts/vpn/)。
+在 GitHub 下载时，展开 **Assets** 找安装包，跳过 **Source code** 源码压缩包。Mac 下载前先看“关于本机”，分清 Apple 芯片和 Intel 处理器。
 
-## 从安装到连通
+**同一份订阅可以配不同软件。** 例如电脑装 Clash Verge Rev，安卓手机装 Clash Meta for Android。能否同时连接，先看套餐的设备限制。
 
-1. **下载安装。** 用上表选一个客户端。Windows 选 x64 或 ARM64，Mac 选 Apple 芯片或 Intel；不确定就先在系统设置里看设备信息。官方下载见下方。
-2. **复制对应的订阅。** 在服务商面板找到客户端名称对应的链接。例如用 Clash Verge Rev，就选「Clash 订阅」。订阅链接里通常带账户凭据，不要发给别人，也不要交给不明订阅转换网站。
-3. **导入并确认有节点。** Clash Verge Rev 在「订阅」里粘贴链接并导入，再到「代理」选一个节点。手机端按上表的教程导入。列表为空时先刷新订阅，不必重装。
-4. **打开连接。** 电脑先启用系统代理，用浏览器测试；有些应用不走系统代理，再按教程检查 TUN。手机打开客户端连接开关，首次连接时系统会要求允许添加 VPN 配置。日常用规则模式，检查当前策略组选中了可用节点。
-5. **用浏览器验收。** 打开你原来想访问的目标网站，再打开一个平时可访问的国内网站。目标站能打开、国内站也正常，再去测试其他应用。客户端显示「已连接」或测出延迟，不代表目标网站一定可用。
+想给家里的电视和多台设备一起用，再看[软路由全屋指南](/blog/softrouter/)。
 
-**系统代理和规则模式可以同时开。** 系统代理决定支持它的应用会不会把流量交给客户端；规则模式决定进了客户端的流量走代理还是直连。
+## 按客户端名称找官方下载 {#官方下载}
+
+* **小火箭**　用 iPhone 或 iPad 打开 [Shadowrocket 美区商店](https://apps.apple.com/us/app/shadowrocket/id932747118)。已经装好的，直接看[小火箭订阅教程](/article/z747kgjd/)。
+* **v2rayN / v2rayNG**　两个名字只差一个 G。电脑选 [v2rayN](https://github.com/2dust/v2rayN/releases/latest)，安卓手机选 [v2rayNG](https://github.com/2dust/v2rayNG/releases/latest)。
+* **sing-box**　拿到对应配置，按设备查 [sing-box 官方客户端列表](https://sing-box.sagernet.org/clients/)。如果服务商指定了 Hiddify，再打开 [Hiddify 发布页](https://github.com/hiddify/hiddify-app/releases/latest)。
+* **服务商专用 App**　到服务商后台找下载入口和登录说明。如果没有提供订阅链接，先问清楚能不能用第三方客户端。
+
+苹果设备还要核对系统版本和商店地区。按上面的美区商店说明，Clash Mi 最低需要 iOS / iPadOS 15，小火箭最低需要 iOS / iPadOS 13。其他地区以上架页面为准。
+
+## 链接或文件该怎么导入？ {#从安装到连通}
+
+* **订阅网址**　找客户端的“订阅”或“配置 → URL”。
+* **单个节点分享链接**　找对应协议的“导入节点”。
+* **本地 Clash YAML 文件**　在 Clash Verge Rev 里[新建本地配置](/article/0gematwc/#配置)。
+
+订阅网址可能带有账户凭据，别发到评论区或陌生转换网站。还没有订阅，可以先读[订阅新手指南](/article/jichang-subscription-guide/)，需要比较价格再看[机场套餐汇总](/posts/vpn/)。
+
+### 用 Clash 订阅试连一次
+
+1. **导入配置。** Clash Verge Rev 打开“订阅”，粘贴链接并导入。安卓看[配置截图](/article/eh8f4n86/#配置)，iPhone 看[Clash Mi 导入步骤](/blog/clashmi/#第-1-步-把订阅链接导进去)。
+2. **选中刚导入的配置。** 打开“代理”，在策略组里选一个节点。日常使用可以先选规则模式。
+3. **打开连接。** 电脑先开系统代理，手机在客户端开启连接。系统代理让支持它的程序把请求交给客户端，规则模式决定这些请求走哪个节点或直接连接。
+
+**怎样算连通了？** 打开原来访问失败的目标网站，再试一个平时能用的国内网站。两边都正常，再试你常用的 App。想知道目标网站实际走了哪个节点，看[连接记录里的链路](/article/0gematwc/#测试)。
 
 ## 连不上先查哪里？
 
-| 现象 | 先做什么 |
+| 卡在哪一步 | 先检查什么 |
 | --- | --- |
-| 订阅提示格式错误或节点列表为空 | 回服务商后台重新复制匹配客户端的链接，刷新订阅。确认链接没复制残缺，套餐没有到期。 |
-| 节点都有延迟，但浏览器打不开网站 | 确认代理已开启、当前策略组选中的不是「直连」。只保留一个代理客户端运行，换另一个节点再试。 |
-| 所有节点都超时 | 刷新订阅，换 Wi-Fi 或手机热点交叉测试。同一服务商在两种网络下仍全超时，再查服务状态。 |
-| 网页能开，某个应用不能用 | 先查该应用是否使用系统代理；如果只有一个服务报地区或账号错误，先看它的提示，不要把问题一律当作节点故障。 |
-| 国内网页也变慢 | 切回规则模式，再查这类网站命中了直连还是代理。需要细调时看 [Clash 规则配置指南](/blog/clash-rules-config/)。 |
-| iPhone 的 App Store 搜不到 App | 打开下面的官方商店页，先看所在地区是否上架、系统版本是否满足要求。 |
+| 商店搜不到应用 | 打开上面的商店链接，看提示是地区不提供还是系统版本过低。也可以从 [Clash Mi 官网](https://clashmi.app/)核对入口。 |
+| 格式错误或列表为空 | 重新复制匹配客户端的完整订阅链接。已有配置时，选中它再刷新。 |
+| 所有节点都超时 | 确认套餐没过期、流量没用完。换个网络再测，仍然全超时就查服务商公告。 |
+| 能测出延迟，网页却打不开 | 核对连接开关和策略组选中的节点。只留一个代理客户端运行，换一个节点再试。 |
+| 网页能开，只有一个 App 不通 | 先看有没有地区或账号提示。若程序不使用系统代理，再看 [Clash Verge Rev 的 TUN 说明](https://www.clashverge.dev/guide/quickstart.html)。 |
+| 原本正常的网站也打不开 | 关闭刚才开启的代理，确认能否恢复。若只影响部分网站，切回规则模式，查看[哪些请求被分流](/blog/clash-rules-config/)。 |
 
-## 官方下载
-
-* **电脑：** [Clash Verge Rev 下载与安装](https://www.clashverge.dev/) · [v2rayN 发布页](https://github.com/2dust/v2rayN/releases/latest)
-* **安卓：** [Clash Meta for Android 发布页](https://github.com/MetaCubeX/ClashMetaForAndroid/releases/latest) · [v2rayNG 发布页](https://github.com/2dust/v2rayNG/releases/latest)
-* **iPhone／iPad：** [Clash Mi 官网](https://clashmi.app/) · [Shadowrocket 美区 App Store](https://apps.apple.com/us/app/shadowrocket/id932747118)
-* **拿到 sing-box 格式：** [sing-box 官方客户端文档](https://sing-box.sagernet.org/clients/)。只有服务商明确给了 Hiddify 格式或指引，再去 [Hiddify 发布页](https://github.com/hiddify/hiddify-app/releases/latest)。
-
-更详细的截图和系统设置：[电脑配置指南](/blog/how-to-vpn-on-computer/) · [手机配置指南](/blog/how-to-vpn-on-mobile/)。
+完整图解见[电脑配置指南](/blog/how-to-vpn-on-computer/)、[手机配置指南](/blog/how-to-vpn-on-mobile/)和 [Clash Verge Rev 官方文档](https://www.clashverge.dev/)。
