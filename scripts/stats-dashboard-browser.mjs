@@ -148,6 +148,76 @@ try {
     const todayReport = await (await today).json()
     if (todayReport.timeSeries.length) assert.match(todayReport.timeSeries[0].label, / 00:00$/)
     assert.deepEqual(errors, [])
+    // Fixed Beijing afternoon with a rising measured line and falling forecast
+    // at their shared point, independent of when this check is run.
+    const fixture = await browserContext.newPage()
+    await fixture.addInitScript(() => {
+      const paths = new WeakMap()
+      const trace = (object, args) => {
+        if (!paths.has(object)) paths.set(object, [])
+        paths.get(object).push(args)
+      }
+      for (const type of [CanvasRenderingContext2D, Path2D]) {
+        const curve = type.prototype.bezierCurveTo
+        type.prototype.bezierCurveTo = function (...args) {
+          trace(this, args)
+          return curve.apply(this, args)
+        }
+      }
+      const begin = CanvasRenderingContext2D.prototype.beginPath
+      CanvasRenderingContext2D.prototype.beginPath = function (...args) {
+        paths.delete(this)
+        return begin.apply(this, args)
+      }
+      const stroke = CanvasRenderingContext2D.prototype.stroke
+      window.trendTrace = {}
+      CanvasRenderingContext2D.prototype.stroke = function (...args) {
+        if (this.canvas.closest('.trend-card') && ['#2f7f98', '#30a88f'].includes(this.strokeStyle)) {
+          const curves = paths.get(args[0] || this)
+          if (curves?.length) window.trendTrace[this.strokeStyle] = curves
+        }
+        return stroke.apply(this, args)
+      }
+    })
+    const dayStart = Date.parse('2026-12-13T16:00:00Z')
+    const hours = (date, counts) => counts.map((count, i) => ({
+      label: date + ' ' + String(i).padStart(2, '0') + ':00', count,
+    }))
+    const measured = hours('2026-12-14', [240,240,165,165,75,75,70,70,190,190,340,340,300,300,400,400])
+    const yesterday = hours('2026-12-13', [270,270,170,170,80,80,70,70,145,145,220,220,245,245,255,255,275,275,240,240,305,305,385,385])
+    await fixture.route('**/stats/api?**', route => {
+      const previous = new URL(route.request().url()).searchParams.has('from')
+      const timeSeries = previous ? yesterday : measured
+      return route.fulfill({json: {
+        total: timeSeries.reduce((sum, row) => sum + row.count, 0), timeSeries,
+        range: { start: previous ? dayStart - 86400000 : dayStart, end: previous ? dayStart : dayStart + 16 * 3600000 },
+        meta: { timeZone: 'Asia/Shanghai', generatedAt: dayStart + 16 * 3600000 },
+        sources: { external: [] },
+      }})
+    })
+    const fixtureErrors = []
+    fixture.on('pageerror', error => fixtureErrors.push(error.message))
+    await fixture.goto(address + route)
+    const fixtureTrend = fixture.locator('[data-series-forecast="true"]')
+    await fixtureTrend.waitFor()
+    await fixture.waitForFunction(() => {
+      const actual = window.trendTrace['#2f7f98']?.at(-1)
+      const forecast = window.trendTrace['#30a88f']?.[0]
+      // Both control handles have the measured turning point's height,
+      // giving the visible solid and dotted strokes the same tangent.
+      return actual && forecast && Math.abs(actual[3] - actual[5]) < 0.01
+        && Math.abs(forecast[1] - actual[5]) < 0.01
+    })
+    assert.equal(await fixtureTrend.getAttribute('data-series-total'), '3560')
+    assert.equal(await fixture.locator('button.key-forecast').getAttribute('aria-pressed'), 'true')
+    if (process.env.STATS_SCREENSHOT_DIR) {
+      await fixture.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
+      await fixture.locator('.trend-card').screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `forecast-${width}.png`), animations: 'disabled'})
+    }
+    await fixture.locator('button.key-forecast').click()
+    assert.equal(await fixture.locator('button.key-forecast').getAttribute('aria-pressed'), 'false')
+    assert.equal(await fixture.locator('button.key-actual').getAttribute('aria-pressed'), 'true')
+    assert.deepEqual(fixtureErrors, [])
     await browserContext.close()
   }
 } finally { await browser.close(); server.close(); database.close() }

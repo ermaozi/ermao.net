@@ -209,7 +209,7 @@
           </button>
         </div>
         <div class="chart-container line-chart-height" :data-series-total="sumCounts(lineChartData.datasets[0].data)" :data-series-slots="trendPointCount" :data-series-first="lineChartData.labels[0]" :data-series-last="lineChartData.labels.at(-1)" :data-series-yesterday-full="currentPeriod === 'today' && todayChart.completePrior" :data-series-forecast="lineChartData.datasets.some(set => set.forecastStart != null)">
-          <Line v-if="trendPointCount" :data="lineChartData" :options="lineOptions" />
+          <Line v-if="trendPointCount" :data="lineChartData" :options="lineOptions" :plugins="trendJoinPlugins" />
           <p v-else class="movement-empty">{{ pick('今天还没有走完一个整点。', 'No full hours have elapsed yet today.') }}</p>
         </div>
       </section>
@@ -317,6 +317,7 @@ import { useRouter } from 'vue-router'
 import { pageMap, pageTags } from '@stats/page-map'
 import { summarizeTags, findRisingTag } from '../tag-summary.mjs'
 import { todayTrend } from '../trend-display.mjs'
+import { trendJoinPlugins } from '../trend-join.mjs'
 import {
   ArcElement,
   BarElement,
