@@ -76,8 +76,8 @@ try {
       assert.equal(grid.cols, 2)
       assert.equal(grid.overflow, false)
     }
+    await page.evaluate(theme => document.documentElement.setAttribute('data-theme', theme), width === 390 ? 'dark' : 'light')
     if (process.env.STATS_SCREENSHOT_DIR) {
-      if (width === 390) await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
       await page.locator('.overview-card').screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `overview-${width}.png`)})
       await page.locator('.trend-card').screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `trend-${width}.png`)})
     }
@@ -112,11 +112,19 @@ try {
     assert.equal(await tags.getAttribute('open'), null)
     await tags.locator('summary').click()
     const density = await tags.locator('.tag-grid').evaluate(el => ({
-      cols: getComputedStyle(el).gridTemplateColumns.split(' ').length,
+      layout: getComputedStyle(el).display,
+      wrap: getComputedStyle(el).flexWrap,
+      colors: [...el.children].map(li => [li.dataset.heat, getComputedStyle(li).color]),
       rowHeights: [...el.children].map(li => li.getBoundingClientRect().height),
       overflow: el.scrollWidth > el.clientWidth + 1,
     }))
-    assert.ok(density.cols >= 1 && density.cols <= 2)
+    assert.equal(density.layout, 'flex')
+    assert.equal(density.wrap, 'wrap')
+    const colors = new Map(density.colors)
+    assert.ok(colors.has('hot'))
+    assert.equal(new Set(colors.values()).size, colors.size)
+    assert.equal(colors.get('hot'), width === 390 ? 'rgb(255, 170, 160)' : 'rgb(163, 61, 49)')
+    assert.match(await tags.locator('.tag-chip').first().locator('strong').textContent(), /^4$/)
     assert.ok(density.rowHeights.length > 0 && density.rowHeights.every(h => h <= 45))
     assert.equal(density.overflow, false)
     if (process.env.STATS_SCREENSHOT_DIR) {

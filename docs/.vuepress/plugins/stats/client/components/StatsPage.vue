@@ -144,13 +144,18 @@
           <details v-if="tagSummary.length" class="tag-details">
             <summary>{{ pick('标签数据', 'Tag breakdown') }}</summary>
             <ul class="tag-grid">
-              <li v-for="tag in tagSummary.slice(0, 8)" :key="tag.title">
+              <li
+                v-for="tag in tagSummary.slice(0, 8)"
+                :key="tag.title"
+                class="tag-chip"
+                :data-heat="tagHeat(tag.current)"
+              >
                 <span class="tag-name">{{ tag.title }}</span>
                 <strong :aria-label="pick('本期 ' + formatCount(tag.current), 'Current ' + formatCount(tag.current))">{{ formatCount(tag.current) }}</strong>
                 <small v-if="hasComparison">{{ pick('上期', 'Prev.') }} {{ formatCount(tag.previous) }}</small>
               </li>
             </ul>
-            <small class="tag-note">{{ pick('单篇可计入多个标签。', 'Articles may count toward multiple tags.') }}
+            <small class="tag-note">{{ pick('颜色越暖，浏览量越高。单篇可计入多个标签。', 'Warmer colors mean more views. Tags can overlap.') }}
               <span v-if="tagsTruncated">{{ pick('仅覆盖访问量靠前的文章。', 'Limited to the most viewed articles.') }}</span>
             </small>
           </details>
@@ -563,6 +568,13 @@ const tagSummary = computed(() => summarizeTags(
   Array.isArray(stats.value.articleTagsInput?.pages) ? stats.value.articleTagsInput.pages : [], pageTags,
 ))
 const tagsTruncated = computed(() => safeCount(stats.value.articleTagsInput?.pathCount) > (stats.value.articleTagsInput?.pages?.length || 0))
+function tagHeat(views) {
+  const max = tagSummary.value[0]?.current || 0
+  if (max === 0 || views === 0) return 'cool'
+  const ratio = views / max
+  return ratio >= 0.8 ? 'hot' : ratio >= 0.6 ? 'warm' : 'cool'
+}
+
 const featuredTag = computed(() => {
   if (tagsTruncated.value) return null
   const rising = hasComparison.value ? findRisingTag(tagSummary.value) : null
@@ -1874,27 +1886,39 @@ onBeforeUnmount(() => {
 .tag-details summary { cursor: pointer; width: fit-content; font-size: 12px; color: var(--vp-c-text-2); }
 .tag-grid {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-  gap: 5px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 6px;
   padding: 0;
-  margin: 8px 0 4px;
+  margin: 7px 0 4px;
 }
-.tag-grid li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 7px;
+.tag-grid .tag-chip {
+  --tag-heat-ink: var(--stats-tag-cool, #2c6174);
+  display: inline-flex;
+  flex-wrap: wrap;
   align-items: baseline;
+  column-gap: 5px;
+  max-width: 100%;
+  box-sizing: border-box;
   margin: 0;
-  padding: 3px 8px;
-  min-width: 0;
-  border-radius: 5px;
-  background: var(--vp-c-bg-soft);
-  line-height: 1.45;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--tag-heat-ink) 28%, var(--vp-c-bg));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tag-heat-ink) 9%, var(--vp-c-bg));
+  color: var(--tag-heat-ink);
+  font-size: 12px;
+  line-height: 1.5;
 }
-.tag-grid .tag-name { overflow-wrap: anywhere; }
-.tag-grid strong { font-size: .9rem; font-variant-numeric: tabular-nums; }
-.tag-grid small { font-size: .75rem; white-space: nowrap; color: var(--vp-c-text-2); }
+.tag-grid .tag-chip[data-heat="hot"] { --tag-heat-ink: var(--stats-tag-hot, #a33d31); }
+.tag-grid .tag-chip[data-heat="warm"] { --tag-heat-ink: var(--stats-tag-warm, #865813); }
+:global(html[data-theme="dark"]) {
+  --stats-tag-hot: #ffaaa0;
+  --stats-tag-warm: #edc37c;
+  --stats-tag-cool: #98cddd;
+}
+.tag-chip .tag-name { min-width: 0; overflow-wrap: anywhere; }
+.tag-chip strong, .tag-chip small { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tag-chip small { font-size: 10px; color: var(--vp-c-text-2); }
 .tag-note { color: var(--vp-c-text-2); font-size: 11px; }
 
 .movement-list {
@@ -2286,7 +2310,6 @@ input:focus-visible {
 .stats-refined .quick-read-grid .heat-down { color: var(--stats-loss); }
 .stats-refined .tag-details summary { min-height: 24px; line-height: 24px; }
 .stats-refined .tag-details summary:hover { color: var(--vp-c-text-1); }
-.stats-refined .tag-grid li { background: var(--vp-c-bg); }
 .stats-refined .trend-card { margin-top: 18px; background: var(--vp-c-bg); }
 .stats-refined .trend-card .chart-heading h2 { margin-top: 0; }
 .stats-refined .trend-card .chart-heading p { color: var(--vp-c-text-2); }
