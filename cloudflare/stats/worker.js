@@ -755,7 +755,24 @@ const resolveStatsRequest = (url) => {
     };
 };
 
-const RAW_STATS_SQL = (timeFormat, dashboard, movement) => `
+// Share the bounded, materialized source with the other dimensions. Never
+// return individual requests, or combine city names with pages or sources.
+const CITY_COUNTS = `
+    , (
+        SELECT json_group_array(json_object('country', code, 'city', label, 'count', n))
+        FROM (
+          SELECT upper(trim(country)) AS code, trim(city) COLLATE NOCASE AS label, COUNT(*) AS n
+          FROM source
+          WHERE period_key = 'current' AND upper(trim(country)) GLOB '[A-Z][A-Z]'
+            AND length(trim(city)) BETWEEN 1 AND 100
+          GROUP BY 1, 2
+          HAVING COUNT(*) >= 5
+          ORDER BY n DESC, code, label
+          LIMIT 50
+        )
+      ) AS cities_json`;
+
+const RAW_STATS_SQL = (timeFormat, dashboard, movement, cities = false) => `
     WITH
     bounds(current_start, current_end, previous_start, previous_end) AS (
       VALUES (?, ?, ?, ?)
@@ -765,6 +782,7 @@ const RAW_STATS_SQL = (timeFormat, dashboard, movement) => `
         CASE WHEN views.ts >= bounds.current_start THEN 'current' ELSE 'previous' END AS period_key,
         views.path,
         views.country,
+        ${cities ? 'views.city,' : ''}
         ${browserSql('views.browser', 'views.ua')} AS browser,
         views.ref,
         views.ts
@@ -841,6 +859,7 @@ const RAW_STATS_SQL = (timeFormat, dashboard, movement) => `
         )
       ) AS previous_series_json,
       (SELECT COUNT(*) FROM source WHERE period_key = 'previous') AS previous_total
+    ${cities ? CITY_COUNTS : ''}
     ${dashboard ? dashboardSourceColumns : ''}
     ${movement ? dashboardMovementColumns(`SELECT period_key, path, COUNT(*) AS count
          FROM source GROUP BY period_key, path`) : ''}
@@ -1193,13 +1212,22 @@ const getDashboardSourceRows = (row, enabled) => enabled ? [
 
 const queryRawStats = async (env, requestConfig) => {
     const { current, previous, timeFormat, dashboard } = requestConfig;
-    const result = await env.VIEWS_DB.prepare(RAW_STATS_SQL(timeFormat, dashboard, requestConfig.details))
+    const query = async cities => env.VIEWS_DB.prepare(RAW_STATS_SQL(timeFormat, dashboard, requestConfig.details, cities))
         .bind(current.start, current.end, previous.start, previous.end)
         .all();
+    let result;
+    try {
+        result = await query(requestConfig.includeCities);
+    } catch (error) {
+        // The oldest databases can lack the optional city column.
+        if (!requestConfig.includeCities || !/no such column:\s*(views\.)?city\b/i.test(String(error))) throw error;
+        result = await query(false);
+    }
     const row = getResultRow(result);
 
     return [
         ...getDashboardSourceRows(row, dashboard),
+        ...(row.cities_json ? [{ type: 'cities', value: parseJsonArray(row.cities_json) }] : []),
         ...toMetricRows(parseJsonArray(row.pages_json), 'current', 'path'),
         ...toMetricRows(parseJsonArray(row.countries_json), 'current', 'country'),
         ...toMetricRows(parseJsonArray(row.browsers_json), 'current', 'browser'),
@@ -1631,6 +1659,10 @@ const handler = {
                     unknown: Math.max(0, result.total - known),
                     otherExternal: Math.max(0, known - internal - external.reduce((sum, item) => sum + item.count, 0))
                 };
+                if (requestConfig.includeCities) {
+                    const cities = rows.find(row => row.type === 'cities')?.value;
+                    if (cities?.length) result.cities = cities;
+                }
                 if (requestConfig.details) {
                     const report = rows.find(row => row.type === 'movement')?.value;
                     if (report) {

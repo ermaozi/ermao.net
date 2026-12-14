@@ -50,10 +50,15 @@ export function dashboardConfig(params, now = Date.now()) {
     }
   }
   const format = { hour: '%Y-%m-%d %H:00', day: '%Y-%m-%d', month: '%Y-%m' }[granularity];
+  // Only today's authenticated detail view can request the existing raw city
+  // dimension. Daily aggregates have no cities, so never extrapolate over them.
+  const includeCities = details && first === null && period === 'today' && end > start
+    && params.get('cities') === '1';
+  const cacheKey = `stats:dashboard:${details ? "v2" : "v1"}:${period}:${start}:${end}`;
   return {
-    dashboard: true, details, period: first === null ? period : 'custom', granularity, timeFormat: format,
+    dashboard: true, details, includeCities, period: first === null ? period : 'custom', granularity, timeFormat: format,
     current: { start, end }, previous: previous || { start, end: start }, includeComparison: Boolean(previous),
-    useAggregated: end - start > 2 * DAY, ttl, cacheKey: `stats:dashboard:${details ? "v2" : "v1"}:${period}:${start}:${end}`
+    useAggregated: end - start > 2 * DAY, ttl, cacheKey: includeCities ? `${cacheKey}:cities-v1` : cacheKey
   };
 }
 

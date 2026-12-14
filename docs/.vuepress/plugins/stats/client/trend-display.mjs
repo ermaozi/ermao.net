@@ -22,7 +22,8 @@ export function todayTrend(rangeStart, current, yesterday) {
   const completePrior = prior.length === 24 && prior.every(p => p.value !== null)
   const baseline = prior.slice(0, elapsed).reduce((sum, p) => sum + (p.value ?? 0), 0)
   const observed = hours.slice(0, elapsed).reduce((sum, p) => sum + p.value, 0)
-  const estimate = completePrior && elapsed >= 4 && elapsed < 24 && baseline >= 20
+  const gapped = hours.slice(elapsed).some(p => p.value !== null)
+  const estimate = completePrior && !gapped && elapsed >= 4 && elapsed < 24 && baseline >= 20 && observed > 0
   const bins = []
   for (let hour = 0; hour < hours.length; hour += 2) {
     const sum = arr => arr.length === 2 && arr.every(p => p?.value != null)
@@ -33,7 +34,7 @@ export function todayTrend(rangeStart, current, yesterday) {
       ? Math.round([hour, hour + 1].reduce((total, i) =>
         total + (i < elapsed ? hours[i].value : prior[i].value * observed / baseline), 0))
       : null
-    bins.push({ displayLabel: hours[hour].displayLabel, previousLabel: prior[hour].displayLabel, value: actual, previous, forecast })
+    bins.push({ displayLabel: hours[hour].displayLabel, previousLabel: prior[hour].displayLabel, value: actual, previous, forecast, ...(elapsed === hour + 1 ? { partial: true } : {}) })
   }
   return { bins, completePrior }
 }

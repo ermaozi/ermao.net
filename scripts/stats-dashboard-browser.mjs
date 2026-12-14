@@ -46,14 +46,21 @@ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
 const address = 'http://127.0.0.1:' + server.address().port
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox'] })
 try {
-  for (const [width, locale, route] of [[1280, 'zh-CN', '/stats/'], [390, 'en-US', '/en/stats/']]) {
+  for (const [width, locale, route] of [[1536, 'zh-CN', '/stats/'], [1280, 'zh-CN', '/stats/'], [1024, 'en-US', '/en/stats/'], [390, 'zh-CN', '/stats/']]) {
     const browserContext = await browser.newContext({ viewport: { width, height: 900 }, locale, timezoneId: 'America/Los_Angeles' })
+    browserContext.setDefaultTimeout(9000)
+    console.log('Dashboard checks:', width, locale)
+    // Keep the fixture entirely local, including any optional integrations in the theme.
+    await browserContext.route('**/*', route => new URL(route.request().url()).origin === address
+      ? route.continue() : route.abort('blockedbyclient'))
     const page = await browserContext.newPage()
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
     const todayInitial = page.waitForResponse(response => response.url().includes('period=today&detail=1'))
     await page.goto(address + route)
     assert.equal((await todayInitial).status(), 200)
+    await page.locator('[data-series-slots]').waitFor()
+    if (await page.locator('[data-series-slots="25"]').count()) await page.locator('button[data-mode="time"]').click()
     const trend = page.locator('[data-series-slots="12"]')
     await trend.waitFor()
     assert.match(await trend.getAttribute('data-series-first'), / 00:00$/)
@@ -68,15 +75,7 @@ try {
     await actual.click()
     assert.equal(await actual.getAttribute('aria-pressed'), 'true')
     assert.ok(await legend.locator('button.key-previous').isVisible())
-    if (width === 390) {
-      const grid = await page.locator('.insight-grid').evaluate(el => ({
-        cols: getComputedStyle(el).gridTemplateColumns.split(' ').length,
-        overflow: el.scrollWidth > el.clientWidth + 1,
-      }))
-      assert.equal(grid.cols, 2)
-      assert.equal(grid.overflow, false)
-    }
-    await page.evaluate(theme => document.documentElement.setAttribute('data-theme', theme), width === 390 ? 'dark' : 'light')
+    await page.evaluate(theme => document.documentElement.setAttribute('data-theme', theme), width < 500 ? 'dark' : 'light')
     if (process.env.STATS_SCREENSHOT_DIR) {
       await page.locator('.overview-card').screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `overview-${width}.png`)})
       await page.locator('.trend-card').screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `trend-${width}.png`)})
@@ -87,19 +86,16 @@ try {
     await page.locator('.stats-dashboard .trend-card canvas').waitFor()
     await page.waitForFunction(() => document.querySelector('[data-series-slots="7"]'))
     assert.equal(await page.locator('.total-value strong').textContent(), '4')
-    const layout = await page.locator('.overview-card').evaluate(el => {
-      const panel = el.querySelector('.insights-panel').getBoundingClientRect()
-      const card = el.getBoundingClientRect()
-      const grid = getComputedStyle(el).gridTemplateColumns.split(' ').length
-      return { clip: panel.right - card.right, grid }
-    })
-    assert.equal(layout.grid, width === 390 ? 1 : 2)
-    assert.ok(layout.clip <= 1)
-    assert.equal(await page.locator('.trend-card .chart-badge').textContent(), locale === 'zh-CN' ? '7 个数据点' : '7 data points')
+    assert.equal(await page.locator('[data-series-slots]').getAttribute('data-series-slots'), '7')
+    assert.equal(await page.locator('.article-change strong').textContent(), '−6')
     assert.equal(await page.locator('[data-series-total]').getAttribute('data-series-total'), '4')
-    assert.equal(await page.locator('[data-source-total]').getAttribute('data-source-total'), '4')
     assert.ok(await page.getByText('google.com', { exact: true }).isVisible())
     assert.ok(await page.locator('.period-comparison').isVisible())
+    const rank = page.locator('.ranking-switch')
+    const networkFree = []
+    const captureSwitch = request => { if(request.url().includes('/stats/api')) networkFree.push(request.url()) }
+    page.on('request', captureSwitch)
+    await rank.getByRole('button', {name: locale === 'zh-CN' ? '下降' : 'Falling', exact:true}).click()
     assert.equal(await page.locator('.movement-list .falling').textContent(), '−6')
     const headline = page.locator('.movement-list li a').first()
     assert.equal(await headline.getAttribute('title'), await headline.textContent())
@@ -107,33 +103,30 @@ try {
       const style = getComputedStyle(el)
       return [style.whiteSpace, style.textOverflow]
     }), ['nowrap', 'ellipsis'])
-    await page.locator('.insights-panel .quick-read').waitFor()
-    const tags = page.locator('.insights-panel .tag-details')
-    assert.equal(await tags.getAttribute('open'), null)
-    await tags.locator('summary').click()
+    await headline.focus()
+    assert.ok(await page.locator('.full-title').isVisible())
+    const tags = page.locator('.article-section .tag-details')
+    await headline.press('Escape')
+    assert.equal(await page.locator('.full-title').count(), 0)
     const density = await tags.locator('.tag-grid').evaluate(el => ({
-      layout: getComputedStyle(el).display,
       wrap: getComputedStyle(el).flexWrap,
-      colors: [...el.children].map(li => [li.dataset.heat, getComputedStyle(li).color]),
+      count: el.children.length,
       rowHeights: [...el.children].map(li => li.getBoundingClientRect().height),
       overflow: el.scrollWidth > el.clientWidth + 1,
     }))
-    assert.equal(density.layout, 'flex')
     assert.equal(density.wrap, 'wrap')
-    const colors = new Map(density.colors)
-    assert.ok(colors.has('hot'))
-    assert.equal(new Set(colors.values()).size, colors.size)
-    assert.equal(colors.get('hot'), width === 390 ? 'rgb(255, 170, 160)' : 'rgb(163, 61, 49)')
-    assert.match(await tags.locator('.tag-chip').first().locator('strong').textContent(), /^4$/)
-    assert.ok(density.rowHeights.length > 0 && density.rowHeights.every(h => h <= 45))
+    assert.ok(density.count > 0 && density.rowHeights.every(h => h <= 45))
     assert.equal(density.overflow, false)
+    assert.deepEqual(networkFree, [])
+    page.off('request', captureSwitch)
     if (process.env.STATS_SCREENSHOT_DIR) {
-      if (width === 390) await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
-      await page.locator('.quick-read').screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `hotspots-${width}.png`)})
+      if (width < 500) await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
+      await page.locator('.article-section').screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `hotspots-${width}.png`)})
       await page.screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `stats-${width}.png`)})
     }
     const next = new Date(now.current.end + 8*3600000 - 86400000).toISOString().slice(0,10)
     const prev = new Date(now.current.end + 8*3600000 - 2*86400000).toISOString().slice(0,10)
+    await page.getByRole('button', {name: locale === 'zh-CN' ? '自定义' : 'Custom', exact:true}).click()
     await page.locator('input[type=date]').nth(0).fill(prev)
     await page.locator('input[type=date]').nth(1).fill(next)
     const requested = page.waitForResponse(response => {
@@ -142,9 +135,8 @@ try {
     })
     await page.getByRole('button', { name: locale === 'zh-CN' ? '查询' : 'Apply', exact: true }).click()
     assert.equal((await requested).status(), 200)
-    await page.waitForFunction(() => document.querySelector('.trend-card .chart-badge')?.textContent.includes('48'))
+    await page.locator('[data-series-slots="48"]').waitFor()
     assert.equal(await page.locator('[data-series-total]').getAttribute('data-series-total'), '4')
-    assert.equal(await page.locator('[data-source-total]').getAttribute('data-source-total'), '4')
     assert.equal(await page.locator('.total-value strong').textContent(), '4')
     assert.equal(await page.locator('.period-comparison').count(), 0)
     const thirty = page.waitForResponse(response => response.url().includes('period=30d&detail=1'))
@@ -180,7 +172,7 @@ try {
       const stroke = CanvasRenderingContext2D.prototype.stroke
       window.trendTrace = {}
       CanvasRenderingContext2D.prototype.stroke = function (...args) {
-        if (this.canvas.closest('.trend-card') && ['#2f7f98', '#30a88f'].includes(this.strokeStyle)) {
+        if (this.canvas.closest('.trend-card') && ['#3369ed', '#dc801b'].includes(this.strokeStyle)) {
           const curves = paths.get(args[0] || this)
           if (curves?.length) window.trendTrace[this.strokeStyle] = curves
         }
@@ -191,16 +183,39 @@ try {
     const hours = (date, counts) => counts.map((count, i) => ({
       label: date + ' ' + String(i).padStart(2, '0') + ':00', count,
     }))
-    const measured = hours('2026-12-14', [240,240,165,165,75,75,70,70,190,190,340,340,300,300,400,400])
-    const yesterday = hours('2026-12-13', [270,270,170,170,80,80,70,70,145,145,220,220,245,245,255,255,275,275,240,240,305,305,385,385])
+    const measured = hours('2026-12-14', [215,145,124,106,69,51,86,114,190,245,340,385,370,320,371,429])
+    const yesterday = hours('2026-12-13', [260,220,162,138,100,80,44,76,124,226,250,290,230,200,213,297,301,249,211,269,290,320,390,380])
     await fixture.route('**/stats/api?**', route => {
       const previous = new URL(route.request().url()).searchParams.has('from')
       const timeSeries = previous ? yesterday : measured
+      const match = yesterday.slice(0,16)
+      const sources = previous ? {external:[], internal:0, otherExternal:0, unknown:timeSeries.reduce((sum,r)=>sum+r.count,0)}
+        : {external:[{name:'google.com',count:620},{name:'bing.com',count:368},{name:'baidu.com',count:176},
+            {name:'github.com',count:104},{name:'reddit.com',count:72},{name:'duckduckgo.com',count:39},{name:'zhihu.com',count:21}],
+          internal:720,otherExternal:80,unknown:1360}
+      const rows = [
+        {path:'/blog/freeappleid/',current:1115,previous:915},
+        {path:'/posts/vpn/',current:999,previous:567},
+        {path:'/blog/flybit/',current:128,previous:230},
+        {path:'/article/0gematwc/',current:262,previous:517},
+        {path:'/article/z747kgjd/',current:372,previous:180},
+        {path:'/blog/9esim/',current:73,previous:55},
+      ]
+      const movement={rising:[rows[1],rows[0],rows[4],rows[5]],falling:[rows[3],rows[2]]}
       return route.fulfill({json: {
         total: timeSeries.reduce((sum, row) => sum + row.count, 0), timeSeries,
         range: { start: previous ? dayStart - 86400000 : dayStart, end: previous ? dayStart : dayStart + 16 * 3600000 },
-        meta: { timeZone: 'Asia/Shanghai', generatedAt: dayStart + 16 * 3600000 },
-        sources: { external: [] },
+        meta: { timeZone: 'Asia/Shanghai', generatedAt: dayStart + 16 * 3600000 + 20 * 60000 },
+        sources,
+        ...(previous ? {} : { previousPeriod:{total:match.reduce((sum,r)=>sum+r.count,0),timeSeries:match,range:{start:dayStart-86400000,end:dayStart-8*3600000}},
+          articleMovement:movement, articleTagsInput:{pages:rows,pathCount:rows.length},
+          countries: [["CN",1705],["US",495],["JP",268],["SG",244],["DE",198],["GB",128],["CA",112],["AU",99],["HK",73],["IN",62],["BR",41],["TW",31],["NL",29],["FR",25],["KR",20],["ZA",17],["AE",13]].map(([country,count]) => ({country,count})),
+          cities: [['CN','Shanghai',428],['CN','Beijing',372],['CN','Shenzhen',296],['CN','Chengdu',195],['CN','Wuhan',149],
+            ['US','Los Angeles',124],['US','New York',108],['JP','Tokyo',101],['CN','Hangzhou',81],['DE','Berlin',53]]
+            .map(([country,city,count]) => ({country,city,count})),
+          uas: [['Chrome',1874],['Safari',684],['Edge',463],['Firefox',337],['Opera',145],['Other',57]]
+            .map(([ua_group,count]) => ({ua_group,count})) }),
+
       }})
     })
     const fixtureErrors = []
@@ -209,24 +224,236 @@ try {
     const fixtureTrend = fixture.locator('[data-series-forecast="true"]')
     await fixtureTrend.waitFor()
     await fixture.waitForFunction(() => {
-      const actual = window.trendTrace['#2f7f98']?.at(-1)
-      const forecast = window.trendTrace['#30a88f']?.[0]
+      const actual = window.trendTrace['#3369ed']?.at(-1)
+      const forecast = window.trendTrace['#dc801b']?.[0]
       // Both control handles have the measured turning point's height,
       // giving the visible solid and dotted strokes the same tangent.
       return actual && forecast && Math.abs(actual[3] - actual[5]) < 0.01
         && Math.abs(forecast[1] - actual[5]) < 0.01
     })
+    // Sample the actual pixels below the join. Ignore the occasional horizontal
+    // grid stroke by taking the median of each short column.
+    const checkFade = async () => {
+      const sample = await fixtureTrend.locator('canvas').evaluate(canvas => {
+        const curves = window.trendTrace['#3369ed']
+        const [, , , , x, y] = curves.at(-1)
+        const step = x - curves.at(-2)[4]
+        const ctx = canvas.getContext('2d')
+        const ratio = canvas.width / canvas.clientWidth
+        const alpha = offset => {
+          const pixel = Math.floor((x + offset) * ratio)
+          const values = ctx.getImageData(pixel, Math.floor((y + 20) * ratio), 1, 7).data
+          return [3,7,11,15,19,23,27].map(i => values[i]).sort((a, b) => a-b)[3]
+        }
+        return [-1.65 * step, -.8 * step, -4, 5].map(alpha)
+      })
+      const [body, middle, last, forecast] = sample
+      assert.ok(body > middle && middle > last && last <= 4 && forecast <= 2,
+        'Expected measured fill to fade out before the forecast, got alpha ' + sample)
+    }
+    await checkFade()
     assert.equal(await fixtureTrend.getAttribute('data-series-total'), '3560')
     assert.equal(await fixture.locator('button.key-forecast').getAttribute('aria-pressed'), 'true')
+    const readoutRequests = []
+    fixture.on('request', request=>{ if (request.url().includes('/stats/api')) readoutRequests.push(request.url()) })
+    const selector=fixture.locator('.time-inspector select')
+    assert.equal(await selector.inputValue(), '7')
+    assert.equal(await fixture.locator('[data-readout="actual"]').textContent(), '800')
+    assert.equal(await fixture.locator('[data-readout="forecast"]').textContent(), '—')
+    await fixture.locator('.time-inspector button').last().click()
+    assert.equal(await selector.inputValue(), '8')
+    assert.equal(await fixture.locator('[data-readout="actual"]').textContent(), '—')
+    assert.equal(await fixture.locator('[data-readout="previous"]').textContent(), '550')
+    assert.equal(await fixture.locator('[data-readout="forecast"]').textContent(), '673')
+    await selector.focus()
+    await selector.press('ArrowUp')
+    assert.equal(await selector.inputValue(), '7')
+    if (width >= 960) {
+      const chart = fixture.locator('.trend-card canvas')
+      const point = await chart.boundingBox()
+      await chart.hover({position:{x:point.width * 0.9,y:point.height * 0.5}})
+      assert.ok(Number(await selector.inputValue()) >= 9, 'desktop mouse movement should change the inspector slot')
+      assert.equal(await fixture.locator('[data-readout="actual"]').textContent(), '—')
+      await selector.selectOption('7')
+      const desktop = await fixture.locator('.stats-dashboard').evaluate(el=>({
+        width:el.getBoundingClientRect().width, left:el.getBoundingClientRect().left,
+        right:el.getBoundingClientRect().right, viewport:document.documentElement.clientWidth,
+        top:el.querySelector('.overview-card').getBoundingClientRect().top,
+        geoTop:el.querySelector('.region-section').getBoundingClientRect().top,
+        rankTop:el.querySelector('.article-section').getBoundingClientRect().top,
+        title:document.querySelector('.vp-doc-title').getBoundingClientRect().left,
+      }))
+      assert.ok(desktop.width >= 900 && desktop.left >= 0 && desktop.right <= desktop.viewport, JSON.stringify(desktop))
+      assert.ok(Math.abs(desktop.left + desktop.right - desktop.viewport) <= 2, 'Dashboard should be centered')
+      assert.ok(Math.abs(desktop.left - desktop.title) <= 2, 'Page title should align with content')
+      assert.ok(desktop.top < 170 && desktop.geoTop < 580 && desktop.rankTop < 900, JSON.stringify(desktop))
+    }
+    assert.deepEqual(readoutRequests, [])
+    assert.match(await fixture.locator('.headline-top .range-badge').textContent(), /16:00/)
+    assert.equal(await fixture.locator('.article-change strong').textContent(), '+432')
+    assert.equal(await selector.inputValue(), '7')
+    await fixture.locator('.ranking-switch button').nth(1).click()
+    await fixture.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
+    await fixture.waitForFunction(() => document.querySelector('.trend-card')?.style.getPropertyValue('--actual') === '#7da1ff')
+    assert.equal(await selector.inputValue(), '7', 'Theme changes must keep the last keyboard selection')
+    await checkFade()
+    assert.equal(await fixture.locator('.ranking-switch button').nth(1).getAttribute('aria-pressed'), 'true')
+    await fixture.locator('.ranking-switch button').first().click()
+    await fixture.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'))
+    assert.equal(await fixture.locator('.total-value strong').textContent(), '3,560')
+    assert.match(await fixture.locator('.period-comparison').textContent(), /2,910\s*\+650\s*\+22\.3%/)
+    assert.ok(!/已识别搜索|主要已知来源|Recognized search|Top known source/.test(await fixture.locator('.stats-dashboard').textContent()))
+    for (const section of ['.source-section', '.region-section', '.browser-section', '.about-stats']) {
+      assert.ok(await fixture.locator(section).isVisible())
+    }
+    assert.equal(await fixture.locator('.source-section .domain-list li:first-child strong').textContent(), '620')
+    assert.equal(await fixture.locator('.stats-dashboard details').count(), 0)
+    const longDomainFits = await fixture.locator('.source-section li').first().evaluate(row => {
+      const sample = row.cloneNode(true)
+      sample.querySelector('span').textContent = 'a-long-referrer-subdomain-for-wrapping.example.org'
+      row.after(sample)
+      const count = sample.querySelector('strong')
+      const fits = sample.scrollWidth <= sample.clientWidth + 1 && count.scrollWidth <= count.clientWidth + 1
+      sample.remove()
+      return fits
+    })
+    assert.ok(longDomainFits, 'Long domain names must wrap without squeezing the counts')
+    assert.equal(await fixture.locator('.geo-ranking li').count(), 5)
+    assert.ok(await fixture.locator('.geo-dot').count() > 5)
+    assert.equal(await fixture.locator('.ring-piece').count(), 6)
+    assert.equal(await fixture.locator('.ring-center strong').textContent(), '52.6%')
+    const beforeCharts = readoutRequests.length
+    const chooseView = key => fixture.locator('button[data-mode="' + key + '"]').click()
+    const reading = key => fixture.locator('[data-readout="' + key + '"]').textContent()
+    await chooseView('running')
+    assert.equal(await selector.locator('option').count(), 25)
+    assert.equal(await selector.inputValue(), '16')
+    assert.equal(await reading('actual'), '3,560')
+    assert.equal(await reading('previous'), '2,910')
+    assert.equal(await reading('forecast'), '—')
+    assert.equal(await fixture.locator('.gap-readout strong').textContent(), '+650')
+    await fixture.locator('.change-summary button').first().click()
+    assert.equal(await selector.inputValue(), '6')
+    assert.equal(await fixture.locator('.gap-readout strong').textContent(), '−250')
+    await fixture.locator('.change-summary button').last().click()
+    assert.equal(await selector.inputValue(), '11')
+    assert.equal(await reading('actual'), '1,685')
+    assert.equal(await reading('previous'), '1,680')
+    assert.equal(await fixture.locator('.gap-readout strong').textContent(), '+5')
+    await selector.selectOption('18')
+    assert.equal(await fixture.locator('.gap-readout strong').count(), 0)
+    assert.equal(await reading('actual'), '—')
+    assert.equal(await reading('previous'), '3,460')
+    assert.equal(await reading('forecast'), '4,233')
+    await chooseView('change')
+    assert.equal(await selector.locator('option').count(), 16)
+    assert.equal(await selector.inputValue(), '14')
+    assert.equal(await selector.locator('option:checked').textContent(), '14:00–15:00')
+    assert.equal(await fixture.locator('.change-readout strong').textContent(), '+158')
+    assert.deepEqual(await fixture.locator('.gross-change b').allTextContents(), ['900','250'])
+    await fixture.locator('.change-summary button').last().click()
+    assert.equal(await selector.inputValue(), '1')
+    assert.equal(await fixture.locator('.change-readout strong').textContent(), '−75')
+    await selector.press('ArrowUp')
+    assert.equal(await selector.inputValue(), '0')
+    assert.equal(await fixture.locator('.change-readout strong').textContent(), '−45')
+    if (width >= 960) {
+      const bars = fixture.locator('.trend-card canvas')
+      const box = await bars.boundingBox()
+      await bars.hover({position:{x:box.width * .83,y:box.height * .5}})
+      await fixture.waitForFunction(() => Number(document.querySelector('.time-inspector select').value) >= 11)
+    }
+    await chooseView('time')
+    assert.equal(await selector.locator('option').count(), 12)
+    assert.equal(await selector.inputValue(), '7')
+    const breakdown = fixture.locator('.insights-dialog[open]')
+    await fixture.locator('.open-breakdown').click()
+    assert.ok(await breakdown.isVisible())
+    const steps = breakdown.locator('.steps button')
+    assert.equal(await steps.count(), 6)
+    assert.equal(await steps.first().locator('b').textContent(), '+432')
+    assert.equal(await breakdown.locator('.remaining-value').textContent(), '+218')
+    assert.equal(await breakdown.locator('.waterfall-total b').textContent(), '+650')
+    await steps.nth(1).focus()
+    assert.equal(await breakdown.locator('.remaining-value').textContent(), '+905')
+    await steps.last().click()
+    assert.equal(await breakdown.locator('.remaining-value').textContent(), '+467')
+    await fixture.keyboard.press('Escape')
+    await breakdown.waitFor({state:'hidden'})
+    await fixture.locator('.row-detail').first().click()
+    assert.equal(await breakdown.locator('.remaining-value').textContent(), '+450')
+    await breakdown.locator('.icon-button').click()
+    await fixture.locator('.article-search').click()
+    const filter = fixture.locator('.article-controls input')
+    assert.ok(await filter.evaluate(el=>el===document.activeElement))
+    await filter.fill(' /posts/VPN/ ')
+    assert.equal(await fixture.locator('.ranked-list li').count(), 1)
+    assert.equal(await fixture.locator('.ranked-list .delta-count').textContent(), '+432')
+    await filter.fill('no-article-matches-this')
+    assert.equal(await fixture.locator('.ranked-list li').count(), 0)
+    await filter.press('Escape')
+    assert.equal(await fixture.locator('.ranked-list li').count(), 6)
+    const tagButton = fixture.locator('.tag-choice').filter({hasText:'小火箭'}).first()
+    await tagButton.click()
+    assert.equal(await fixture.locator('.ranked-list li').count(), 2)
+    await fixture.locator('.chosen-filter').click()
+    assert.equal(await fixture.locator('.ranked-list li').count(), 6)
+    assert.equal(await fixture.locator('.geo-ranking strong small').first().textContent(), '47.9%')
+    assert.equal(readoutRequests.length,beforeCharts, 'insights must use the loaded report')
+    await fixture.locator('.browser-key button').nth(1).focus()
+    assert.equal(await fixture.locator('.ring-center span').textContent(), 'Safari')
+    assert.equal(await fixture.locator('.ring-center strong').textContent(), '19.2%')
+    await fixture.locator('.browser-key button').first().focus()
+    const pagination = fixture.locator('.region-section .geo-pages button')
+    assert.ok(await pagination.first().isDisabled())
+    await pagination.last().click()
+    assert.equal(await fixture.locator('.geo-ranking').getAttribute('start'), '6')
+    assert.match(await fixture.locator('.geo-ranking li').first().textContent(), /128/)
+    await pagination.first().click()
+    const mapModes = fixture.locator('.geo-switch button')
+    await mapModes.last().click()
+    assert.equal(await fixture.locator('.city-filter').inputValue(), 'CN')
+    assert.match(await fixture.locator('.geo-ranking li').first().textContent(), /428/)
+    assert.equal(await fixture.locator('.geo-ranking strong small').first().textContent(), '12%')
+    await fixture.locator('.geo-ranking button').nth(1).focus()
+    assert.match(await fixture.locator('.map-label.selected').textContent(), /372/)
+    await fixture.locator('.city-filter').selectOption('US')
+    assert.equal(await fixture.locator('.geo-ranking li').count(), 2)
+    await mapModes.first().click()
+    assert.match(await fixture.locator('.geo-ranking li').first().textContent(), /1,705/)
+    await fixture.locator('.geo-ranking button').nth(1).focus()
+    await mapModes.last().click()
+    assert.equal(await fixture.locator('.city-filter').inputValue(), 'US')
+    await mapModes.first().click()
+    assert.equal(readoutRequests.length,beforeCharts)
+    assert.equal(await fixture.locator('.change-chart li.positive').count(), 3)
+    assert.equal(await fixture.locator('.change-chart li.negative').count(), 2)
+    const firstRow = fixture.locator('.ranked-list li').first()
+    assert.equal(await firstRow.locator('.current-count').textContent(), '1,115')
+    assert.equal(await firstRow.locator('.delta-count').textContent(), '+200')
+    assert.ok(await fixture.locator('.tag-chip').count() >= 3)
+    assert.equal(await fixture.locator('.overview-card').evaluate(el=>el.scrollWidth > el.clientWidth + 1), false)
+    assert.equal(await fixture.locator('.stats-dashboard').evaluate(el=>el.scrollWidth > el.clientWidth + 1), false)
     if (process.env.STATS_SCREENSHOT_DIR) {
-      await fixture.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
-      await fixture.locator('.trend-card').screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `forecast-${width}.png`), animations: 'disabled'})
+      await fixture.mouse.move(5, 5)
+      await selector.selectOption('7')
+      await fixture.evaluate(async () => { document.activeElement.blur(); window.scrollTo(0, 0); await document.fonts.ready })
+      await fixture.screenshot({path: join(process.env.STATS_SCREENSHOT_DIR, `preview-${width}.png`), animations:'disabled'})
     }
     await fixture.locator('button.key-forecast').click()
     assert.equal(await fixture.locator('button.key-forecast').getAttribute('aria-pressed'), 'false')
+    assert.equal(await fixture.locator('[data-readout=forecast]').count(),0)
     assert.equal(await fixture.locator('button.key-actual').getAttribute('aria-pressed'), 'true')
+    const savedTotal = await fixture.locator('.total-value strong').textContent()
+    await fixture.route('**/stats/api?**', route => route.fulfill({status:503,json:{error:'fixture outage'}}))
+    const failedRequest = fixture.waitForResponse(r=>r.url().includes('period=7d')&&r.status()===503)
+    await fixture.getByRole('button',{name: locale === 'zh-CN' ? '7 天' : '7 days', exact:true}).click()
+    await failedRequest
+    await fixture.locator('.inline-notice').waitFor()
+    assert.equal(await fixture.locator('.total-value strong').textContent(),savedTotal)
+    assert.equal(await fixture.getByRole('button',{name:locale === 'zh-CN' ? '今天' : 'Today',exact:true}).getAttribute('aria-pressed'),'true')
     assert.deepEqual(fixtureErrors, [])
     await browserContext.close()
   }
 } finally { await browser.close(); server.close(); database.close() }
-console.log('Stats desktop and phone: Beijing midnight, two-hour groups, accessible legend, compact layout, and exact two-day totals.')
+console.log('Stats desktop and phone: Beijing hours, cumulative and signed changes, article breakdown, search, tags, maps, accessible controls and matched totals.')
