@@ -290,7 +290,10 @@
               <button type="button" :aria-pressed="browserIndex === i" :style="{ '--slice': part.color }"
                 @pointerenter="activeBrowser = i" @focus="activeBrowser = i" @click="activeBrowser = i">
                 <i aria-hidden="true" />
-                <span>{{ part.name }}</span>
+                <svg class="report-icon" aria-hidden="true" focusable="false">
+                  <use :href="reportIcons + '#' + part.icon" />
+                </svg>
+                <span :title="part.name">{{ part.name }}</span>
                 <b>{{ formatCount(part.count) }}</b>
                 <small>{{ part.percent }}</small>
               </button>
@@ -445,7 +448,13 @@
         </div>
         <ul class="domain-list">
           <li v-for="domain in sourceDomains" :key="domain.name">
-            <span>{{ domain.name }}</span>
+            <div class="domain-name">
+              <svg v-if="domain.icon" class="report-icon" aria-hidden="true" focusable="false">
+                <use :href="reportIcons + '#' + domain.icon" />
+              </svg>
+              <i v-else class="domain-initial" aria-hidden="true" :data-initial="domain.name[0].toUpperCase()" />
+              <span>{{ domain.name }}</span>
+            </div>
             <strong>{{ formatCount(domain.count) }}</strong>
             <i class="domain-track" aria-hidden="true"><i :style="{ width: 100 * domain.count / sourceDomains[0].count + '%' }" /></i>
           </li>
@@ -471,6 +480,8 @@ import { useLang } from 'vuepress/client'
 import { useRouter } from 'vue-router'
 // @ts-ignore
 import { pageMap, pageTags } from '@stats/page-map'
+import reportIcons from '@stats/report-icons.svg'
+import { browserIcon, domainIcon } from '../brand-names.mjs'
 import { summarizeTags, findRisingTag } from '../tag-summary.mjs'
 import { actualTrendFill, browserDistribution, regionData, mapFrame, mapDots, mapLabels } from '../report-charts.mjs'
 import { land } from '../stats-atlas.mjs'
@@ -742,7 +753,8 @@ function setTag(title) {
 const rankHasComparison = computed(() => hasComparison.value && rankRows.value.length > 0
   && rankRows.value.every(row => Number.isSafeInteger(row.previous) && row.previous >= 0
     && row.previous <= comparisonSummary.value.previous && row.current <= comparisonSummary.value.current))
-const sourceDomains = computed(() => referringDomains(stats.value.sources, stats.value.total))
+const sourceDomains = computed(() => referringDomains(stats.value.sources, stats.value.total)
+  .map(row => ({ ...row, icon: domainIcon(row.name) })))
 const rankScale = computed(() => Math.max(1, ...rankedArticles.value.map(row =>
   Math.max(row.current, rankHasComparison.value ? row.previous : 0),
 )))
@@ -798,6 +810,7 @@ const browserRows = computed(() => {
   const formatter = new Intl.NumberFormat(getCurrentLang(), { style: 'percent', maximumFractionDigits: 1 })
   return pieces.map((row, i) => ({
     ...row,
+    icon: browserIcon(row),
     name: row.remainder ? pick('其余', 'Remaining') : row.label || pick('未知','Unknown'),
     percent: row.fraction < .0005 ? '<0.1%' : formatter.format(row.fraction),
     color: 'var(--slice-' + i + ')',
@@ -1657,7 +1670,7 @@ html[data-theme="dark"] .theme-plume:has(.stats-overview) {
 }
 .change-chart { margin-top: 12px; flex: 1; display: flex; flex-direction: column; }
 .change-legend { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-.change-legend i, .browser-key i { display: inline-block; width: 8px; height: 8px; border-radius: 3px; background: var(--fill); margin: 0 5px 1px 12px; }
+.change-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 3px; background: var(--fill); margin: 0 5px 1px 12px; }
 .change-chart ol { flex: 1; display: grid; grid-auto-rows: minmax(25px, 1fr); }
 .change-chart li { display: grid; grid-template-columns: minmax(0,1fr) 37% minmax(4.6ch,auto); gap: 9px; align-items: center; font-size: 13px; }
 .change-chart b { color: var(--ink); font-weight: 630; text-align: right; }
@@ -1729,7 +1742,15 @@ html[data-theme="dark"] .theme-plume:has(.stats-overview) {
 .long-sources .tag-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
 .domain-list { display: grid; gap: 14px 24px; margin-top: 16px; }
 .domain-list li { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 6px 12px; font-size: 13px; }
-.domain-list span { overflow-wrap: anywhere; }
+.report-icon, .domain-initial { display: block; width: 17px; height: 17px; flex: none; pointer-events: none; }
+.domain-name { display: flex; align-items: center; gap: 7px; }
+.domain-name span { overflow-wrap: anywhere; }
+.domain-initial {
+  display: grid; place-items: center; border-radius: 5px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel)); color: var(--accent);
+  font: 680 11px/1 system-ui, sans-serif;
+}
+.domain-initial::before { content: attr(data-initial); }
 .domain-list strong { font-weight: 630; white-space: nowrap; }
 .domain-track { grid-column: span 2; border-radius: 4px; height: 8px; background: var(--soft); }
 .domain-track i { display: block; height: 100%; background: linear-gradient(90deg,var(--slice-0),var(--slice-2)); border-radius: inherit; }
@@ -1771,7 +1792,7 @@ html[data-theme="dark"] .theme-plume:has(.stats-overview) {
 .geo-pages button:enabled:hover { background: var(--tint); color: var(--accent); }
 .geo-pages span[aria-live] { text-align: center; min-width: 7ch; }
 .browser-section { display: flex; flex-direction: column; }
-.browser-layout { flex: 1; display: grid; grid-template-columns: minmax(0, 45%) minmax(0, 1fr); gap: 14px; align-items: center; margin: 10px auto 0; width: 100%; max-width: 480px; }
+.browser-layout { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(55%, max-content); gap: 10px; align-items: center; margin: 10px auto 0; width: 100%; max-width: 480px; }
 .browser-donut { position: relative; max-width: 198px; }
 .browser-donut svg { width: 100%; height: auto; display: block; overflow: visible; }
 .ring-piece { stroke: var(--slice); stroke-width: 29; cursor: pointer; transition: stroke-width .16s; }
@@ -1781,13 +1802,14 @@ html[data-theme="dark"] .theme-plume:has(.stats-overview) {
 .ring-center span { max-width: 64%; margin-top: 3px; color: var(--muted); text-align: center; font-size: 12px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
 .browser-key { display: grid; gap: 4px; }
 .browser-key button {
-  display: grid; align-items: center; grid-template-columns: 8px minmax(0, 1fr) auto 46px; gap: 6px; text-align: left; width: 100%;
+  display: grid; align-items: center; grid-template-columns: 3px 17px minmax(0, 1fr) auto 43px; gap: 5px; text-align: left; width: 100%;
   border: none; background: none; padding: 7px 3px; border-radius: 6px; font-size: 12px;
 }
 .browser-key button[aria-pressed="true"] { background: color-mix(in srgb,var(--slice) 7%,var(--panel)); }
-.browser-key i { background: var(--slice); margin: 0; }
+.browser-key i { width: 3px; height: 14px; border-radius: 2px; background: var(--slice); }
+.browser-key .report-icon { color: var(--muted); }
 .browser-key b { font-weight: 640; }
-.browser-key span { overflow-wrap: anywhere; }
+.browser-key span { max-width: 10ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .browser-key small { text-align: right; color: var(--muted); font-size: 12px; }
 
 .mode-switch { font-size: 12px; background: var(--soft); border-radius: 9px; padding: 3px; }
@@ -1928,8 +1950,8 @@ button.step-row:hover { background: var(--soft); }
   .time-section { max-width: 36%; }
   .trend-header, .traffic-panel .series-key { column-gap: 5px; }
   .chart-heading { gap: 7px; }
-  .browser-layout { gap: 7px; grid-template-columns: 42% 1fr; }
-  .browser-key button { gap: 4px; grid-template-columns: 8px minmax(0,1fr) auto 42px; padding-inline: 2px; }
+  .browser-layout { gap: 7px; grid-template-columns: minmax(0, 1fr) minmax(56%, max-content); }
+  .browser-key button { gap: 4px; grid-template-columns: 3px 17px minmax(0,1fr) auto 42px; padding-inline: 2px; }
   .change-chart li { grid-template-columns: minmax(0,1fr) 33% minmax(4.6ch,auto); }
   .tag-grid, .long-sources .tag-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
   .tag-details { align-items: flex-start; }
@@ -1955,8 +1977,8 @@ button.step-row:hover { background: var(--soft); }
   .geo-layout { grid-template-columns: 65% 1fr; gap: 4%; }
   .browser-layout { grid-template-columns: 1fr; justify-items: center; gap: 6px; }
   .browser-donut { width: 132px; }
-  .browser-key { width: 100%; grid-template-columns: 1fr 1fr; gap: 3px; }
-  .browser-key button { padding: 4px; grid-template-columns: 8px 1fr auto; }
+  .browser-key { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+  .browser-key button { padding: 5px 2px; grid-template-columns: 3px 17px minmax(0,1fr) auto; }
   .browser-key small { display: none; }
   .domain-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .stats-content:not(:has(.browser-section)) .movement-card, .stats-content:not(:has(.movement-card)) .browser-section { grid-column: 1 / -1; }
@@ -1995,10 +2017,10 @@ button.step-row:hover { background: var(--soft); }
   .series-key button[aria-pressed="false"]::after { display: none; }
   .line-chart-height { height: 178px; }
   .stats-content:has(.movement-card) .browser-section { grid-row: auto; grid-column: auto; }
-  .browser-layout { grid-template-columns: 41% 1fr; gap: 10px; }
+  .browser-layout { grid-template-columns: minmax(0, 1fr) minmax(56%, max-content); gap: 8px; }
   .browser-donut { width: 100%; }
   .browser-key { grid-template-columns: 1fr; }
-  .browser-key button { grid-template-columns: 8px minmax(0,1fr) auto 41px; }
+  .browser-key button { grid-template-columns: 3px 17px minmax(0,1fr) auto 39px; }
   .browser-key small { display: block; font-size: 11px; }
   .geo-layout { grid-template-columns: 1fr; gap: 2px; margin-top: 10px; }
   .geo-ranking { grid-auto-rows: auto; }
@@ -2036,6 +2058,11 @@ button.step-row:hover { background: var(--soft); }
   .geo-ranking button { padding-block: 4px 6px; }
   .geo-ranking.paged { min-height: 185px; }
   .stats-content { row-gap: 12px; }
+}
+@media (max-width: 355px) {
+  .browser-key button { font-size: 11px; padding-inline: 1px; gap: 3px; }
+  .ring-center strong { font-size: 16px; }
+  .ring-center span { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .spinning { animation: none; } .ring-piece { transition: none; } }
 </style>

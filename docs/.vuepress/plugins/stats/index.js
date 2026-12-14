@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { buildReportIcons } from './report-icons.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -11,6 +12,7 @@ export default (options = {}) => {
       __STATS_WORKER_URL__: JSON.stringify(options.workerUrl || '')
     },
     async onInitialized(app) {
+        await app.writeTemp('stats/report-icons.svg', buildReportIcons())
         const map = {}
         const tags = {}
         for (const page of app.pages) {
@@ -28,6 +30,7 @@ export default (options = {}) => {
         '@theme/Posts/VPPostItem.vue': path.resolve(__dirname, './client/overrides/VPPostItem.vue'),
         '@stats/StatsPage.vue': path.resolve(__dirname, './client/components/StatsPage.vue'),
         '@stats/StatsDashboard.vue': path.resolve(__dirname, './client/components/StatsDashboard.vue'),
+        '@stats/report-icons.svg': app.dir.temp('stats/report-icons.svg'),
         '@stats/page-map': app.dir.temp('stats/page-map.js')
     })
   }

@@ -308,6 +308,17 @@ try {
     }
     assert.equal(await fixture.locator('.source-section .domain-list li:first-child strong').textContent(), '620')
     assert.equal(await fixture.locator('.stats-dashboard details').count(), 0)
+    const iconParts = fixture.locator('.domain-list .report-icon use, .browser-key .report-icon use')
+    assert.equal(await iconParts.count(), 13)
+    await fixture.waitForFunction(() => [...document.querySelectorAll('.report-icon use')]
+      .every(el => el.getBBox().width > 0 && el.getBBox().height > 0))
+    const marks = await iconParts.evaluateAll(nodes => nodes.map(n => n.getAttribute('href')))
+    assert.equal(new Set(marks.map(href => href.split('#')[0])).size, 1)
+    assert.ok(marks.every(href => new URL(href, address).origin === address))
+    assert.match(await fixture.locator('.domain-list li:first-child use').getAttribute('href'), /#google$/)
+    assert.match(await fixture.locator('.browser-key button').nth(1).locator('use').getAttribute('href'), /#safari$/)
+    assert.ok(await fixture.locator('.browser-key button span').evaluateAll(names =>
+      names.every(name => name.scrollWidth <= name.clientWidth + 1)), 'Browser labels must fit beside their icons')
     const longDomainFits = await fixture.locator('.source-section li').first().evaluate(row => {
       const sample = row.cloneNode(true)
       sample.querySelector('span').textContent = 'a-long-referrer-subdomain-for-wrapping.example.org'
