@@ -1,3 +1,4 @@
+import { authorizeStats } from './stats-session.js';
 import { dashboardConfig, dashboardTrend, dashboardSourceSQL, dashboardSourceColumns, dashboardMovementColumns } from './dashboard-report.js';
 import { handleToolEvent } from './tool-events.js';
 
@@ -1447,14 +1448,17 @@ const handler = {
     const url = new URL(request.url);
     if (
       url.pathname === '/stats'
-      || (url.pathname === '/stats/api' && !PRIVATE_STATS_HOSTS.has(url.hostname))
+      || (url.pathname.startsWith('/stats/api') && !PRIVATE_STATS_HOSTS.has(url.hostname))
     ) {
       return new Response('Not Found', { status: 404 });
     }
     if (url.pathname === '/api/stats/events') return handleToolEvent(request, env);
+    const reportHeaders = url.pathname.startsWith('/stats/api')
+      ? await authorizeStats(request, env, url) : null;
+    if (reportHeaders instanceof Response) return reportHeaders;
     const routePath = resolveStatsRoutePath(request.method, url.pathname);
     const likeApiRequest = isLikeApiPath(routePath);
-    const corsHeaders = likeApiRequest ? getLikeCorsHeaders(request) : getCorsHeaders(request);
+    const corsHeaders = reportHeaders ?? (likeApiRequest ? getLikeCorsHeaders(request) : getCorsHeaders(request));
 
     if (likeApiRequest && !isAllowedLikeOrigin(request.headers.get('Origin'))) {
       return jsonResponse({ error: '不允许的请求来源' }, 403, corsHeaders);
@@ -1609,7 +1613,7 @@ const handler = {
       }
 
       if (routePath === '/stats') {
-        if (url.pathname !== '/stats/api') return new Response('Not Found', { status: 404 });
+        if (url.pathname !== '/stats/api' || !reportHeaders) return new Response('Not Found', { status: 404 });
         if (!env.VIEWS_DB) {
            return new Response(JSON.stringify({ error: 'Database not configured' }), { 
              status: 500, 

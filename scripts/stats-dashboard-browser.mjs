@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises'
 import { join, extname, resolve, relative, isAbsolute, sep } from 'node:path'
 import { chromium } from 'playwright'
 import { DatabaseSync } from 'node:sqlite'
-import worker from '../cloudflare/stats/worker.js'
+import { mock } from 'node:test'
+import { loginToStats } from '../cloudflare/stats/auth-fixture.mjs'
 import { dashboardConfig } from '../cloudflare/stats/dashboard-report.js'
 
 const root = resolve('docs/.vuepress/dist')
@@ -24,12 +25,20 @@ const env = {
     }
   }
 }
+// Use a real signed session for the report fixture. The login UI and cookie
+// lifecycle are exercised by stats-auth-browser.mjs over intercepted HTTPS.
+const report = await loginToStats({ mock }, env)
 const mimetypes = { '.html':'text/html; charset=utf-8', '.js':'text/javascript', '.css':'text/css', '.svg':'image/svg+xml' }
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'https://www.ermao.net')
+    if (url.pathname === '/stats/api/session') {
+      res.writeHead(204)
+      res.end()
+      return
+    }
     if (url.pathname === '/stats/api') {
-      const api = await worker.fetch(new Request(url), env, { waitUntil() {} })
+      const api = await report(url.searchParams)
       res.writeHead(api.status, Object.fromEntries(api.headers))
       res.end(await api.text())
       return
@@ -172,10 +181,8 @@ try {
       const stroke = CanvasRenderingContext2D.prototype.stroke
       window.trendTrace = {}
       CanvasRenderingContext2D.prototype.stroke = function (...args) {
-        if (this.canvas.closest('.trend-card') && ['#3369ed', '#dc801b'].includes(this.strokeStyle)) {
-          const curves = paths.get(args[0] || this)
-          if (curves?.length) window.trendTrace[this.strokeStyle] = curves
-        }
+        const curves = paths.get(args[0] || this)
+        if (curves?.length && this.canvas.closest('.trend-card')) window.trendTrace[this.strokeStyle] = curves
         return stroke.apply(this, args)
       }
     })
@@ -223,9 +230,31 @@ try {
     await fixture.goto(address + route)
     const fixtureTrend = fixture.locator('[data-series-forecast="true"]')
     await fixtureTrend.waitFor()
+    // Wait for both Vue's CSS variables and the canvas repaint, not just the
+    // theme attribute. Clear old traces when switching back to a prior color.
+    const switchTheme = async theme => {
+      const previous = await fixture.evaluate(theme => {
+        const html = document.documentElement
+        const oldColor = document.querySelector('.trend-card').style.getPropertyValue('--actual').trim()
+        if (html.dataset.theme === theme || !html.dataset.theme && theme === 'light') return null
+        window.trendTrace = {}
+        html.dataset.theme = theme
+        return oldColor
+      }, theme)
+      await fixture.waitForFunction(oldColor => {
+        const palette = getComputedStyle(document.querySelector('.stats-dashboard'))
+        const line = palette.getPropertyValue('--line-today').trim()
+        const forecast = palette.getPropertyValue('--line-forecast').trim()
+        const card = document.querySelector('.trend-card')
+        return line && line !== oldColor && card.style.getPropertyValue('--actual').trim() === line
+          && window.trendTrace[line]?.length && window.trendTrace[forecast]?.length
+      }, previous)
+    }
+    await switchTheme('light')
     await fixture.waitForFunction(() => {
-      const actual = window.trendTrace['#3369ed']?.at(-1)
-      const forecast = window.trendTrace['#dc801b']?.[0]
+      const palette = getComputedStyle(document.querySelector('.stats-dashboard'))
+      const actual = window.trendTrace[palette.getPropertyValue('--line-today').trim()]?.at(-1)
+      const forecast = window.trendTrace[palette.getPropertyValue('--line-forecast').trim()]?.[0]
       // Both control handles have the measured turning point's height,
       // giving the visible solid and dotted strokes the same tangent.
       return actual && forecast && Math.abs(actual[3] - actual[5]) < 0.01
@@ -235,7 +264,8 @@ try {
     // grid stroke by taking the median of each short column.
     const checkFade = async () => {
       const sample = await fixtureTrend.locator('canvas').evaluate(canvas => {
-        const curves = window.trendTrace['#3369ed']
+        const palette = getComputedStyle(canvas.closest('.stats-dashboard'))
+        const curves = window.trendTrace[palette.getPropertyValue('--line-today').trim()]
         const [, , , , x, y] = curves.at(-1)
         const step = x - curves.at(-2)[4]
         const ctx = canvas.getContext('2d')
@@ -254,6 +284,16 @@ try {
     await checkFade()
     assert.equal(await fixtureTrend.getAttribute('data-series-total'), '3560')
     assert.equal(await fixture.locator('button.key-forecast').getAttribute('aria-pressed'), 'true')
+    if (process.env.STATS_SCREENSHOT_DIR) {
+      await fixture.evaluate(async () => { await document.fonts.ready; window.scrollTo(0, 0) })
+      assert.equal(await fixture.locator('.total-value strong').textContent(), '3,560')
+      for (const theme of ['light', 'dark']) {
+        await switchTheme(theme)
+        const filename = (theme === 'dark' ? 'dashboard-dark-' : 'dashboard-') + width + '.png'
+        await fixture.screenshot({ path: join(process.env.STATS_SCREENSHOT_DIR, filename), animations: 'disabled' })
+      }
+      await switchTheme('light')
+    }
     const readoutRequests = []
     fixture.on('request', request=>{ if (request.url().includes('/stats/api')) readoutRequests.push(request.url()) })
     const selector=fixture.locator('.time-inspector select')
@@ -293,13 +333,12 @@ try {
     assert.equal(await fixture.locator('.article-change strong').textContent(), '+432')
     assert.equal(await selector.inputValue(), '7')
     await fixture.locator('.ranking-switch button').nth(1).click()
-    await fixture.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
-    await fixture.waitForFunction(() => document.querySelector('.trend-card')?.style.getPropertyValue('--actual') === '#7da1ff')
+    await switchTheme('dark')
     assert.equal(await selector.inputValue(), '7', 'Theme changes must keep the last keyboard selection')
     await checkFade()
     assert.equal(await fixture.locator('.ranking-switch button').nth(1).getAttribute('aria-pressed'), 'true')
     await fixture.locator('.ranking-switch button').first().click()
-    await fixture.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'))
+    await switchTheme('light')
     assert.equal(await fixture.locator('.total-value strong').textContent(), '3,560')
     assert.match(await fixture.locator('.period-comparison').textContent(), /2,910\s*\+650\s*\+22\.3%/)
     assert.ok(!/已识别搜索|主要已知来源|Recognized search|Top known source/.test(await fixture.locator('.stats-dashboard').textContent()))
@@ -421,8 +460,13 @@ try {
     assert.equal(await fixture.locator('.geo-ranking').getAttribute('start'), '6')
     assert.match(await fixture.locator('.geo-ranking li').first().textContent(), /128/)
     await pagination.first().click()
+    assert.equal(await fixture.locator('.geo-ranking').getAttribute('start'), '1')
+    // Scrolling a ranking under the pointer also selects countries by hover.
+    // Use explicit keyboard selection when checking the country-to-city link.
+    await fixture.mouse.move(5, 5)
     const mapModes = fixture.locator('.geo-switch button')
-    await mapModes.last().click()
+    await fixture.locator('.geo-ranking button').first().focus()
+    await mapModes.last().press('Enter')
     assert.equal(await fixture.locator('.city-filter').inputValue(), 'CN')
     assert.match(await fixture.locator('.geo-ranking li').first().textContent(), /428/)
     assert.equal(await fixture.locator('.geo-ranking strong small').first().textContent(), '12%')
@@ -432,8 +476,9 @@ try {
     assert.equal(await fixture.locator('.geo-ranking li').count(), 2)
     await mapModes.first().click()
     assert.match(await fixture.locator('.geo-ranking li').first().textContent(), /1,705/)
+    await fixture.mouse.move(5, 5)
     await fixture.locator('.geo-ranking button').nth(1).focus()
-    await mapModes.last().click()
+    await mapModes.last().press('Enter')
     assert.equal(await fixture.locator('.city-filter').inputValue(), 'US')
     await mapModes.first().click()
     assert.equal(readoutRequests.length,beforeCharts)

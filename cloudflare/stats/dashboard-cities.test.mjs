@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
 import { readFileSync } from 'node:fs'
-import handler from './worker.js'
+import { loginToStats } from './auth-fixture.mjs'
 import { dashboardConfig } from './dashboard-report.js'
 
 const fixed = Date.parse('2026-12-14T16:35:00+08:00')
@@ -49,9 +49,10 @@ async function checkReport(t, legacy = false) {
   add('US', 'Future', 11, end)
   add('US', 'Yesterday', 8, start - 1)
   t.mock.method(Date, 'now', () => fixed)
+  const getReport = await loginToStats(t, env)
   const read = async q => {
     count.queries = 0
-    const r = await handler.fetch(new Request('https://www.ermao.net/stats/api?' + q), env, { waitUntil() {} })
+    const r = await getReport(q)
     assert.equal(r.status, 200)
     assert.equal(r.headers.get('Cache-Control'), 'private, no-store')
     return r.json()

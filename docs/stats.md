@@ -10,7 +10,7 @@ stats: false
 permalink: /stats/
 ---
 
-<StatsPage />
+<StatsAccess />
 
 <style>
 .custom-page-class .vp-doc,
@@ -30,5 +30,5 @@ permalink: /stats/
 }
 </style>
 <script setup>
-import StatsPage from '@stats/StatsPage.vue'
+import StatsAccess from '@stats/StatsAccess.vue'
 </script>

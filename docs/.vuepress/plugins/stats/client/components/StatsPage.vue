@@ -14,6 +14,12 @@
             :title="pick('刷新统计数据', 'Refresh statistics')" @click="refreshCurrent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" :class="{ spinning: loading }" aria-hidden="true">
               <path d="M20 11a8 8 0 1 0-2.1 6.4M20 5v6h-6" />
             </svg></button>
+          <button type="button" class="icon-button stats-logout" @click="emit('logout')"
+            :title="pick('退出登录', 'Sign out')" :aria-label="pick('退出登录', 'Sign out')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4m7-13 5 5-5 5m5-5H9" />
+            </svg>
+          </button>
         </div>
       </div>
       <form v-show="customOpen" id="stats-custom-range" class="date-picker-group" @submit.prevent="fetchCustom">
@@ -1282,6 +1288,24 @@ const normalizeStats = data => ({
     : null,
 })
 
+const emit = defineEmits(['expired', 'logout'])
+async function lostSession(response, controller) {
+  let denied = response.type === 'opaqueredirect' || (response.status >= 300 && response.status < 400)
+    || response.status === 401 || response.status === 403
+  if (response.status === 503) {
+    const body = await response.json().catch(() => null)
+    denied = ['auth_unavailable', 'not_configured'].includes(body?.code)
+  }
+  if (activeRequest !== controller) return true
+  if (denied) {
+    hasLoaded.value = false
+    stats.value = emptyStats()
+    yesterdayHours.value = null
+    emit('expired')
+  }
+  return denied
+}
+
 const requestStats = async (url, period, customRange = null) => {
   activeRequest?.abort()
   const controller = new AbortController()
@@ -1293,17 +1317,13 @@ const requestStats = async (url, period, customRange = null) => {
 
   try {
     const response = await fetch(url, {
-      credentials: 'same-origin',
+      credentials: 'same-origin', cache: 'no-store',
       headers: { Accept: 'application/json' },
       redirect: 'manual',
       signal: controller.signal,
     })
 
-    if (activeRequest !== controller) return
-    if (response.type === 'opaqueredirect' || (response.status >= 300 && response.status < 400)
-      || response.status === 401 || response.status === 403) {
-      throw new Error(pick('登录已失效，请重新打开统计页登录。', 'Sign-in has expired. Reopen the report to sign in.'))
-    }
+    if (await lostSession(response, controller)) return
 
     const contentType = response.headers.get('content-type') || ''
     if (!contentType.includes('application/json')) {
@@ -1353,8 +1373,9 @@ const requestStats = async (url, period, customRange = null) => {
       const query = new URLSearchParams({ view: 'dashboard', detail: '1', from: day, through: day })
       try {
         const prior = await fetch(`${reportUrl}?${query}`, {
-          credentials: 'same-origin', headers: { Accept: 'application/json' }, redirect: 'manual', signal: controller.signal,
+          credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' }, redirect: 'manual', signal: controller.signal,
         })
+        if (await lostSession(prior, controller)) return
         if (prior.ok && prior.headers.get('content-type')?.includes('application/json')) {
           const payload = await prior.json()
           if (activeRequest === controller && payload.meta?.timeZone === 'Asia/Shanghai'
@@ -1411,13 +1432,13 @@ const syncChartTheme = () => {
   chartTheme.value = {
     text: readThemeValue(palette, '--muted', '#64748b'),
     muted: readThemeValue(palette, '--line-previous', '#98aabd'),
-    actual: readThemeValue(palette, '--line-today', '#3369ed'),
-    forecast: readThemeValue(palette, '--line-forecast', '#8b5cf6'),
+    actual: readThemeValue(palette, '--line-today', '#287d90'),
+    forecast: readThemeValue(palette, '--line-forecast', '#dc801b'),
     positive: readThemeValue(palette, '--positive', '#15ba91'),
     negative: readThemeValue(palette, '--negative', '#f77380'),
     grid: isDark ? 'rgba(148, 163, 184, 0.13)' : 'rgba(100, 116, 139, 0.14)',
     surface: readThemeValue(palette, '--panel', '#ffffff'),
-    tooltip: isDark ? '#0d1118' : '#172033',
+    tooltip: isDark ? '#111114' : '#313139',
   }
 }
 
@@ -1441,16 +1462,6 @@ onBeforeUnmount(() => {
 </script>
 
 <style>
-.theme-plume:has(.stats-overview) {
-  --report-bg: #f4f7fc;
-  --report-ink: #17243e;
-  background: var(--report-bg);
-}
-html[data-theme="dark"] .theme-plume:has(.stats-overview) {
-  --report-bg: #0d1420;
-  --report-ink: #edf3ff;
-}
-.theme-plume #VPContent:has(.stats-overview) { background: var(--report-bg); }
 /* The report uses the blog layout, which reserves space for a post outline
    and reading metadata even when no outline exists. Limit this to StatsPage. */
 .theme-plume:not(:has(> .vp-local-nav)) > #VPContent:has(.vp-doc-container .stats-overview) {
@@ -1492,58 +1503,51 @@ html[data-theme="dark"] .theme-plume:has(.stats-overview) {
 
 <style scoped>
 .stats-dashboard {
-  --accent: #345fd7;
+  --accent: var(--report-accent);
+  --muted: var(--vp-c-text-2);
+  --rule: var(--vp-c-divider);
+  --panel: var(--vp-c-bg);
+  --tint: var(--report-tint);
+  --soft: var(--vp-c-bg-soft);
+  --card-shadow: var(--vp-shadow-1);
   --gain: #087c5a;
-  --loss: #c44459;
-  --muted: #5d6e87;
-  --rule: #e6ebf4;
-  --panel: #ffffff;
-  --tint: #edf3ff;
-  --soft: #f3f6fb;
-  --line-today: #3369ed;
-  --line-previous: #98a9c1;
+  --loss: #bc4054;
+  --line-today: #287d90;
+  --line-previous: #929dab;
   --line-forecast: #dc801b;
-  --card-shadow: 0 3px 9px #1e385607, 0 1px 2px #1e385609;
   --tag-hot: #ba4728;
   --tag-warm: #97650e;
   --tag-cool: #32718c;
   --inset: 21px;
-  --land: #becfeb;
-  --teal: #0baa9c;
-  --positive: #15ba91;
-  --negative: #f77380;
-  --slice-0: #456cfa;
-  --slice-1: #26c2ac;
-  --slice-2: #a38afa;
-  --slice-3: #ffb459;
-  --slice-4: #f7788f;
-  --slice-5: #acbbce;
+  --land: #bfd6dd;
+  --teal: #168d89;
+  --positive: #14ab82;
+  --negative: #e96779;
+  --slice-0: #34869b;
+  --slice-1: #48bfa8;
+  --slice-2: #9486d5;
+  --slice-3: #f6b258;
+  --slice-4: #ec7c8b;
+  --slice-5: #a4b1bc;
   color: var(--report-ink);
-  font: 15px/1.45 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font: 15px/1.45 var(--vp-font-family-base);
   font-variant-numeric: tabular-nums;
 }
 :global(html[data-theme="dark"] .stats-overview) {
-  --accent: #95b4ff;
-  --gain: #51d9ab;
-  --loss: #ff8f9d;
-  --muted: #a6b3cb;
-  --rule: #26334a;
-  --panel: #192233;
-  --tint: #24375c;
-  --soft: #111a29;
-  --line-today: #7da1ff;
-  --line-previous: #91a0bc;
+  --gain: #60d8b0;
+  --loss: #ff92a2;
+  --line-today: #8cccd5;
+  --line-previous: #9697ad;
   --line-forecast: #f6b65b;
-  --card-shadow: 0 3px 12px #0001;
   --tag-hot: #ffa58e;
   --tag-warm: #f8c977;
   --tag-cool: #8fcfe9;
-  --land: #415578;
-  --positive: #3bd4a6;
+  --land: #415761;
+  --positive: #43cea5;
   --negative: #ff8497;
-  --teal: #31c9b9;
-  --slice-0: #6288ff;
-  --slice-1: #33ceb4;
+  --teal: #52b9ae;
+  --slice-0: #73bdcd;
+  --slice-1: #41b79a;
   --slice-2: #ad98ff;
   --slice-3: #f8b459;
   --slice-4: #fb8298;
@@ -1580,7 +1584,7 @@ html[data-theme="dark"] .theme-plume:has(.stats-overview) {
   background: var(--tint); color: var(--accent); font-weight: 650;
 }
 .filter-controls .period-switch button[aria-pressed="true"] {
-  background: #3166de; color: white; box-shadow: 0 2px 5px #2456b51c;
+  background: var(--accent); color: var(--report-on-accent);
 }
 .toolbar-meta { margin-inline-start: auto; gap: 11px; color: var(--muted); font-size: 13px; }
 .icon-button { display: grid; place-items: center; padding: 0; width: 34px; height: 34px; border-radius: 10px; color: var(--muted); border: 1px solid var(--rule); background: var(--panel); }
@@ -1591,7 +1595,7 @@ html[data-theme="dark"] .theme-plume:has(.stats-overview) {
   clear: both; display: grid; grid-template-columns: minmax(0, 2.03fr) minmax(368px, 1fr); gap: 16px;
 }
 .chart-card {
-  background: var(--panel); border: 1px solid var(--rule); border-radius: 17px;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 12px;
   padding: 17px var(--inset); box-shadow: var(--card-shadow);
 }
 .wide, .about-stats, .long-sources .article-section, .article-section:last-of-type { grid-column: 1 / -1; }
@@ -1607,7 +1611,6 @@ html[data-theme="dark"] .theme-plume:has(.stats-overview) {
 .section-icon { color: var(--accent); flex-shrink: 0; }
 .traffic-panel {
   padding: 18px calc(var(--inset) + 2px) 5px;
-  background: linear-gradient(116deg, color-mix(in srgb, var(--line-today) 4%, var(--panel)), var(--panel) 44%);
 }
 .traffic-heading { justify-content: flex-start; flex-wrap: wrap; column-gap: clamp(16px, 2.4vw, 36px); }
 .total-panel, .period-comparison, .time-section { display: grid; gap: 4px; align-self: stretch; }
@@ -1658,7 +1661,7 @@ html[data-theme="dark"] .theme-plume:has(.stats-overview) {
 .negative { --fill: var(--negative); --ink: var(--loss); }
 .article-change {
   margin-top: 11px; padding: 10px 14px 12px; border-radius: 11px;
-  background: linear-gradient(105deg, color-mix(in srgb, var(--fill) 10%, var(--panel)), color-mix(in srgb, var(--fill) 5%, var(--panel)));
+  background: color-mix(in srgb, var(--fill) 8%, var(--panel));
 }
 .delta-stat { flex-wrap: wrap; gap: 4px 10px; color: var(--ink); font-size: 13px; font-weight: 580; }
 .delta-stat strong { font-size: 25px; line-height: 1.2; font-weight: 690; letter-spacing: -.024em; }
@@ -1753,7 +1756,7 @@ html[data-theme="dark"] .theme-plume:has(.stats-overview) {
 .domain-initial::before { content: attr(data-initial); }
 .domain-list strong { font-weight: 630; white-space: nowrap; }
 .domain-track { grid-column: span 2; border-radius: 4px; height: 8px; background: var(--soft); }
-.domain-track i { display: block; height: 100%; background: linear-gradient(90deg,var(--slice-0),var(--slice-2)); border-radius: inherit; }
+.domain-track i { display: block; height: 100%; background: var(--slice-0); border-radius: inherit; }
 .domain-note { font-size: 12px; color: var(--muted); margin-top: 17px; }
 .long-sources .domain-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 222px), 1fr)); }
 .geo-controls { gap: 6px; }
@@ -1768,7 +1771,7 @@ html[data-theme="dark"] .theme-plume:has(.stats-overview) {
 .geo-dot.selected { color: var(--accent); }
 .map-label { pointer-events: none; font-size: 18px; font-weight: 630; fill: var(--report-ink); }
 .map-label text { paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; }
-.map-label.selected rect { fill: #192d52; stroke: #ffffff40; stroke-width: 1.5px; }
+.map-label.selected rect { fill: #245568; stroke: #ffffff40; stroke-width: 1.5px; }
 .map-label.selected text { fill: #fff; stroke: none; font-weight: 600; }
 .unplaced { position: absolute; inset: auto auto 0 0; max-width: 92%; overflow-wrap: anywhere; padding: 2px 5px; border-radius: 5px; color: var(--muted); font-size: 12px; background: var(--panel); }
 .geo-ranking { display: grid; grid-auto-rows: minmax(34px,1fr); align-content: center; }
@@ -1990,7 +1993,7 @@ button.step-row:hover { background: var(--soft); }
   .traffic-panel { padding: 14px var(--inset) 4px; }
   .calendar-icon { display: none; }
   .filter-controls .period-switch { font-size: 12px; }
-  .toolbar-meta { gap: 2px; font-size: 11px; }
+  .toolbar-meta { gap: 4px; font-size: 11px; }
   .filter-controls .period-switch button { padding-inline: 6px; }
   .filter-card { margin-bottom: 9px; }
   .filter-controls { gap: 4px; }

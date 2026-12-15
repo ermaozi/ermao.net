@@ -8,7 +8,7 @@
 
 ## 获准部署后的步骤（本次未执行）
 
-1. 保留现有 Access 保护：`/stats/api`、`/stats/`、`/en/stats/`。公开 `GET /api/stats` 继续关闭；本次不新增公开事件汇总 API。
+1. 保留[统计页与私有接口的登录保护](AUTH.md)。公开 `GET /api/stats` 继续关闭；本次不新增公开事件汇总 API。
 2. 使用现有授权 Cloudflare 配置备份数据库后，应用增量 `tool-events.sql`，或由现有 `cloudflare/deploy.sh stats` 流程应用已合并的 `schema.sql`。不需要新增 Secret。
 3. 对 Worker 进行 dry-run，审核后部署；再发布站点。旧 Worker 尚无该路由时事件不会入库，这段时间不能计作完整实验窗口。
 4. 生产域测试一次操作、快速重复点击、键盘激活与页面跳转；检查请求仅含两个枚举字段、无 Cookie/Referer，然后通过既有 Cloudflare D1 管理访问查询下方聚合。检查缺表返回 503；正常事件 204 在写入成功后返回；DNT/GPC 请求直接返回 204 且不写入。不得把本地 mock 结果当线上数据。
@@ -20,6 +20,6 @@ FROM tool_event_daily
 ORDER BY day DESC, surface, event;
 ```
 
-没有新增公开报表。若将来需要网站报表，仅在既有受 Access 保护的私有报表路由增加，并重新验收访问控制。服务器不储存任何事件标识，因此无法事后证明单次操作是否由同一用户重复触发。
+没有新增公开报表。若将来需要网站报表，仅在既有受 Worker 会话保护的私有报表路由增加，并重新验收访问控制。服务器不储存任何事件标识，因此无法事后证明单次操作是否由同一用户重复触发。
 
 测试：`node --test scripts/tool-events.test.mjs cloudflare/stats/rankings.test.mjs`。覆盖实际 Worker 路由、SQLite schema/累加、字段和 Origin 白名单、超长输入、未配置返回 503、前端去重/筛选/隐私首选项/预览禁用及旧私有路由回归。

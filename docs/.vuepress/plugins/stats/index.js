@@ -28,6 +28,7 @@ export default (options = {}) => {
     },
     alias: (app) => ({
         '@theme/Posts/VPPostItem.vue': path.resolve(__dirname, './client/overrides/VPPostItem.vue'),
+        '@stats/StatsAccess.vue': path.resolve(__dirname, './client/components/StatsAccess.vue'),
         '@stats/StatsPage.vue': path.resolve(__dirname, './client/components/StatsPage.vue'),
         '@stats/StatsDashboard.vue': path.resolve(__dirname, './client/components/StatsDashboard.vue'),
         '@stats/report-icons.svg': app.dir.temp('stats/report-icons.svg'),

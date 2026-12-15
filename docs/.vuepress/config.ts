@@ -44,12 +44,12 @@ const generatedPageDescriptions: Record<string, string> = {
   '/blog/archives/': '按发布时间浏览二毛博客文章归档，查找历年机场评测、网络工具教程、风险预警和每周网络动态。',
   '/blog/categories/': '按内容分类浏览二毛博客，快速进入机场推荐、翻墙工具、风险预警、网络新闻和技术文档等栏目。',
   '/blog/tags/': '通过主题标签查找二毛博客内容，包括 Clash、VPN、机场评测、Shadowrocket、OpenWrt 和网络安全等主题。',
-  '/stats/': '查看二毛博客的公开内容统计，包括文章数量、分类分布、更新情况和站内内容变化趋势。',
+  '/stats/': '登录后查看二毛博客的去重浏览量、文章排行、访问地区、浏览器和引荐域名。',
   '/en/blog/': 'Browse all Ermao articles, including proxy-service reviews and risk records, Clash and Shadowrocket guides, router configuration, and network troubleshooting.',
   '/en/blog/archives/': 'Browse the Ermao Blog archive by publication date to find proxy reviews, network-tool guides, risk alerts, and weekly network updates.',
   '/en/blog/categories/': 'Browse Ermao Blog by category, including proxy-service reviews, access tools, risk alerts, network news, and technical guides.',
   '/en/blog/tags/': 'Find Ermao Blog articles by topic, including Clash, VPNs, proxy services, Shadowrocket, OpenWrt, and network security.',
-  '/en/stats/': 'View public Ermao Blog content statistics, including article counts, category distribution, update activity, and site-wide content trends.',
+  '/en/stats/': 'Sign in to view Ermao Blog traffic, top articles, visitor locations, browsers, and referring domains.',
 }
 
 const isUtilityPage = (path: string) =>

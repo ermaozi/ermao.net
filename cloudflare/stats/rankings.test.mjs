@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import handler from './worker.js'
+import { loginToStats } from './auth-fixture.mjs'
 
 class D1Database {
   constructor(db) {
@@ -97,7 +98,7 @@ test('engagement batches multiple article counters into one D1 query', async () 
   ])
 })
 
-test('historical stats keep daily buckets and fill gaps in one D1 query', async () => {
+test('historical stats keep daily buckets and fill gaps in one D1 query', async (t) => {
   const db = new DatabaseSync(':memory:')
   db.exec(`
     CREATE TABLE views (
@@ -147,11 +148,8 @@ test('historical stats keep daily buckets and fill gaps in one D1 query', async 
   insertDaily.run(aggregatedDay, 'total', 'total', 3)
 
   const d1 = new D1Database(db)
-  const response = await handler.fetch(
-    new Request('https://www.ermao.net/stats/api?period=7d'),
-    { VIEWS_DB: d1 },
-    { waitUntil() {} }
-  )
+  const getReport = await loginToStats(t, { VIEWS_DB: d1 })
+  const response = await getReport('period=7d')
   const data = await response.json()
 
   assert.equal(response.status, 200)
@@ -198,7 +196,7 @@ test('private reports use the protected route without exposing legacy or alterna
     ctx
   )
 
-  assert.equal(privateResponse.status, 500)
+  assert.equal(privateResponse.status, 503)
   assert.equal(legacyResponse.status, 404)
   assert.equal(alternateHostResponse.status, 404)
   assert.equal(legacyWorkerResponse.status, 404)
@@ -250,7 +248,7 @@ test('manual consolidation accepts only POST and a bearer header', async () => {
   assert.equal(wrongHost.status, 404)
 })
 
-test('dashboard reports consecutive Beijing days without dropping trend or grouping domains after ranking', async () => {
+test('dashboard reports consecutive Beijing days without dropping trend or grouping domains after ranking', async (t) => {
   const db = new DatabaseSync(':memory:')
   db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'))
   const add = db.prepare('INSERT INTO views (path, ts, country, browser, ref) VALUES (?, ?, ?, ?, ?)')
@@ -262,10 +260,8 @@ test('dashboard reports consecutive Beijing days without dropping trend or group
   add.run('/article/test/', start + day, 'CN', 'Chrome', 'https://www.ermao.net/posts/vpn/')
   add.run('/article/test/', start + day + 1, 'CN', 'Chrome', '')
   add.run('/article/test/', start + 2 * day, 'CN', 'Chrome', 'https://excluded.example/')
-  const response = await handler.fetch(
-    new Request('https://www.ermao.net/stats/api?view=dashboard&from=2026-11-01&through=2026-11-02'),
-    { VIEWS_DB: new D1Database(db) }, { waitUntil() {} }
-  )
+  const getReport = await loginToStats(t, { VIEWS_DB: new D1Database(db) })
+  const response = await getReport('view=dashboard&from=2026-11-01&through=2026-11-02')
   const data = await response.json()
   assert.equal(response.status, 200, JSON.stringify(data))
   assert.equal(data.meta.timeZone, 'Asia/Shanghai')
@@ -282,7 +278,7 @@ test('dashboard reports consecutive Beijing days without dropping trend or group
   assert.equal(response.headers.get('cache-control'), 'private, no-store')
 })
 
-test('dashboard monthly boundaries combine daily aggregates and raw, keeping only exact Beijing-window days', async () => {
+test('dashboard monthly boundaries combine daily aggregates and raw, keeping only exact Beijing-window days', async (t) => {
   const db = new DatabaseSync(':memory:')
   db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'))
   const add = db.prepare('INSERT INTO views (path, ts, country, browser, ref) VALUES (?, ?, ?, ?, ?)')
@@ -297,10 +293,8 @@ test('dashboard monthly boundaries combine daily aggregates and raw, keeping onl
   add.run('/', stamp('2026-08-31T15:59:59Z'), 'CN', 'Chrome', 'https://a.test/5')
   add.run('/', stamp('2026-08-31T16:00:00Z'), 'CN', 'Chrome', 'https://b.test/6')
   add.run('/', stamp('2026-11-30T16:00:00Z'), 'CN', 'Chrome', '')
-  const response = await handler.fetch(
-    new Request('https://www.ermao.net/stats/api?view=dashboard&from=2026-08-01&through=2026-11-30'),
-    { VIEWS_DB: new D1Database(db) }, { waitUntil() {} }
-  )
+  const getReport = await loginToStats(t, { VIEWS_DB: new D1Database(db) })
+  const response = await getReport('view=dashboard&from=2026-08-01&through=2026-11-30')
   const data = await response.json()
   assert.equal(response.status, 200, JSON.stringify(data))
   assert.deepEqual(data.timeSeries, [
@@ -324,6 +318,14 @@ test('completed-day dashboard uses the same Beijing-length window and rejects in
   assert.throws(() => dashboardConfig(new URLSearchParams('period=constructor'), date))
   const boundary = dashboardConfig(new URLSearchParams('period=24h'), date)
   assert.equal(boundary.current.end, Date.parse('2026-12-12T09:00:00Z'))
+})
+
+test('invalid dashboard dates still return 400 after login without querying D1', async (t) => {
+  const prepare = t.mock.fn(() => { throw new Error('Do not query the database') })
+  const getReport = await loginToStats(t, { VIEWS_DB: { prepare } })
+  const response = await getReport('view=dashboard&from=2026-11-31&through=2026-12-11')
+  assert.equal(response.status, 400)
+  assert.equal(prepare.mock.callCount(), 0)
 })
 
 test('the current and legacy private report are scoped to the documented protected path', async () => {
@@ -350,7 +352,7 @@ test('dashboard today starts at Beijing midnight and 30-day comparison aligns we
   assert.ok(long.previous.end <= long.current.start)
 })
 
-test('article movement includes new and disappeared pages and merges historical and raw visits before ranking', async () => {
+test('article movement includes new and disappeared pages and merges historical and raw visits before ranking', async (t) => {
   const { dashboardConfig } = await import('./dashboard-report.js')
   const config = dashboardConfig(new URLSearchParams('period=7d&detail=1'))
   const db = new DatabaseSync(':memory:')
@@ -369,10 +371,8 @@ test('article movement includes new and disappeared pages and merges historical 
   add.run('/article/gain/', config.current.start)
   add.run('/article/gain/', config.previous.start)
   for (let i=0;i<5;i++) add.run('/en/blog/new/', config.current.start + i)
-  const response = await handler.fetch(
-    new Request('https://www.ermao.net/stats/api?view=dashboard&period=7d&detail=1'),
-    { VIEWS_DB: new D1Database(db) }, { waitUntil() {} },
-  )
+  const getReport = await loginToStats(t, { VIEWS_DB: new D1Database(db) })
+  const response = await getReport('view=dashboard&period=7d&detail=1')
   const data = await response.json()
   assert.equal(response.status, 200, JSON.stringify(data))
   assert.deepEqual(data.articleMovement, {
@@ -382,7 +382,7 @@ test('article movement includes new and disappeared pages and merges historical 
   assert.equal(data.timeSeries.map(x=>x.count).reduce((a,b)=>a+b),data.total)
 })
 
-test('weekday-aligned report ignores the gap and leaves old reports on the original window', async () => {
+test('weekday-aligned report ignores the gap and leaves old reports on the original window', async (t) => {
   const { dashboardConfig } = await import('./dashboard-report.js')
   const modern = dashboardConfig(new URLSearchParams('period=30d&detail=1'))
   const db = new DatabaseSync(':memory:')
@@ -391,9 +391,9 @@ test('weekday-aligned report ignores the gap and leaves old reports on the origi
   add.run('/article/hit/', modern.current.start)
   add.run('/article/hit/', modern.previous.start)
   add.run('/article/gap/', modern.previous.end)
+  const getReport = await loginToStats(t, { VIEWS_DB: new D1Database(db) })
   const get = async query => {
-    const response = await handler.fetch(new Request('https://www.ermao.net/stats/api?view=dashboard&'+query),
-      { VIEWS_DB: new D1Database(db) }, { waitUntil() {} })
+    const response = await getReport('view=dashboard&' + query)
     const report = await response.json()
     assert.equal(response.status, 200, JSON.stringify(report))
     return report

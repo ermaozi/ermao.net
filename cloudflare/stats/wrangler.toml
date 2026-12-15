@@ -4,6 +4,7 @@ compatibility_date = "2026-01-11"
 account_id = "b0021b5742f923f992a9e15ad797de45"
 workers_dev = true
 preview_urls = true
+keep_vars = true
 
 [observability]
 enabled = true
@@ -36,3 +37,9 @@ database_id = "54251901-dd08-4a02-a577-a4d96215843d"
 [[kv_namespaces]]
 binding = "VIEWS_KV"
 id = "85cccaee38234c2db6cab0dec578f0f2"
+
+# The public site key and all three secrets are managed in Worker settings.
+[[ratelimits]]
+name = "STATS_LOGIN_LIMITER"
+namespace_id = "154872614"
+simple = { limit = 5, period = 60 }

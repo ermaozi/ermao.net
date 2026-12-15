@@ -4,7 +4,7 @@
 
 | 目录 | Worker | 入口 | 绑定与 Secret |
 | --- | --- | --- | --- |
-| `stats/` | `vuepress-stats-worker` | `/api/stats*` | D1 `VIEWS_DB`、KV `VIEWS_KV`、Secret `LIKE_ID_SECRET` |
+| `stats/` | `vuepress-stats-worker` | `/api/stats*`、`/stats/api*` | D1 `VIEWS_DB`、KV `VIEWS_KV`、Secret `LIKE_ID_SECRET`、[统计登录配置](stats/AUTH.md) |
 | `ad-board/` | `ad-board` | `/api/board/*` | D1 `DB`、Secret `VISITOR_HASH_SECRET`、`TURNSTILE_SECRET` |
 | `claude-env-check/` | `claude-env-check` | `/api/claude-env-check` | 可选 Secret `PROXYCHECK_API_KEY` |
 
@@ -44,7 +44,7 @@ pnpm exec wrangler secret put PROXYCHECK_API_KEY --config claude-env-check/wrang
 
 脚本先检查 Token、执行严格 dry-run，再应用幂等 D1 SQL 并部署。统计后端只有在最近 366 个已完成 UTC 日的聚合数据不完整时，才扫描原始 `views` 回填。
 
-公开统计接口继续使用 `/api/stats`：访问写入为 `POST /api/stats`，热门、互动和点赞分别位于 `/api/stats/popular`、`/api/stats/engagement`、`/api/stats/likes`。私有报表改为 `GET /stats/api`，必须与 `/stats/`、`/en/stats/` 一起由 Cloudflare Access 保护；旧公开 `GET /api/stats` 已关闭。
+公开统计接口继续使用 `/api/stats`：访问写入为 `POST /api/stats`，热门、互动和点赞分别位于 `/api/stats/popular`、`/api/stats/engagement`、`/api/stats/likes`。旧公开 `GET /api/stats` 已关闭。私有报表 `GET /stats/api` 由 Worker 校验签名 Cookie。中英文统计页共用密钥与 Turnstile 登录。首次切换请遵循[统计页登录与切换](stats/AUTH.md)，完成新鉴权验收后再移除统计路径的旧 Access 要求。
 
 四个 Zone Route 已写入 `stats/wrangler.toml`，运行 `./deploy.sh stats` 即可应用。确认网站已发布且同源接口正常后，再从 Cloudflare 删除 `views.ermao.net` Custom Domain。
 
@@ -71,4 +71,4 @@ R2 图片上传仍属于站点内容工具，保留在 `scripts/upload_r2.ts` �
 - `GET /stats/api?view=dashboard&period=7d` 使用北京时间的 7 个已完成自然日；老调用不加 `view`，保留原口径。简版的自选日期使用 `from`、`through`（含结束日），不跨入今天。
 - 报表先对趋势合计与总数，不一致返回 503，不显示假零。每日归档、采集、公开热门和点赞的口径不改。长区间继续用 UTC 日聚合，只对每个北京时间趋势桶的边界或缺失聚合的日子读取原始计数。
 - 先上线 Worker，再验收已登录的同源 API、两天区间、7 天对比及来源总和；未登录的中英文页面和 API 必须保持登录保护。然后发布 Pages。单独更新 Pages 时旧 Worker 仍会进入旧版报表，不会把 UTC 数据误标为北京时间。
-- 这项改动不需要 D1 迁移。用原有 Worker 授权运行 Wrangler 严格 dry-run 后，仅部署 stats Worker 并保留 Worker 变量（`--keep-vars`），不要用 Pages 缓存清理令牌替代部署授权。回退前端可恢复旧版，回退 Worker 可用前一版本。两者均不需修改 Access、域名路由或数据库。
+- 这项改动不需要 D1 迁移。用原有 Worker 授权运行 Wrangler 严格 dry-run 后，仅部署 stats Worker 并保留 Worker 变量（`--keep-vars`），不要用 Pages 缓存清理令牌替代部署授权。若回退到依赖外层 Access 的版本，务必先恢复并验证原 Access 保护，再回退代码。
