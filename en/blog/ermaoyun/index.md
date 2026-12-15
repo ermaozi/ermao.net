@@ -14,7 +14,7 @@ Despite the similar name, Ermao Cloud is not operated by ermao.net. This site on
 
 ![Ermao Cloud logo =256x256](https://image.ermao.net/images/blog/ermaoyun/20260414_104113-5bbd8b.png)
 
-Recorded registration route: [v01.2maoyunaff.cc](https://v01.2maoyunaff.cc/#/register?code=6n2UaV1A)
+**Registration link under review.** The previous link redirected to a different domain, so registration and purchase links are temporarily unavailable.
 
 ## Archived tests
 
@@ -34,8 +34,6 @@ This is enough to support a small trial, not a conclusion about long-term stabil
 | Orange Cat | CNY 40/month | 200 GB/month | No speed cap | Regular social and video use |
 | Milk Cat | CNY 80/month | 400 GB/month | No speed cap | Higher-volume streaming and AI |
 | Black Cat | CNY 160/month | 800 GB/month | No speed cap | Several devices or a team, subject to sharing rules |
-
-Purchase route: [check current plans](https://v01.2maoyunaff.cc/#/register?code=6n2UaV1A).
 
 The source recorded no one-time package. It also mentioned a 10% reset discount and discounts for quarterly through three-year billing. Long prepayment is not justified by the short operating history.
 
