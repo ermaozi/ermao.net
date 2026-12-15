@@ -7,7 +7,7 @@ import { pickPlan } from './airport-picker'
 // or combine archived tiers and newly observed tiers in one offer list.
 type Cycle = 'monthly' | 'once' | 'quarter' | 'year' | 'trial' | 'unclear'
   | 'halfYear' | 'threeYear' | 'daily30' | 'daily90' | 'daily365'
-  | 'yearPack' | 'days90' | 'days365' | 'single' | 'starting'
+  | 'yearPack' | 'days90' | 'days365' | 'single' | 'starting' | 'onceAnnualReset'
 type Quote = [Cycle, number, number, 'GB' | 'GiB' | 'TB' | 'TiB', string]
 type RecordSet = { date: string, note: string, offers: Quote[], reset?: string, valid30?: string[], nonExpiring?: 'unknown' | boolean, disabled?: boolean }
 const sets = data as unknown as Partial<Record<string, RecordSet>>
@@ -16,16 +16,17 @@ const sets = data as unknown as Partial<Record<string, RecordSet>>
 const cycles: Record<Cycle, string> = {
   monthly: '月付', year: '年付', quarter: '季付', trial: '试用', once: '一次付清', unclear: '月付',
   halfYear: '半年付', threeYear: '三年付', daily30: '30 天', daily90: '90 天', daily365: '365 天',
-  yearPack: '年包', days90: '90 天', days365: '365 天', single: '一次性', starting: '付款周期待核',
+  yearPack: '年包', days90: '90 天', days365: '365 天', single: '一次性', onceAnnualReset: '一次付费', starting: '付款周期待核',
 }
 const term: Partial<Record<Cycle, string>> = {
   year: '/年', yearPack: '/年', quarter: '/季', halfYear: '/半年', threeYear: '/三年', unclear: '/月', starting: '起',
   daily30: '/30天', daily90: '/90天', daily365: '/365天',
 }
 const allowancePeriod: Partial<Record<Cycle, string>> = {
-  yearPack: '年', days90: '90天', days365: '365天', daily30: '天', daily90: '天', daily365: '天',
+  onceAnnualReset: '年', yearPack: '年', days90: '90天', days365: '365天', daily30: '天', daily90: '天', daily365: '天',
 }
 const features: Partial<Record<Cycle, string>> = {
+  onceAnnualReset: '每年重置，有效期未注明',
   trial: '试用价，未参与比价', unclear: '重置时间未注明', single: '有效期未注明', starting: '仅标起价',
   yearPack: '全年共用', days90: '90 天共用', days365: '365 天共用',
 }

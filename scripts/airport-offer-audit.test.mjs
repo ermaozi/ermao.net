@@ -183,7 +183,7 @@ test('manual quote validation keeps original periods and units and allows an emp
 test('shared quotas, unspecified validity and starting prices never qualify as monthly or no-expiry offers', () => {
   const kinds = {
     yearPack: '全年共享', days90: '90天共享', days365: '365天共享',
-    single: '一次性（未写明有效期）', starting: '起价（未标明付款周期）',
+    onceAnnualReset: '一次付费（每年重置）', single: '一次性（未写明有效期）', starting: '起价（未标明付款周期）',
   }
   const offers = Object.keys(kinds).flatMap(kind =>
     quote.offers.map(([, price, quota, unit]) => [kind, price, quota, unit, kind + '套餐']))

@@ -43,7 +43,7 @@ test('a separately quoted monthly price stays distinct from annualized costs and
 })
 
 test('unsupported, historical and conflicting records stay in the overview only', () => {
-  assert.equal(all.length, 71)
+  assert.equal(all.length, 72)
   for (const id of ['xsus', 'danke', 'superbiu', '迅达', '网际快车', '梦想云', '二猫云', '快狸', 'sogo云', '唯兔云', '无忧链接', '大哥云']) {
     assert.equal(requiresReview(get(id)), true, id)
     for (const mode of ['monthly', 'once']) assert.equal(pickPlan(get(id), mode, 0, 0), undefined, id)
@@ -236,4 +236,32 @@ test('shop price cards keep daily limits, monthly allowances and annual pools se
   assert.equal(findOffer(get('云图高速'), 'monthly', 20, 150).price, 20)
   assert.equal(findOffer(get('云图高速'), 'once', 0, 0), undefined)
   assert.equal(listing(get('云图高速')).hasOneTimePackage, 'unknown')
+})
+
+test('云镜 13 个官网标价按周期筛选，Air 一次付费、每年重置', () => {
+  const source = get('yunjing')
+  const item = listing(source)
+  assert.ok(quoteDate(item))
+  assert.equal(item.universalSubscription, true)
+  assert.equal(item.hasOneTimePackage, 'unknown')
+  assert.equal(item.plans.length, 13)
+  assert.equal(item.minPlanText, '18元 100GiB/月')
+  for (const [name, quota, prices] of [
+    ['Core', 100, [18, 49, 96, 188]],
+    ['Prime⭐', 200, [36, 98, 188, 338]],
+    ['Ultra', 300, [49, 139, 259, 459]],
+  ]) {
+    const plans = item.plans.filter(p => p.name === name)
+    assert.deepEqual(Array.from(plans, p => p.price), prices)
+    assert.deepEqual(Array.from(plans, p => p.billingCycle), ['月付', '季付', '半年付', '年付'])
+    assert.ok(plans.every(p => p.traffic === quota + 'GiB/月'))
+    const match = findOffer(source, 'monthly', prices[0], quota)
+    assert.equal(match.title, name)
+    assert.equal(match.amount, quota + ' GiB')
+    assert.equal(findOffer(source, 'monthly', prices[0] - 1, quota), undefined)
+  }
+  const air = item.plans.find(p => p.name === 'Air')
+  assert.deepEqual([air.priceText, air.traffic, air.billingCycle, air.oneTime], ['59元', '180GiB/年', '一次付费', false])
+  assert.match(air.features[0], /每年重置/)
+  assert.equal(findOffer(source, 'once', 0, 0), undefined)
 })

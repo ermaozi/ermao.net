@@ -1,5 +1,5 @@
 ---
-createTime: 2026/12/12 11:40:57
+createTime: 2026/12/15 13:53:44
 sticky: 100
 outline: 2
 tags:
@@ -19,7 +19,7 @@ tags:
   - 翻墙VPN
   - 梯子
 title: 2026 年机场推荐与 VPN 评测
-updateTime: 2026/12/15 10:51:00
+updateTime: 2026/12/15 13:53:44
 permalink: /posts/vpn/
 pageClass: vpn-comparison-page reader-page
 description: 把博客里写过的机场和套餐放在一张表里。可以搜名字，比较月付和不限时流量包，查哪些机场支持小火箭、Clash。
@@ -49,14 +49,9 @@ faqFromContent: 翻墙机场推荐常见问题(FAQ)
 
 [按用量挑套餐](#quick-choice) · [月付](#monthly-airport-plans) · [不限时包](#one-time-airport-plans) · [小火箭与 Clash](#ios-subscription)
 
-<details>
-<summary>这个表是怎么排的？</summary>
-
-有销量数据的按每月销量排，新买和续费都算在内。新收录条目可按编辑展示顺序排列，不代表销量排名。圆形数字仅为列表序号，筛选以后也不变。
+**这个表是怎么排的？** 有销量记录的按每月销量排，新买和续费都算。新收录条目可按编辑展示顺序排列，不代表销量排名。圆形数字仅为列表序号，筛选后不变。
 
 有些官网地址带了邀请链接，通过链接购买我可能会拿到佣金。[推广披露](/affiliate-disclosure/) · [评测方法](/review-methodology/)
-
-</details>
 
 ## 月付还是买流量包 {#quick-choice}
 

@@ -45,8 +45,6 @@
 .theme-plume.vpn-comparison-page.reader-page .vp-doc > div:first-child > table th { color: var(--vf-label); background: var(--vf-head); font-weight: 600; }
 .theme-plume.vpn-comparison-page.reader-page .vp-doc > div:first-child > table td:first-child { font-weight: 550; }
 .theme-plume.vpn-comparison-page.reader-page .vp-doc > div:first-child > table a { color: var(--vf-color); text-decoration: none; }
-.theme-plume.vpn-comparison-page.reader-page .vp-doc > div:first-child > details { background: var(--vf-bg); font-size: 14px; padding: 10px 16px; border-radius: 9px; }
-.theme-plume.vpn-comparison-page.reader-page .vp-doc > div:first-child > details summary { cursor: pointer; }
 .theme-plume.vpn-comparison-page.reader-page .vp-doc #airport-comparison {
   width: fit-content; position: relative; margin: 0; padding: 0;
   border: 0; font-size: 20px; line-height: 34px;
@@ -73,6 +71,10 @@
   border-radius:9px; font-size:14px; padding:10px 14px; margin:0 0 12px;
   line-height:1.75; background:var(--vf-bg); color:var(--vf-muted);
 }
+.vpn-finder .finder-note { margin:14px 0 0; scroll-margin-top:calc(var(--vf-sticky) + 16px); }
+.vpn-finder .finder-note p { margin:0; font-size:inherit; line-height:inherit; }
+.vpn-finder .finder-note p + p { margin-top:4px; }
+.vpn-finder .finder-note a { white-space:nowrap; }
 .vpn-finder .finder-tip { border-radius:0; gap:10px; margin:0; font-size:13px; justify-content:space-between; }
 .vpn-finder .finder-tip button { flex:none; color:var(--vf-color); font-weight:600; }
 .vpn-finder .ranking-empty { padding:32px 16px; text-align:center; margin-top:16px; }
@@ -276,7 +278,7 @@
 }
 @media (max-width: 460px) {
   .vpn-finder .finder-shortcuts { gap:8px; }
-  .vpn-finder .finder-info span span,.vpn-finder .finder-info svg,.vpn-finder .finder-shortcuts a span { display:none; }
+  .vpn-finder .finder-info span span,.vpn-finder .finder-info svg,.vpn-finder .finder-shortcuts a span[aria-hidden] { display:none; }
   .vpn-finder .filter-checked svg { width:14px; }
   .vpn-comparison-page.reader-page .vp-doc .vpn-finder .finder-table td.finder-bool { font-size:12px; gap:2px; }
 }
@@ -310,5 +312,5 @@
 }
 @media(scripting:none) {
   .vpn-comparison-page.reader-page .vp-doc .vpn-finder .finder-table th { top:var(--vf-sticky); }
-  .vpn-comparison-page.reader-page .vp-doc .vpn-finder :is(.finder-filters,.finder-info,.filter-checked,.find-compare,.compare-heading) { display:none; }
+  .vpn-comparison-page.reader-page .vp-doc .vpn-finder :is(.finder-filters,.filter-checked,.find-compare,.compare-heading) { display:none; }
 }

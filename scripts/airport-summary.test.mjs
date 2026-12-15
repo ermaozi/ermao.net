@@ -44,15 +44,23 @@ test('Display positions include new entries while source sales ranks remain unch
   assert.equal(listing.rank, undefined)
   const before = [...airportRanking, ...airportNewListings]
   const after = getAirportSummaryList(true)
-  assert.equal(after.findIndex(item => item.id === 'yunjiexian') + 1, 12)
+  assert.deepEqual(Array.from(after.slice(9, 13), item => item.id), ['龙猫云', 'yunjing', '迅达', 'yunjiexian'])
+  assert.equal(after[10].rank, undefined)
+  assert.equal(after[10].reviewHref, undefined)
+  assert.equal(after[10].minPlanText, '18元 100GiB/月')
+  assert.equal(after[10].hasOneTimePackage, 'unknown')
+  assert.equal(getAirportSummaryList().some(item => item.id === 'yunjing'), false)
+  assert.equal(getAirportSummaryList(false, ['yunjing'])[10].id, 'yunjing')
+  assert.deepEqual(Array.from(after.filter(item => item.id !== 'yunjing'), item => item.id),
+    Array.from(getAirportSummaryList(false, airportNewListings.filter(item => item.id !== 'yunjing').map(item => item.id)), item => item.id))
   assert.equal(after.length, before.length)
   assert.equal(new Set(after.map(item => item.id)).size, after.length)
-  assert.deepEqual(Array.from(after.filter(item => item.id !== 'yunjiexian'), item => item.id),
-    Array.from(before.filter(item => item.id !== 'yunjiexian'), item => item.id))
+  assert.deepEqual(Array.from(after.filter(item => !['yunjing', 'yunjiexian'].includes(item.id)), item => item.id),
+    Array.from(before.filter(item => !['yunjing', 'yunjiexian'].includes(item.id)), item => item.id))
   assert.equal(getAirportSummaryList().some(item => item.id === 'yunjiexian'), false)
   assert.equal(getAirportSummaryList(false, ['yunjiexian'])[11].id, 'yunjiexian')
-  assert.equal(after[11].officialHref, 'https://ermaozi.yunjiexianaff.com/#/?code=MgYnd2LZ')
-  assert.equal(localizeAirportRecord(after[11]).officialHref, after[11].officialHref)
+  assert.equal(after[12].officialHref, 'https://ermaozi.yunjiexianaff.com/#/?code=MgYnd2LZ')
+  assert.equal(localizeAirportRecord(after[12]).officialHref, after[12].officialHref)
   for (const name of ['AirportRankingTable', 'AirportDetailList']) {
     const source = read(`docs/.vuepress/components/${name}.vue`)
     assert.match(source, /getAirportSummaryList\(props.includeNewListings, props.newListingIds\)/)

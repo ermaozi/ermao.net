@@ -1,4 +1,24 @@
 {
+  "yunjing": {
+    "date": "2026-12-15",
+    "note": "在云镜用掉 10 GiB，选 Core 节点扣 8 GiB，选 Pro 节点就扣 30 GiB。买季付、半年付或年付，流量也按月给，每月订单日重置，余量不结转。Air 只付一次 59 元，每年重置 180 GiB，官网没写能用几年。四款套餐都支持 5 台设备同时在线，标称限速 1000 Mbps。",
+    "offers": [
+      ["monthly", 18, 100, "GiB", "Core"],
+      ["quarter", 49, 100, "GiB", "Core"],
+      ["halfYear", 96, 100, "GiB", "Core"],
+      ["year", 188, 100, "GiB", "Core"],
+      ["monthly", 36, 200, "GiB", "Prime⭐"],
+      ["quarter", 98, 200, "GiB", "Prime⭐"],
+      ["halfYear", 188, 200, "GiB", "Prime⭐"],
+      ["year", 338, 200, "GiB", "Prime⭐"],
+      ["monthly", 49, 300, "GiB", "Ultra"],
+      ["quarter", 139, 300, "GiB", "Ultra"],
+      ["halfYear", 259, 300, "GiB", "Ultra"],
+      ["year", 459, 300, "GiB", "Ultra"],
+      ["onceAnnualReset", 59, 180, "GiB", "Air"]
+    ],
+    "nonExpiring": "unknown"
+  },
   "flybit": {
     "date": "2026-12-15",
     "note": "官网把流量写作 GiB。128 GiB 可以月付，也可以买一次，按用量扣。",

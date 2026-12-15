@@ -12,22 +12,20 @@ const budget = ref(30)
 const traffic = ref(100)
 const selected = ref<string[]>([])
 const comparing = ref(false)
-const showAll = ref(false)
 const compareButton = ref<HTMLButtonElement>()
 const resetButton = ref<HTMLButtonElement>()
 const compareHeading = ref<HTMLHeadingElement>()
 const results = computed(() => selectorAirports.flatMap(airport => {
   const match = findOffer(airport, 'monthly', budget.value, traffic.value)
-  if (!match || !airport.reviewHref) return []
-  const source = quoteDate(airport) ? '官网标价' : '站内评测 ' + (selectorSourceDates[airport.reviewHref] ?? '')
+  if (!match) return []
+  const source = quoteDate(airport) ? '官网标价' : airport.reviewHref && '站内评测 ' + (selectorSourceDates[airport.reviewHref] ?? '')
+  if (!source) return []
   return [{ ...airport, match, source }]
 }).sort((a, b) => a.match.price - b.match.price || a.name.localeCompare(b.name, 'zh-CN')))
 const comparisons = computed(() => results.value.filter(item => selected.value.includes(item.id)))
-const visibleResults = computed(() => showAll.value ? results.value : results.value.slice(0, 6))
 function filtersChanged() {
   selected.value = []
   comparing.value = false
-  showAll.value = false
 }
 function reset() {
   device.value = 'desktop'
@@ -79,26 +77,24 @@ async function back(clear = false) {
           <h4>{{ item.name }}</h4><p>{{ item.match.title || '来源所列套餐' }}</p>
           <dl><dt>月付价格</dt><dd>{{ item.match.price }} 元/{{ item.match.period }}</dd><dt>套餐流量</dt><dd>{{ item.match.amount }}/{{ item.match.period }}</dd><dt>通用订阅记录</dt><dd>{{ item.universalSubscription === true ? '站内记录支持，仍需确认客户端格式' : item.universalSubscription === false ? '站内记录不支持' : '暂无资料，购买前确认' }}</dd></dl>
           <p class="source-note">{{ item.source }}</p>
-          <a :href="item.reviewHref" data-tool-event="provider_click">查看 {{ item.name }} 评测 →</a>
+          <a v-if="item.reviewHref" :href="item.reviewHref" data-tool-event="provider_click">查看 {{ item.name }} 评测 →</a>
+          <a v-else :href="'#' + item.id" target="_blank" rel="noopener" data-tool-event="provider_click">查看 {{ item.name }} 套餐 ↗</a>
         </article>
       </div>
       <div class="selector-toolbar"><button type="button" data-tool-event="compare_click" @click="back()">返回筛选结果</button><button type="button" data-tool-event="reset" @click="back(true)">取消对比并清空选择</button></div>
     </div>
     <div v-else-if="results.length" class="selector-cards">
-      <article v-for="item in visibleResults" :key="item.id" class="selector-card">
+      <article v-for="item in results" :key="item.id" class="selector-card">
         <h3>{{ item.name }}</h3>
         <p class="plan-price">{{ item.match.price }} 元/{{ item.match.period }} · {{ item.match.amount }}/{{ item.match.period }}</p>
         <p>{{ item.match.title || '来源所列套餐' }}</p>
         <p class="source-note">{{ item.source }}</p>
-        <a :href="item.reviewHref" data-tool-event="provider_click">查看 {{ item.name }} 套餐与风险 →</a>
+        <a v-if="item.reviewHref" :href="item.reviewHref" data-tool-event="provider_click">查看 {{ item.name }} 套餐与风险 →</a>
+        <a v-else :href="'#' + item.id" target="_blank" rel="noopener" data-tool-event="provider_click">查看 {{ item.name }} 套餐 ↗</a>
         <button type="button" :aria-pressed="selected.includes(item.id)" :disabled="selected.length >= 3 && !selected.includes(item.id)" data-tool-event="compare_click" @click="toggle(item.id)">{{ selected.includes(item.id) ? '取消对比' : '加入对比' }} · {{ item.name }}</button>
       </article>
     </div>
     <p v-else class="empty-state" role="status">当前条件下没有资料完整的月付套餐。可提高预算、降低流量或重置筛选；这不表示市场上没有此类套餐。</p>
-    <div v-if="!comparing && results.length > 6" class="selector-toolbar">
-      <p role="status">当前显示 {{ visibleResults.length }} / {{ results.length }} 家。收起列表会保留已选项目。</p>
-      <button type="button" :aria-expanded="showAll" @click="showAll = !showAll">{{ showAll ? '收起至前 6 家' : `显示全部 ${results.length} 家` }}</button>
-    </div>
     <p class="source-note">需不限时、年付或其他币种？<a href="/airport/" data-tool-event="provider_click">查看完整机场目录</a>。<a href="/review-methodology/">查看评测方法</a> · <a href="/affiliate-disclosure/">推广关系说明</a>。</p>
   </section>
 </template>

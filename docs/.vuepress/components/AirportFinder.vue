@@ -15,7 +15,6 @@ const catalog = computed(() => props.airports.map(listing))
 const byPrice = ref(false)
 const selected = ref<string[]>([])
 const panel = ref<HTMLDialogElement>()
-const explanation = ref(false)
 const heading = ref<HTMLElement>()
 const modes = [
   { key: 'all', text: '全部' }, { key: 'monthly', text: '月付' }, { key: 'once', text: '不限时' },
@@ -94,16 +93,11 @@ function toggleCompare(id: string) {
         <button type="button" class="filter-checked" :aria-pressed="checked" @click="checked = !checked; bringIntoView()">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 3 5v5q0 5 7 8 7-3 7-8V5Z"/><path d="m7 10 2 2 4-4"/></svg>只看核价
         </button>
-        <button type="button" class="finder-info" :aria-expanded="explanation" aria-controls="price-source" @click="explanation = !explanation">
+        <a class="finder-info" href="#price-source">
           <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-9v2"/></svg><span><span>价格</span>说明</span>
-        </button>
+        </a>
         <a href="#quick-choice">怎么选<span aria-hidden="true"> ↓</span></a>
       </div>
-    </div>
-    <div v-show="explanation" id="price-source" class="finder-note">
-      表里也有以前写评测时记下的价格。想看我在官网核对过的套餐，点“只看核价”。点机场名能看完整价目。历史价不参与比价。没算优惠，也没把年费除以 12 当月付。
-      月付含 30 天套餐。不限时只算没有到期日的流量包，365 天包不算。按同一档的标价和流量筛，GB 和 GiB 按标称数字筛选，保留原单位。
-      选择“通用订阅”能排除只支持自家软件或没确认订阅格式的机场。官网链接可能带佣金。<a href="/affiliate-disclosure/">推广说明</a>
     </div>
     <div class="ranking-filters finder-filters" role="search" aria-label="筛选机场汇总表">
       <label class="find-name">
@@ -223,6 +217,11 @@ function toggleCompare(id: string) {
         <p>月付看每月流量，不限时包看总量。未计优惠和年付折算。</p>
       </div>
     </dialog>
+    <div id="price-source" class="finder-note">
+      <p><strong>价格说明</strong>　点机场名看完整套餐。想看我在官网核对过的套餐，点“只看核价”。历史价不参与比价。</p>
+      <p>月付含 30 天套餐，不算折扣，也不把年费平摊到每月。不限时包没有到期日，365 天包不算。价格和流量取自同一档套餐，GB 和 GiB 按标称数字筛选，保留原单位。</p>
+      <p>勾选“通用订阅”后，只显示确认能导入第三方客户端的机场。<a href="#airport-comparison">返回汇总表 ↑</a></p>
+    </div>
   </div>
 </template>
 

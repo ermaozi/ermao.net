@@ -39,9 +39,18 @@ const out = process.env.QA_OUTPUT || 'artifacts/modal-20261004'
       const tool = dialog.locator('#connection-selector')
       await tool.waitFor()
       assert.deepEqual([...toolChunks], ['Selector'], 'opening the selector should not load the troubleshooter')
+      const assertAllMatches = async () => {
+        const total = parseInt(await tool.locator('.selector-toolbar [role="status"]').innerText(), 10)
+        assert.ok(total > 6)
+        assert.equal(await tool.locator('.selector-card:visible').count(), total)
+        assert.equal(await tool.getByRole('button', { name: /显示全部|收起/ }).count(), 0)
+        assert.equal(await tool.locator('a[href="#yunjing"]').count(), 1)
+      }
+      await assertAllMatches()
       await tool.locator('select').nth(1).selectOption('10'); await tool.locator('select').nth(2).selectOption('2000')
       await tool.getByText('当前条件下没有资料完整的月付套餐。', { exact: false }).waitFor()
       await tool.getByRole('button', { name: '重置筛选' }).click()
+      await assertAllMatches()
       await tool.getByRole('button', { name: /^加入对比/ }).nth(0).click(); await tool.getByRole('button', { name: /^加入对比/ }).nth(0).click()
       await tool.getByRole('button', { name: /^比较已选/ }).click()
       assert.equal(await tool.locator('.comparison article').count(), 2)

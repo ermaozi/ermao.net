@@ -3807,6 +3807,17 @@ export const airportPlanCatalog: Record<string, AirportPlan[]> = {
 // 公开展示字段。佣金、合作、返佣等运营信息只放 private，组件和文章不会读取。
 export const airportSources: AirportSource[] = [
   {
+    id: 'yunjing',
+    name: '云镜机场',
+    rankChangeLabel: '新上',
+    newListing: true,
+    officialHref: 'https://invite.yunjingvip.com/#/register?code=0d1FfEoV',
+    minPlanText: '18元 100GiB/月',
+    universalSubscription: true,
+    hasOneTimePackage: 'unknown',
+    description: '云镜用的是 AnyTLS 协议，支持 Clash Verge 和 Shadowrocket。Core 节点按 0.8 倍计流量，Pro 节点按 3 倍计流量。',
+  },
+  {
     id: 'yunjiexian',
     name: '云界线',
     description: '新收录，暂无销量排名。提供方资料记录月付22元150GB起，另有年付96元每月60GB及一次性不限时流量包；新客首单自动七折，无需优惠码，适用套餐与实付金额请在结算时确认。通用订阅、支付宝与微信支付及运营约7个月均为提供方说明，尚无本站独立实测。',
@@ -4903,11 +4914,15 @@ export const getAirportSummaryList = (includeNewListings = false, newListingIds:
     ...airportRanking,
     ...airportNewListings.filter(item => includeNewListings || newListingIds.includes(item.id)),
   ]
-  const index = items.findIndex(item => item.id === 'yunjiexian')
-  if (index >= 0) {
+  // 先保留云界线在原列表的位置，再插入云镜，原第 11 位及以后依次顺延。
+  const place = (id: string, position: number) => {
+    const index = items.findIndex(item => item.id === id)
+    if (index < 0) return
     const [item] = items.splice(index, 1)
-    items.splice(11, 0, item)
+    items.splice(position - 1, 0, item)
   }
+  place('yunjiexian', 12)
+  place('yunjing', 11)
   return items
 }
 
