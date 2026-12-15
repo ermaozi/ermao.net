@@ -38,7 +38,7 @@ wsl --export Ubuntu-20.04 C:\WSL-Backups\ubuntu-20.04-backup.tar
 
 ![Exporting the current Ubuntu WSL distribution =1292x260](https://image.ermao.net/images/article/ubm5k5vn/image.png)
 
-Confirm that the TAR file exists and has a plausible non-zero size. Keep it until Debian has been tested and any required data has been copied.
+Check that the exported TAR exists and is not empty. It covers the Ubuntu distribution, not Windows files accessed through mounts such as `/mnt/c`. Back up those files separately if needed.
 
 To validate the backup without touching the original distribution, you can import it under a temporary name:
 
@@ -47,11 +47,7 @@ wsl --import Ubuntu-Restore-Test C:\WSL\Ubuntu-Restore-Test C:\WSL-Backups\ubunt
 wsl -d Ubuntu-Restore-Test
 ```
 
-After checking important files, leave the test shell and remove only the temporary test instance:
-
-```powershell
-wsl --unregister Ubuntu-Restore-Test
-```
+Check important files in the restore instance, then use `exit` to return to PowerShell. Leave the original Ubuntu in place for now.
 
 ## 3. Install a clean Debian distribution
 
@@ -120,12 +116,12 @@ If you use Windows Terminal, select Debian as its default profile.
 
 `wsl --unregister` permanently removes the distribution's WSL filesystem, installed packages, settings, and local data.
 
-When Debian has been verified and the export is safely retained:
+Ubuntu can stay installed alongside Debian. If you no longer need the old instance, first verify both Debian and the restored backup, keep the exported TAR, and cross-check the exact name against `wsl --list --verbose`. Then unregister only the instance you mean to remove:
 
 ```powershell
 wsl --unregister Ubuntu-20.04
 ```
 
-![Unregistering the old Ubuntu distribution =909x163](https://image.ermao.net/images/article/ubm5k5vn/image-1.png)
+If you created `Ubuntu-Restore-Test`, you can remove that temporary instance separately once you no longer need it. Check the name again so you don’t remove the wrong distribution.
 
 Do not delete the exported backup until you have completed at least one normal work cycle in Debian and confirmed that nothing important is missing.

@@ -38,12 +38,31 @@ Create persistent directories owned by the user who will manage downloads:
 mkdir -p "$HOME/aria2/config" "$HOME/aria2/downloads"
 ```
 
-Generate a separate random RPC secret for each instance and store it in a file readable only by your account. Do not overwrite an existing instance’s secret:
+For a new deployment, run this in Linux Bash. It reuses an existing `~/aria2/rpc-secret`. If a container is already running and that file is missing, recover the secret the container uses instead of generating a new one.
 
 ```bash
-umask 077
-openssl rand -hex 32 > "$HOME/aria2/rpc-secret"
+(
+  umask 077
+  dir="$HOME/aria2"
+  file="$dir/rpc-secret"
+  mkdir -p -- "$dir" || exit 1
+
+  if [ ! -e "$file" ] && [ ! -L "$file" ]; then
+    tmp=$(mktemp -- "$dir/.rpc-secret.XXXXXX") || exit 1
+    trap 'rm -f -- "$tmp"' EXIT
+    openssl rand -hex 32 > "$tmp" || exit 1
+    key=$(cat -- "$tmp") || exit 1
+    [[ $key =~ ^[0-9a-fA-F]{64}$ ]] || exit 1
+    ln -T -- "$tmp" "$file" || exit 1
+  fi
+
+  [ -f "$file" ] && [ ! -L "$file" ] || exit 1
+  key=$(cat -- "$file") || exit 1
+  [[ $key =~ ^[0-9a-fA-F]{64}$ ]]
+)
 ```
+
+The new file is readable and writable only by your account. If initialization fails, fix the file without deleting a secret in use. The startup command below also stops if the file is invalid.
 
 Do not use `passwd`, the image's default token, or a secret copied from this page.
 
@@ -52,6 +71,13 @@ Do not use `passwd`, the image's default token, or a secret copied from this pag
 The following command follows the current [Aria2 Pro Docker image documentation](https://github.com/P3TERX/Aria2-Pro-Docker), with an important security change: the RPC port is bound to loopback instead of every network interface.
 
 ```bash
+(
+  file="$HOME/aria2/rpc-secret"
+  if ! { [ -f "$file" ] && [ ! -L "$file" ] &&
+         RPC_SECRET=$(cat -- "$file") && [[ $RPC_SECRET =~ ^[0-9a-fA-F]{64}$ ]]; }; then
+    printf '%s\n' 'Invalid RPC secret; the container was not started.' >&2
+    exit 1
+  fi
 docker run -d \
   --name aria2-pro \
   --restart unless-stopped \
@@ -59,7 +85,7 @@ docker run -d \
   -e PUID="$(id -u)" \
   -e PGID="$(id -g)" \
   -e UMASK_SET=022 \
-  -e RPC_SECRET="$(cat "$HOME/aria2/rpc-secret")" \
+  -e RPC_SECRET="$RPC_SECRET" \
   -e RPC_PORT=6800 \
   -p 127.0.0.1:6800:6800 \
   -e LISTEN_PORT=6888 \
@@ -68,6 +94,7 @@ docker run -d \
   -v "$HOME/aria2/config:/config" \
   -v "$HOME/aria2/downloads:/downloads" \
   p3terx/aria2-pro
+)
 ```
 
 The variables mean:

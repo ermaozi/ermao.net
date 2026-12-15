@@ -34,18 +34,42 @@ docker 部署 Aria2 下载器，并在浏览器端配置 Aria2 Explorer
 
 ### 拉取镜像并运行
 
-为每个实例生成独立随机 RPC 密钥，并保存在仅当前账户可读的文件中（已有实例不要直接覆盖原密钥）：
+第一次部署时，在 Linux 的 Bash 中执行下面这段。已有 `~/aria2/rpc-secret` 会原样复用；如果容器已经在跑但这个文件丢了，先找回原密钥，不要按新装流程重新生成。
 
 ```bash
-mkdir -p "$HOME/aria2"
-umask 077
-openssl rand -hex 32 > "$HOME/aria2/rpc-secret"
+(
+  umask 077
+  dir="$HOME/aria2"
+  file="$dir/rpc-secret"
+  mkdir -p -- "$dir" || exit 1
+
+  if [ ! -e "$file" ] && [ ! -L "$file" ]; then
+    tmp=$(mktemp -- "$dir/.rpc-secret.XXXXXX") || exit 1
+    trap 'rm -f -- "$tmp"' EXIT
+    openssl rand -hex 32 > "$tmp" || exit 1
+    key=$(cat -- "$tmp") || exit 1
+    [[ $key =~ ^[0-9a-fA-F]{64}$ ]] || exit 1
+    ln -T -- "$tmp" "$file" || exit 1
+  fi
+
+  [ -f "$file" ] && [ ! -L "$file" ] || exit 1
+  key=$(cat -- "$file") || exit 1
+  [[ $key =~ ^[0-9a-fA-F]{64}$ ]]
+)
 ```
+
+新建文件只允许当前账户读写。命令报错或发现空文件时先处理，不要删掉正在使用的密钥；下面的启动命令也会检查密钥，不通过就不会启动容器。
 
 下面两段是二选一的启动示例，均读取同一个密钥文件；不要使用 `passwd`、默认口令或复用其他服务密码。[aria2 的 rpc-secret](https://aria2.github.io/manual/en/html/aria2c.html#cmdoption-rpc-secret)用于 RPC 鉴权，不提供传输加密。不要分享密钥文件或包含密钥的容器检查输出。
 
 ```bash
-
+(
+  file="$HOME/aria2/rpc-secret"
+  if ! { [ -f "$file" ] && [ ! -L "$file" ] &&
+         RPC_SECRET=$(cat -- "$file") && [[ $RPC_SECRET =~ ^[0-9a-fA-F]{64}$ ]]; }; then
+    printf '%s\n' 'RPC 密钥无效，容器未启动。' >&2
+    exit 1
+  fi
 sudo docker run -d\
     --name aria2 \
     --restart unless-stopped \
@@ -53,7 +77,7 @@ sudo docker run -d\
     -e PUID="$(id -u)" \
     -e PGID="$(id -g)" \
     -e UMASK_SET=022 \
-    -e RPC_SECRET="$(cat "$HOME/aria2/rpc-secret")" \
+    -e RPC_SECRET="$RPC_SECRET" \
     -e RPC_PORT=6800 \
     -p 127.0.0.1:6800:6800 \
     -e LISTEN_PORT=6888 \
@@ -62,7 +86,7 @@ sudo docker run -d\
     -v /etc/aria2-config:/config \
     -v 下载存放的绝对路径:/downloads \
     p3terx/aria2-pro
-
+)
 ```
 
 将以上命令中中文的部分替换为你的实际情况。
@@ -72,7 +96,13 @@ sudo docker run -d\
 例子：
 
 ```bash
-
+(
+  file="$HOME/aria2/rpc-secret"
+  if ! { [ -f "$file" ] && [ ! -L "$file" ] &&
+         RPC_SECRET=$(cat -- "$file") && [[ $RPC_SECRET =~ ^[0-9a-fA-F]{64}$ ]]; }; then
+    printf '%s\n' 'RPC 密钥无效，容器未启动。' >&2
+    exit 1
+  fi
 sudo docker run -d\
     --name aria2 \
     --restart unless-stopped \
@@ -80,7 +110,7 @@ sudo docker run -d\
     -e PUID="$(id -u)" \
     -e PGID="$(id -g)" \
     -e UMASK_SET=022 \
-    -e RPC_SECRET="$(cat "$HOME/aria2/rpc-secret")" \
+    -e RPC_SECRET="$RPC_SECRET" \
     -e RPC_PORT=6800 \
     -p 127.0.0.1:6800:6800 \
     -e LISTEN_PORT=6888 \
@@ -89,7 +119,7 @@ sudo docker run -d\
     -v /etc/aria2-config:/config \
     -v ~/downloads:/downloads \
     p3terx/aria2-pro
-
+)
 ```
 
 RPC 主机端口默认绑定 `127.0.0.1`，仅供宿主机或终止于宿主机的私有通道访问；容器内部的监听地址与主机发布地址是两回事。根据 [Docker 端口发布说明](https://docs.docker.com/engine/network/port-publishing/)，省略主机 IP 会默认发布到所有接口。Docker 28.0.0 之前存在同二层网络访问回环发布端口的例外，应使用受支持的更新版本并核实网络隔离。`6888` 的 TCP/UDP 映射用于 BT/DHT，不是 RPC。
