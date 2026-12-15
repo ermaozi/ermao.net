@@ -191,4 +191,4 @@
 - [⚠️ SugarHoney Shutdown Confirmed—April 3, 2026](/en/scamvpn/sugarhoney/index.md): SugarHoney's servers went offline and support stopped responding from April 3, 2026, despite its website remaining available. Stop purchases.
 - [⚠️ Xiaohuojian High-Risk Shutdown Alert—April 10, 2026](/en/scamvpn/xiaohuojian/index.md): Since early 2026, many Xiaohuojian nodes have failed, Hong Kong latency has exceeded 1,000 ms, and support tickets have gone unanswered.
 - [⚠️ Xiaoniu Cloud Shutdown Risk Alert—December 2, 2025](/en/scamvpn/xiaoniu/index.md): From December 1, 2025, many Xiaoniu Cloud nodes failed and support became unreachable, while its website still accepted purchases.
-- [Ermao Blog Traffic](/en/stats/index.md): View public Ermao Blog content statistics, including article counts, category distribution, update activity, and site-wide content trends.
+- [Ermao Blog Traffic](/en/stats/index.md): Sign in to view Ermao Blog traffic, top articles, visitor locations, browsers, and referring domains.
