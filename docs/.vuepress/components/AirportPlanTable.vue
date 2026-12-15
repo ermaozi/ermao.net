@@ -121,11 +121,12 @@ const planMeta = (plan: AirportPlan) => {
             {{ planMeta(plan) }}
           </td>
           <td v-if="!airport.promotionReplacement" :data-label="labels.purchase">
-            <a
+            <a v-if="!airport.officialEntryPending"
               :href="plan.purchaseHref || airport.officialHref"
               target="_blank"
               rel="sponsored nofollow noopener"
             >{{ labels.purchase }}</a>
+            <span v-else>{{ isEnglish ? 'Link under review' : '入口待核' }}</span>
           </td>
         </tr>
       </tbody>

@@ -58,12 +58,13 @@ const labels = computed(() => isEnglish.value
           <span v-for="tag in item.tags ?? []" :key="tag">{{ tag }}</span>
         </div>
         <div class="airport-actions">
-          <a
+          <a v-if="!item.officialEntryPending"
             class="airport-action-primary"
             :href="item.officialHref"
             target="_blank"
             rel="sponsored nofollow noopener"
           >{{ item.promotionReplacement ? (isEnglish ? `Visit ${item.promotionReplacement}` : `前往 ${item.promotionReplacement}`) : labels.official }}</a>
+          <span v-else>{{ isEnglish ? 'Link under review' : '入口待核' }}</span>
           <a class="airport-action-secondary" :href="localizedHref(item.reviewHref)">{{ labels.review }}</a>
         </div>
       </div>

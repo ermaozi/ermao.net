@@ -23,6 +23,7 @@ export interface AirportRecord {
   rank?: number
   officialHref: string
   promotionReplacement?: string
+  officialEntryPending?: boolean
   description: string
   universalSubscription: AirportBoolean
   telegramHref?: string
@@ -3269,7 +3270,6 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
       "features": [
         "速率限制：不限速"
       ],
-      "purchaseHref": "https://v01.2maoyunaff.cc/#/register?code=6n2UaV1A",
       "text": "白猫套餐，20元/月，100GB/月"
     },
     {
@@ -3281,7 +3281,6 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
       "features": [
         "速率限制：不限速"
       ],
-      "purchaseHref": "https://v01.2maoyunaff.cc/#/register?code=6n2UaV1A",
       "text": "橘猫畅玩版，40元/月，200GB/月"
     },
     {
@@ -3293,7 +3292,6 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
       "features": [
         "速率限制：不限速"
       ],
-      "purchaseHref": "https://v01.2maoyunaff.cc/#/register?code=6n2UaV1A",
       "text": "牛奶猫尊享版，80元/月，400GB/月"
     },
     {
@@ -3305,7 +3303,6 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
       "features": [
         "速率限制：不限速"
       ],
-      "purchaseHref": "https://v01.2maoyunaff.cc/#/register?code=6n2UaV1A",
       "text": "黑猫无限版，160元/月，800GB/月"
     }
   ],
@@ -4718,6 +4715,7 @@ export const airportSources: AirportSource[] = [
   },
   {
     id: '二猫云',
+    officialEntryPending: true,
     name: '二猫云',
     description: '二猫云定位是新开业的专线型月付机场，套餐阶梯从 100GB 到 800GB，适合先用低档验证晚高峰稳定性后再升级。',
     rank: 39,

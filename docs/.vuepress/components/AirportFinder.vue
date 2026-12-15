@@ -179,8 +179,9 @@ function toggleCompare(id: string) {
           </td>
           <td class="finder-links">
             <a v-if="row.item.reviewHref" :href="row.item.reviewHref" :aria-label="row.item.name + ' 评测'">评测</a>
-            <a :href="row.item.officialHref" target="_blank" rel="sponsored nofollow noopener"
+            <a v-if="!row.item.officialEntryPending" :href="row.item.officialHref" target="_blank" rel="sponsored nofollow noopener"
               :aria-label="row.item.promotionReplacement ? '前往 ' + row.item.promotionReplacement : row.item.name + ' 官网'">{{ row.item.promotionReplacement ? '前往' : '官网' }}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+            <span v-else>入口待核</span>
             <a v-if="row.item.telegramHref" :href="row.item.telegramHref" target="_blank" rel="nofollow noopener" :aria-label="row.item.name + ' Telegram 群组或频道'" title="Telegram 群组或频道">
               <svg class="find-tg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 2 10.5l7 2.4L18 6l-7 8 6.5 5Z" /></svg>
             </a>

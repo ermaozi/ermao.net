@@ -42,6 +42,14 @@ async function main() {
           const path = `${language === 'en' ? '/en' : ''}/${kind === 'comparison' ? 'posts/vpn/' : 'airport/'}`
           await page.goto(`${base}${path}`, { waitUntil: 'networkidle' })
           await page.locator(kind === 'comparison' ? '.airport-ranking-table' : '.airport-card-grid').waitFor()
+          const pendingLabel = language === 'en' ? 'Link under review' : '入口待核'
+          assert.equal(await page.locator('a[href*="v01.2maoyunaff.cc"]').count(), 0)
+          if (kind === 'comparison') {
+            const pendingRow = page.locator('.airport-ranking-table tbody tr').filter({
+              has: page.locator('a[href$="/blog/ermaoyun/"]'),
+            })
+            assert.match(await pendingRow.innerText(), new RegExp(pendingLabel))
+          }
           if (kind === 'comparison' && width < 720) {
             const detail = page.locator('.airport-detail-item').filter({ has: page.locator('#superbiu') })
             assert.equal(await detail.locator('.airport-plan-wrap').evaluate(el => getComputedStyle(el).contentVisibility), 'auto')

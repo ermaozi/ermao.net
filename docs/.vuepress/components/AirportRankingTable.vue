@@ -109,13 +109,14 @@ const labels = computed(() => isEnglish.value
             </span>
           </td>
           <td class="airport-ranking-link" :data-label="labels.official">
-            <a
+            <a v-if="!item.officialEntryPending"
               :href="item.officialHref"
               target="_blank"
               rel="sponsored nofollow noopener"
               :class="{ 'airport-ranking-replacement': item.promotionReplacement }"
               :aria-label="item.promotionReplacement ? (isEnglish ? `Visit ${item.promotionReplacement}` : `前往 ${item.promotionReplacement}`) : undefined"
             >{{ item.promotionReplacement ? (isEnglish ? 'Visit' : '前往') : labels.official }}</a>
+            <span v-else>{{ isEnglish ? 'Link under review' : '入口待核' }}</span>
           </td>
           <td class="airport-ranking-center" :data-label="labels.universal">
             <span v-if="!item.promotionReplacement" class="airport-ranking-bool" :class="boolClass(item.universalSubscription)">

@@ -68,11 +68,12 @@ const labels = computed(() => isEnglish.value
       </p>
 
       <div class="airport-detail-meta" :aria-label="labels.meta">
-        <a
+        <a v-if="!item.officialEntryPending"
           :href="item.officialHref"
           target="_blank"
           rel="sponsored nofollow noopener"
         >{{ item.promotionReplacement ? (isEnglish ? `Visit ${item.promotionReplacement}` : `前往 ${item.promotionReplacement}`) : labels.official }}</a>
+        <span v-else>{{ isEnglish ? 'Link under review' : '入口待核' }}</span>
         <template v-if="!item.promotionReplacement">
           <span>{{ labels.minimum }}: {{ item.minPlanText }}</span>
           <span>{{ labels.universal }}: {{ boolText(item.universalSubscription) }}</span>
