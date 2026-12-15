@@ -195,7 +195,7 @@ This file contains links to all documentation sections.
 - [编辑政策](/editorial-policy/index.md): 二毛博客关于文章选题、资料来源、事实核验、内容更新、自动化工具、人工编辑和利益冲突处理的公开规则。
 - [友链](/friends/index.md): 二毛博客友链页面，收录科学上网、技术博客、资源分享等相关站点；欢迎内容稳定、长期维护的网站按格式发送信息申请互换友链。
 - [【新闻】Stash 疑似大面积“缝合”开源代码](/news/kne6vczb/index.md): 接群友匿名投稿，知名代理软件 Stash Mac 涉嫌大量复制粘贴开源代码，涉及多个GPL、AGPL协议下的代码库。 爆料源：https://x.com/nek0hasekai/status/1941361311130235189
-- [2026 年机场推荐和 VPN 评测，附各家套餐价格](/posts/vpn/index.md): 把博客里写过的机场和套餐放在一张表里。可以搜名字，比较月付和不限时流量包，查哪些机场支持小火箭、Clash。
+- [2026 年机场推荐与 VPN 评测](/posts/vpn/index.md): 把博客里写过的机场和套餐放在一张表里。可以搜名字，比较月付和不限时流量包，查哪些机场支持小火箭、Clash。
 - [机场评测方法与证据标准](/review-methodology/index.md): 二毛博客评测机场服务时采用的测试环境、延迟与速度指标、数据来源分类、结论证据边界、购买建议与复测规则。
 - [⚠️【机场跑路】2026年07月01日CAC机场跑路预警](/scamvpn/cac/index.md): CAC出现官网无法访问等异常，同时CAC与奈云、隐云、OKAC同属一个运营主体；奈云已确认跑路，OKAC近期也出现异常，当前按跑路预警处理，建议停止续费并保全证据。
 - [⚠️【机场跑路】2026年04月10日Crelay机场跑路预警](/scamvpn/crelay/index.md): 2026年4月份以来，Crelay机场基本上节点全红，工单无人回复，官网可正常访问。前身为Xrelay。高度预警！立即停止续费购买！
