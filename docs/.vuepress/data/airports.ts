@@ -4318,7 +4318,7 @@ export const airportSources: AirportSource[] = [
     universalSubscription: false,
     minPlanText: '现价待核实',
     historicalPlansAsOf: '2026-02-24',
-    hasOneTimePackage: true,
+    hasOneTimePackage: 'unknown',
     telegramHref: 'https://t.me/v2yun_v2',
     reviewHref: '/article/weituyun/',
     rankChangeLabel: '↑10',

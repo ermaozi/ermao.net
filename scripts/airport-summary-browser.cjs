@@ -49,6 +49,17 @@ async function main() {
               has: page.locator('a[href$="/blog/ermaoyun/"]'),
             })
             assert.match(await pendingRow.innerText(), new RegExp(pendingLabel))
+            const weitu = page.locator('.airport-ranking-table tbody tr').filter({
+              has: page.locator('.airport-ranking-name a[href="#唯兔云"]'),
+            })
+            const weituDetails = page.locator('.airport-detail-item:has(#唯兔云)')
+            const expiry = language === 'en' ? /Non-expiring plan: Unknown/ : /不限时: 待核/
+            assert.equal(await weitu.count(), 1)
+            assert.equal(await weitu.locator(language === 'en' ? 'td[data-label="No expiry"] span' : 'td.finder-bool:nth-child(4) span').last().innerText(), language === 'en' ? 'Unknown' : '待核')
+            assert.match(await weituDetails.locator('.airport-detail-meta').innerText(), expiry)
+            assert.equal(await weituDetails.locator('.airport-detail-meta > a').first().getAttribute('href'),
+              'https://a01.v2cvipaff.cc/#/?code=iaD6AgSx')
+            assert.match(await weituDetails.locator('thead th:nth-child(2)').textContent(), language === 'en' ? /Historical price/i : /历史价/)
           }
           if (kind === 'comparison' && width < 720) {
             const detail = page.locator('.airport-detail-item').filter({ has: page.locator('#superbiu') })
@@ -208,6 +219,8 @@ async function main() {
               assert(await page.locator('.ranking-empty').isVisible())
               await universal.uncheck()
               assert.equal(await rows.count(), 0, 'a single payment does not establish unlimited validity')
+              await input.fill('唯兔云')
+              assert.equal(await rows.count(), 0, 'historical traffic packs are not current non-expiring offers')
               await input.fill('u1s1')
               assert.equal(await rows.count(), 1)
               assert.match(await rows.innerText(), /查看套餐/)
