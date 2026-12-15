@@ -35,19 +35,13 @@ wsl --terminate Ubuntu-20.04
 wsl --export Ubuntu-20.04 ubuntu_backup.tar
 ```
 
-这会将 Ubuntu 发行版导出到当前目录，并保存为 `ubuntu_backup.tar`。
+导出成功后，确认当前目录下的 `ubuntu_backup.tar` 存在且不为空。这个备份只包括 Ubuntu 发行版内的文件。`/mnt/c` 等挂载路径里的文件仍在 Windows 盘上，不会打包进去；需要备份的话，要另外复制一份。
 
 ![导出当前的 Ubuntu 发行版 =1292x260](https://image.ermao.net/images/article/ubm5k5vn/image.png)
 
 上面命令中的 `Ubuntu-20.04` 可能会因为你的 Ubuntu 版本而有所不同。确保将其替换为你的 Ubuntu 发行版名称。
 
-## 步骤 2: 卸载当前的 Ubuntu 发行版
-
-**此步骤先跳过，作为迁移验证后的可选清理。** Ubuntu 与 Debian 可以并存，不需要先卸载 Ubuntu。原来的卸载截图仅供最后核对命令使用；注销会永久删除该发行版的数据、软件和配置，不能只确认备份文件存在就执行。请先完成下面的安装、迁移及备份恢复验证。
-
-![卸载ubuntu =909x163](https://image.ermao.net/images/article/ubm5k5vn/image-1.png)
-
-## 步骤 3: 安装 Debian 发行版
+## 步骤 2：安装 Debian {#步骤-3-安装-debian-发行版}
 可以从 Microsoft Store 安装 Debian。如果你喜欢命令行安装，可以使用以下命令：
 
 ```powershell
@@ -57,7 +51,7 @@ wsl --install -d Debian
 
 这会安装 WSL 提供的 Debian 发行版；可先用 `wsl --list --online` 核对可用名称。首次运行时，Debian 会要求你创建一个新的用户和密码。
 
-## 步骤 4: 恢复原来的数据（如果需要）
+## 步骤 3：迁移资料并验证备份 {#步骤-4-恢复原来的数据-如果需要}
 
 在新 Debian 中重新安装所需软件，按需复制个人文件和项目，并逐项核对配置兼容性。不要直接覆盖 Debian 的系统目录或整套 Ubuntu 配置；数据库应使用对应软件的导出、导入流程。
 
@@ -70,7 +64,7 @@ wsl -d Ubuntu-Restore
 
 这仍然是 Ubuntu，名称及 `--version 2` 不会改变发行版内容；后者只指定使用 WSL 2。检查恢复实例中的文件是否完整、关键应用能否运行，再继续迁移。完成检查后用 `exit` 退出恢复实例，回到 Windows PowerShell 执行后续 WSL 命令。导入的实例可能默认以 root 启动，原用户名与 Debian 新建用户也不一定相同，复制后需核对文件归属和权限。
 
-## 步骤 5: 进入 Debian
+## 步骤 4：验收 Debian 并设为默认 {#步骤-5-进入-debian}
 通过以下命令进入新的 Debian 环境：
 
 ```powershell
@@ -83,6 +77,12 @@ wsl -d Debian
 wsl --set-default Debian
 ```
 
+如果用 Windows Terminal，可以顺手把默认启动项改成 Debian。
+
+![Windows Terminal 默认启动项 =1770x1211](https://image.ermao.net/images/article/ubm5k5vn/image-3.png)
+
+## 可选：迁移验收后再卸载 Ubuntu {#步骤-2-卸载当前的-ubuntu-发行版}
+
 确认不再需要旧环境后，才可选择执行以下清理命令。**它会永久删除原 Ubuntu 的数据、软件和配置；请再次核对发行版名称，并保留独立的备份文件。** 不清理也可以继续使用 Debian。
 
 ```powershell
@@ -90,7 +90,3 @@ wsl --unregister Ubuntu-20.04
 ```
 
 命令含义及删除风险参见 [Microsoft WSL 官方基本命令说明](https://learn.microsoft.com/en-us/windows/wsl/basic-commands)。
-
-如果之前用的 WindowsTerminal，记得改一下默认启动项。
-
-![修改windowsterminal默认启动项 =1770x1211](https://image.ermao.net/images/article/ubm5k5vn/image-3.png)
