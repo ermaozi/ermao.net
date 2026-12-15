@@ -10,56 +10,72 @@ tags:
   - 翻墙教程
   - 规则配置
   - Clash Verge Rev
-description: 按 Clash Verge Rev 当前扩展机制配置 Loyalsoldier 规则集，通过订阅前置规则或保留原配置的脚本分流，检查代理组、最终配置与命中日志。
+description: 给 www.ermao.net 加了一条直连规则，博客里的图片也会直连吗？拿这个博客和家里的路由器举例，讲讲 Clash Verge Rev 的前置规则、规则集和扩展脚本。
 ---
 
-一个网站打开很慢，怎么知道该不该加规则？在 Clash Verge Rev 的「连接」里看它走了哪里。**已经直连，就不用再加直连规则。** 走错了出口，先改一个域名试试。
+就拿我这个博客举个例子。大家现在看的这篇文章在 `www.ermao.net`，文章里那几张截图，我放在了 `image.ermao.net`。
 
 <!-- more -->
 
-<nav class="reader-jumps" aria-label="本文导航"><a href="#single-domain">单个域名</a> <a href="#rule-set-guide">规则集</a> <a href="#可选-跨订阅使用扩展脚本">多订阅脚本</a> <a href="#如何确认规则是否配置成功">没生效？</a></nav>
+假如我想在自己电脑上直连这个博客，可以在 Clash 里加这么一条规则。
+
+```text
+DOMAIN,www.ermao.net,DIRECT
+```
+
+好了，文章直连了，图片呢？
+
+图片还得看你订阅里其他的规则怎么写。上面这行只管 `www.ermao.net`，多一个字母少一个字母都不行，更何况我还把 `www` 换成了 `image`。
 
 <span id="什么是-clash-规则-为什么一定要配"></span>
 <span id="single-domain"></span>
 
 ## 只改一个域名，怎么加前置规则？
 
-以下用桌面版举例。还没导入订阅，先看 [Clash Verge Rev 安装与配置](/article/0gematwc/)。操作前备份这个订阅的自定义规则、扩展配置和脚本。
+这里拿 [Clash Verge Rev](/article/0gematwc/) 举例。打开「连接」，在浏览器里重新访问一下我的博客，回到「连接」里搜 `ermao.net`，看看文章和图片分别走的哪条规则。要是本来就直连，那连上面这行都省了。
 
-1. **找出真正要改的域名。** 切到[规则模式](https://www.clashverge.dev/guide/term.html)，重新打开目标网页。在「连接」中记下域名、命中规则和策略。
-2. **只在当前订阅加一条。** 右键正在使用的订阅，选择[编辑规则](https://www.clashverge.dev/guide/rules.html)，在前置区域添加一条直连规则。
+改过自定义规则、扩展配置或者脚本的同学，动手前记得备份。
 
-| 字段 | 怎么填 |
+想自己加一条的话，在「订阅」里右键你正在用的那份订阅，点[编辑规则](https://www.clashverge.dev/guide/rules.html)。选前置，按下面这样填。
+
+| 编辑规则 | 填写内容 |
 | --- | --- |
-| 类型 | `DOMAIN`，精确匹配 |
-| 内容 | `www.example.com`，换成刚才看到的完整域名 |
-| 策略 | `DIRECT`，走本地网络 |
+| 类型 | `DOMAIN` |
+| 内容 | `www.ermao.net` |
+| 策略 | `DIRECT` |
 
-<div class="reader-checkpoint">
+域名就填域名。把地址栏里的 `https://www.ermao.net/blog/clash-rules-config/` 整个复制进去，Clash 可匹配不上。
 
-**保存并应用后，确认新连接。** 重新访问目标网页，在「连接」里查同一个域名。命中刚加的 `DOMAIN`，策略显示 `DIRECT`，才说明这条规则生效。已有连接可能沿用旧策略。
+保存并应用，记得用[规则模式](https://www.clashverge.dev/guide/term.html)。再开个新连接，看看 `www.ermao.net` 匹配到的规则和策略是不是刚才填的那两个。原来已经连上的，可能还在走原来的节点。
 
-</div>
-
-需要撤销时，回到同一订阅的前置区域删掉这条规则，再次应用。别直接修改订阅原文件，更新时容易被覆盖。
+我这里特意选了「编辑规则」。要是直接把订阅文件打开改一通，等机场更新一下订阅，刚才改的东西可能就全没了。试完了想删掉，回到刚才加规则的地方删掉那一行，重新应用就行。
 
 <span id="clash-规则的工作原理-大白话版"></span>
 
 ## 为什么同一个网站会命中不同的规则？
 
-一个网页可能从 `www.example.com` 加载正文，从 `img.example.com` 加载图片。前面的规则只管正文这个域名，图片仍按原订阅分流。
+回到开头那几张图片。要是我连图片也想直连，当然可以再加一条 `DOMAIN,image.ermao.net,DIRECT`。
 
-- **精确匹配**用 `DOMAIN`。只填域名，不带 `https://`、端口或路径。
-- **连同子域名一起改**用 `DOMAIN-SUFFIX`。填 `example.com` 能匹配它本身和两个示例子域名，不会匹配 `notexample.com`。
+我以前还用过 `blog.ermao.net`，后来[把博客搬了家](/article/jqtuqouj/)，给老链接做了个 301 跳转。再算上不带 www 的 `ermao.net`，这就四条了。
 
-规则按顺序从上到下匹配。假如你希望图片走订阅里的「节点选择」组、其余子域名直连，顺序应当像下面这样。先确认订阅真的有同名组。
+懒得一个一个写，把上面那条换成下面这条就行。
+
+```text
+DOMAIN-SUFFIX,ermao.net,DIRECT
+```
+
+这样 `ermao.net` 本身和它下面的子域名就都管了。别人注册个 `notermao.net`，跟我可没什么关系，也匹配不上。
+
+还有一种情况，偏偏就想让图片走代理，其余的直连。假设订阅里有个代理组叫「节点选择」，写法如下。这里的 `img.example.com` 和 `example.com` 换到我这个博客上，分别就是 `image.ermao.net` 和 `ermao.net`。
 
 ```text
 DOMAIN,img.example.com,节点选择
 DOMAIN-SUFFIX,example.com,DIRECT
 ```
 
-把这两行对调，图片也会先命中 `DOMAIN-SUFFIX`，跟着走直连。原订阅末尾的 `MATCH` 用来处理剩下的请求，例外要放在它前面。具体匹配条件和 UDP 例外见 [Mihomo 路由规则](https://wiki.metacubex.one/config/rules/)。
+这两行的顺序不能反过来。Clash 是从上往下找的，如果把第二行挪到前面，`img.example.com` 也属于 `example.com` 的子域名，已经直连了，哪还有第一行什么事。
+
+这也是刚才让大家选「前置」的原因。订阅最后要是有条 `MATCH` 兜底，你把自己的规则加到它后面，等到明年也轮不到它。其他写法和 UDP 的特殊情况可以看 [Mihomo 的说明](https://wiki.metacubex.one/config/rules/)。
 
 <span id="推荐规则库-loyalsoldier-clash-rules"></span>
 <span id="_1-规则精准度极高"></span>
@@ -68,23 +84,25 @@ DOMAIN-SUFFIX,example.com,DIRECT
 <span id="_3-步配置-clash-分流规则-clash-verge-rev"></span>
 <span id="rule-set-guide"></span>
 
-## 一批域名交给规则集，先试一组
+## 路由器的域名，拿现成的规则集来用 {#一批域名交给规则集-先试一组}
 
-[Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) 维护了多份名单。下面让[局域网相关域名](https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt)走直连。**「扩展配置」里定义名单，「编辑规则」里指定走法。** 订阅里已有同类规则集，先查顺序，避免重复添加。
+几个域名自己写写就行了。换成一堆不同的域名，比如小米路由器的 `miwifi.com` 和华硕的 `router.asus.com`，总不能把整个 `.com` 都给直连了吧。
 
-::: details 查看项目页面和旧版客户端入口示意图
+好在有人已经整理过了。点开 [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) 里的 [private.txt](https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt)，搜一下刚才说的两个域名，就知道这个文件是干嘛用的了。
+
+::: details 规则库和旧版界面的截图
 
 ![Loyalsoldier clash-rules GitHub 截图 =900x784](https://image.ermao.net/images/blog/clash-rules-config/20260228_141256-b26939.png)
 
-下图展示旧版全局入口。只改一个订阅时，在该订阅的右键菜单中操作。
+下图是以前的全局入口。只改一份订阅的话，右键那份订阅操作就可以了。
 
 ![历史版本的扩展配置入口参考 =900x697](https://image.ermao.net/images/blog/clash-rules-config/20260228_141318-51a08a.png)
 
 :::
 
-### 第 1 步：为当前订阅添加规则集
+### 第一步，把名单加到订阅里 {#第-1-步-为当前订阅添加规则集}
 
-右键当前订阅，进入「扩展配置」。把下面这段合并进去。已有 `rule-providers:` 时，只加它下面的条目。名称和缓存路径要与已有条目错开。
+右键订阅，点「扩展配置」。我给刚才那个文件起了个名字，叫 `local-ls-private`。
 
 ```yaml
 rule-providers:
@@ -96,27 +114,31 @@ rule-providers:
     interval: 86400
 ```
 
-**扩展配置里不要再写一张 `rules` 表。** 按 [Verge 扩展说明](https://www.clashverge.dev/guide/extend.html) 和 [v2.5.8 合并源码](https://github.com/clash-verge-rev/clash-verge-rev/blob/v2.5.8/src-tauri/src/enhance/merge.rs)，列表会整体替换。`prepend-rules` 和 `prepend-rule-providers` 也不能当作这里的追加指令。
+如果你原来的配置里已经有 `rule-providers:` 了，第一行就别复制了，从第二行开始加进去。注意缩进，名字和保存文件的路径也别跟已有的重复。
 
-### 第 2 步：在“编辑规则”中前置引用
+这里要多说一句，别顺手把 `rules:` 也写进来，不然你加了一条规则，原来那一大堆反倒没了。Verge 的扩展配置会把这个列表整个替换掉。老教程里的 `prepend-rules` 和 `prepend-rule-providers` 在这里也起不到追加的作用。感兴趣的同学可以翻翻[官方说明](https://www.clashverge.dev/guide/extend.html)和 [v2.5.8 的源码](https://github.com/clash-verge-rev/clash-verge-rev/blob/v2.5.8/src-tauri/src/enhance/merge.rs)。
 
-回到**同一订阅**右键菜单，点「编辑规则」。在前置区添加下列规则，三段依次对应类型、规则集名和策略。
+### 第二步，名单里的域名都走直连 {#第-2-步-在-编辑规则-中前置引用}
+
+光告诉 Clash 去哪里下载这份名单，它还不知道碰到这些域名该怎么办。回到刚才那份订阅的「编辑规则」，跟开头一样，加到前面去。
 
 ```text
 RULE-SET,local-ls-private,DIRECT
 ```
 
-这里的 `local-ls-private` 必须与上一步的名称完全一致。想换一份名单时，两处一起改，并按 [Mihomo 规则集文档](https://wiki.metacubex.one/config/rule-providers/) 选对 `behavior`。
+中间这一段就是上面起的名字。用自己的名字也行，两处得一样。换别的名单时还要看一下文件格式，`behavior` 这一项怎么填，可以参考 [Mihomo 规则集文档](https://wiki.metacubex.one/config/rule-providers/)。
 
-### 第 3 步：应用并验证
+### 第三步，打开路由器后台试试 {#第-3-步-应用并验证}
 
-重新应用订阅，确认内核加载成功、规则集已下载。用清单里你平时访问的管理域名测试，查看**新连接**是否命中 `local-ls-private` 并直连。只用数字 IP 打开后台，测不到这条域名规则。
+保存并应用订阅，看看内核有没有报错，规则集有没有下载下来。
 
-要撤销，**先删除引用，再删除定义**，避免留下找不到名单的规则。重新应用后复查原订阅能否正常使用。
+比如你平时就用 `miwifi.com` 管理家里的路由器，打开它，到「连接」里看看这次有没有匹配到 `local-ls-private`。如果浏览器本来就绕过了代理，Clash 里压根儿看不到这次访问。拿路由器的 IP 去试，也试不出域名规则有没有生效。
 
-::: details 需要更多名单？展开查看 11 组定义、匹配顺序和用途
+不想用了，把第二步加的规则删了，再删第一步那段配置，重新应用。要是顺序反过来，中间就有一条规则找不到它的名单了。
 
-这是上面单组示例的完整版本，已经包含 `local-ls-private`。按需挑选每组定义及对应的引用，别把同一组加两次。原订阅里更具体的例外要保留在宽泛规则之前。
+::: details 其他 10 份名单也想用的话，配置放这里了
+
+下面一共 11 组，已经把上面的 `local-ls-private` 算进去了。需要哪组就拿哪组，订阅里本来就有的不用加两遍。自己单独写的例外放在相应的大名单前面。
 
 | 怎么走 | 选择哪些名单 |
 | --- | --- |
@@ -125,7 +147,7 @@ RULE-SET,local-ls-private,DIRECT
 | 用已有代理组 | 域名 `google` 和 `proxy`、Telegram IP 段 `telegramcidr` |
 | 拦截 | 广告和跟踪域名 `reject` |
 
-**扩展配置用下面的 YAML。**
+这是「扩展配置」里要加的。
 
 ```yaml
 rule-providers:
@@ -207,7 +229,7 @@ rule-providers:
     interval: 86400
 ```
 
-**前置引用按下面的顺序逐条核对。** 把 `YOUR_EXISTING_GROUP` 换成订阅中真实的代理组名。`DIRECT` 和 `REJECT` 是内置策略，`PROXY` 未必是现成组名。尾部两条 `GEOIP` 是独立规则，原订阅已有对应规则时可以省去。
+下面是「编辑规则」里对应的写法。`DIRECT` 和 `REJECT` 可以直接用。`YOUR_EXISTING_GROUP` 得换成你订阅里的代理组名，别看别人的教程写着 `PROXY` 就照抄，你的订阅里还真不一定有个叫 `PROXY` 的组。最后两条 `GEOIP` 是独立的规则，已有的话可以省掉。
 
 ```text
 RULE-SET,local-ls-applications,DIRECT
@@ -227,15 +249,17 @@ GEOIP,CN,DIRECT
 
 :::
 
-### 可选：跨订阅使用扩展脚本
+### 好几份订阅共用一个脚本 {#可选-跨订阅使用扩展脚本}
 
-需要给几个订阅批量加上面 11 组规则时，可以改用 [全局扩展脚本](https://www.clashverge.dev/guide/script.html)。手动添加和脚本二选一，避免重复插入。
+如果你跟我举的例子一样，只想给一个网站加条规则，下面这段代码就不用看了。手上有好几份订阅，嫌每一份都要重复填上面那 11 组配置太麻烦，可以用 [全局扩展脚本](https://www.clashverge.dev/guide/script.html) 代劳。已经手动加过的就别再跑一遍脚本了。
 
-::: details 展开脚本和使用前要换的两处名称
+::: details 代码有点长，点这里展开
 
-先备份全局脚本。已有 `main` 就合并逻辑，别再定义第二个 `main`。把 `policies` 中左边的 `YOUR_PROFILE_A` 换成订阅名称，右边的 `YOUR_EXISTING_GROUP_A` 换成该订阅实际的代理组名称。第二个订阅同理，名称要能区分两份配置。
+备份一下原来的全局脚本。已经有 `main` 函数的，把逻辑合进去，别再写一个同名的函数。
 
-未列出的订阅原样返回。脚本保留原规则集和规则顺序，遇到同名规则集或找不到代理组时会报错。另行检查缓存路径是否和现有条目冲突。
+要改的是开头的 `policies`。左边 `YOUR_PROFILE_A` 填订阅名，右边 `YOUR_EXISTING_GROUP_A` 填这份订阅里用的代理组名。第二份同理。要是两份订阅同名，脚本就分不清了。
+
+没写在里面的订阅原样返回。原有的规则集和规则会保留，碰到重名的规则集或找不到代理组会报错。文件保存路径也要自己看一下有没有重复。
 
 ```javascript
 function main(config, profileName) {
@@ -287,7 +311,7 @@ function main(config, profileName) {
 }
 ```
 
-订阅扩展可能继续改写全局脚本的结果。每个订阅都要单独检查。撤销时恢复备份的全局脚本，重新应用配置。示例只做静态与逻辑验证。
+订阅自己的扩展还有可能改动全局脚本生成的内容。切换订阅时记得看看下面说的「当前配置」。想撤销的话，换回备份的脚本并重新应用。这段示例只做过静态和逻辑检查。
 
 :::
 
@@ -295,40 +319,38 @@ function main(config, profileName) {
 
 ## 如何确认规则是否配置成功？
 
-先在「连接」里找一条新请求，再按下面的现象查。需要核对最终规则时，在「设置 → Verge 高级设置 → 当前配置」查看合并结果。版本不同，入口名称可能不同。
+有个地方很容易把人看糊涂。明明加了规则，回头打开机场给的订阅文件，怎么一条都找不到？
 
-| 你看到了什么 | 下一步查哪里 |
-| --- | --- |
-| 找不到请求 | 确认应用发起了新连接，再查系统代理、TUN 或应用的代理设置 |
-| 命中别的规则 | 核对实际域名、[规则模式](https://www.clashverge.dev/guide/term.html)和规则顺序 |
-| 找不到规则集或代理组 | 比对引用、定义和策略名，查下载状态与内核加载日志 |
-| 旧规则消失 | 看扩展配置有无写入整张 `rules` 表。恢复备份，复查原规则和末尾的 `MATCH` |
-| 命中正确仍打不开 | 检查组内选中的节点和目标服务。规则无法保证流媒体解锁或改变 IP 信誉 |
-
-::: details 查看当前配置的界面示意图
-
-截图求助前，遮住订阅地址、节点密码等私密信息。
+因为上面折腾了半天，我们根本没改那份文件。要看 Clash 最后用的是什么，打开「设置 → Verge 高级设置 → 当前配置」。不同版本的菜单名字可能有点出入。
 
 ![查看最终合并配置的界面示例 =900x721](https://image.ermao.net/images/blog/clash-rules-config/20260228_141336-94acd7.png)
 
-:::
+用开头的例子，搜 `ermao.net`，看看它排在谁前面。用的是规则集，搜 `local-ls-private`，一处是名单的定义，另一处是引用它的规则。如果原来订阅里那一长串规则都没了，恢复备份，看看是不是在扩展配置里写了整张 `rules` 表。
+
+如果提示找不到代理组或规则集，回头比对名字，再看看下载记录和内核日志。
+
+配置写进去了，具体访问的时候走的哪条路，还得看「连接」。这里面如果连请求都没有，看看浏览器有没有用系统代理，或者这个应用的流量有没有经过 TUN。[规则模式](https://www.clashverge.dev/guide/term.html)管的是流量进来以后往哪走。
+
+另外，当前配置里可能有你的订阅地址、节点密码。截图给人看的时候，记得打个码。
 
 ## 常见问题
 
 ### 配完规则后某些网站打不开怎么办？
 
-先撤回最近加的规则，重新应用后再试一次。若网页能打开但图片或登录失败，分别查资源和登录服务的域名有没有命中 `REJECT`。确认是误判后，只给需要的完整域名加例外。
+把刚加的那条撤掉，重新应用，看网站能不能打开。要是文章看得见，图片看不见，拿我这篇来说，去查 `image.ermao.net` 有没有被 `REJECT` 拦掉。登录页面也可能用的是另外一个域名。
+
+如果已经走了你指定的代理组，点进去看看这个组选中了哪个节点。节点本身用不了，改再多规则也没用。分流也改变不了节点 IP 的信誉，不能保证解锁流媒体。
 
 ### 手机端 Clash 也能配规则吗？
 
-[Android 客户端](/article/eh8f4n86/) 要核对内核支持的格式和编辑入口。iOS 用户可以看 [Shadowrocket 安装教程](/article/z747kgjd/) 和 [小火箭分流规则](/blog/shadowrocket-rules-config/)，不要照搬桌面版扩展配置。
+[Android 客户端](/article/eh8f4n86/) 要看内核支持什么格式，菜单跟电脑版不一定一样。用 iPhone 的同学可以看 [Shadowrocket 安装教程](/article/z747kgjd/) 和[小火箭规则配置](/blog/shadowrocket-rules-config/)，别把 Verge 的扩展配置整段粘过去。
 
 ### 规则会自动更新吗？
 
-`interval: 86400` 表示每 24 小时尝试更新。[上游构建流程](https://github.com/Loyalsoldier/clash-rules/blob/master/.github/workflows/run.yml)说明名单如何生成，本机有没有更新成功，还要看客户端下载时间和加载结果。
+上面代码里的 `86400` 是秒，算下来刚好一天。Clash 会按这个间隔尝试更新。`private.txt` 等文件是[项目这边生成的](https://github.com/Loyalsoldier/clash-rules/blob/master/.github/workflows/run.yml)，你电脑上有没有下载成功，还得看客户端里显示的更新时间和下载记录。
 
 ## 延伸阅读
 
-- 电脑安装与配置 · [Windows 与 Mac](/blog/how-to-vpn-on-computer/) · [macOS 详解](/article/6vxkmmuh/)
-- 手机安装与配置 · [Android 与 iOS](/blog/how-to-vpn-on-mobile/) · [App Store 共享账号风险](/blog/freeappleid/)
-- 还缺订阅 · [套餐价格和风险对比](/posts/vpn/)
+- [Windows 和 Mac 怎么装](/blog/how-to-vpn-on-computer/) · [macOS 版 Clash Verge Rev](/article/6vxkmmuh/)
+- [手机上怎么用](/blog/how-to-vpn-on-mobile/) · [App Store 共享账号的风险](/blog/freeappleid/)
+- [机场套餐和价格](/posts/vpn/)

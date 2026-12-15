@@ -385,131 +385,26 @@ html {
 }
 .theme-plume.reader-page .vp-doc-meta > p { margin: 0; font-size: 13px; }
 .theme-plume.reader-page .vp-doc-meta .create-time { flex-basis: auto; margin-left: auto; }
-.reader-page .vp-doc > div:first-child > :is(p, ul, ol) {
-  margin-block: .82em;
-  line-height: 1.88;
-}
-.reader-page .vp-doc > div:first-child > p:first-child {
-  margin-top: 0;
-  font-size: 1.04em;
-  line-height: 1.82;
-}
-.reader-page .vp-doc > div:first-child > h2 {
-  margin: 2rem 0 .8rem;
-  padding: 0 0 0 .72em;
-  border: 0;
-  font-size: clamp(20px, 1.6vw, 23px);
-  font-weight: 650;
-  line-height: 1.44;
-  position: relative;
-  text-wrap: pretty;
-}
-.reader-page .vp-doc > div:first-child > h2::before {
-  content: "";
-  position: absolute;
-  top: .22em;
-  bottom: auto;
-  left: 0;
-  width: 4px;
-  height: 1em;
-  background: var(--reader-ink);
-  border-radius: 2px;
-  pointer-events: none;
-}
-.reader-page .vp-doc > div:first-child > h2:first-of-type { margin-top: 1.38rem; }
-.reader-page .vp-doc > div:first-child > h3 {
-  margin: 1.4rem 0 .6rem;
-  font-size: 1.14em;
-  line-height: 1.5;
-  font-weight: 650;
-}
-.reader-page .vp-doc > div:first-child > h2 + h3 { margin-top: .8rem; }
-.reader-page .vp-doc > div:first-child > :is(ol, ul) > li::marker {
-  color: var(--reader-ink);
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-}
-.reader-page .vp-doc > div:first-child > :is(ol, ul) { padding-left: 1.5em; }
-.reader-page .vp-doc > div:first-child > :is(ol, ul) > li + li { margin-top: .6em; }
-.reader-page .vp-doc :is(p, li, td) > a.vp-link { text-underline-offset: 3px; }
+.reader-page .vp-doc > div:first-child > p:first-child { margin-top: 0; }
+.reader-page .vp-doc > div:first-child > h2:first-of-type { margin-top: 1.25rem; }
+
 .reader-page .vp-doc :is(a, button, input, summary):focus-visible {
   outline: 2px solid var(--reader-ink);
   outline-offset: 3px;
 }
-.reader-page .vp-doc .reader-jumps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 16px 0 20px;
-  border-radius: 10px;
-  background: var(--reader-wash);
-  color: var(--reader-ink);
-  padding: 3px;
-}
-.reader-page .vp-doc .reader-jumps > p { display: contents; }
-.reader-page .vp-doc .reader-jumps a {
+.reader-page .vp-doc .subscription-task-nav {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+  flex-wrap: wrap;
+  gap: 0 1.2em;
+  font-size: .92em;
+}
+.reader-page .vp-doc .subscription-task-nav a {
+  display: inline-flex;
   min-height: 44px;
-  padding: 6px 4px;
-  gap: 9px;
-  color: var(--reader-ink);
-  border-radius: 7px;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.4;
+  align-items: center;
+  text-underline-offset: 3px;
 }
-.reader-page .vp-doc .reader-jumps a::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
-  flex: none;
-  opacity: .8;
-}
-.reader-page .vp-doc .reader-jumps a:is(:hover, :focus-visible) {
-  background: var(--vp-c-bg);
-  color: var(--reader-ink);
-}
-.reader-page .vp-doc .reader-caption {
-  font-size: 14px;
-  line-height: 1.72;
-  color: var(--reader-muted);
-  margin: 0 0 12px;
-}
-.reader-page .vp-doc .reader-checkpoint {
-  background: var(--reader-wash);
-  padding: 14px 18px;
-  margin: 18px 0;
-  border-radius: 10px;
-  font-size: .96em;
-  line-height: 1.78;
-}
-.reader-page .vp-doc .reader-checkpoint p { margin: 0; }
-.reader-page .vp-doc .reader-checkpoint strong { color: var(--reader-ink); }
-.reader-page .vp-doc .reader-warning { background: color-mix(in srgb, #e9a12e 12%, var(--vp-c-bg)); }
-.reader-page .vp-doc .reader-warning strong { color: var(--vp-c-text-1); }
-.reader-page .vp-doc > div:first-child > details {
-  padding: 0 16px;
-  margin: 16px 0;
-  border: 1px solid var(--reader-rule);
-  border-radius: 10px;
-  background: var(--reader-paper);
-}
-.reader-page .vp-doc > div:first-child > details > summary {
-  margin: 0;
-  padding: 12px 0;
-  font-weight: 600;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--reader-ink);
-  cursor: pointer;
-}
-.reader-page .vp-doc > div:first-child > details[open] > summary { border-bottom: 1px solid var(--reader-rule); }
+
 .reader-page .vp-doc > div:first-child p > img[width][height] {
   max-width: 100%;
   max-height: min(72vh, 740px);
@@ -593,28 +488,20 @@ html {
 @media (max-width: 719px) {
   .theme-plume.reader-page .vp-doc-meta { gap: 4px 10px; margin-bottom: 14px; }
   .theme-plume.reader-page .vp-doc-meta > p { font-size: 12px; }
-  .reader-page .vp-doc .reader-jumps { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 12px 0 16px; }
-  .reader-page .vp-doc .reader-jumps a { font-size: 14px; gap: 7px; }
-  .reader-page .vp-doc > div:first-child > h2 { margin-top: 1.6rem; }
-  .reader-page .vp-doc > div:first-child > h2:first-of-type { margin-top: 1.12rem; }
-  .reader-page .vp-doc > div:first-child > :is(p, ul, ol) { line-height: 1.79; }
   .reader-page .vp-doc > div:first-child :is(table:not([class])):not(.incident-log > *, .device-downloads > *) :is(td,th) {
     font-size: 14px;
     line-height: 1.57;
     padding: 9px 7px;
   }
   .reader-page .vp-doc figure.reader-cost { grid-template-columns: 1fr; padding: 14px; gap: 16px; }
-  .reader-page .vp-doc .reader-checkpoint { padding: 12px 14px; }
 }
 @media (max-width: 355px) {
-  .reader-page .vp-doc .reader-jumps a { font-size: 13px; gap: 5px; }
   .reader-page .vp-doc > div:first-child :is(table:not([class])):not(.incident-log > *, .device-downloads > *) :is(td,th) { font-size: 13px; padding: 8px 5px; }
 }
 /* The current page already has an H1 directly below the breadcrumb. */
 .theme-plume.reader-page .vp-breadcrumb li:has(> .breadcrumb.current),
 .theme-plume.reader-page .vp-breadcrumb li:has(+ li > .breadcrumb.current) > .vpi-chevron-right { display: none; }
 .theme-plume.reader-page .vp-breadcrumb { padding-left: 0; border-left: none; }
-.reader-page .vp-doc .header-anchor { font-weight: inherit; }
 .reader-page .vp-doc .device-downloads table {
   border-spacing: 0;
   border-collapse: separate;
@@ -655,9 +542,6 @@ html {
   display: block;
   padding-right: 30px;
   line-height: 1.65;
-}
-@media (max-width: 719px) {
-  .reader-page .vp-doc .reader-jumps a { padding-inline: 2px; }
 }
 /* Prioritize reading time on phones and let the date wrap on small screens. */
 @media (max-width: 719px) {
