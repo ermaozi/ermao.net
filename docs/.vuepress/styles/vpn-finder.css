@@ -115,11 +115,11 @@
   border:1px solid var(--vf-line); border-top:none; border-radius:0 0 12px 12px;
   background:var(--vp-c-bg); width:100%; font-size:14px; overflow:visible;
 }
-.vpn-finder .finder-table col:nth-child(1) { width:22%; }
-.vpn-finder .finder-table col:nth-child(2) { width:29%; }
-.vpn-finder .finder-table col:nth-child(3) { width:11%; }
-.vpn-finder .finder-table col:nth-child(4) { width:12%; }
-.vpn-finder .finder-table col:nth-child(5) { width:18%; }
+.vpn-finder .finder-table col:nth-child(1) { width:24%; }
+.vpn-finder .finder-table col:nth-child(2) { width:24%; }
+.vpn-finder .finder-table col:nth-child(3) { width:12%; }
+.vpn-finder .finder-table col:nth-child(4) { width:13%; }
+.vpn-finder .finder-table col:nth-child(5) { width:19%; }
 .vpn-finder .finder-table col:nth-child(6) { width:8%; }
 .vpn-comparison-page.reader-page .vp-doc .vpn-finder .finder-table :is(th,td) { border:none; padding:0 9px; text-align:center; vertical-align:middle; line-height:1.48; }
 .vpn-comparison-page.reader-page .vp-doc .vpn-finder .finder-table :is(th,td):is(:first-child,:nth-child(2)) { text-align:left; }
@@ -148,12 +148,8 @@
 .vpn-finder .finder-offer strong { min-width:65px; font-weight:650; color:var(--vp-c-text-1); font-size:15px; }
 .vpn-finder .filter-checked { display:flex; gap:4px; align-items:center; color:var(--vf-muted); }
 .vpn-finder .filter-checked[aria-pressed=true] { color:var(--vf-color); font-weight:650; background:var(--vf-soft); box-shadow:0 0 0 4px var(--vf-soft); border-radius:4px; }
-.vpn-comparison-page .vp-doc .vpn-finder .finder-table .quote-date {
-  display:inline-block; font-size:11px; font-weight:560; line-height:19px; color:var(--vf-color); background:var(--vf-soft);
-  border-radius:5px; padding:0 5px; margin-left:9px; vertical-align:1px; white-space:nowrap;
-}
 .vpn-comparison-page .vp-doc .airport-detail-list .detail-back { margin-left:auto; font-size:13px; color:var(--vf-color); text-decoration:none; font-weight:500; }
-.vpn-finder .compare-grid section .compare-source, .vpn-comparison-page .vp-doc .airport-detail-list .quote-source { color:var(--vf-color); font-size:13px; margin-right:5px; }
+.vpn-finder .compare-grid section .compare-source { color:var(--vf-color); font-size:13px; margin-right:5px; }
 .vpn-finder .compare-grid section .compare-source { margin:4px 0 0; }
 .vpn-finder .find-pending { color:var(--vf-amber); font-size:13px; margin-left:4px; }
 .vpn-finder .finder-bool { color:var(--vf-muted); font-size:13px; }
@@ -275,7 +271,6 @@
 }
 
 @media (max-width: 800px) {
-  .vpn-comparison-page .vp-doc .vpn-finder .finder-table .quote-date { margin-left:4px; padding:0 4px; }
   .vpn-finder .finder-offer { gap:3px; font-size:13px; }
   .vpn-finder .finder-offer strong { font-size:14px; }
 }
@@ -295,12 +290,6 @@
   .vpn-comparison-page.reader-page .vp-doc .vpn-finder .finder-table td.finder-bool:not(:has([aria-label="未知"])) { align-items:center; }
 }
 
-@media (min-width: 1180px) {
-  .vpn-comparison-page .vp-doc .vpn-finder .finder-table .quote-date { float:right; margin:1px 4px 0 0; }
-}
-@media (max-width: 1179px) {
-  .vpn-finder .quote-date span { display:none; }
-}
 @media (min-width: 960px) {
   .vpn-comparison-page.reader-page .vp-doc .vpn-finder .finder-filters {
     position:sticky; top:var(--vf-sticky); z-index:3;
@@ -316,7 +305,7 @@
   .vpn-comparison-page.reader-page .vp-doc .vpn-finder .finder-table th { top:calc(var(--vf-sticky) + 48px); }
 }
 @media (min-width: 720px) {
-  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-plan-table th:last-child { width:76px; }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-plan-table th:nth-child(6) { width:76px; }
   .vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-plan-table td:last-child a { white-space:nowrap; text-decoration:none; display:inline-flex; align-items:center; }
 }
 @media(scripting:none) {

@@ -18,6 +18,7 @@ const selector = evaluate(read('docs/.vuepress/data/connection-selector.ts'), [
 ], { airportRecords: data.airportRecords, selectorSourceDates })
 const { listing } = evaluate(read('docs/.vuepress/data/airport-listing.ts'), ['listing'], {
   data: JSON.parse(read('docs/.vuepress/data/airport-quotes.json')),
+  reviewData: JSON.parse(read('docs/.vuepress/data/airport-review-prices.json')),
 })
 const record = data.airportRecords.find(item => item.id === 'yunjiexian')
 const article = read('docs/blog/机场推荐/2026/机场推荐云界线.md')

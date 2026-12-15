@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useLang } from 'vuepress/client'
 import { getAirportSummaryList, type AirportBoolean } from '../data/airports'
 import { localizeAirportRecord } from '../data/airports-i18n'
-import { listing, quoteDate } from '../data/airport-listing'
+import { listing } from '../data/airport-listing'
 import AirportPlanTable from './AirportPlanTable.vue'
 
 const props = defineProps<{ includeNewListings?: boolean; newListingIds?: string[] }>()
@@ -20,7 +20,7 @@ const airports = computed(() =>
 const boolText = (value: AirportBoolean) => {
   if (value === true) return isEnglish.value ? 'Yes' : '是'
   if (value === false) return isEnglish.value ? 'No' : '否'
-  return isEnglish.value ? 'Unknown' : '待补'
+  return isEnglish.value ? 'Unknown' : '待核'
 }
 
 const localizedHref = (href?: string) =>
@@ -75,7 +75,7 @@ const labels = computed(() => isEnglish.value
         >{{ item.promotionReplacement ? (isEnglish ? `Visit ${item.promotionReplacement}` : `前往 ${item.promotionReplacement}`) : labels.official }}</a>
         <span v-else>{{ isEnglish ? 'Link under review' : '入口待核' }}</span>
         <template v-if="!item.promotionReplacement">
-          <span>{{ labels.minimum }}: {{ item.minPlanText }}</span>
+          <span>{{ !isEnglish && item.historicalPlansAsOf ? '旧价目' : labels.minimum }}: {{ item.minPlanText }}</span>
           <span>{{ labels.universal }}: {{ boolText(item.universalSubscription) }}</span>
           <span>{{ labels.nonExpiring }}: {{ boolText(item.hasOneTimePackage) }}</span>
         </template>
@@ -89,7 +89,6 @@ const labels = computed(() => isEnglish.value
       </div>
 
       <p v-if="!item.promotionReplacement" class="airport-detail-description">
-        <span v-if="!isEnglish && quoteDate(item)" class="quote-source">{{ quoteDate(item) }} 官网标价</span>
         {{ item.description }}
       </p>
 

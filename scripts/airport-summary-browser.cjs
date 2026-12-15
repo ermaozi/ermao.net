@@ -55,9 +55,21 @@ async function main() {
             assert.equal(await detail.locator('.airport-plan-wrap').evaluate(el => getComputedStyle(el).contentVisibility), 'auto')
             // Exercise lazy rendering with the current Chinese plan or the English archive.
             const firstEntry = detail.locator(language === 'zh' ? '.airport-plan-table tbody tr:first-child' : '.airport-plan-history')
-            await firstEntry.scrollIntoViewIfNeeded()
-            await page.waitForFunction(({ entry, expected }) => entry.innerText.includes(expected), {
-              entry: await firstEntry.elementHandle(), expected: language === 'zh' ? '26元/月' : '2026-02-24',
+            // Lazy tables above us can change height during the scroll. Reacquire
+            // the row after layout instead of holding a potentially detached node.
+            await firstEntry.waitFor({ state: 'attached' })
+            await page.waitForFunction(({ selector, expected }) => {
+              const entry = document.getElementById('superbiu')?.closest('article')?.querySelector(selector)
+              if (!entry) return false
+              const { top, bottom } = entry.getBoundingClientRect()
+              if (top < 0 || bottom > innerHeight) {
+                entry.scrollIntoView({ block: 'center', behavior: 'instant' })
+                return false
+              }
+              return entry.innerText.includes(expected)
+            }, {
+              selector: language === 'zh' ? '.airport-plan-table tbody tr:first-child' : '.airport-plan-history',
+              expected: language === 'zh' ? '26元/月' : '2026-02-24',
             })
             // The exhaustive box checks below need all rows at once. An actual deep link exercises the full-layout fallback.
             await page.goto(`${base}${path}#superbiu`, { waitUntil: 'networkidle' })
@@ -103,10 +115,21 @@ async function main() {
               assert.equal(await shopRow('ssone').locator('.airport-ranking-plan').innerText(), '套餐待核')
               assert.equal(await shopRow('ssone').locator('.finder-links a[target="_blank"]').first().getAttribute('href'),
                 'https://www.flybit6202.com/#/register?code=MmE2PsQJ')
+              assert.equal(await page.locator('.airport-detail-list .airport-plan-empty').count(), 0)
+              assert.equal(await page.locator('.airport-detail-list .airport-plan-table').count(), 70)
+              assert.match(await shopRow('快狸').innerText(), /15元\/月/)
+              assert.doesNotMatch((await rows.locator('.airport-ranking-plan').allTextContents()).join(' '), /历史价|核价|12[/]15/)
+              assert.equal(await page.locator('.airport-detail-item:has(#快狸) th:nth-child(2)').innerText(), '历史价')
+              assert.equal(await page.locator('.airport-ranking-plan .quote-date, .airport-ranking-plan .quote-label').count(), 0)
+              assert.equal(await page.locator('.airport-detail-item:has(#ssone) tbody a').count(), 0)
+              assert.equal(await page.locator('.airport-detail-item:has(#二猫云) tbody a').count(), 0)
               await page.locator('.filter-checked').click()
               assert.equal(await rows.count(), Object.keys(quotes).length)
-              const checkedIds = await rows.locator('.quote-date').evaluateAll(links => links.map(link => link.getAttribute('href').slice(1)))
+              const checkedIds = await rows.locator('.airport-ranking-name a').evaluateAll(links => links.map(link => link.getAttribute('href').slice(1)))
               assert.deepEqual(checkedIds.sort(), Object.keys(quotes).sort())
+              assert.doesNotMatch((await rows.locator('.airport-ranking-plan').allTextContents()).join(' '), /历史价|核价/)
+              const pricing = await page.locator('.vpn-finder, .airport-detail-list').allTextContents()
+              assert.doesNotMatch(pricing.join(' '), /12[/]15|2026-12-15|12 月 15 日/)
               assert.equal(await shopRow('ssone').count(), 0)
               for (const [id, price] of [
                 ['xsus', '12元168GB/月'], ['网际快车', '24元100GB不限时'], ['灯塔cloud', '69.99元/季80GB/30天'],
@@ -128,6 +151,7 @@ async function main() {
               await page.locator('.find-go').click()
               const comparisons = page.locator('.compare-grid section')
               assert.equal(await comparisons.count(), 3)
+              assert.deepEqual(await comparisons.locator('.compare-source').allTextContents(), ['官网标价', '官网标价', '官网标价'])
               assert.deepEqual(await comparisons.locator('b:first-of-type').allInnerTexts(), ['15 元', '9.99 元', '12 元'])
               assert.deepEqual(await comparisons.locator('b:first-of-type + span').allInnerTexts(), ['128 GiB/月', '100 GB/月', '168 GB/月'])
               await page.keyboard.press('Escape')
@@ -155,6 +179,11 @@ async function main() {
               assert.equal(await rows.count(), 0)
               assert(await page.locator('.ranking-empty').isVisible())
               await universal.uncheck()
+              assert.equal(await rows.count(), 0, 'a single payment does not establish unlimited validity')
+              await input.fill('u1s1')
+              assert.equal(await rows.count(), 1)
+              assert.match(await rows.innerText(), /查看套餐/)
+              await universal.check()
               assert.equal(await rows.count(), 1)
               await input.press('Escape')
               await assertFullList()
@@ -225,7 +254,7 @@ async function main() {
               assert.match(compactText(meta), /26元50GB\/月/)
               assert.equal(await history.count(), 0)
               assert.equal(priceHeading, '价格')
-              assert.equal(await superbiu.locator('.quote-source').innerText(), quotes.superbiu.date + ' 官网标价')
+              assert.equal(await superbiu.locator('.quote-source').count(), 0)
               const tiers = await plans.evaluateAll(rows => rows.map(row =>
                 Array.from(row.cells).slice(1, 5).map(cell => cell.textContent.replace(/\s+/gu, ''))))
               assert.equal(tiers.length, 14)

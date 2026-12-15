@@ -31,7 +31,7 @@ TUTORIAL_FIXTURES = {
     '/en/blog/9esim/': 'physical, SIM-shaped programmable eUICC card obtain profiles separately does not prove future support permanent number or lifetime service Add to cart estimated delivery times in business days',
     '/article/6vxkmmuh/': 'macOS 12 及以上系统 仅影响遵循 macOS 系统代理设置的应用 实际范围受路由和排除项等配置影响 已进入客户端的流量统一使用全局策略组中选定的出口 独立开关 仅把应用移到废纸篓不等于卸载服务 先备份 uninstall-service 不要强行打开 这一修复不代表所有断网或 DNS 故障都有同一原因',
     '/en/article/6vxkmmuh/': 'macOS 12 or later affects only apps that honor the macOS system proxy settings Coverage depends on routes and exclusions Sends captured traffic through the selected global outbound independent switches moving the app to Trash alone does not uninstall it Back up subscriptions uninstall-service do not force it open This does not establish the cause of every connectivity or DNS failure',
-    '/posts/vpn/': '96元/年 60GB/月 99元/年 59GB/月 2026-02-24版文章的历史价目 已被客户端接管的流量 不会自动接管所有应用 不保证全设备流量均已加密',
+    '/posts/vpn/': '96元/年 60GB/月 99元/年 59GB/月 只看核价 历史价不参与比价 旧价目 已被客户端接管的流量 不会自动接管所有应用 不保证全设备流量均已加密',
     '/en/posts/vpn/': 'Historical prices from the 2026-02-24 article version captured traffic uses the selected global outbound does not automatically capture every app or guarantee encryption of all device traffic',
 }
 for route in ('/article/6vxkmmuh/', '/en/article/6vxkmmuh/'):
@@ -169,6 +169,15 @@ class SeoContracts(unittest.TestCase):
                 seo.validate_content_freshness(route, seo.Document('<p>' + good + '</p>'))
                 with self.assertRaisesRegex(AssertionError, 'missing corrected content'):
                     seo.validate_content_freshness(route, seo.Document('<p>Old article</p>'))
+
+    def test_vpn_comparison_rejects_stale_prices_and_inline_dates(self):
+        good = TUTORIAL_FIXTURES[ROUTE]
+        for text in ('只看核价', '历史价不参与比价', '旧价目'):
+            with self.subTest(missing=text), self.assertRaisesRegex(AssertionError, 'missing corrected content'):
+                seo.validate_content_freshness(ROUTE, seo.Document(good.replace(text, '')))
+        for old in ('2026-02-24版文章的历史价目', '12/15核价', '2026-12-15官网标价', '已核价'):
+            with self.subTest(stale=old), self.assertRaisesRegex(AssertionError, 'unsupported tutorial claim'):
+                seo.validate_content_freshness(ROUTE, seo.Document(good + '<p>' + old + '</p>'))
 
     def test_selection_guide_and_client_links_have_release_coverage(self):
         target = '<a href="/posts/vpn/#airport-comparison">套餐与风险对比</a>'

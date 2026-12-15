@@ -20,6 +20,7 @@ const airport = computed(() =>
     ? localizeAirportRecord(sourceAirport.value)
     : sourceAirport.value,
 )
+const archived = computed(() => !!props.listingOverride?.historicalPlansAsOf)
 const plans = computed(() => airport.value?.plans ?? [])
 const fallback = computed(() => isEnglish.value ? 'See official site' : '以官网为准')
 const labels = computed(() => isEnglish.value
@@ -54,6 +55,14 @@ const planPrice = (plan: AirportPlan) => {
   return fallback.value
 }
 
+// Do not infer a payment period from monthly traffic. Some annual plans reset monthly.
+const archivedCycle = (plan: AirportPlan) => {
+  if (plan.oneTime) return '一次性'
+  const labels = [...(plan.priceText ?? '').matchAll(/\/\s*(半年|两年|三年|月|季|年)/g)]
+  if (labels.length) return labels.map(m => m[1] + '付').join('、')
+  return props.airportId === 'runway' && plan.type === '周期订阅' ? '月付' : '未注明'
+}
+
 const cleanFeature = (value: string) =>
   value
     .replace(/^.+?[：:]/, '')
@@ -70,6 +79,7 @@ const splitFeature = (value: string) =>
 const trimLabel = (value: string) => (value.length > 16 ? `${value.slice(0, 16)}...` : value)
 
 const planMeta = (plan: AirportPlan) => {
+  if (archived.value && !plan.type && plan.features?.length === 1) return plan.features[0]
   const items = [plan.audience, ...(plan.features ?? []).flatMap(splitFeature)]
     .filter((item): item is string => Boolean(item))
     .filter(item => !/以官网|取决于节点|购买|续费|手动重置/.test(item))
@@ -81,11 +91,13 @@ const planMeta = (plan: AirportPlan) => {
 
 <template>
   <div v-if="airport && plans.length > 0" class="airport-plan-wrap">
-    <p v-if="airport.historicalPlansAsOf" class="airport-plan-history">
-      {{ isEnglish
-        ? `Historical prices from the ${airport.historicalPlansAsOf} article version. Current prices and availability are unverified; ${airport.promotionReplacement ? "See the recommended alternative above." : "Purchase links open the provider’s current site."}`
-        : `${airport.historicalPlansAsOf}版文章的历史价目；现价与是否仍在售待核实，${airport.promotionReplacement ? "替代推荐见上方。" : "购买链接用于查看商家当前套餐。"}` }}
-    </p>
+    <template v-if="!archived">
+      <p v-if="airport.historicalPlansAsOf" class="airport-plan-history">
+        {{ isEnglish
+          ? `Historical prices from the ${airport.historicalPlansAsOf} article version. Current prices and availability are unverified; ${airport.promotionReplacement ? "See the recommended alternative above." : "Purchase links open the provider’s current site."}`
+          : `${airport.historicalPlansAsOf}版文章的历史价目；现价与是否仍在售待核实，${airport.promotionReplacement ? "替代推荐见上方。" : "购买链接用于查看商家当前套餐。"}` }}
+      </p>
+    </template>
     <table class="airport-plan-table">
       <thead>
         <tr>
@@ -94,33 +106,38 @@ const planMeta = (plan: AirportPlan) => {
           <th>{{ labels.traffic }}</th>
           <th>{{ labels.cycle }}</th>
           <th>{{ labels.features }}</th>
-          <th v-if="!airport.promotionReplacement">{{ labels.purchase }}</th>
+          <th v-if="!airport.promotionReplacement && !archived">{{ labels.purchase }}</th>
         </tr>
       </thead>
       <tbody>
         <tr
           v-for="plan in plans"
           :key="[plan.name || plan.text, plan.billingCycle, plan.priceText, plan.traffic].join('|')"
-          :class="{ 'is-recommended': plan.recommended && !airport.promotionReplacement }"
+          :class="{ 'is-recommended': plan.recommended && !airport.promotionReplacement && !archived }"
         >
           <td class="plan-name" :data-label="labels.plan">
             <span class="plan-name-content">
               <strong>{{ plan.name || plan.text }}</strong>
-              <span v-if="plan.recommended && !airport.promotionReplacement" class="plan-badge">{{ labels.recommended }}</span>
+              <span v-if="plan.recommended && !airport.promotionReplacement && !archived" class="plan-badge">{{ labels.recommended }}</span>
             </span>
           </td>
-          <td :data-label="labels.price">{{ planPrice(plan) }}</td>
+          <td :data-label="labels.price">
+            <span v-if="archived && /[；、]/.test(planPrice(plan))" class="cycle-prices">
+              <span v-for="amount in planPrice(plan).split(/[；、]/)" :key="amount">{{ amount }}</span>
+            </span>
+            <template v-else>{{ planPrice(plan) }}</template>
+          </td>
           <td :data-label="labels.traffic">{{ plan.traffic || fallback }}</td>
           <td :data-label="labels.cycle">
             <span>
-              {{ plan.billingCycle || fallback }}
-              <small v-if="plan.type">{{ plan.type }}</small>
+              {{ plan.billingCycle || (archived ? archivedCycle(plan) : fallback) }}
+              <small v-if="plan.type && (!archived || plan.type !== '周期订阅')">{{ plan.type }}</small>
             </span>
           </td>
           <td class="plan-meta" :data-label="labels.features">
             {{ planMeta(plan) }}
           </td>
-          <td v-if="!airport.promotionReplacement" :data-label="labels.purchase">
+          <td v-if="!airport.promotionReplacement && !archived" :data-label="labels.purchase">
             <a v-if="!airport.officialEntryPending"
               :href="plan.purchaseHref || airport.officialHref"
               target="_blank"

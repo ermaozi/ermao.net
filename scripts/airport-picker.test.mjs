@@ -95,7 +95,8 @@ test('every match comes from a single named row of the original, unmodified cata
 })
 
 const rawData = JSON.parse(readFileSync(new URL('../docs/.vuepress/data/airport-quotes.json', import.meta.url), 'utf8'))
-const { listing, quoteDate, findOffer } = load('airport-listing', 'listing, quoteDate, findOffer', { data: rawData, pickPlan })
+const reviewData = JSON.parse(readFileSync(new URL('../docs/.vuepress/data/airport-review-prices.json', import.meta.url), 'utf8'))
+const { listing, quoteDate, findOffer } = load('airport-listing', 'listing, quoteDate, findOffer', { data: rawData, pickPlan, reviewData })
 
 test('dated price snapshots belong to the comparison page and leave historical reviews intact', () => {
   const snapshot = JSON.stringify(all)
@@ -113,6 +114,7 @@ test('dated price snapshots belong to the comparison page and leave historical r
   for (const provider of verified) {
     assert.equal(provider.historicalPlansAsOf, undefined)
     assert.equal(quoteDate(provider), rawData[provider.id].date)
+    assert.equal(provider.hasOneTimePackage === true, !!findOffer(provider, 'once', 0, 0), provider.id)
     assert.ok(provider.plans.every(p => p.price > 0 && p.traffic && p.priceText && p.name))
     assert.equal(provider.officialHref, get(provider.id).officialHref)
   }
@@ -160,4 +162,78 @@ test('payment and expiry are independent, and a starting price is not a monthly 
   assert.equal(findOffer(get('阿达西'), 'monthly', 3, 10).period, '30天')
   assert.equal(findOffer(get('runway'), 'monthly', 0, 0), undefined)
   assert.equal(listing(get('runway')).minPlanText, '品牌待核')
+})
+
+test('review editions fill the missing tables without certifying old prices', () => {
+  const original = JSON.stringify(all)
+  const displayed = all.map(listing)
+  const catalog = displayed.filter(item => !item.promotionReplacement)
+  assert.ok(catalog.every(item => item.plans.length))
+  for (const [id, review] of Object.entries(reviewData)) {
+    const entry = get(id)
+    assert.ok(entry, id)
+    assert.match(review.date, /^\d{4}-\d{2}-\d{2}$/)
+    assert.equal(new Date(review.date).toISOString().slice(0, 10), review.date)
+    assert.ok(readFileSync(new URL('../' + review.source, import.meta.url), 'utf8').length)
+    if (review.rows) {
+      assert.equal(new Set(review.rows.map(row => row.join('|'))).size, review.rows.length)
+      for (const row of review.rows) {
+        assert.equal(row.length, 5)
+        assert.ok(row.every(value => typeof value === 'string' && value.trim()))
+        for (const amount of row[1].split('；')) assert.match(amount, /^\d+(?:\.\d+)?元(?:\/(?:\d+天|月|季|半年|年|两年|三年))?$/)
+      }
+    }
+    if (rawData[id] && !entry.officialEntryPending) continue
+    const record = listing(entry)
+    assert.equal(record.historicalPlansAsOf, review.date)
+    assert.equal(record.officialHref, entry.officialHref)
+    assert.equal(record.plans.length, review.rows?.length ?? entry.plans.length)
+    assert.equal(quoteDate(record), undefined)
+    for (const kind of ['monthly', 'once']) assert.equal(findOffer(entry, kind, 0, 0), undefined, id)
+  }
+  assert.equal(JSON.stringify(all), original)
+})
+
+test('review summaries separate trials, annual totals, explicit support and unknown expiry', () => {
+  const historical = id => listing(get(id))
+  assert.equal(historical('冲上云霄').minPlanText, '10元/30天 300GB')
+  assert.equal(historical('快狸').minPlanText, '15元/月 50GB/月')
+  assert.equal(historical('一翻云').plans[0].priceText, '30元/月；86元/季；162元/半年；306元/年；576元/两年；756元/三年')
+  assert.equal(historical('u1s1').hasOneTimePackage, true)
+  assert.equal(historical('sogo云').universalSubscription, true)
+  assert.equal(historical('二猫云').officialEntryPending, true)
+  assert.equal(historical('二猫云').hasOneTimePackage, false)
+  for (const id of ['一翻云','快狸','xxai','ssone']) assert.equal(historical(id).hasOneTimePackage, 'unknown')
+  assert.equal(historical('ssone').plans.length, 6)
+  assert.equal(historical('ssone').plans.at(-1).traffic, '5000GB/年')
+  assert.equal(historical('ssone').officialHref, get('ssone').officialHref)
+  const paused = { ...get('flybit'), officialEntryPending: true }
+  assert.equal(quoteDate(paused), undefined)
+  assert.equal(findOffer(paused, 'monthly', 0, 0), undefined)
+  assert.equal(listing(paused).officialEntryPending, true)
+})
+
+test('shop price cards keep daily limits, monthly allowances and annual pools separate', () => {
+  const edge = get('edge-x')
+  assert.equal(listing(edge).minPlanText, '22.8元 200GB/月')
+  assert.equal(findOffer(edge, 'monthly', 22.8, 200).price, 22.8)
+  assert.equal(findOffer(edge, 'monthly', 22.8, 201), undefined)
+  assert.equal(findOffer(edge, 'monthly', 34.8, 300).price, 34.8)
+  assert.equal(findOffer(edge, 'monthly', 0, 800), undefined)
+  assert.equal(findOffer(edge, 'once', 0, 0), undefined)
+  const plan = (id, price) => listing(get(id)).plans.find(p => p.price === price)
+  assert.equal(plan('edge-x', 128.8).priceText, '128.8元/半年')
+  assert.equal(plan('edge-x', 168).traffic, '800GB/年')
+  assert.equal(plan('白羊星', 500).priceText, '500元/三年')
+  assert.equal(plan('白羊星', 500).traffic, '230GB/月')
+  assert.equal(plan('网际快车', 28).traffic, '60GB/天')
+  assert.equal(plan('网际快车', 68).priceText, '68元/90天')
+  assert.equal(findOffer(get('网际快车'), 'monthly', 0, 0), undefined)
+  assert.equal(findOffer(get('网际快车'), 'once', 28, 101), undefined)
+  assert.equal(findOffer(get('cocoduck'), 'monthly', 15, 100), undefined)
+  assert.equal(findOffer(get('cocoduck'), 'monthly', 17, 100).price, 17)
+  assert.equal(plan('cocoduck', 170).traffic, '100GB/月')
+  assert.equal(findOffer(get('云图高速'), 'monthly', 20, 150).price, 20)
+  assert.equal(findOffer(get('云图高速'), 'once', 0, 0), undefined)
+  assert.equal(listing(get('云图高速')).hasOneTimePackage, 'unknown')
 })

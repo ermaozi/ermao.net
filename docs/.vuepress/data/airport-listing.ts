@@ -1,10 +1,12 @@
 import data from './airport-quotes.json'
-import type { AirportRecord, AirportPlan } from './airports'
+import reviewData from './airport-review-prices.json'
+import type { AirportRecord, AirportPlan, AirportBoolean } from './airports'
 import { pickPlan } from './airport-picker'
 
 // Dated observations belong to this article. Never overwrite the source reviews
 // or combine archived tiers and newly observed tiers in one offer list.
 type Cycle = 'monthly' | 'once' | 'quarter' | 'year' | 'trial' | 'unclear'
+  | 'halfYear' | 'threeYear' | 'daily30' | 'daily90' | 'daily365'
   | 'yearPack' | 'days90' | 'days365' | 'single' | 'starting'
 type Quote = [Cycle, number, number, 'GB' | 'GiB' | 'TB' | 'TiB', string]
 type RecordSet = { date: string, note: string, offers: Quote[], reset?: string, valid30?: string[], nonExpiring?: 'unknown' | boolean, disabled?: boolean }
@@ -13,24 +15,47 @@ const sets = data as unknown as Partial<Record<string, RecordSet>>
 // for 365 days does not make the data non-expiring.
 const cycles: Record<Cycle, string> = {
   monthly: '月付', year: '年付', quarter: '季付', trial: '试用', once: '一次付清', unclear: '月付',
+  halfYear: '半年付', threeYear: '三年付', daily30: '30 天', daily90: '90 天', daily365: '365 天',
   yearPack: '年包', days90: '90 天', days365: '365 天', single: '一次性', starting: '付款周期待核',
 }
-const term: Partial<Record<Cycle, string>> = { year: '/年', yearPack: '/年', quarter: '/季', unclear: '/月', starting: '起' }
-const shared: Partial<Record<Cycle, string>> = { yearPack: '年', days90: '90天', days365: '365天' }
+const term: Partial<Record<Cycle, string>> = {
+  year: '/年', yearPack: '/年', quarter: '/季', halfYear: '/半年', threeYear: '/三年', unclear: '/月', starting: '起',
+  daily30: '/30天', daily90: '/90天', daily365: '/365天',
+}
+const allowancePeriod: Partial<Record<Cycle, string>> = {
+  yearPack: '年', days90: '90天', days365: '365天', daily30: '天', daily90: '天', daily365: '天',
+}
 const features: Partial<Record<Cycle, string>> = {
   trial: '试用价，未参与比价', unclear: '重置时间未注明', single: '有效期未注明', starting: '仅标起价',
   yearPack: '全年共用', days90: '90 天共用', days365: '365 天共用',
 }
-const conflicts: Record<string, string> = {
-  '迅达': '标价待核', '二猫云': '标价待核', '快狸': '年付折算待核', 'sogo云': '套餐待核',
-  '一翻云': '流量周期待核', u1s1: '流量周期待核', twilight: '流量周期待核', ssone: '套餐待核',
+// The date is the article edition, never a checkout observation. For providers
+// with an existing plan table the archive only corrects its summary and flags.
+type Review = {
+  source: string
+  date: string
+  summary: string
+  note: string
+  rows?: [name: string, price: string, traffic: string, cycle: string, detail: string][]
+  nonExpiring?: AirportBoolean
+  universal?: AirportBoolean
+}
+const reviews = reviewData as unknown as Partial<Record<string, Review>>
+
+function reviewedListing(item: AirportRecord, review: Review): AirportRecord {
+  const plans = review.rows?.map(([name, priceText, traffic, billingCycle, detail]): AirportPlan => ({
+    name, priceText, traffic, billingCycle, features: [detail], text: name + ' ' + billingCycle,
+  })) ?? item.plans
+  return { ...item, plans, minPlanText: review.summary, historicalPlansAsOf: review.date,
+    description: review.note, hasOneTimePackage: review.nonExpiring ?? item.hasOneTimePackage,
+    universalSubscription: review.universal ?? item.universalSubscription }
 }
 
 function describe(offer: Quote, info: RecordSet) {
   const [kind, price, amount, unit, name] = offer
   const pack = kind === 'once' || kind === 'trial'
   const days = info.reset === '30天' || !!info.valid30?.includes(name)
-  const period = shared[kind] ?? (days ? '30天' : '月')
+  const period = allowancePeriod[kind] ?? (days ? '30天' : '月')
   const traffic = amount + unit + (pack || kind === 'unclear' || kind === 'single' ? '' : '/' + period)
   const amountText = price + '元' + (term[kind] ?? '')
   return { pack, traffic, amountText, days,
@@ -39,28 +64,23 @@ function describe(offer: Quote, info: RecordSet) {
 
 export function quoteDate(item: AirportRecord): string | undefined {
   const info = sets[item.id]
-  return info?.offers.length && !info.disabled && !item.promotionReplacement ? info.date : undefined
+  return info?.offers.length && !info.disabled && !item.officialEntryPending && !item.promotionReplacement ? info.date : undefined
 }
 
 export function listing(item: AirportRecord): AirportRecord {
-  const info = sets[item.id]
-  if (!info) {
-    if (item.id === 'runway')
-      return { ...item, minPlanText: '品牌待核', hasOneTimePackage: 'unknown',
-        description: '12 月 15 日打开原来的官网，页面显示的是「拼好连」。下表是 Runway 以前的记录，暂不参加比价。' }
-    const note = conflicts[item.id]
-    if (note && !item.promotionReplacement)
-      return { ...item, minPlanText: note, description: '下表保留评测时的记录。' + note + '，下单前请看官网。' }
-    return item
-  }
   if (item.promotionReplacement) return item
+  const info = sets[item.id]
+  if (!info || item.officialEntryPending) {
+    const review = reviews[item.id]
+    return review ? reviewedListing(item, review) : item
+  }
   if (info.disabled || !info.offers.length)
     return { ...item, minPlanText: '套餐待核', description: info.note, plans: [], hasOneTimePackage: 'unknown' }
   const plans = info.offers.map((offer): AirportPlan => {
     const [kind, price, , , name] = offer
     const { pack, traffic, amountText, days } = describe(offer, info)
     const cycle = days && kind === 'monthly' ? '30 天' : cycles[kind]
-    const detail = features[kind] ?? (
+    const detail = allowancePeriod[kind] === '天' ? '每天凌晨重置' : features[kind] ?? (
       item.id === 'xsus' && pack ? '重买会覆盖余量'
         : item.id === '梦想云' && price === 8.8 ? '限速 100 Mbps'
         : pack ? '用完为止'
@@ -80,8 +100,9 @@ export function listing(item: AirportRecord): AirportRecord {
 // The threshold for a 1 TB pack is 1000 GB. A 1 TiB pack is 1024 GiB.
 export function findOffer(item: AirportRecord, mode: 'monthly' | 'once', budget: number, min: number) {
   const info = sets[item.id]
-  if (mode !== 'monthly' && mode !== 'once') return
+  if (item.officialEntryPending || (mode !== 'monthly' && mode !== 'once')) return
   if (!info) {
+    if (reviews[item.id]) return
     const match = pickPlan(item, mode, budget, min)
     return match && { ...match, amount: match.traffic + ' GB', period: '月' }
   }

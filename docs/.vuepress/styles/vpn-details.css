@@ -103,8 +103,19 @@
 .vpn-comparison-page.reader-page .vp-doc .airport-detail-list th:nth-child(2) { width: 19%; }
 .vpn-comparison-page.reader-page .vp-doc .airport-detail-list th:nth-child(4) { width: 15%; }
 .vpn-comparison-page.reader-page .vp-doc .airport-detail-list th:nth-child(5) { width: 23%; }
-.vpn-comparison-page.reader-page .vp-doc .airport-detail-list th:last-child { width: 60px; border-top-right-radius: 8px; }
-.vpn-comparison-page.reader-page .vp-doc .airport-detail-list :is(th, td):last-child { text-align: center; }
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list th:nth-child(6) { width: 60px; }
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list th:last-child { border-top-right-radius: 8px; }
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list .cycle-prices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5em), 1fr));
+  gap: 2px 8px;
+}
+@media (min-width: 720px) {
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-plan-table th:nth-child(5):last-child { width: 25%; }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list table:has(.cycle-prices) th:nth-child(2) { width: 30%; }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list table:has(.cycle-prices) th:nth-child(5):last-child { width: 19%; }
+}
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list :is(th, td):nth-child(6) { text-align: center; }
 .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td:nth-child(2) { color: var(--reader-ink); font-weight: 650; }
 .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td a { color: var(--reader-ink); font-weight: 500; }
 .vpn-comparison-page.reader-page .vp-doc .airport-detail-list :is(small, .plan-meta) { color: var(--reader-muted); font-size: 13px; }
@@ -138,8 +149,9 @@
   }
   .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td::before { color: var(--vp-c-text-2); font-weight: 500; }
   .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td.plan-name { grid-area: 1 / 1; display: block; font-size: 14px; }
-  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td:last-child { grid-area: 1 / 2; display: block; }
-  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td:is(.plan-name, :last-child)::before { content: none; }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list tr:not(:has(td:nth-child(6))) td.plan-name { grid-column: 1 / -1; }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td:nth-child(6) { grid-area: 1 / 2; display: block; }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td:is(.plan-name, :nth-child(6))::before { content: none; }
   .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td a { display: inline-block; padding: 4px 6px; }
   .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td small { display: inline; margin-left: 5px; }
 }

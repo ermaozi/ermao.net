@@ -19,8 +19,7 @@ const compareHeading = ref<HTMLHeadingElement>()
 const results = computed(() => selectorAirports.flatMap(airport => {
   const match = findOffer(airport, 'monthly', budget.value, traffic.value)
   if (!match || !airport.reviewHref) return []
-  const date = quoteDate(airport)
-  const source = date ? '官网标价 ' + date : '站内评测 ' + (selectorSourceDates[airport.reviewHref] ?? '')
+  const source = quoteDate(airport) ? '官网标价' : '站内评测 ' + (selectorSourceDates[airport.reviewHref] ?? '')
   return [{ ...airport, match, source }]
 }).sort((a, b) => a.match.price - b.match.price || a.name.localeCompare(b.name, 'zh-CN')))
 const comparisons = computed(() => results.value.filter(item => selected.value.includes(item.id)))
@@ -57,7 +56,7 @@ async function back(clear = false) {
   <section id="connection-selector" class="connection-selector" aria-labelledby="selector-title" data-tool-surface="selector">
     <h2 id="selector-title">先选客户端，再比较月付套餐</h2>
     <p>按你的设备打开安装教程，再用月预算和流量缩小范围。结果按符合条件的套餐价格升序排列，不代表速度、稳定性或推荐排名。</p>
-    <p class="source-note">月付含 30 天套餐，和汇总表的口径一致。带日期的官网标价只代表当天看到的套餐，没算优惠和年付折扣。</p>
+    <p class="source-note">月付包含 30 天套餐。这里按单买一个月的价格比较，不计优惠和年付折扣。</p>
     <div class="selector-filters">
       <label>使用设备<select v-model="device" data-tool-event="filter_change" @change="filtersChanged"><option value="desktop">Windows / macOS / Linux</option><option value="android">Android 手机 / 平板</option><option value="ios">iPhone / iPad</option></select></label>
       <label>月付预算上限<select v-model.number="budget" data-tool-event="filter_change" @change="filtersChanged"><option :value="10">10 元</option><option :value="15">15 元</option><option :value="30">30 元</option><option :value="60">60 元</option><option :value="100">100 元</option></select></label>

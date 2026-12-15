@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import type { AirportRecord, AirportBoolean } from '../data/airports'
-import { requiresReview } from '../data/airport-picker'
 import { listing, findOffer, quoteDate } from '../data/airport-listing'
 
 type Billing = 'all' | 'monthly' | 'once'
@@ -28,10 +27,9 @@ const column = computed(() => billing.value === 'once' ? '不限时包' : billin
 const offers = computed(() => catalog.value.map((item, i) => {
   const match = billing.value === 'all' ? undefined : findOffer(props.airports[i], billing.value, budget.value, quota.value)
   const raw = item.minPlanText
-  const price = raw.match(/^([\d.]+\s*元(?:起|\/(?:月|年|季))?)/)?.[1]
+  const price = raw.match(/^([\d.]+\s*元(?:起|\/(?:月|年|季|半年|30天))?)/)?.[1]
   return {
     item, index: i + 1, match,
-    date: quoteDate(item), pending: !quoteDate(item) && requiresReview(item),
     price: match ? match.price + '元' : price,
     data: match ? match.amount + (billing.value === 'monthly' ? '/' + match.period : ' 总量') : raw.slice(price?.length || 0).trim().replace(/^(\d+(?:\.\d+)?)([GT]i?B?)/i, '$1 $2'),
   }
@@ -103,7 +101,7 @@ function toggleCompare(id: string) {
       </div>
     </div>
     <div v-show="explanation" id="price-source" class="finder-note">
-      带日期的价格，我在当天看过官网套餐页。其余是写评测时的记录。没下单，没算优惠，也没把年费除以 12 当月付。
+      表里也有以前写评测时记下的价格。想看我在官网核对过的套餐，点“只看核价”。点机场名能看完整价目。历史价不参与比价。没算优惠，也没把年费除以 12 当月付。
       月付含 30 天套餐。不限时只算没有到期日的流量包，365 天包不算。按同一档的标价和流量筛，GB 和 GiB 按标称数字筛选，保留原单位。
       选择“通用订阅”能排除只支持自家软件或没确认订阅格式的机场。官网链接可能带佣金。<a href="/affiliate-disclosure/">推广说明</a>
     </div>
@@ -161,11 +159,12 @@ function toggleCompare(id: string) {
             </div>
           </td>
           <td class="airport-ranking-plan">
-            <template v-if="billing !== 'all' && !row.match"><span class="find-pending">包价待核</span></template>
+            <template v-if="billing !== 'all' && !row.match">
+              <a v-if="row.item.historicalPlansAsOf" class="find-pending" :href="'#' + row.item.id">查看套餐</a>
+              <span v-else class="find-pending">包价待核</span>
+            </template>
             <template v-else-if="row.price">
               <span class="finder-offer" :title="row.match?.title"><strong>{{ row.price }}</strong><span>{{ row.data }}</span></span>
-              <a v-if="row.date" class="quote-date" :href="'#' + row.item.id" :title="row.date + ' 查看官网标价记录'" :aria-label="row.item.name + ' ' + row.date + ' 官网核价详情'">{{ row.date.slice(5).replace('-', '/') }}<span> 核价</span></a>
-              <small v-else-if="row.pending" class="find-pending">{{ row.item.historicalPlansAsOf ? '历史价' : '待核' }}</small>
             </template>
             <span v-else class="find-pending">{{ row.data }}</span>
           </td>
@@ -188,7 +187,8 @@ function toggleCompare(id: string) {
             <span v-else aria-label="暂无群组">—</span>
           </td>
           <td class="find-compare">
-            <label v-if="!row.item.promotionReplacement">
+            <span v-if="row.item.historicalPlansAsOf && !row.item.promotionReplacement" aria-label="暂无可比套餐">—</span>
+            <label v-else-if="!row.item.promotionReplacement">
               <input type="checkbox" :checked="selected.includes(row.item.id)" :aria-label="'对比 ' + row.item.name"
                 :disabled="selected.length === 3 && !selected.includes(row.item.id)" @change="toggleCompare(row.item.id)" />
               <span>对比</span>
@@ -210,7 +210,7 @@ function toggleCompare(id: string) {
         <div class="compare-grid" :style="{ '--choices': choices.length }">
           <section v-for="c in choices" :key="c.item.id">
             <strong>{{ c.item.name }}</strong>
-            <span class="compare-source">{{ quoteDate(c.item) ? quoteDate(c.item)?.slice(5).replace('-', '/') + ' 官网标价' : '站内评测' }}</span>
+            <span class="compare-source">{{ quoteDate(c.item) ? '官网标价' : '站内评测' }}</span>
             <template v-for="kind in (['monthly','once'] as const)" :key="kind">
               <small>{{ kind === 'monthly' ? '月付' : '不限时包' }}</small>
               <b>{{ c[kind] ? c[kind]?.price + ' 元' : '—' }}</b>

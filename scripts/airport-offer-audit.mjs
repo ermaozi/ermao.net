@@ -281,6 +281,7 @@ function checkExamples(markdown, entries, items, documents, manualQuotes) {
 // Keep shared quotas, unknown validity and starting prices out of monthly and no-expiry examples.
 const quotePeriods = {
   monthly: '月付', once: '一次性', quarter: '季付', year: '年付', trial: '试用', unclear: '周期未明确',
+  halfYear: '半年付', threeYear: '三年付', daily30: '30天按日重置', daily90: '90天按日重置', daily365: '365天按日重置',
   yearPack: '全年共享', days90: '90天共享', days365: '365天共享',
   single: '一次性（未写明有效期）', starting: '起价（未标明付款周期）',
 }
