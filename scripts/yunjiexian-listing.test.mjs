@@ -16,6 +16,9 @@ const { selectorSourceDates } = evaluate(read('docs/.vuepress/data/selector-sour
 const selector = evaluate(read('docs/.vuepress/data/connection-selector.ts'), [
   'monthlyCny', 'selectorAirports',
 ], { airportRecords: data.airportRecords, selectorSourceDates })
+const { listing } = evaluate(read('docs/.vuepress/data/airport-listing.ts'), ['listing'], {
+  data: JSON.parse(read('docs/.vuepress/data/airport-quotes.json')),
+})
 const record = data.airportRecords.find(item => item.id === 'yunjiexian')
 const article = read('docs/blog/机场推荐/2026/机场推荐云界线.md')
 const json = value => JSON.parse(JSON.stringify(value))
@@ -84,6 +87,7 @@ for (const component of ['AirportRankingTable', 'AirportDetailList']) {
         airportRanking: data.airportRanking,
         airportNewListings: data.airportNewListings,
         localizeAirportRecord: item => item,
+        listing,
       }).airports.value
       assert.deepEqual(json(result.filter(item => item.rank !== undefined).map(item => item.id)), json(data.airportRanking.map(item => item.id)))
       assert.equal(result.some(item => item.id === record.id), includeNewListings)

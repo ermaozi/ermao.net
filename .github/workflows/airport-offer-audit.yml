@@ -1,0 +1,50 @@
+name: 机场套餐核对
+
+on:
+  schedule:
+    - cron: '21 23 * * *' # 北京时间每天 07:21
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.32.1
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: 安装锁定的依赖
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          mkdir -p artifacts
+      - name: 核对允许读取的公开来源
+        run: node scripts/airport-public-evidence.mjs
+      - name: 核对 FlyBit 官方入口公开标价
+        run: |
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          node scripts/airport-public-prices.mjs
+      - name: 核对站内套餐、汇总与评测
+        if: ${{ !cancelled() }}
+        run: node scripts/airport-offer-audit.mjs --json > artifacts/airport-offer-audit.json
+      - name: 保存本次核对结果
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: airport-offer-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            artifacts/airport-offer-audit.json
+            artifacts/airport-public-evidence.json
+            artifacts/airport-public-prices.json
+          retention-days: 14
+          if-no-files-found: error

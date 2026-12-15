@@ -1,6 +1,7 @@
 ---
 createTime: 2026/12/12 11:40:57
 sticky: 100
+outline: 2
 tags:
   - 科学上网
   - VPN
@@ -17,8 +18,8 @@ tags:
   - 便宜机场
   - 翻墙VPN
   - 梯子
-title: 2026 年机场推荐和 VPN 评测，附各家套餐价格
-updateTime: 2026/12/14 23:19:37
+title: 2026 年机场推荐与 VPN 评测
+updateTime: 2026/12/15 10:51:00
 permalink: /posts/vpn/
 pageClass: vpn-comparison-page reader-page
 description: 把博客里写过的机场和套餐放在一张表里。可以搜名字，比较月付和不限时流量包，查哪些机场支持小火箭、Clash。
@@ -34,15 +35,9 @@ head:
 faqFromContent: 翻墙机场推荐常见问题(FAQ)
 ---
 
-这个博客里写得最多的恐怕就是机场了。光是找一篇评测还好办，要是想看看十几块钱一个月的机场都有哪几家，一篇一篇点开就有点费劲了。
-
-所以我把各家的套餐都放到这篇文章里了。点机场名字就能看到价格和流量，想看单独写的那篇，点「评测」。
-
 <!-- more -->
 
-## 机场推荐一览表 {#airport-comparison}
-
-这些机场全列出来，手机上得划半天。这里就放前八家，找别的直接搜名字就行。
+## 机场汇总 {#airport-comparison}
 
 <AirportRankingTable include-new-listings filterable />
 
@@ -52,7 +47,7 @@ faqFromContent: 翻墙机场推荐常见问题(FAQ)
 
 *[群组]: 机场的 Telegram 群或频道。
 
-有个地方容易看岔了。比如上面 flybit 的入门套餐写着 15 元，后面的「不限时」也打了个勾。15 元买的是月付，勾的意思是他家另外还卖不限时流量包。
+[按用量挑套餐](#quick-choice) · [月付](#monthly-airport-plans) · [不限时包](#one-time-airport-plans) · [小火箭与 Clash](#ios-subscription)
 
 <details>
 <summary>这个表是怎么排的？</summary>
@@ -63,19 +58,19 @@ faqFromContent: 翻墙机场推荐常见问题(FAQ)
 
 </details>
 
-## 一个月用多少流量 {#quick-choice}
+## 月付还是买流量包 {#quick-choice}
 
 假如你现在用的套餐是 200G 一个月，月底一看还剩 160G。下个月换个 100G 的照样用不完。要是每个月都剩这么多，倒是可以算算买个[不限时流量包](#one-time-airport-plans)划不划算。
 
 还没用过机场的同学，我的建议是买一个月试试。平时查点资料，偶尔看看视频，跟天天晚上开着 4K 看 YouTube，用的流量差得可就多了。
 
-下面这个小工具可以按预算找[月付套餐](#monthly-airport-plans)。有些机场只查得到年付价格，工具里就没放，搜不到的可以回[上面的表](#airport-comparison)里找。
+拿 [FlyBit](/blog/flybit/) 的 128G 算一笔账。每月用 40G，三个月刚好用掉 120G。月付得交三次 15 元，一共 **45 元**。买个 **36 元** 的不限时包，还能剩 8G。
 
 <ConnectionTools />
 
 ## 几家便宜的机场 {#airport-plan-shortlist}
 
-这里挑几家举个例子。价格是我整理文章时记下来的，跟官网有出入的话，以付款页面为准。
+12 月 15 日又看了一遍，XSUS 原来 10 块钱一个月的 168G，现在得花 12 块了。[阿达西](#阿达西)倒还是 3 块钱，不过只剩 10G，能用 30 天。
 
 ### 月付套餐记录 {#monthly-airport-plans}
 
@@ -83,24 +78,26 @@ faqFromContent: 翻墙机场推荐常见问题(FAQ)
 
 | 机场 | 首次付 1 个月 | 每月流量 | 通用订阅 |
 | --- | ---: | ---: | --- |
+| [梦想云](/blog/mengxiangyun/) | 8.8 元 | 100 GB | 无 |
 | [XXYun](/blog/xxyun/) | 9.99 元 | 100 GB | 有 |
-| [FlyBit](/blog/flybit/) | 15 元 | 128 GB | 有 |
-| [光年梯](/blog/guangnianti/) | 18 元 | 110 GB | 无 |
-| [一翻云](/article/yifanyun/) | 30 元 | 150 GB | 无 |
+| [XSUS](/blog/xsus/) | 12 元 | 168 GB | 有 |
+| [FlyBit](/blog/flybit/) | 15 元 | 128 GiB | 有 |
 
-年付另算。拿一翻云的 VIP1 来说，年付 306 元，算下来是 25.50 元/月。你要是只准备掏 25 块 5，买不到。单买一个月得花 30 元。
+年付另算。拿[以前记录的一翻云 VIP1](/article/yifanyun/) 来说，年付 306 元，算下来是 25.50 元/月。你要是只准备掏 25 块 5，买不到。单买一个月得花 30 元。
 
 还有一种便宜是头一个月便宜。[浪网 150GB 的套餐](/blog/wangwang-airport/)原价一个月 30 元，按新用户首单六折算，第一次付 18 元。续费时就不能再按首单价算了。年付标准套餐、流量包和定制包不参加这个活动。
 
 ### 一次性不限时流量包 {#one-time-airport-plans}
 
+买之前看一眼有效期。[锦云](#锦云)有两个 100G 的包，一个 16.9 元，一个 99 元。便宜的那个 365 天到期，贵的才是用完为止。
+
 | 机场 | 一次付清 | 总流量 |
 | --- | ---: | ---: |
-| [网际快车](/blog/wangjikuaiche-review-price/) | 6.8 元 | 20 GB |
-| [FlyBit](/blog/flybit/#flybit机场套餐价格) | 36 元 | 128 GB |
+| [网际快车](/blog/wangjikuaiche-review-price/) | 24 元 | 100 GB |
+| [FlyBit](/blog/flybit/#flybit机场套餐价格) | 36 元 | 128 GiB |
 | [XXYun](/blog/xxyun/) | 66.66 元 | 500 GB |
 
-举个例子。20G 的流量包买来放在手机上出差用，这个月用了 2G，下个月还剩 18G。碰上两个星期没出门，一点流量没用，倒也不心疼。
+网际快车还有个 6.8 元的 20G 包，官网写着“试用套餐”。拿这个包放在手机上出差用，这个月用了 2G，下个月还剩 18G。碰上两个星期没出门，一点流量没用，倒也不心疼。
 
 不过，不限时也得看机场能开多久。真要买几千 G 用上好几年，我是不太放心的。像 flybit 这种月付和不限时都卖的，我在[这篇文章里算了笔账](/blog/flybit/#flybit机场套餐价格)。
 
@@ -110,7 +107,7 @@ faqFromContent: 翻墙机场推荐常见问题(FAQ)
 
 手机、电脑、路由器都要挂着的，还得看能同时用几台设备。流量几号重置、能不能结转，付了钱以后能不能退款，各家规矩都不一样。有[试用](#offers)的话，正好拿自己家里的宽带试试。
 
-## 小火箭和 Clash Mi 的节点订阅怎么选？ {#ios-subscription}
+## 小火箭和 Clash 用哪种订阅 {#ios-subscription}
 
 小火箭的钱是在 App Store 付的，机场的钱是在机场官网付的。两个地方各收各的。已经买了机场的，去后台找找「一键导入」或者「复制订阅」。
 
@@ -237,7 +234,7 @@ faqFromContent: 翻墙机场推荐常见问题(FAQ)
 
 机场跑不跑路我可猜不出来，能做的就是少充点钱。按月付，万一赶上跑路，起码没把后面十一个月的钱也搭进去。
 
-## 好用的VPN机场详细评测与套餐价格
+## 各家详细套餐 {#好用的vpn机场详细评测与套餐价格}
 
 <span id="总结-2026年如何找到最好用的vpn和便宜机场"></span>
 

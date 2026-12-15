@@ -99,8 +99,23 @@ watch(() => route.hash, hash => {
   if (tool) void show(tool)
   else if (active.value) { ownedEntry = false; hide() }
 })
-onMounted(() => { document.addEventListener('click', preventClickThrough, true); const tool = fromHash(route.hash); if (tool) void show(tool) })
-onBeforeUnmount(() => { document.removeEventListener('click', preventClickThrough, true); if (active.value) hide(false) })
+let removeGuard: (() => void) | undefined
+onMounted(() => {
+  // Plume debounces outline updates and temporarily clears scrollBehavior
+  // while replacing the hash. A pending update must not close a new dialog.
+  removeGuard = router.beforeEach((to, from) => {
+    if (dialog.value?.open && !closing && fromHash(from.hash) && !fromHash(to.hash)
+      && to.path === from.path && router.options.scrollBehavior === undefined) return false
+  })
+  document.addEventListener('click', preventClickThrough, true)
+  const tool = fromHash(route.hash)
+  if (tool) void show(tool)
+})
+onBeforeUnmount(() => {
+  removeGuard?.()
+  document.removeEventListener('click', preventClickThrough, true)
+  if (active.value) hide(false)
+})
 </script>
 
 <template>

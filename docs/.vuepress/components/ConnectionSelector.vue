@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
-import { clientGuides, selectorAirports } from '../data/connection-selector'
+import { clientGuides } from '../data/connection-selector'
+import { getAirportSummaryList } from '../data/airports'
+import { findOffer, quoteDate } from '../data/airport-listing'
+import { selectorSourceDates } from '../data/selector-source-dates'
+
+const selectorAirports = getAirportSummaryList(true)
 
 const device = ref<keyof typeof clientGuides>('desktop')
 const budget = ref(30)
@@ -12,8 +17,11 @@ const compareButton = ref<HTMLButtonElement>()
 const resetButton = ref<HTMLButtonElement>()
 const compareHeading = ref<HTMLHeadingElement>()
 const results = computed(() => selectorAirports.flatMap(airport => {
-  const match = airport.comparablePlans.find(item => item.price <= budget.value && item.traffic >= traffic.value)
-  return match ? [{ ...airport, match }] : []
+  const match = findOffer(airport, 'monthly', budget.value, traffic.value)
+  if (!match || !airport.reviewHref) return []
+  const date = quoteDate(airport)
+  const source = date ? '官网标价 ' + date : '站内评测 ' + (selectorSourceDates[airport.reviewHref] ?? '')
+  return [{ ...airport, match, source }]
 }).sort((a, b) => a.match.price - b.match.price || a.name.localeCompare(b.name, 'zh-CN')))
 const comparisons = computed(() => results.value.filter(item => selected.value.includes(item.id)))
 const visibleResults = computed(() => showAll.value ? results.value : results.value.slice(0, 6))
@@ -49,10 +57,10 @@ async function back(clear = false) {
   <section id="connection-selector" class="connection-selector" aria-labelledby="selector-title" data-tool-surface="selector">
     <h2 id="selector-title">先选客户端，再比较月付套餐</h2>
     <p>按你的设备打开安装教程，再用月预算和流量缩小范围。结果按符合条件的套餐价格升序排列，不代表速度、稳定性或推荐排名。</p>
-    <p class="source-note">工具整理：2026-10-03。套餐来自站内评测；各卡片显示来源编辑日期，非当日价格核验。仅纳入明确人民币月付价格与 GB / TB 流量的套餐，不使用优惠码、年付折算或缺失数据；实际付款与兼容格式请在购买前确认。</p>
+    <p class="source-note">月付含 30 天套餐，和汇总表的口径一致。带日期的官网标价只代表当天看到的套餐，没算优惠和年付折扣。</p>
     <div class="selector-filters">
       <label>使用设备<select v-model="device" data-tool-event="filter_change" @change="filtersChanged"><option value="desktop">Windows / macOS / Linux</option><option value="android">Android 手机 / 平板</option><option value="ios">iPhone / iPad</option></select></label>
-      <label>月付预算上限<select v-model.number="budget" data-tool-event="filter_change" @change="filtersChanged"><option :value="10">10 元</option><option :value="30">30 元</option><option :value="60">60 元</option><option :value="100">100 元</option></select></label>
+      <label>月付预算上限<select v-model.number="budget" data-tool-event="filter_change" @change="filtersChanged"><option :value="10">10 元</option><option :value="15">15 元</option><option :value="30">30 元</option><option :value="60">60 元</option><option :value="100">100 元</option></select></label>
       <label>每月最低流量<select v-model.number="traffic" data-tool-event="filter_change" @change="filtersChanged"><option :value="50">50 GB</option><option :value="100">100 GB</option><option :value="300">300 GB</option><option :value="500">500 GB</option><option :value="2000">2000 GB</option></select></label>
     </div>
     <div class="client-guides">
@@ -69,10 +77,10 @@ async function back(clear = false) {
       <h3 ref="compareHeading" tabindex="-1">已选套餐对比</h3>
       <div class="selector-cards">
         <article v-for="item in comparisons" :key="item.id" class="selector-card">
-          <h4>{{ item.name }}</h4><p>{{ item.match.plan.name || '来源所列套餐' }}</p>
-          <dl><dt>月付价格</dt><dd>{{ item.match.plan.priceText }}</dd><dt>套餐流量</dt><dd>{{ item.match.plan.traffic }}</dd><dt>通用订阅记录</dt><dd>{{ item.universalSubscription === true ? '站内记录支持，仍需确认客户端格式' : item.universalSubscription === false ? '站内记录不支持' : '暂无资料，购买前确认' }}</dd></dl>
-          <p class="source-note">来源编辑：{{ item.sourceDate || '未标注' }}</p>
-          <a :href="item.reviewHref" data-tool-event="provider_click">查看 {{ item.name }} 套餐原文 →</a>
+          <h4>{{ item.name }}</h4><p>{{ item.match.title || '来源所列套餐' }}</p>
+          <dl><dt>月付价格</dt><dd>{{ item.match.price }} 元/{{ item.match.period }}</dd><dt>套餐流量</dt><dd>{{ item.match.amount }}/{{ item.match.period }}</dd><dt>通用订阅记录</dt><dd>{{ item.universalSubscription === true ? '站内记录支持，仍需确认客户端格式' : item.universalSubscription === false ? '站内记录不支持' : '暂无资料，购买前确认' }}</dd></dl>
+          <p class="source-note">{{ item.source }}</p>
+          <a :href="item.reviewHref" data-tool-event="provider_click">查看 {{ item.name }} 评测 →</a>
         </article>
       </div>
       <div class="selector-toolbar"><button type="button" data-tool-event="compare_click" @click="back()">返回筛选结果</button><button type="button" data-tool-event="reset" @click="back(true)">取消对比并清空选择</button></div>
@@ -80,9 +88,9 @@ async function back(clear = false) {
     <div v-else-if="results.length" class="selector-cards">
       <article v-for="item in visibleResults" :key="item.id" class="selector-card">
         <h3>{{ item.name }}</h3>
-        <p class="plan-price">{{ item.match.plan.priceText }} · {{ item.match.plan.traffic }}</p>
-        <p>{{ item.match.plan.name || '来源所列套餐' }}</p>
-        <p class="source-note">来源编辑：{{ item.sourceDate || '未标注' }}；价格待购买前复核。</p>
+        <p class="plan-price">{{ item.match.price }} 元/{{ item.match.period }} · {{ item.match.amount }}/{{ item.match.period }}</p>
+        <p>{{ item.match.title || '来源所列套餐' }}</p>
+        <p class="source-note">{{ item.source }}</p>
         <a :href="item.reviewHref" data-tool-event="provider_click">查看 {{ item.name }} 套餐与风险 →</a>
         <button type="button" :aria-pressed="selected.includes(item.id)" :disabled="selected.length >= 3 && !selected.includes(item.id)" data-tool-event="compare_click" @click="toggle(item.id)">{{ selected.includes(item.id) ? '取消对比' : '加入对比' }} · {{ item.name }}</button>
       </article>

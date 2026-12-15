@@ -5,10 +5,12 @@ const { request } = require('node:http')
 const { mkdirSync, writeFileSync } = require('node:fs')
 const { resolve } = require('node:path')
 const { chromium } = require('playwright')
+const quotes = require('../docs/.vuepress/data/airport-quotes.json')
 
 const port = 4174
 const base = `http://127.0.0.1:${port}`
 const output = resolve('artifacts/airport-summary')
+const compactText = text => text.replace(/\s+/gu, '')
 const delay = ms => new Promise(done => setTimeout(done, ms))
 // A HEAD probe avoids leaving a large HTML response unread in Node's fetch parser.
 const ready = () => new Promise((resolve, reject) => {
@@ -42,14 +44,12 @@ async function main() {
           await page.locator(kind === 'comparison' ? '.airport-ranking-table' : '.airport-card-grid').waitFor()
           if (kind === 'comparison' && width < 720) {
             const detail = page.locator('.airport-detail-item').filter({ has: page.locator('#superbiu') })
-            const history = detail.locator('.airport-plan-history')
             assert.equal(await detail.locator('.airport-plan-wrap').evaluate(el => getComputedStyle(el).contentVisibility), 'auto')
-            // Render the historical note as a reader scrolling the page would, not through a forced layout read.
-            await history.scrollIntoViewIfNeeded()
-            await page.waitForFunction(() => {
-              const section = document.getElementById('superbiu')?.closest('.airport-detail-item')
-              const note = section?.querySelector('.airport-plan-history')
-              return note?.innerText.includes('2026-02-24')
+            // Exercise lazy rendering with the current Chinese plan or the English archive.
+            const firstEntry = detail.locator(language === 'zh' ? '.airport-plan-table tbody tr:first-child' : '.airport-plan-history')
+            await firstEntry.scrollIntoViewIfNeeded()
+            await page.waitForFunction(({ entry, expected }) => entry.innerText.includes(expected), {
+              entry: await firstEntry.elementHandle(), expected: language === 'zh' ? '26元/月' : '2026-02-24',
             })
             // The exhaustive box checks below need all rows at once. An actual deep link exercises the full-layout fallback.
             await page.goto(`${base}${path}#superbiu`, { waitUntil: 'networkidle' })
@@ -67,39 +67,95 @@ async function main() {
             if (language === 'zh') {
               const input = filters.getByRole('searchbox')
               const rows = page.locator('.airport-ranking-table tbody tr:visible')
-              const more = page.getByRole('button', { name: '展开全部 71 家' })
-              assert.equal(await rows.count(), 8)
+              const oneTime = filters.getByLabel('有不限时包')
+              const universal = filters.getByLabel('通用订阅')
+              const details = await page.locator('.airport-detail-item > h3[id]').evaluateAll(nodes => nodes.map(node => node.id))
+              assert.equal(details.length, 71)
+              assert.equal(new Set(details).size, 71)
+              assert.equal(details.at(-1), 'dalaoyun')
+              const expectedRows = details.map((id, index) => ['#' + id, String(index + 1)])
+              const assertFullList = async () => {
+                assert.equal(await input.inputValue(), '')
+                assert.equal(await oneTime.isChecked(), false)
+                assert.equal(await universal.isChecked(), false)
+                assert.equal(await page.locator('.ranking-empty').isVisible(), false)
+                const wrapper = page.locator('.airport-ranking-wrap')
+                assert.equal(await wrapper.getByRole('button', { name: /展开|收起/, includeHidden: true }).count(), 0)
+                assert.equal(await rows.count(), 71)
+                const actual = await rows.evaluateAll(nodes => nodes.map(row => [
+                  row.querySelector('.airport-ranking-name a').getAttribute('href'),
+                  row.querySelector('.airport-ranking-rank').innerText.trim(),
+                ]))
+                assert.deepEqual(actual, expectedRows, 'Visible rows must follow the numbered detail sections')
+                // Playwright checks that a reader can reach the last link without navigating.
+                await rows.last().locator('.airport-ranking-name a[href="#dalaoyun"]').click({ trial: true })
+              }
+              const shopRow = id => rows.filter({ has: page.locator('.airport-ranking-name a[href="#' + id + '"]') })
+              await assertFullList()
+              assert.equal(await shopRow('ssone').locator('.airport-ranking-plan').innerText(), '套餐待核')
+              assert.equal(await shopRow('ssone').locator('.finder-links a[target="_blank"]').first().getAttribute('href'),
+                'https://www.flybit6202.com/#/register?code=MmE2PsQJ')
+              await page.locator('.filter-checked').click()
+              assert.equal(await rows.count(), Object.keys(quotes).length)
+              const checkedIds = await rows.locator('.quote-date').evaluateAll(links => links.map(link => link.getAttribute('href').slice(1)))
+              assert.deepEqual(checkedIds.sort(), Object.keys(quotes).sort())
+              assert.equal(await shopRow('ssone').count(), 0)
+              for (const [id, price] of [
+                ['xsus', '12元168GB/月'], ['网际快车', '24元100GB不限时'], ['灯塔cloud', '69.99元/季80GB/30天'],
+                ['superbiu', '26元50GB/月'], ['阿达西', '3元10GB/30天'], ['miaomiaoyun', '6元128GB/30天'],
+              ]) {
+                assert.equal(compactText(await shopRow(id).locator('.finder-offer').innerText()), price, id)
+              }
+              await page.getByLabel('月付预算上限').selectOption('15')
+              await page.getByLabel('每月最低流量').selectOption('100')
+              assert.equal(await shopRow('灯塔cloud').count(), 0)
+              assert.equal(await shopRow('superbiu').count(), 0)
+              await universal.check()
+              assert.ok(await rows.count() >= 3)
+              for (const price of await rows.locator('.finder-offer').allInnerTexts()) {
+                const match = compactText(price).match(/^(\d+(?:\.\d+)?)元(\d+(?:\.\d+)?)Gi?B\/(?:月|30天)$/)
+                assert.ok(match && Number(match[1]) <= 15 && Number(match[2]) >= 100, price)
+              }
+              for (const id of ['flybit', 'xxyun', 'xsus']) await shopRow(id).locator('.find-compare input').check()
+              await page.locator('.find-go').click()
+              const comparisons = page.locator('.compare-grid section')
+              assert.equal(await comparisons.count(), 3)
+              assert.deepEqual(await comparisons.locator('b:first-of-type').allInnerTexts(), ['15 元', '9.99 元', '12 元'])
+              assert.deepEqual(await comparisons.locator('b:first-of-type + span').allInnerTexts(), ['128 GiB/月', '100 GB/月', '168 GB/月'])
+              await page.keyboard.press('Escape')
+              await page.locator('.find-clear').click()
+              await filters.getByRole('button', { name: '重置' }).click()
+              await assertFullList()
               await input.fill('云界线')
               assert.equal(await rows.count(), 1)
               assert.equal(await rows.locator('.airport-ranking-rank').innerText(), '12')
               await input.press('Escape')
-              assert.equal(await rows.count(), 8)
-              await more.click()
-              assert.equal(await rows.count(), 71)
-              assert.equal(await page.evaluate(() => document.activeElement.closest('tr')?.rowIndex), 9)
-              await page.getByRole('button', { name: '收起列表' }).click()
-              assert.equal(await rows.count(), 8)
-              await more.click()
-              const original = await rows.count()
-              assert.equal(original, 71)
+              await assertFullList()
+              await input.fill('云界线')
+              assert.equal(await rows.count(), 1)
+              await input.clear()
+              await assertFullList()
               const provider = rows.filter({ has: page.locator('a[href="#flybit"]') })
               const index = await provider.locator('.airport-ranking-rank').innerText()
               await input.fill(' Ｆly Bit ')
               assert.equal(await rows.count(), 1)
               assert.equal(await provider.locator('.airport-ranking-rank').innerText(), index)
-              await filters.getByLabel('有不限时包').check()
-              await filters.getByLabel('通用订阅').check()
+              await oneTime.check()
+              await universal.check()
               assert.equal(await provider.count(), 1)
               await input.fill('一翻云')
               assert.equal(await rows.count(), 0)
               assert(await page.locator('.ranking-empty').isVisible())
-              await filters.getByLabel('通用订阅').uncheck()
+              await universal.uncheck()
               assert.equal(await rows.count(), 1)
               await input.press('Escape')
-              assert.equal(await rows.count(), original)
+              await assertFullList()
+              await universal.check()
+              await oneTime.check()
               await input.fill('does-not-exist')
+              assert.equal(await rows.count(), 0)
               await filters.getByRole('button', { name: '重置' }).click()
-              assert.equal(await rows.count(), original)
+              await assertFullList()
             }
           }
           const result = await page.evaluate(() => {
@@ -147,12 +203,32 @@ async function main() {
           assert.equal(await page.locator('a[href="https://t.me/ermaov1"]').count(), 0, 'Unverified Telegram link must not render')
           if (kind === 'comparison') {
             const superbiu = page.locator('.airport-detail-item').filter({ has: page.locator('#superbiu') })
-            assert.match(await superbiu.locator('.airport-detail-meta').innerText(), language === 'en' ? /Price unverified/ : /现价待核实/)
-            assert.match(await superbiu.locator('.airport-plan-history').innerText(), /2026-02-24/)
-            assert.match(await superbiu.locator('.airport-plan-history').innerText(), language === 'en' ? /Current prices and availability are unverified/ : /现价与是否仍在售待核实/)
-            assert.equal(await superbiu.locator('.airport-plan-table thead th').nth(1).innerText(), language === 'en' ? 'Historical price' : '历史价')
-            assert.equal(await superbiu.locator('.airport-plan-table tbody tr').count(), 4)
-            if (width === 390 || width === 1440) await superbiu.screenshot({ path: resolve(output, `${language}-superbiu-history-${width}.png`) })
+            const meta = await superbiu.locator('.airport-detail-meta').innerText()
+            const history = superbiu.locator('.airport-plan-history')
+            const priceHeading = await superbiu.locator('.airport-plan-table thead th').nth(1).innerText()
+            const plans = superbiu.locator('.airport-plan-table tbody tr')
+            if (language === 'en') {
+              assert.match(meta, /Price unverified/)
+              assert.match(await history.innerText(), /2026-02-24/)
+              assert.match(await history.innerText(), /Current prices and availability are unverified/)
+              assert.equal(priceHeading, 'Historical price')
+              assert.equal(await plans.count(), 4)
+            } else {
+              assert.match(compactText(meta), /26元50GB\/月/)
+              assert.equal(await history.count(), 0)
+              assert.equal(priceHeading, '价格')
+              assert.equal(await superbiu.locator('.quote-source').innerText(), quotes.superbiu.date + ' 官网标价')
+              const tiers = await plans.evaluateAll(rows => rows.map(row =>
+                Array.from(row.cells).slice(1, 5).map(cell => cell.textContent.replace(/\s+/gu, ''))))
+              assert.equal(tiers.length, 14)
+              assert.ok(tiers.some(([price, data]) => price === '26元/月' && data === '50GB/月'))
+              assert.ok(tiers.some(([price, data]) => price === '54元/季' && data === '30GB/月'))
+              assert.ok(tiers.some(([price, data, , note]) => price === '178元/年' && data === '240GB/年' && note.includes('全年共用')))
+            }
+            if (width === 390 || width === 1440) {
+              const view = language === 'en' ? 'history' : 'plans'
+              await superbiu.screenshot({ path: resolve(output, `${language}-superbiu-${view}-${width}.png`) })
+            }
             const expected = Array.from({ length: language === 'zh' ? 71 : 70 }, (_, i) => i + 1)
             assert.deepEqual(result.numbers, expected, `${language}/${width}: missing list number`)
             assert.deepEqual(result.detailNumbers, expected, `${language}/${width}: detail numbers disagree`)
@@ -160,7 +236,8 @@ async function main() {
             assert.equal(await dalaoyun.locator('.airport-plan-table tbody tr').count(), 8)
             assert.match(await dalaoyun.innerText(), language === 'en' ? /No independent tests/ : /无本站独立实测/)
             const dalaoyunRow = page.locator('.airport-ranking-table tbody tr').filter({ has: page.locator('a[href="#dalaoyun"]') })
-            assert.match(await dalaoyunRow.innerText(), language === 'en' ? /CNY 15 50GB\/month/ : /15元 50GB\/月/)
+            const plan = await dalaoyunRow.locator('.airport-ranking-plan').innerText()
+            assert.equal(compactText(plan), compactText(language === 'en' ? 'CNY 15 50GB/month' : '15元 50GB/月'))
             await dalaoyunRow.locator('a[href="#dalaoyun"]').click()
             await page.locator('#dalaoyun').waitFor()
             const referral = dalaoyun.locator('a[href="https://ermaozi.dalaoyunaff.com/#/?code=sEyr5n3v"]').first()
@@ -179,10 +256,10 @@ async function main() {
                   return [id, rows.filter(row => row.cells[3].textContent.includes('不限时流量包')).length]
                 }),
               ))
-              assert.deepEqual(planCounts, { xsus: 4, 网际快车: 3, superbiu: 4, runway: 1, sogo云: 4 })
+              assert.deepEqual(planCounts, { xsus: 4, 网际快车: 6, superbiu: 0, runway: 1, sogo云: 4 })
               for (const [id, text] of [['极连云', '96元/年 60GB/月'], ['光速云', '99元/年 59GB/月']]) {
                 const annual = page.locator('.airport-ranking-table tbody tr').filter({ has: page.locator(`a[href="#${id}"]`) })
-                assert.equal(await annual.locator('.airport-ranking-plan').innerText(), text)
+                assert.equal(compactText(await annual.locator('.airport-ranking-plan').innerText()), compactText(text))
               }
               if (width === 1440) await row.screenshot({ path: resolve(output, 'yunjiexian-number.png') })
               if (width === 390) await row.screenshot({ path: resolve(output, 'yunjiexian-mobile.png') })

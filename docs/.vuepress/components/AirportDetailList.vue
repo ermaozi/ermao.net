@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useLang } from 'vuepress/client'
 import { getAirportSummaryList, type AirportBoolean } from '../data/airports'
 import { localizeAirportRecord } from '../data/airports-i18n'
+import { listing, quoteDate } from '../data/airport-listing'
 import AirportPlanTable from './AirportPlanTable.vue'
 
 const props = defineProps<{ includeNewListings?: boolean; newListingIds?: string[] }>()
@@ -13,7 +14,7 @@ const listedAirports = computed(() =>
 const lang = useLang()
 const isEnglish = computed(() => lang.value?.startsWith('en'))
 const airports = computed(() =>
-  listedAirports.value.map(item => isEnglish.value ? localizeAirportRecord(item) : item),
+  listedAirports.value.map(item => isEnglish.value ? localizeAirportRecord(item) : listing(item)),
 )
 
 const boolText = (value: AirportBoolean) => {
@@ -44,7 +45,7 @@ const labels = computed(() => isEnglish.value
       number: '列表序号',
       meta: '机场基础信息',
       official: '官网地址',
-      minimum: '最低订阅',
+      minimum: '入门套餐',
       universal: '通用订阅',
       nonExpiring: '不限时',
       group: 'TG 群组',
@@ -59,6 +60,7 @@ const labels = computed(() => isEnglish.value
       <h3 :id="item.id">
         <span class="airport-detail-rank" :aria-label="`${labels.number} ${index + 1}`">{{ index + 1 }}</span>
         {{ item.name }}
+        <a v-if="!isEnglish" href="#airport-comparison" class="detail-back">回到汇总 ↑</a>
       </h3>
 
       <p v-if="item.promotionReplacement" class="airport-detail-description">
@@ -86,10 +88,11 @@ const labels = computed(() => isEnglish.value
       </div>
 
       <p v-if="!item.promotionReplacement" class="airport-detail-description">
+        <span v-if="!isEnglish && quoteDate(item)" class="quote-source">{{ quoteDate(item) }} 官网标价</span>
         {{ item.description }}
       </p>
 
-      <AirportPlanTable v-if="!item.promotionReplacement" :airport-id="item.id" />
+      <AirportPlanTable v-if="!item.promotionReplacement" :airport-id="item.id" :listing-override="!isEnglish ? item : undefined" />
     </article>
   </section>
 </template>
@@ -196,4 +199,3 @@ const labels = computed(() => isEnglish.value
   }
 }
 </style>
-

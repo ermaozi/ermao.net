@@ -1,0 +1,145 @@
+/* 供应商详情只用一道分隔线，套餐表下方不再叠加两层外边距。 */
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list {
+  gap: 22px;
+  grid-template-columns: minmax(0, 1fr);
+  font-variant-numeric: tabular-nums;
+}
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list :is(a, tr, th, td) { box-sizing: border-box; }
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-detail-item:not(:last-child) {
+  padding-bottom: 22px;
+  border-color: var(--reader-rule);
+}
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list h3 {
+  margin: 0;
+  gap: 9px;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.45;
+}
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-detail-rank {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  color: var(--reader-ink);
+  background: var(--reader-wash);
+}
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list h3:target .airport-detail-rank {
+  background: var(--reader-ink);
+  color: var(--vp-c-bg);
+}
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-detail-description {
+  margin: 8px 0 0;
+  font-size: .95em;
+  color: color-mix(in srgb, var(--vp-c-text-1) 86%, var(--vp-c-bg));
+  line-height: 1.75;
+}
+
+/* 订阅项为正文，只有能点开的链接带底色。 */
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-detail-meta {
+  gap: 6px 10px;
+  margin: 8px 0 0;
+  align-items: center;
+}
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-detail-meta span {
+  order: -1;
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  color: var(--vp-c-text-2);
+  background: none;
+}
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-detail-meta span:first-of-type {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-detail-meta a {
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--reader-wash);
+  color: var(--reader-ink);
+  font-weight: 600;
+  justify-content: center;
+}
+@media (min-width: 720px) {
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-detail-meta a:first-child:not(:only-child) { margin-left: auto; }
+}
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list a:hover { text-decoration: underline; }
+
+/* 给多周期报价留出换行空间，收紧最右侧的购买栏。 */
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-plan-wrap {
+  margin: 12px 0 0;
+  border-radius: 9px;
+  border-color: var(--reader-rule);
+}
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list :is(.airport-plan-history, .airport-plan-empty) {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--reader-paper);
+  color: var(--reader-muted);
+  font-size: 13px;
+}
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-plan-empty { margin-top: 10px; }
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-plan-table {
+  line-height: 1.5;
+  table-layout: fixed;
+}
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list tr {
+  border-top: 0;
+  border-color: var(--reader-rule);
+  background: transparent;
+}
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list :is(th, td) {
+  padding: 8px 10px;
+  border-color: var(--reader-rule);
+}
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list th {
+  font-size: 13px;
+  background: var(--reader-wash);
+  color: var(--reader-ink);
+  font-weight: 600;
+}
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list th:first-child { width: 18%; border-top-left-radius: 8px; }
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list th:nth-child(2) { width: 19%; }
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list th:nth-child(4) { width: 15%; }
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list th:nth-child(5) { width: 23%; }
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list th:last-child { width: 60px; border-top-right-radius: 8px; }
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list :is(th, td):last-child { text-align: center; }
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list td:nth-child(2) { color: var(--reader-ink); font-weight: 650; }
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list td a { color: var(--reader-ink); font-weight: 500; }
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list :is(small, .plan-meta) { color: var(--reader-muted); font-size: 13px; }
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list .plan-name strong { font-weight: 600; margin-right: 0; }
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list tbody tr:hover { background: var(--reader-paper); }
+.vpn-comparison-page.reader-page .vp-doc .airport-detail-list tbody tr.is-recommended { background: var(--reader-wash); }
+
+/* 手机端继续使用组件的字段名，套餐名称与购买链接共享一行。 */
+@media (max-width: 719px) {
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-detail-meta { gap: 5px 8px; }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-detail-meta span { flex: 1 0 45%; }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-detail-meta span:first-of-type { flex-basis: 100%; }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-detail-meta a {
+    flex: 1 0 25%;
+    min-height: 34px;
+    padding-inline: 3px;
+  }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list .airport-plan-table { display: block; }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    padding: 10px 12px;
+    align-items: center;
+  }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td {
+    grid-column: 1 / -1;
+    grid-template-columns: 4.5em minmax(0, 1fr);
+    gap: 8px;
+    padding: 0;
+  }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td::before { color: var(--vp-c-text-2); font-weight: 500; }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td.plan-name { grid-area: 1 / 1; display: block; font-size: 14px; }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td:last-child { grid-area: 1 / 2; display: block; }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td:is(.plan-name, :last-child)::before { content: none; }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td a { display: inline-block; padding: 4px 6px; }
+  .vpn-comparison-page.reader-page .vp-doc .airport-detail-list td small { display: inline; margin-left: 5px; }
+}

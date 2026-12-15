@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useLang } from 'vuepress/client'
-import { airportRecords, type AirportPlan } from '../data/airports'
+import { airportRecords, type AirportPlan, type AirportRecord } from '../data/airports'
 import { localizeAirportRecord } from '../data/airports-i18n'
 
 const props = defineProps<{
   airportId: string
+  listingOverride?: AirportRecord
 }>()
 
 const sourceAirport = computed(() =>
-  airportRecords.find(item => item.id === props.airportId || item.name === props.airportId),
+  props.listingOverride ?? airportRecords.find(item => item.id === props.airportId || item.name === props.airportId),
 )
 
 const lang = useLang()
@@ -99,7 +100,7 @@ const planMeta = (plan: AirportPlan) => {
       <tbody>
         <tr
           v-for="plan in plans"
-          :key="plan.name || plan.text"
+          :key="[plan.name || plan.text, plan.billingCycle, plan.priceText, plan.traffic].join('|')"
           :class="{ 'is-recommended': plan.recommended && !airport.promotionReplacement }"
         >
           <td class="plan-name" :data-label="labels.plan">
@@ -276,4 +277,3 @@ const planMeta = (plan: AirportPlan) => {
   }
 }
 </style>
-
