@@ -3809,6 +3809,7 @@ export const airportSources: AirportSource[] = [
   {
     id: 'yunjing',
     name: '云镜机场',
+    reviewHref: '/blog/yunjing/',
     rankChangeLabel: '新上',
     newListing: true,
     officialHref: 'https://invite.yunjingvip.com/#/register?code=0d1FfEoV',

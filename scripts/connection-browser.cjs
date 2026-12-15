@@ -44,7 +44,7 @@ const out = process.env.QA_OUTPUT || 'artifacts/modal-20261004'
         assert.ok(total > 6)
         assert.equal(await tool.locator('.selector-card:visible').count(), total)
         assert.equal(await tool.getByRole('button', { name: /显示全部|收起/ }).count(), 0)
-        assert.equal(await tool.locator('a[href="#yunjing"]').count(), 1)
+        assert.equal(await tool.locator('a[href="/blog/yunjing/"]').count(), 1)
       }
       await assertAllMatches()
       await tool.locator('select').nth(1).selectOption('10'); await tool.locator('select').nth(2).selectOption('2000')
@@ -83,8 +83,29 @@ const out = process.env.QA_OUTPUT || 'artifacts/modal-20261004'
       assert(new URL(page.url()).pathname === '/posts/vpn/')
       await page.goto(`${base}/posts/vpn/?v=modal-20261004#airport-comparison`); await settle(); assert.equal(await dialog.count(), 0)
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+      const review = page.locator('.finder-links a[href="/blog/yunjing/"]')
+      await review.click()
+      await page.waitForURL('**/blog/yunjing/')
+      await settle()
+      const meter = page.locator('.yj-usage')
+      const usage = meter.locator('input')
+      const result = meter.getByRole('status')
+      assert.match(await result.innerText(), /100 GiB.*刚好用完/s)
+      for (const [core, pro, expected] of [
+        ['70', '0', '还剩 44 GiB'], ['0', '70', 'Ultra 月付 49 元'],
+        ['125.1', '0', 'Prime 月付 36 元'], ['0', '101', '超过了 Ultra'],
+        ['', '0', '最多一位小数'],
+      ]) {
+        await usage.first().fill(core)
+        await usage.last().fill(pro)
+        assert.ok((await result.innerText()).includes(expected))
+      }
+      await meter.getByRole('button', { name: '恢复示例' }).click()
+      assert.match(await result.innerText(), /Core 月付 18 元，刚好用完/)
+      assert.ok(await page.locator('.vp-doc table').evaluate(t => t.scrollWidth <= t.clientWidth + 1))
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
       assert.deepEqual(errors, [])
-      summary.push({ viewport: name, width, height, tableHeadingY: tableY, passed: true, checks: ['article not occupied by tools', 'empty/reset/comparison', 'keyboard focus trap and restore', 'Esc/backdrop/close', 'scroll restore', 'double open/close', 'switch/cancel/restart', 'Back/Forward', 'old deep links', 'ranking anchor', 'no overflow', 'no page errors'] })
+      summary.push({ viewport: name, width, height, tableHeadingY: tableY, passed: true, checks: ['article not occupied by tools', 'empty/reset/comparison', 'keyboard focus trap and restore', 'Esc/backdrop/close', 'scroll restore', 'double open/close', 'switch/cancel/restart', 'Back/Forward', 'old deep links', 'ranking anchor', 'Yunjing review and usage calculator', 'no overflow', 'no page errors'] })
       await page.close()
     }
   } finally { await browser.close() }

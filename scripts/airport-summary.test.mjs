@@ -46,7 +46,7 @@ test('Display positions include new entries while source sales ranks remain unch
   const after = getAirportSummaryList(true)
   assert.deepEqual(Array.from(after.slice(9, 13), item => item.id), ['龙猫云', 'yunjing', '迅达', 'yunjiexian'])
   assert.equal(after[10].rank, undefined)
-  assert.equal(after[10].reviewHref, undefined)
+  assert.equal(after[10].reviewHref, '/blog/yunjing/')
   assert.equal(after[10].minPlanText, '18元 100GiB/月')
   assert.equal(after[10].hasOneTimePackage, 'unknown')
   assert.equal(getAirportSummaryList().some(item => item.id === 'yunjing'), false)
@@ -69,6 +69,27 @@ test('Display positions include new entries while source sales ranks remain unch
     assert.doesNotMatch(source, /v-if="item.rank !== undefined"/)
   }
   assert.match(read('docs/blog/机场推荐/vpn.md'), /圆形数字仅为列表序号/)
+})
+
+test('云镜评测的 13 档价格、流量和官网入口与汇总一致', () => {
+  const provider = getAirportSummaryList(true).find(row => row.id === 'yunjing')
+  const { offers } = JSON.parse(read('docs/.vuepress/data/airport-quotes.json')).yunjing
+  const article = read('docs/blog/机场推荐/2026/机场推荐云镜.md')
+  assert.ok(article.includes('permalink: ' + provider.reviewHref + '\n'))
+  assert.ok(article.includes('<AffiliateLink href="' + provider.officialHref + '">'))
+  assert.match(article, /\[推广披露\]\(\/affiliate-disclosure\/\)/)
+  const columns = ['monthly', 'quarter', 'halfYear', 'year']
+  for (const [period, price, amount, unit, name] of offers) {
+    if (period === 'onceAnnualReset') {
+      assert.ok(article.includes('一次付 ' + price + ' 元，' + amount + ' ' + unit + '，每年重置'))
+      continue
+    }
+    const line = article.split('\n').find(row => row.startsWith('| ' + name.replace('⭐', '') + ' |'))
+    const cells = line.split('|').map(cell => cell.trim())
+    assert.equal(cells[2], amount + ' ' + unit + '/月')
+    assert.ok(columns.includes(period))
+    assert.equal(cells[3 + columns.indexOf(period)], price + ' 元')
+  }
 })
 
 test('Table columns keep their original widths and text can wrap without truncation', () => {
