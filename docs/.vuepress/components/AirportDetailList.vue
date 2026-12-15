@@ -75,7 +75,7 @@ const labels = computed(() => isEnglish.value
         >{{ item.promotionReplacement ? (isEnglish ? `Visit ${item.promotionReplacement}` : `前往 ${item.promotionReplacement}`) : labels.official }}</a>
         <span v-else>{{ isEnglish ? 'Link under review' : '入口待核' }}</span>
         <template v-if="!item.promotionReplacement">
-          <span>{{ !isEnglish && item.historicalPlansAsOf ? '旧价目' : labels.minimum }}: {{ item.minPlanText }}</span>
+          <span>{{ !isEnglish && item.historicalPlansAsOf && item.minPlanText !== '现价待核实' ? '旧价目' : labels.minimum }}: {{ item.minPlanText }}</span>
           <span>{{ labels.universal }}: {{ boolText(item.universalSubscription) }}</span>
           <span>{{ labels.nonExpiring }}: {{ boolText(item.hasOneTimePackage) }}</span>
         </template>
