@@ -48,7 +48,7 @@ This file contains links to all documentation sections.
 - [✈️机场推荐【纵云梯】 - 新机场、节点通畅](/article/e5lzcgzg/index.md): 纵云梯机场是一个全自研开发平台，台湾家宽，隧道晚高峰自动切BGP入口、三网专线、GPT不降智。累计消费最高可以享七五折。 纵云梯官网地址：https://zongyunti.com/
 - [2026 Edge-X机场评测：IEPL专线+低倍率策略，22.8元档到底值不值](/article/edge-x/index.md): Edge-X主打IEPL专线与闲时0.5倍率策略，直连节点0.2倍率，支持流媒体和AI工具解锁。本文基于已公开信息整理核心事实、套餐建议、风险边界与购买配置路径。
 - [Clash for Android 下载与安装：Clash Meta 安卓订阅教程（2026）](/article/eh8f4n86/index.md): Clash for Android 下载与安装指南：找到 Clash Meta 官方 APK，选择 universal 或 arm64 版本，导入订阅并排查 Android 连接问题。
-- [2026 翻墙工具推荐：Clash、小火箭、v2rayNG 下载与配置](/article/fanqiang-tools/index.md): 按订阅格式与设备找到 Clash Verge Rev、Clash Mi、Shadowrocket、v2rayN 或 v2rayNG 的官方下载与图解，分步处理导入失败、节点超时和连接异常。
+- [2026 翻墙工具推荐及下载（Clash、小火箭、v2rayN、v2rayNG）](/article/fanqiang-tools/index.md): 把我之前写的电脑和手机翻墙教程整理到一起，附 Clash Verge Rev、Clash Meta for Android、Clash Mi、小火箭、v2rayN、v2rayNG 的官方下载地址。
 - [路由器怎么配置 VPN？原厂客户端与 OpenWrt 旁路由](/article/fanqiang/index.md): 先确认路由器能否导入 OpenVPN 或 WireGuard 配置，再选原厂客户端或 OpenWrt 旁路由。附连接验证与回退步骤。
 - [什么是翻墙？2026年最新Clash代理工具完整指南](/article/fanqiang2/index.md): 2026年最新翻墙指南，详细介绍Clash、V2Ray等代理工具的使用方法，科学上网、网络安全、跨区解锁一次搞懂！
 - [✈️【机场推荐】小牛云 - 老牌机场、稳定可靠](/article/fhvr729f/index.md): ~~小牛云于2024年正式上线，依托母公司小牛VPN近5年的行业经验，拥有深厚的技术积淀和良好的品牌信誉，用户无需担心跑路风险~~。 小牛云官网地址：xiaoniuyun.cc
@@ -67,7 +67,7 @@ This file contains links to all documentation sections.
 - [✈️机场推荐【青云梯】 - 高性价比、老牌机场](/article/mcridsxx/index.md): ermaozi02.qytvipaff.cc 最便宜的订阅有 8元 60g/月(年付)。 五年老牌机场，常年稳定运行，解锁Chatgpt，Tiktok及各大流媒体，IPLC专线节点，不限制同时使用客户端数量，高效客服响应，支持支付宝支付。 https://www.ermao.net/posts/vpn - 📱 ...
 - [⚠️【机场跑路】2025年4月28日XSUS机场跑路预警(已恢复)](/article/mwk3l9oq/index.md): 目前已恢复使用。 XSUS机场跑路预警！ XSUS官网经常无法访问，客服长时间不回复消息，telegram公告频道长时间无消息。 已是高危表现！**请立即停止续费！**
 - [⚠️【机场跑路】2025年1月25日EFCloud机场跑路](/article/nz313xp6/index.md): 2025年1月25日，EFCloud 机场跑路，官网可以法访问，订阅无法使用。机场已证实跑路，不再推荐使用。 目前 ~~XSUS~~ 正在接手EF用户，可转移部分订阅。详情可加TG群 ~~@xsusvpn~~ 咨询
-- [免费机场订阅链接：Clash 与 V2Ray 地址、导入和排错](/article/oh8wwokl/index.md): 按客户端选择 Clash 或 V2Ray 免费订阅，分清更新失败、列表为空和有延迟却打不开网页。附检测报告、使用边界和恢复网络的方法。
+- [免费机场订阅链接，Clash 和 V2Ray 各一条](/article/oh8wwokl/index.md): 从网上搜集的免费节点，Clash 和 V2Ray 订阅链接都放在这里了。脚本每隔 12 小时跑一次，适合临时用用。
 - [✈️机场推荐【灯塔cloud】- 稳定、老牌机场](/article/osp1vx6y/index.md): 灯塔cloud机场评测，整理套餐价格、节点质量、客服响应、官网入口和 XF777 优惠码信息，适合想了解老牌稳定机场的用户参考。
 - [✈️机场推荐【flybit】- 便宜实惠、高性价比](/article/q8yp9r2b/index.md): flybit机场，10元 100G/月，高性价比、IEPL接口线路。 flybit官网地址：goflybit.com
 - [如何判断一个机场使用的线路类型（如IPLC/IEPL专线、CN2、BGP中转等）](/article/r50bpg9j/index.md): 结合 Traceroute、IP/ASN 与晚高峰测试评估线路表现，说明隐藏跳点、归属查询和 AI 解读的证据边界，不以固定阈值认证专线。
@@ -88,7 +88,7 @@ This file contains links to all documentation sections.
 - [2026 星岛梦机场评测：16元100G IEPL专线机场推荐｜不限速/流媒体/ChatGPT解锁](/article/xingdaomeng/index.md): 星岛梦机场怎么样？本文实测星岛梦机场速度、稳定性与流媒体解锁能力，月付仅16元享100G流量、IEPL专线不限速不限设备，支持Netflix/Disney+/ChatGPT/TikTok解锁，另有1T不限时套餐可选，附购买教程。
 - [2026 一翻云机场评测：30元150GB起，轻中度用户怎么选更稳妥](/article/yifanyun/index.md): 一翻云机场怎么样？本文整理30元150GB起步套餐、港日新美常用节点、速度证据、通用订阅限制、套餐建议和风险边界，适合轻中度用户下单前参考。
 - [使用Vim上班看小说](/article/yifph1jd/index.md): 据媒体报导，2022届高校毕业生规模预计达1076万人，同比增加167万人，再创历史新高。 如此大规模的毕业生涌入人才市场，企业该如何消化呢？又有什么办法能够降低就业难度呢？ 以我拙见，这并非老板需要考虑的问题，而是需要我们在职社畜来进行努力。努力的方向也很简单：停止内卷、投身摸鱼事业，降低单人工作量以增加就业岗...
-- [Shadowrocket（小火箭）下载安装与节点订阅教程（2026）](/article/z747kgjd/index.md): iPhone、iPad 下载 Shadowrocket 后没有节点？从 App Store 购买记录、Subscribe 订阅导入到连接测试，按空列表、更新失败、超时和个别网站打不开分别排查。
+- [Shadowrocket（小火箭）下载安装与节点订阅教程（2026）](/article/z747kgjd/index.md): 机场只给了一条链接，小火箭怎么还要填地址、端口和密码？对着 iPhone 上的截图，从下载 Shadowrocket 讲到添加和更新订阅。
 - [✈️【机场推荐】阿达西 - 价格最优、节点通畅](/article/zf12sje8/index.md): 阿达西机场是一个新机场，价格最优，节点通畅，适合长期使用。阿达西机场的节点质量非常好，速度快，延迟低，适合各种网络需求。 阿达西机场官网地址：https://adaxi.net
 - [✈️机场推荐【白羊星】 - 节点稳定、全流媒体解锁](/article/zuuzyvvh/index.md): 白羊星机场，12元 100G/月，轻量级机场、价格超低。 白羊星官网地址：baiyangxi.com
 - [2026 山水云机场评测：14.99元/月起，通用订阅与一次性套餐可选](/blog/2k7jn2n8/index.md): 山水云机场怎么样？本文整理14.99元/月起步套餐、通用订阅、一次性流量包、TG群、节点类型、解锁能力、购买方式和适用人群，适合想先低成本试用的用户。
@@ -102,7 +102,7 @@ This file contains links to all documentation sections.
 - [2026 年第 30 周翻墙新闻周报：英国 VPN 政策、1VPNS 制裁与俄罗斯访问异常](/blog/censorship-weekly-2026-30/index.md): 2026 年第 30 周翻墙新闻周报，核验英国未直接限制 VPN、美国制裁 1VPNS 及 Telegram 短链连带异常、俄罗斯 Apple 与 Google 服务访问异常三项重要进展，并说明普通用户应关注的实际影响。
 - [2026年 ChatGPT 充值全攻略：支付宝/微信开通 Plus、Pro 与 Codex（CZGPT 教程）](/blog/chatgpt-chongzhi-2026-guide/index.md): 2026年国内用户 ChatGPT 充值指南：以 czgptai.com 为例，梳理支付宝、微信开通 ChatGPT Plus、Pro 与 Codex 的流程，并对比信用卡、App Store 礼品卡、共享账号和第三方自助充值。
 - [2026 灵猫网络机场推荐：25 元月付 150GB，年付 85 元 45GB](/blog/civetnet-airport/index.md): 灵猫网络机场怎么样？本文整理 25 元月付 150GB、85 元年付 45GB、IPLC 专线、通用订阅、流媒体与 AI 解锁宣传，以及服务商提供的测速截图。
-- [Clash 规则配置进阶教程：订阅前置规则、规则集与扩展脚本](/blog/clash-rules-config/index.md): 按 Clash Verge Rev 当前扩展机制配置 Loyalsoldier 规则集，通过订阅前置规则或保留原配置的脚本分流，检查代理组、最终配置与命中日志。
+- [Clash 规则配置进阶教程：订阅前置规则、规则集与扩展脚本](/blog/clash-rules-config/index.md): 给 www.ermao.net 加了一条直连规则，博客里的图片也会直连吗？拿这个博客和家里的路由器举例，讲讲 Clash Verge Rev 的前置规则、规则集和扩展脚本。
 - [iOS Clash Mi 使用教程（2026最新版）：下载安装、订阅导入与常见问题](/blog/clashmi/index.md): 2026年最新 Clash Mi 使用教程，覆盖 iPhone/iPad 安装、订阅链接导入、连接设置、TUN 覆写和常见报错解决。新手可按步骤快速上手。
 - [AI 都能帮你花钱了，替你开公司的日子还远吗？Cloudflare Wallet 是什么、怎么申请](/blog/cloudflare-wallet/index.md): Cloudflare Wallet 是给 AI Agent 使用的可编程钱包与身份系统。本文说清它与 x402、稳定币和 AI 自动支付的关系，并附当前可实操的名称预留步骤、功能边界及未来影响。
 - [跨境网络与 AI 服务周报（2026-07-17 至 2026-07-23）：客户端安全更新、AI 故障与局部停网](/blog/cross-border-network-ai-weekly-2026-07-23/index.md): 本期核验 v2rayN 下载器安全修复、sing-box 1.14 beta、GitHub Actions 证书故障、OpenAI 与 Claude 连续可用性事件，并追踪新德里与 AJK 停复网报道及 Google Play DMA 处罚，区分已确认事实、媒体转述和仍待核实的影响边界。
@@ -113,9 +113,9 @@ This file contains links to all documentation sections.
 - [2026年抖音直播礼物感谢助手：自动感谢插件安装与使用教程](/blog/douyin-live-gift-thanks-assistant/index.md): 抖音直播礼物感谢助手安装与使用教程：介绍礼物监听、自动感谢、话术规则和统计功能，并说明 Chrome、Edge 侧载安装、授权激活及账号安全注意事项。
 - [2026 二猫云机场评测：20元100GB起，IPLC/IEPL新站怎么选](/blog/ermaoyun/index.md): 二猫云机场怎么样？本文整理20元100GB起步套餐、IPLC/IEPL线路、自研客户端、测速样本、通用订阅限制和选购风险，适合想低成本观察新开机场的用户。
 - [2026 Firefly 机场推荐：年付折合8元/月，IPLC 与 VLESS](/blog/firefly-airport/index.md): Firefly 机场怎么样？本文整理其96元年付、25元150GB起的月付套餐、100元100GB一次性流量包，以及 IPLC、VLESS、专用客户端、流媒体和 AI 工具支持情况。
-- [2026 FlyBit 机场评测：128G 月付和不限时包怎么选？](/blog/flybit/index.md): 对照 FlyBit 128G 月付和一次性流量包的历史价格，用两个月和三个月的账单算差额。附试用条件、旧测速图能说明什么和订阅排错步骤。
+- [FlyBit 机场，15 元一个月和 36 元不限时，都是 128G](/blog/flybit/index.md): FlyBit 有两个 128G 的套餐，一个按月买，一个用完再买。拿每月用 40G 和 60G 举例，算算哪种合适。
 - [飞牛OS虚拟机安装openwrt作为旁路由](/blog/fnoswrt/index.md): 飞牛OS虚拟机安装OpenWrt作为旁路由的详细教程，帮助你在飞牛OS上轻松搭建OpenWrt旁路由，实现家庭网络管理与优化。
-- [免费美区 Apple ID 共享账号：更新与登录风险](/blog/freeappleid/index.md): 分清 App Store 和 iCloud 账户。遇到更新要求原账号、账号锁定或误登系统设置时，先保护设备和本地数据，再按 Apple 的提示处理。
+- [免费美区 Apple ID 共享账号，附 App Store 更新问题](/blog/freeappleid/index.md): 美区及其他地区的共享 Apple ID。更新 App 时弹出别人的邮箱是怎么回事，误登 iCloud 了怎么办。
 - [极客湾视频被B站下架怎么看？2026翻墙观看YouTube完整视频教程](/blog/geekwan-video-removed/index.md): 2026年极客湾揭露手机厂商测评作弊的视频被B站下架，网盘链接也已失效。本文教你如何通过翻墙访问YouTube观看完整视频，附详细电脑和手机翻墙教程。
 - [翻墙之后可以做什么？2026年科学上网必备国外网站清单](/blog/gfwwebstie/index.md): 翻墙后能访问的网站完整指南：按类别深度介绍 GitHub、YouTube、Google、Netflix 等国外主流网站。包含官网链接、核心功能、使用场景与独家实用技巧，适合新手与进阶用户阅读。
 - [GKD 下载与使用：自动跳过开屏广告，4 步上手](/blog/gkd-guide/index.md): 点这里下载 GKD 安卓安装包，跟着 4 步完成安装、无障碍授权、添加规则和验证自动跳过开屏广告。附李跳跳对比与常见问题。
@@ -151,12 +151,12 @@ This file contains links to all documentation sections.
 - [2026 闪电鼠机场推荐：96元年付60GB/月，VLESS专线与sd88优惠](/blog/shandianshu/index.md): 闪电鼠机场套餐怎么选？本文整理96元年付60GB/月、22元起月付、新用户sd88七折优惠，以及服务商提供的VLESS节点测速和解锁截图，说明5.6元月均价的年付条件与订阅兼容限制。
 - [2026 神行加速机场推荐：96元年付60GB/月，sx0077七折与VLESS节点](/blog/shenxing/index.md): 神行加速套餐怎么选？本文整理96元年付小包、23元起月付及季付至三年付报价，说明sx0077新用户七折、客服获取订阅的限制，并解读服务商提供的VLESS测速与流媒体、AI检测原图。
 - [2026 瞬云机场评测：年付99元起，30+节点与全平台流媒体解锁](/blog/shunyun/index.md): 瞬云机场怎么样？本文基于公开套餐与服务信息，整理其节点布局、解锁能力、客服保障和购买建议。最低年付99元，主打ANYCAST高速节点，支持Netflix、Disney+、TikTok、ChatGPT等场景。
-- [OpenWrt 软路由教程：主路由、旁路由怎么接和怎么设](/blog/softrouter/index.md): 区分 OpenWrt 主路由与旁路由，从接线、固定地址到 OpenClash 或 PassWall 配置。先用一台设备验证，再决定是否扩大范围。
+- [OpenWrt 软路由教程：主路由、旁路由怎么接和怎么设](/blog/softrouter/index.md): 家里的 Apple TV 怎么用上软路由？从我那台用坏了的 R5S 说起，看看 OpenWrt 当主路由和旁路由，网线各插在哪儿，网关又该填谁的 IP。
 - [2026 Sogo云机场评测：20元120GB起，自研客户端与通用订阅怎么选](/blog/sogoyun/index.md): Sogo云机场怎么样？本文整理20元120GB活动档、周期订阅、一次性流量包、自研客户端、通用订阅、TG频道和购买建议，适合想先短周期验证的新手参考。
 - [2026 随便云机场评测：10元68G多线BGP回源机场推荐｜IEPL专线/Netflix解锁](/blog/suibian/index.md): 随便云机场怎么样？本文实测随便云(SuiBian)速度、稳定性与流媒体解锁能力，月付仅10元享68G流量、多线BGP回源+IEPL专线，晚高峰不跳延迟，支持Netflix/Disney+解锁，附不限时流量包与客户端配置教程。
 - [2026 SuperBiu机场评测：套餐变价、CN2入口与历史测速参考](/blog/superbiu/index.md): SuperBiu机场评测资料更新：核对官方价格调整、CN2入口与AnyTLS协议公告，保留2026-02-24版套餐价格及历史测速记录，附购买前核对事项和客户端使用提醒；现价与一次性套餐状态以官网为准。
 - [iPhone 上 Telegram 强制更新却打不开？先别删，分三种情况处理](/blog/telegram-ios-update/index.md): Telegram 一打开就提示更新，App Store 却更不了？先看是 Telegram 版本太旧、iOS 版本不够，还是商店账号不对。只剩这一台设备登录时，先别删除 App。
-- [2026年最新 telegram（电报、飞机）注册使用教程](/blog/telegram/index.md): Telegram 注册收不到短信？按页面提示找到验证码，分清登录邮箱、两步验证和本机密码锁，再学换机、切换中文、建群和申诉账号限制。
+- [2026年最新 telegram（电报、飞机）注册使用教程](/blog/telegram/index.md): 手机卡插在新手机里，Telegram 的验证码却发到了旧手机上。这里把注册、换号、汉化的截图放在一起，顺便说说怎么用电报把手机里的截图传到电脑上。
 - [天喵加速器介绍：免费线路、VIP套餐与使用前核对](/blog/tianmiao/index.md): 整理天喵免费线路、VIP/SVIP套餐与TOKEN相关宣传，区分商家声明与本站验证，附订阅格式、客户端选择及下单前核对事项。
 - [2026 暮光加速机场推荐：VLESS 专线，20元120GB起](/blog/twilight-airport/index.md): 暮光加速机场怎么样？本文整理20元120GB起的周期套餐、109元年付轻量版、三档一次性不限时流量包，以及VLESS、通用订阅、节点地区、付款方式和测速截图。
 - [2026 uuone机场评测：12元150G BGP三网优化机场推荐｜Netflix/ChatGPT解锁](/blog/uuone/index.md): uuone机场怎么样？本文实测uuone机场速度、稳定性与流媒体解锁能力，月付仅12元享150G流量、BGP三网优化线路，晚高峰不限速，支持Netflix/Disney+/ChatGPT，附最新9折优惠码及Clash/Shadowrocket配置教程。
@@ -195,12 +195,12 @@ This file contains links to all documentation sections.
 - [编辑政策](/editorial-policy/index.md): 二毛博客关于文章选题、资料来源、事实核验、内容更新、自动化工具、人工编辑和利益冲突处理的公开规则。
 - [友链](/friends/index.md): 二毛博客友链页面，收录科学上网、技术博客、资源分享等相关站点；欢迎内容稳定、长期维护的网站按格式发送信息申请互换友链。
 - [【新闻】Stash 疑似大面积“缝合”开源代码](/news/kne6vczb/index.md): 接群友匿名投稿，知名代理软件 Stash Mac 涉嫌大量复制粘贴开源代码，涉及多个GPL、AGPL协议下的代码库。 爆料源：https://x.com/nek0hasekai/status/1941361311130235189
-- [2026机场推荐与VPN评测：套餐价格、节点订阅与风险对比](/posts/vpn/index.md): 按名称、通用订阅和不限时流量包筛选机场。对照月付、年付首笔实付和流量重置规则，查看小火箭与 Clash 订阅格式、风险记录和单篇评测。
+- [2026 年机场推荐和 VPN 评测，附各家套餐价格](/posts/vpn/index.md): 把博客里写过的机场和套餐放在一张表里。可以搜名字，比较月付和不限时流量包，查哪些机场支持小火箭、Clash。
 - [机场评测方法与证据标准](/review-methodology/index.md): 二毛博客评测机场服务时采用的测试环境、延迟与速度指标、数据来源分类、结论证据边界、购买建议与复测规则。
 - [⚠️【机场跑路】2026年07月01日CAC机场跑路预警](/scamvpn/cac/index.md): CAC出现官网无法访问等异常，同时CAC与奈云、隐云、OKAC同属一个运营主体；奈云已确认跑路，OKAC近期也出现异常，当前按跑路预警处理，建议停止续费并保全证据。
 - [⚠️【机场跑路】2026年04月10日Crelay机场跑路预警](/scamvpn/crelay/index.md): 2026年4月份以来，Crelay机场基本上节点全红，工单无人回复，官网可正常访问。前身为Xrelay。高度预警！立即停止续费购买！
 - [⚠️【机场跑路】2026年2月26日洞墙机场已确认跑路](/scamvpn/dlercloud/index.md): 2026年2月26日，洞墙机场（DlerCloud）已确认跑路。官网无法打开、服务不可用。 **请立即停止续费与充值，尽快迁移备份。**
-- [2025–2026 机场跑路汇总：风险记录与止损方法](/scamvpn/jichang-paolu-huizong/index.md): 按机场名查看 2025–2026 年断线、失联与停服记录，核对异常日期、预警依据和原文截图。附续费前检查、已购用户止损及补充线索方法。
+- [2025–2026 年翻墙机场跑路及预警汇总](/scamvpn/jichang-paolu-huizong/index.md): 2025 年和 2026 年写过的机场跑路和预警文章都放在这里了。点击机场名字就能找到当时的工单截图、聊天记录和公告。
 - [⚠️【机场预警】2026年06月01日Koodog机场风险预警](/scamvpn/koodog/index.md): 基于用户反馈与截图证据，Koodog出现官网异常跳转、订阅不可用、群内集中报障等情况，当前判断为高度疑似跑路，建议立即停止续费并保全证据。
 - [⚠️【机场跑路】2026年4月7日Lray机场高危预警](/scamvpn/lray/index.md): 2026年2月底起，Lray 线路持续恶化；4月进入几乎全天全黑状态，专用 APP 无法连接可选服务器，工单超过48小时无回应。官网仍可访问与购买，已具备高危跑路特征。
 - [⚠️【机场跑路】2026年07月01日奈云机场已确认跑路](/scamvpn/naiyun/index.md): 奈云自2026年6月上旬起陆续出现客服失联、节点不可用、官网无法访问和订阅失效等异常；2026年07月01日隐云官方频道发文确认奈云已经倒闭，当前按已确认跑路处理。
