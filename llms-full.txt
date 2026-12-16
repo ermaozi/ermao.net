@@ -396,14 +396,14 @@ Windows 安装包带 `fixed_webview2` 的版本包含 WebView2。普通安装包
 
 * **Windows**：双击下载的 `.exe`，按向导安装。已装 WinGet 的电脑也可运行 `winget install --id ClashVergeRev.ClashVergeRev --exact --source winget`。
 * **macOS**：打开 `.dmg`，把 Clash Verge 拖到「应用程序」，再从那里打开。遇到系统拦截时先核对下载来源，不要关闭系统安全功能。
-* **Linux**：在终端进入安装包所在目录，再运行与你发行版对应的命令。例子中的文件名请换成你刚下载的包：
+* **Linux**：在终端进入安装包所在目录，再运行与你发行版对应的命令。下面用 v2.6.0 的 x64 安装包举例。文件名以实际下载的为准，可以输入开头后按 Tab 补全；手动输入时，路径有空格要加引号。
 
 ```bash
 # Debian / Ubuntu / Deepin，.deb 示例
-sudo apt install ./Clash.Verge_2.5.10_amd64.deb
+sudo apt install "./Clash Verge_2.6.0_amd64.deb"
 
 # Fedora，.rpm 示例
-sudo dnf install ./Clash.Verge-2.5.10-1.x86_64.rpm
+sudo dnf install "./Clash Verge-2.6.0-1.x86_64.rpm"
 ```
 
 安装后从应用菜单打开 **Clash Verge**。
@@ -1401,7 +1401,7 @@ description: 用备用盘在 x86-64 小主机上安装 OpenWrt，核对 UEFI 或
 ## 选对镜像并校验
 
 1. 记录小主机当前的启动模式（UEFI 或传统 BIOS），准备一只可清空的 U 盘、一台写盘用的电脑、显示器和网线。
-2. 在 [OpenWrt Firmware Selector](https://firmware-selector.openwrt.org/?id=generic\&target=x86%2F64)选择 **Generic x86/64** 的稳定版。UEFI 选 **COMBINED-EFI (EXT4)**；传统 BIOS 选 **COMBINED (EXT4)**。两种都包含可启动所需分区，不选只含根文件系统的 ROOTFS。已装 OpenWrt、只是要升级的，不做下面的首次写盘；先看 [x86 安装与升级说明](https://openwrt.org/docs/guide-user/installation/openwrt_x86)。
+2. 在 [OpenWrt Firmware Selector](https://firmware-selector.openwrt.org/?id=generic\&target=x86%2F64)选择 **Generic x86/64** 的稳定版。UEFI 选 **COMBINED-EFI (EXT4)**；传统 BIOS 选 **COMBINED (EXT4)**。两种都包含可启动所需分区，不选只含根文件系统的 ROOTFS。已装 OpenWrt、只是要升级的，不做下面的首次写盘；先看 [x86 安装与升级说明](https://openwrt.org/docs/guide-user/installation/openwrt_x86)。 旧镜像能下载，不代表还在维护。[OpenWrt 24.10 已停止安全更新](https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html)；新装时选这个型号仍受维护的官方稳定版。
 3. 先核对下载文件的 SHA-256，再写盘。Windows 在 PowerShell 用 `Get-FileHash -Algorithm SHA256 -LiteralPath "镜像文件的完整路径"`；macOS 用 `shasum -a 256 "镜像文件的完整路径"`；Linux 用 `sha256sum "镜像文件的完整路径"`。把引号里的文字换成实际下载的 `.img.gz` 路径，结果应与同版本、同文件的官方值完全一致。
 
 
@@ -5778,11 +5778,11 @@ GitHub 作为全球最大的开源代码托管平台，是程序员日常工作�
 
 ![GitHub无法访问报错示例 =1325x594](https://image.ermao.net/images/article/jddtxrrw/image.png)
 
-先检查 [GitHub Status](https://www.githubstatus.com/) 与 [GitHub 官方连接排查指南](https://docs.github.com/en/get-started/using-github/troubleshooting-connectivity-problems)，分别确认网页 HTTPS、Git HTTPS、SSH 和 DNS 哪一层失败。以下方法不保证适用于每种故障。
+先看 [GitHub Status](https://www.githubstatus.com/)。如果没有服务故障，按[新版 GitHub 连接排查指南](/article/jddtxrrw/)区分 DNS、网页 HTTPS、Git HTTPS 和 SSH。先查哪一层不通，再选下面对应的方法。
 
 ***
 
-## 方法一：修改 Hosts 文件（最常用免费方案）
+## 方法一：清理以前手动添加的 Hosts 项 {#方法一-修改-hosts-文件-最常用免费方案}
 
 Hosts 会绕过正常 DNS 解析，但固定 IP 可能过期或指向不合适的节点，不宜直接复制旧教程中的映射。[GitHub 官方说明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-githubs-ip-addresses)指出 IP 地址会变化，Meta API 列表也不完整。
 
@@ -5795,7 +5795,7 @@ Hosts 会绕过正常 DNS 解析，但固定 IP 可能过期或指向不合适�
 
 ***
 
-## 方法二：使用代理或 VPN（终极稳定方案）
+## 方法二：检查代理或 VPN {#方法二-使用代理或-vpn-终极稳定方案}
 
 在网络政策允许时，已获授权的代理可用于排查直连路径问题，但不能保证解决服务故障、账号问题或所有 Clone 错误。
 
@@ -5858,12 +5858,12 @@ git config --global http.proxy http://127.0.0.1:7890
 
 ## 方法五：使用 Watt Toolkit (原 Steam++ )
 
-这是一个非常强大的开源工具，原名 Steam++，不仅能加速 Steam，内置的 **GitHub 加速** 功能也非常非常好用。
+如果电脑已经装了 Watt Toolkit（原 Steam++），可以把它作为对照项：先关闭它的 GitHub 加速复测，再决定是否需要启用。第一次排错不必为此安装新工具。
 
 1. 下载并安装 [Watt Toolkit](https://steampp.net/)。
 2. 打开软件，在左侧菜单勾选 **GitHub**。
 3. 点击“一键加速”。
-4. 它会自动修改 Hosts 并代理 GitHub API，非常适合小白用户。
+4. 启用后重试同一个地址。测试结束可在软件里关闭加速，再复查系统的代理与 Hosts 是否恢复。
 
 ***
 
@@ -5893,13 +5893,7 @@ git config --global http.proxy http://127.0.0.1:7890
 
 ## 总结
 
-对于大多数用户，推荐的优先级如下：
-
-1. 🥇 **最推荐**：**方法二 (VPN/代理)** —— 仅在直连路径有问题且网络政策允许时考虑。
-2. 🥈 **小白推荐**：**方法五 (Watt Toolkit)** —— 图形化界面，免费且简单。
-3. 🥉 **极客推荐**：**方法一 (改 Hosts)** —— 无需第三方软件，但需要定期维护 IP。
-
-希望这篇指南能帮你解决 GitHub 无法访问的问题！如果觉得有用，欢迎分享给身边的开发者朋友。
+网页打不开、Git 命令失败、下载慢，不一定是同一个问题。先用[新版排查指南](/article/jddtxrrw/)确定哪一层失败，再只改一项并复测。以前没配过 Hosts，就不用为了排错新加任何地址。
 
 ---
 
@@ -18955,7 +18949,7 @@ x86 的小主机可以照着我之前写的 [软路由安装 OpenWrt](/article/9
 
 ![NanoPi R4S 外观示例 =855x645](https://image.ermao.net/images/blog/softrouter/image-1.png)
 
-上图是 R4S。这类 ARM 机器得按具体型号去 [OpenWrt 官网](https://firmware-selector.openwrt.org/)找固件，别把 x86 的镜像刷进去。买来的机器如果已经装好了系统，也要弄清楚固件的来源和更新方法。进后台记得设好管理员密码，管理页面只在内网用。
+上图是 R4S。这类 ARM 机器得按具体型号去 [OpenWrt 官网](https://firmware-selector.openwrt.org/)找固件，别把 x86 的镜像刷进去。旧镜像能下载，不代表还在维护。[OpenWrt 24.10 已停止安全更新](https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html)；新装时选这个型号仍受维护的官方稳定版。买来的机器如果已经装好了系统，也要弄清楚固件的来源和更新方法。进后台记得设好管理员密码，管理页面只在内网用。
 
 :::
 

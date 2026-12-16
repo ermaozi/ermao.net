@@ -394,14 +394,14 @@ The Windows installers marked `fixed_webview2` bundle WebView2. Skip them if the
 
 * **Windows**: Run the `.exe` and follow the installer. If WinGet is available, you can run `winget install --id ClashVergeRev.ClashVergeRev --exact --source winget`.
 * **macOS**: Open the `.dmg`, drag Clash Verge to **Applications**, and open it there. If the OS blocks the app, verify the download source rather than disabling system security.
-* **Linux**: Open a terminal in the download folder and run the command for your distribution. Replace the example filename with the one you downloaded:
+* **Linux**: Open a terminal in the download folder and run the command for your distribution. The examples use the v2.6.0 x64 packages. Use the name of the file you downloaded. Press Tab to complete the name, or quote the path if you type it and it contains spaces.
 
 ```bash
 # Debian / Ubuntu / Deepin: .deb example
-sudo apt install ./Clash.Verge_2.5.10_amd64.deb
+sudo apt install "./Clash Verge_2.6.0_amd64.deb"
 
 # Fedora: .rpm example
-sudo dnf install ./Clash.Verge-2.5.10-1.x86_64.rpm
+sudo dnf install "./Clash Verge-2.6.0-1.x86_64.rpm"
 ```
 
 Open **Clash Verge** from the application menu.
@@ -1354,7 +1354,7 @@ Use this procedure for an **x86-64 mini PC** that can boot from a USB drive or r
 ## Choose and verify the image
 
 1. Check whether the device boots in UEFI or legacy BIOS mode. Have a blank USB drive, a computer for writing it, a display, and an Ethernet cable ready.
-2. Choose a stable **Generic x86/64** release in the [OpenWrt Firmware Selector](https://firmware-selector.openwrt.org/?id=generic\&target=x86%2F64). Use **COMBINED-EFI (EXT4)** for UEFI or **COMBINED (EXT4)** for legacy BIOS. A standalone ROOTFS image is not a complete bootable disk. If you are upgrading an existing installation, follow the [x86 upgrade instructions](https://openwrt.org/docs/guide-user/installation/openwrt_x86) instead.
+2. Choose a stable **Generic x86/64** release in the [OpenWrt Firmware Selector](https://firmware-selector.openwrt.org/?id=generic\&target=x86%2F64). Use **COMBINED-EFI (EXT4)** for UEFI or **COMBINED (EXT4)** for legacy BIOS. A standalone ROOTFS image is not a complete bootable disk. If you are upgrading an existing installation, follow the [x86 upgrade instructions](https://openwrt.org/docs/guide-user/installation/openwrt_x86) instead. An image can remain available to download after support ends. [OpenWrt 24.10 no longer receives security updates](https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html); for a new install, choose a maintained stable release for your exact device.
 3. Compare the SHA-256 of the downloaded `.img.gz` with the official value for that exact build and file. Replace the quoted path in `Get-FileHash -Algorithm SHA256 -LiteralPath "full path to image"` (PowerShell), `shasum -a 256 "full path to image"` (macOS), or `sha256sum "full path to image"` (Linux). Do not use the image if they differ.
 
 
@@ -5004,7 +5004,7 @@ description: >-
 GitHub may fail to load, time out, omit images, or clone very slowly because of a GitHub incident, DNS resolution, a firewall, a proxy, a corporate policy, route congestion, or local network configuration. The right fix depends on which layer is failing.
 
 ::: tip Start with evidence
-GitHub's [official troubleshooting guide](https://docs.github.com/en/get-started/using-github/troubleshooting-connectivity-problems) says firewalls, proxy servers, company networks, and other network configurations are common causes. Do not assume every failure is DNS poisoning, and do not paste an arbitrary IP address into your hosts file before testing.
+Start with [GitHub Status](https://www.githubstatus.com/). If there is no incident, use the [short GitHub connectivity checklist](/en/article/jddtxrrw/) to separate DNS, browser HTTPS, Git over HTTPS, and SSH before changing any settings. If you never added a GitHub hosts entry, do not add one to troubleshoot.
 :::
 
 ## 1. Check GitHub and Identify the Failing Layer
@@ -17128,7 +17128,7 @@ Before purchase, check:
 5. thermal behavior and power reliability;
 6. a documented recovery method.
 
-Use a stable official OpenWrt image when possible. If a third-party image includes OpenClash or PassWall, verify its publisher, update policy, package sources, and image checksum. A seller's remote-assistance image may contain unknown credentials or services.
+Use a stable official OpenWrt image when possible. An image can remain available to download after support ends. [OpenWrt 24.10 no longer receives security updates](https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html); for a new install, choose a maintained stable release for your exact device. If a third-party image includes OpenClash or PassWall, verify its publisher, update policy, package sources, and image checksum. A seller's remote-assistance image may contain unknown credentials or services.
 
 OpenWrt's [installation guide](https://openwrt.org/docs/guide-quick-start/factory_installation) stresses matching the exact hardware model and verifying the firmware checksum. For this site's x86 steps, see [Install OpenWrt on a Software Router](/en/article/9zktdhyx/).
 

@@ -13,7 +13,7 @@ description: 用备用盘在 x86-64 小主机上安装 OpenWrt，核对 UEFI 或
 ## 选对镜像并校验
 
 1. 记录小主机当前的启动模式（UEFI 或传统 BIOS），准备一只可清空的 U 盘、一台写盘用的电脑、显示器和网线。
-2. 在 [OpenWrt Firmware Selector](https://firmware-selector.openwrt.org/?id=generic\&target=x86%2F64)选择 **Generic x86/64** 的稳定版。UEFI 选 **COMBINED-EFI (EXT4)**；传统 BIOS 选 **COMBINED (EXT4)**。两种都包含可启动所需分区，不选只含根文件系统的 ROOTFS。已装 OpenWrt、只是要升级的，不做下面的首次写盘；先看 [x86 安装与升级说明](https://openwrt.org/docs/guide-user/installation/openwrt_x86)。
+2. 在 [OpenWrt Firmware Selector](https://firmware-selector.openwrt.org/?id=generic\&target=x86%2F64)选择 **Generic x86/64** 的稳定版。UEFI 选 **COMBINED-EFI (EXT4)**；传统 BIOS 选 **COMBINED (EXT4)**。两种都包含可启动所需分区，不选只含根文件系统的 ROOTFS。已装 OpenWrt、只是要升级的，不做下面的首次写盘；先看 [x86 安装与升级说明](https://openwrt.org/docs/guide-user/installation/openwrt_x86)。 旧镜像能下载，不代表还在维护。[OpenWrt 24.10 已停止安全更新](https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html)；新装时选这个型号仍受维护的官方稳定版。
 3. 先核对下载文件的 SHA-256，再写盘。Windows 在 PowerShell 用 `Get-FileHash -Algorithm SHA256 -LiteralPath "镜像文件的完整路径"`；macOS 用 `shasum -a 256 "镜像文件的完整路径"`；Linux 用 `sha256sum "镜像文件的完整路径"`。把引号里的文字换成实际下载的 `.img.gz` 路径，结果应与同版本、同文件的官方值完全一致。
 
 
