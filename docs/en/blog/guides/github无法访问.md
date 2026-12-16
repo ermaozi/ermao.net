@@ -1,7 +1,7 @@
 ---
 title: "GitHub Unreachable or Slow: Six Troubleshooting Methods for 2026"
 createTime: '2026/02/15 10:07:16'
-updateTime: 2026/10/11 00:55:00
+updateTime: '2026/12/16 09:51:23'
 permalink: /en/article/github/
 tags:
   - GitHub
@@ -25,7 +25,7 @@ GitHub may fail to load, time out, omit images, or clone very slowly because of 
 <!-- more -->
 
 ::: tip Start with evidence
-GitHub's [official troubleshooting guide](https://docs.github.com/en/get-started/using-github/troubleshooting-connectivity-problems) says firewalls, proxy servers, company networks, and other network configurations are common causes. Do not assume every failure is DNS poisoning, and do not paste an arbitrary IP address into your hosts file before testing.
+Start with [GitHub Status](https://www.githubstatus.com/). If there is no incident, use the [short GitHub connectivity checklist](/en/article/jddtxrrw/) to separate DNS, browser HTTPS, Git over HTTPS, and SSH before changing any settings. If you never added a GitHub hosts entry, do not add one to troubleshoot.
 :::
 
 ## 1. Check GitHub and Identify the Failing Layer

@@ -1,7 +1,7 @@
 ---
 title: GitHub无法访问？2026年最新6种解决方法（含DNS修改与加速工具）
 createTime: '2026/02/15 10:07:16'
-updateTime: 2026/10/11 00:55:00
+updateTime: '2026/12/16 09:51:23'
 permalink: /article/github/
 tags:
   - GitHub
@@ -31,11 +31,11 @@ GitHub 作为全球最大的开源代码托管平台，是程序员日常工作�
 
 ![GitHub无法访问报错示例 =1325x594](https://image.ermao.net/images/article/jddtxrrw/image.png)
 
-先检查 [GitHub Status](https://www.githubstatus.com/) 与 [GitHub 官方连接排查指南](https://docs.github.com/en/get-started/using-github/troubleshooting-connectivity-problems)，分别确认网页 HTTPS、Git HTTPS、SSH 和 DNS 哪一层失败。以下方法不保证适用于每种故障。
+先看 [GitHub Status](https://www.githubstatus.com/)。如果没有服务故障，按[新版 GitHub 连接排查指南](/article/jddtxrrw/)区分 DNS、网页 HTTPS、Git HTTPS 和 SSH。先查哪一层不通，再选下面对应的方法。
 
 ---
 
-## 方法一：修改 Hosts 文件（最常用免费方案）
+## 方法一：清理以前手动添加的 Hosts 项 {#方法一-修改-hosts-文件-最常用免费方案}
 
 Hosts 会绕过正常 DNS 解析，但固定 IP 可能过期或指向不合适的节点，不宜直接复制旧教程中的映射。[GitHub 官方说明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-githubs-ip-addresses)指出 IP 地址会变化，Meta API 列表也不完整。
 
@@ -48,7 +48,7 @@ Hosts 会绕过正常 DNS 解析，但固定 IP 可能过期或指向不合适�
 
 ---
 
-## 方法二：使用代理或 VPN（终极稳定方案）
+## 方法二：检查代理或 VPN {#方法二-使用代理或-vpn-终极稳定方案}
 
 在网络政策允许时，已获授权的代理可用于排查直连路径问题，但不能保证解决服务故障、账号问题或所有 Clone 错误。
 
@@ -107,12 +107,12 @@ git config --global http.proxy http://127.0.0.1:7890
 
 ## 方法五：使用 Watt Toolkit (原 Steam++ )
 
-这是一个非常强大的开源工具，原名 Steam++，不仅能加速 Steam，内置的 **GitHub 加速** 功能也非常非常好用。
+如果电脑已经装了 Watt Toolkit（原 Steam++），可以把它作为对照项：先关闭它的 GitHub 加速复测，再决定是否需要启用。第一次排错不必为此安装新工具。
 
 1.  下载并安装 [Watt Toolkit](https://steampp.net/)。
 2.  打开软件，在左侧菜单勾选 **GitHub**。
 3.  点击“一键加速”。
-4.  它会自动修改 Hosts 并代理 GitHub API，非常适合小白用户。
+4.  启用后重试同一个地址。测试结束可在软件里关闭加速，再复查系统的代理与 Hosts 是否恢复。
 
 ---
 
@@ -142,10 +142,4 @@ git config --global http.proxy http://127.0.0.1:7890
 
 ## 总结
 
-对于大多数用户，推荐的优先级如下：
-
-1.  🥇 **最推荐**：**方法二 (VPN/代理)** —— 仅在直连路径有问题且网络政策允许时考虑。
-2.  🥈 **小白推荐**：**方法五 (Watt Toolkit)** —— 图形化界面，免费且简单。
-3.  🥉 **极客推荐**：**方法一 (改 Hosts)** —— 无需第三方软件，但需要定期维护 IP。
-
-希望这篇指南能帮你解决 GitHub 无法访问的问题！如果觉得有用，欢迎分享给身边的开发者朋友。
+网页打不开、Git 命令失败、下载慢，不一定是同一个问题。先用[新版排查指南](/article/jddtxrrw/)确定哪一层失败，再只改一项并复测。以前没配过 Hosts，就不用为了排错新加任何地址。

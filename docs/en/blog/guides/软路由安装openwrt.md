@@ -1,7 +1,7 @@
 ---
 title: "Install OpenWrt on an x86 Mini PC: Image, Drive and First Boot"
 createTime: '2024/10/14 19:35:47'
-updateTime: 2026/12/13 09:51:13
+updateTime: '2026/12/16 09:51:23'
 permalink: /en/article/9zktdhyx/
 lang: en-US
 translationOf: /article/9zktdhyx/
@@ -26,7 +26,7 @@ Use this procedure for an **x86-64 mini PC** that can boot from a USB drive or r
 ## Choose and verify the image
 
 1. Check whether the device boots in UEFI or legacy BIOS mode. Have a blank USB drive, a computer for writing it, a display, and an Ethernet cable ready.
-2. Choose a stable **Generic x86/64** release in the [OpenWrt Firmware Selector](https://firmware-selector.openwrt.org/?id=generic&target=x86%2F64). Use **COMBINED-EFI (EXT4)** for UEFI or **COMBINED (EXT4)** for legacy BIOS. A standalone ROOTFS image is not a complete bootable disk. If you are upgrading an existing installation, follow the [x86 upgrade instructions](https://openwrt.org/docs/guide-user/installation/openwrt_x86) instead.
+2. Choose a stable **Generic x86/64** release in the [OpenWrt Firmware Selector](https://firmware-selector.openwrt.org/?id=generic&target=x86%2F64). Use **COMBINED-EFI (EXT4)** for UEFI or **COMBINED (EXT4)** for legacy BIOS. A standalone ROOTFS image is not a complete bootable disk. If you are upgrading an existing installation, follow the [x86 upgrade instructions](https://openwrt.org/docs/guide-user/installation/openwrt_x86) instead. An image can remain available to download after support ends. [OpenWrt 24.10 no longer receives security updates](https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html); for a new install, choose a maintained stable release for your exact device.
 3. Compare the SHA-256 of the downloaded `.img.gz` with the official value for that exact build and file. Replace the quoted path in `Get-FileHash -Algorithm SHA256 -LiteralPath "full path to image"` (PowerShell), `shasum -a 256 "full path to image"` (macOS), or `sha256sum "full path to image"` (Linux). Do not use the image if they differ.
 
 <span id="create-the-bootable-drive"></span>

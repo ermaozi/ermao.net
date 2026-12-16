@@ -1,7 +1,7 @@
 ---
 title: Clash Verge Rev 下载与安装：Windows、macOS、Linux 选包和订阅导入
 createTime: 2024/10/23 12:21:37
-updateTime: '2026/12/12 22:16:00'
+updateTime: '2026/12/16 09:51:23'
 permalink: /article/0gematwc/
 tags:
   - 科学上网
@@ -34,14 +34,14 @@ Windows 安装包带 `fixed_webview2` 的版本包含 WebView2。普通安装包
 
 - **Windows**：双击下载的 `.exe`，按向导安装。已装 WinGet 的电脑也可运行 `winget install --id ClashVergeRev.ClashVergeRev --exact --source winget`。
 - **macOS**：打开 `.dmg`，把 Clash Verge 拖到「应用程序」，再从那里打开。遇到系统拦截时先核对下载来源，不要关闭系统安全功能。
-- **Linux**：在终端进入安装包所在目录，再运行与你发行版对应的命令。例子中的文件名请换成你刚下载的包：
+- **Linux**：在终端进入安装包所在目录，再运行与你发行版对应的命令。下面用 v2.6.0 的 x64 安装包举例。文件名以实际下载的为准，可以输入开头后按 Tab 补全；手动输入时，路径有空格要加引号。
 
 ```bash
 # Debian / Ubuntu / Deepin，.deb 示例
-sudo apt install ./Clash.Verge_2.5.10_amd64.deb
+sudo apt install "./Clash Verge_2.6.0_amd64.deb"
 
 # Fedora，.rpm 示例
-sudo dnf install ./Clash.Verge-2.5.10-1.x86_64.rpm
+sudo dnf install "./Clash Verge-2.6.0-1.x86_64.rpm"
 ```
 
 安装后从应用菜单打开 **Clash Verge**。

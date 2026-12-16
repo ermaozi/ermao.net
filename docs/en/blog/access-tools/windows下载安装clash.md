@@ -1,7 +1,7 @@
 ---
 title: Install Clash Verge Rev on Windows, macOS, or Linux
 createTime: 2024/10/23 12:21:37
-updateTime: '2026/12/12 22:16:00'
+updateTime: '2026/12/16 09:51:23'
 permalink: /en/article/0gematwc/
 lang: en-US
 translationOf: /article/0gematwc/
@@ -37,14 +37,14 @@ The Windows installers marked `fixed_webview2` bundle WebView2. Skip them if the
 
 - **Windows**: Run the `.exe` and follow the installer. If WinGet is available, you can run `winget install --id ClashVergeRev.ClashVergeRev --exact --source winget`.
 - **macOS**: Open the `.dmg`, drag Clash Verge to **Applications**, and open it there. If the OS blocks the app, verify the download source rather than disabling system security.
-- **Linux**: Open a terminal in the download folder and run the command for your distribution. Replace the example filename with the one you downloaded:
+- **Linux**: Open a terminal in the download folder and run the command for your distribution. The examples use the v2.6.0 x64 packages. Use the name of the file you downloaded. Press Tab to complete the name, or quote the path if you type it and it contains spaces.
 
 ```bash
 # Debian / Ubuntu / Deepin: .deb example
-sudo apt install ./Clash.Verge_2.5.10_amd64.deb
+sudo apt install "./Clash Verge_2.6.0_amd64.deb"
 
 # Fedora: .rpm example
-sudo dnf install ./Clash.Verge-2.5.10-1.x86_64.rpm
+sudo dnf install "./Clash Verge-2.6.0-1.x86_64.rpm"
 ```
 
 Open **Clash Verge** from the application menu.
