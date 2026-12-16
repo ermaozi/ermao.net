@@ -211,9 +211,9 @@
     "title": "GitHub无法访问？2026年最新6种解决方法（含DNS修改与加速工具）",
     "createTime": "'2026/02/15 10:07:16'",
     "headings": [
-      "## 方法一：修改 Hosts 文件（最常用免费方案）",
+      "## 方法一：清理以前手动添加的 Hosts 项 {#方法一-修改-hosts-文件-最常用免费方案}",
       "### ✅ 操作步骤：",
-      "## 方法二：使用代理或 VPN（终极稳定方案）",
+      "## 方法二：检查代理或 VPN {#方法二-使用代理或-vpn-终极稳定方案}",
       "## 方法三：使用 GitHub 镜像站（临时应急）",
       "## 方法四：配置加密 DNS (DoH/DoT)",
       "## 方法五：使用 Watt Toolkit (原 Steam++ )",
@@ -224,12 +224,24 @@
       "https://image.ermao.net/images/article/jddtxrrw/image.png",
       "https://www.ermao.net/article/0gematwc/",
       "https://www.ermao.net/article/eh8f4n86/",
-      "https://www.ermao.net/article/z747kgjd/"
+      "https://www.ermao.net/article/z747kgjd/",
+      "/article/jddtxrrw/"
     ],
     "sources": [
       "https://fastgit.org/",
       "https://git-scm.com/docs/git-config#Documentation/git-config.txt-httpproxy",
       "https://developers.google.com/speed/public-dns/faq"
+    ],
+    "updateTime": "2026/12/16 09:51:23",
+    "legacyAnchors": [
+      "方法一-修改-hosts-文件-最常用免费方案",
+      "✅-操作步骤",
+      "方法二-使用代理或-vpn-终极稳定方案",
+      "方法三-使用-github-镜像站-临时应急",
+      "方法四-配置加密-dns-doh-dot",
+      "方法五-使用-watt-toolkit-原-steam",
+      "方法六-检查并重置网络环境",
+      "总结"
     ]
   },
   "/en/article/github/": {
@@ -260,12 +272,24 @@
     "preservedLinks": [
       "/en/article/0gematwc/",
       "/en/article/eh8f4n86/",
-      "/en/article/z747kgjd/"
+      "/en/article/z747kgjd/",
+      "/en/article/jddtxrrw/"
     ],
     "sources": [
       "https://fastgit.org/",
       "https://git-scm.com/docs/git-config#Documentation/git-config.txt-httpproxy",
       "https://developers.google.com/speed/public-dns/faq"
+    ],
+    "updateTime": "2026/12/16 09:51:23",
+    "legacyAnchors": [
+      "_1-check-github-and-identify-the-failing-layer",
+      "_2-fix-dns-resolution",
+      "_3-avoid-hard-coded-github-hosts-entries",
+      "_4-switch-the-git-transport",
+      "_5-configure-an-authorized-proxy-carefully",
+      "_6-treat-mirrors-and-accelerators-as-third-parties",
+      "_7-reset-local-networking-only-when-indicated",
+      "recommended-order"
     ]
   },
   "/blog/softrouter/": {
@@ -280,7 +304,8 @@
       "/blog/HyperOrbit/#apple-tv"
     ],
     "sources": [
-      "https://firmware-selector.openwrt.org/"
+      "https://firmware-selector.openwrt.org/",
+      "https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html"
     ],
     "title": "\"OpenWrt 软路由教程：主路由、旁路由怎么接和怎么设\"",
     "createTime": "'2026/02/19 01:42:48'",
@@ -317,7 +342,7 @@
       "安装插件并让测试设备走新路径",
       "稳定后再扩大范围"
     ],
-    "updateTime": "2026/12/14 23:19:37",
+    "updateTime": "2026/12/16 09:51:23",
     "required": [
       "先不接主路由",
       "关闭 OpenWrt 的 IPv4 地址分配",
@@ -335,7 +360,8 @@
       "/en/blog/HyperOrbit/#apple-tv"
     ],
     "sources": [
-      "https://openwrt.org/docs/guide-user/network/ipv6/configuration"
+      "https://openwrt.org/docs/guide-user/network/ipv6/configuration",
+      "https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html"
     ],
     "title": "OpenWrt Side-Router Guide for a Whole-Home Proxy (2026)",
     "createTime": "'2026/02/19 01:42:48'",
@@ -379,7 +405,7 @@
       "the-side-router-fails",
       "maintenance-checklist"
     ],
-    "updateTime": "2026/12/13 09:51:13",
+    "updateTime": "2026/12/16 09:51:23",
     "required": [
       "Keep OpenWrt disconnected from the main router",
       "After checking for an address conflict",
@@ -397,7 +423,8 @@
     ],
     "sources": [
       "https://firmware-selector.openwrt.org/?id=generic&target=x86%2F64",
-      "https://openwrt.org/docs/guide-user/installation/openwrt_x86"
+      "https://openwrt.org/docs/guide-user/installation/openwrt_x86",
+      "https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html"
     ],
     "title": "\"小主机安装 OpenWrt：选择 x86 镜像、写盘与启动\"",
     "createTime": "'2024/10/14 19:35:47'",
@@ -422,7 +449,7 @@
       "重启",
       "后话"
     ],
-    "updateTime": "2026/12/13 09:51:13",
+    "updateTime": "2026/12/16 09:51:23",
     "required": [
       "COMBINED-EFI (EXT4)",
       "Get-FileHash",
@@ -442,7 +469,8 @@
     ],
     "sources": [
       "https://firmware-selector.openwrt.org/?id=generic&target=x86%2F64",
-      "https://openwrt.org/docs/guide-user/installation/openwrt_x86"
+      "https://openwrt.org/docs/guide-user/installation/openwrt_x86",
+      "https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html"
     ],
     "title": "\"Install OpenWrt on an x86 Mini PC: Image, Drive and First Boot\"",
     "createTime": "'2024/10/14 19:35:47'",
@@ -467,7 +495,7 @@
       "reboot",
       "closing-note"
     ],
-    "updateTime": "2026/12/13 09:51:13",
+    "updateTime": "2026/12/16 09:51:23",
     "required": [
       "COMBINED-EFI (EXT4)",
       "Get-FileHash",
