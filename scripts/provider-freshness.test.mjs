@@ -39,11 +39,12 @@ test('SuperBiu retains historical plans but makes current pricing and availabili
   assert.match(english.description, /Current prices and availability remain unverified/)
 })
 
-test('Historical monthly prices cannot enter the selector and only the screenshot-backed XXYun monthly tiers join current results', () => {
+test('Only verified monthly tiers enter the selector, not historical prices or annual totals', () => {
   const results = selector(airportRecords)
   assert.equal(results.length, 28)
   assert.deepEqual(plain(results.find(item => item.id === 'xxyun').comparablePlans.map(({ price, traffic }) => [price, traffic])), [[9.99, 100], [19.9, 300], [39.9, 1000]])
-  assert.equal(results.reduce((total, item) => total + item.comparablePlans.length, 0), 98)
+  assert.equal(results.reduce((total, item) => total + item.comparablePlans.length, 0), 97)
+  assert.deepEqual(plain(results.find(item => item.id === 'cocoduck').comparablePlans.map(({ price, traffic }) => [price, traffic])), [[17, 100], [31, 200], [75, 500]])
   assert.ok(!results.some(item => item.id === 'superbiu' || item.id === 'xsus'))
   const monthly = { id: 'example', name: 'Example', reviewHref: '/blog/example/', plans: [{ name: 'Small', text: 'Small', priceText: '¥11/月', traffic: '50GB' }] }
   assert.equal(selector([monthly]).length, 1)

@@ -1,3 +1,4 @@
+import { listing } from './airport-listing'
 import type { AirportPlan, AirportRecord, AirportSource } from './airports'
 
 const HAN_RE = /[\u3400-\u9fff]/u
@@ -386,6 +387,7 @@ const englishDescription = (item: AirportSource | AirportRecord) => {
   if (item.id === 'liulianyun') return 'Monthly plans start at CNY 24 for 140 GB, with a CNY 96 annual plan offering 60 GB each month. No-expiry plans are also supported; check their current allowances and conditions. The provider lists universal subscriptions and VLESS speed records from five regions. Code ll88 offers 30% off, once per account; confirm eligible plans, billing periods and expiry at checkout.'
   if (item.id === 'xsus') return 'The 2026 review records CNY 10 per month for 168 GB; the older article records CNY 8. The change date and any discount conditions are undocumented. Verify the current price and test the required nodes before purchase.'
   if (item.id === 'flybit') return 'Recorded plans start at CNY 15 per month for 128 GB, with non-expiring packages also listed. IEPL routes and streaming or ChatGPT access are provider claims. Archived tests lack complete timestamps and setup details, so verify current terms and test a small plan on your own network.'
+  if (item.id === 'cocoduck') return 'The public price list starts at CNY 17 for 100 GB each month. Annual payment does not change the monthly allowance.'
   const name = localizeAirportName(item.name)
   const minimum = localizeAirportPrice(item.minPlanText)
   const subscription = item.universalSubscription === true
@@ -414,13 +416,20 @@ export const localizeAirportSource = (item: AirportSource): AirportSource => ({
     : item.tags),
 })
 
-export const localizeAirportRecord = (item: AirportRecord): AirportRecord => ({
+const localizeResolvedAirportRecord = (item: AirportRecord): AirportRecord => ({
   ...item,
   name: localizeAirportName(item.name),
   description: englishDescription(item),
   minPlanText: item.promotionReplacement ? 'Promotion ended' : localizeAirportPrice(item.minPlanText),
   rankChangeLabel: item.rankChangeLabel === '新上' ? 'New' : item.rankChangeLabel,
   plans: item.plans.map((plan, index) => {
+    if (item.id === 'cocoduck') {
+      const names: Record<string, string> = { 个人套餐: 'Personal', 精英套餐: 'Elite', 家庭套餐: 'Family' }
+      return localizeAirportPlan({
+        ...plan, name: names[plan.name ?? ''] ?? plan.name,
+        traffic: plan.traffic?.replace('/月', ' / month'), features: ['Monthly data allowance'],
+      }, index)
+    }
     if (item.id === 'dalaoyun') {
       const names = ['Annual promotion', 'Fuyun Limited', 'Caiyun Benefits', 'Chuyun Advanced', 'Lingyun Basic', 'Yuyun Higher Tier', 'Xianyun Flexible', 'Youyun Long Use']
       const rules = [
@@ -456,3 +465,6 @@ export const localizeAirportRecord = (item: AirportRecord): AirportRecord => ({
   }),
 })
 
+
+export const localizeAirportRecord = (item: AirportRecord): AirportRecord =>
+  localizeResolvedAirportRecord(item.id === 'cocoduck' ? listing(item) : item)

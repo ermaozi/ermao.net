@@ -64,7 +64,7 @@ export type AirportSource = Omit<AirportRecord, 'plans'> & {
 // dalaoyun: docs/blog/机场推荐/2026/机场推荐大佬云.md — 月付与年付套餐 / 一次性不限时流量包
 // xsus: docs/blog/机场推荐/2026/机场推荐xsus.md — 月付套餐 / 不限时流量包（流量不过期）
 // 网际快车: docs/blog/机场推荐/2026/机场推荐网际快车.md — 🧾 核心套餐表
-// cocoduck: docs/blog/机场推荐/2026/机场推荐cocoduck.md — 💳 CocoDuck机场套餐价格
+// cocoduck: docs/blog/机场推荐/2026/机场推荐cocoduck.md — CocoDuck 套餐价格
 // u1s1: docs/blog/机场推荐/2026/机场推荐u1s1.md — 💳 套餐选择建议
 // 大哥云: docs/blog/机场推荐/2026/机场推荐大哥云.md — 套餐怎么选？
 // invisible: docs/blog/机场推荐/2026/机场推荐隐形人.md — 周期套餐 / 一次性不限时流量包
@@ -403,69 +403,52 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
   ],
   "cocoduck": [
     {
-      "name": "鸭宝宝",
-      "priceText": "¥15/月",
-      "traffic": "150GB/月",
+      "name": "个人套餐",
+      "priceText": "¥17/月",
+      "traffic": "100GB/月",
+      "billingCycle": "月付",
       "type": "周期订阅",
-      "audience": "超轻度用户",
-      "features": [
-        "节点数量：40+全球节点",
-        "特色服务：基础解锁"
-      ],
-      "purchaseHref": "https://www.cocoduck.site/auth/register?code=25c8b515df",
-      "text": "鸭宝宝，¥15/月，150GB/月"
+      "text": "个人套餐，¥17/月，100GB/月"
     },
     {
-      "name": "可达鸭",
-      "priceText": "¥28/月",
-      "traffic": "400GB/月",
+      "name": "个人套餐",
+      "priceText": "¥170/年",
+      "traffic": "100GB/月",
+      "billingCycle": "年付",
       "type": "周期订阅",
-      "audience": "日常使用",
-      "features": [
-        "节点数量：40+全球节点",
-        "特色服务：全面解锁"
-      ],
-      "purchaseHref": "https://www.cocoduck.site/auth/register?code=25c8b515df",
-      "text": "可达鸭，¥28/月，400GB/月"
+      "text": "个人套餐，¥170/年，100GB/月"
     },
     {
-      "name": "哥达鸭",
-      "priceText": "¥41/月",
-      "traffic": "700GB/月",
+      "name": "精英套餐",
+      "priceText": "¥31/月",
+      "traffic": "200GB/月",
+      "billingCycle": "月付",
       "type": "周期订阅",
-      "audience": "中度用户",
-      "features": [
-        "节点数量：40+全球节点",
-        "特色服务：优先路由"
-      ],
-      "purchaseHref": "https://www.cocoduck.site/auth/register?code=25c8b515df",
-      "text": "哥达鸭，¥41/月，700GB/月"
+      "text": "精英套餐，¥31/月，200GB/月"
     },
     {
-      "name": "唐老鸭",
-      "priceText": "¥53/月",
-      "traffic": "1000GB/月",
+      "name": "精英套餐",
+      "priceText": "¥310/年",
+      "traffic": "200GB/月",
+      "billingCycle": "年付",
       "type": "周期订阅",
-      "audience": "企业/团队",
-      "features": [
-        "节点数量：40+全球节点",
-        "特色服务：专线服务"
-      ],
-      "purchaseHref": "https://www.cocoduck.site/auth/register?code=25c8b515df",
-      "text": "唐老鸭，¥53/月，1000GB/月"
+      "text": "精英套餐，¥310/年，200GB/月"
     },
     {
-      "name": "迷你鸭",
-      "priceText": "¥77/年",
-      "traffic": "77GB/月",
+      "name": "家庭套餐",
+      "priceText": "¥75/月",
+      "traffic": "500GB/月",
+      "billingCycle": "月付",
       "type": "周期订阅",
-      "audience": "长期用户",
-      "features": [
-        "节点数量：40+全球节点",
-        "特色服务：超值优惠"
-      ],
-      "purchaseHref": "https://www.cocoduck.site/auth/register?code=25c8b515df",
-      "text": "迷你鸭，¥77/年，77GB/月"
+      "text": "家庭套餐，¥75/月，500GB/月"
+    },
+    {
+      "name": "家庭套餐",
+      "priceText": "¥750/年",
+      "traffic": "500GB/月",
+      "billingCycle": "年付",
+      "type": "周期订阅",
+      "text": "家庭套餐，¥750/年，500GB/月"
     }
   ],
   "u1s1": [
@@ -3912,12 +3895,12 @@ export const airportSources: AirportSource[] = [
   {
     id: 'cocoduck',
     name: 'cocoduck',
-    description: 'CocoDuck机场详细评测：由海外团队运营的高品质翻墙机场，拥有两年稳定运营历史、自有四个机房、40+全球节点，支持OpenAI和流媒体解锁，是比较值得信赖的稳定机场之一。',
+    description: '个人套餐每月 100 GB，月付 17 元或年付 170 元。旧测速图见评测。',
     rank: 5,
     officialHref: 'https://www.cocoduck.site/auth/register?code=25c8b515df',
     universalSubscription: true,
-    minPlanText: '15元 150G/月',
-    hasOneTimePackage: false,
+    minPlanText: '17元 100GB/月',
+    hasOneTimePackage: 'unknown',
     telegramHref: 'https://t.me/cocoduck_pub',
     reviewHref: '/article/cocoduck/',
     rankChangeLabel: '↓1',
