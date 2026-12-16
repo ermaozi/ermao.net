@@ -155,6 +155,8 @@ Select the new profile, enable roaming only when the plan requires it, enter any
 
 Use the 9eSIM app or SIM Toolkit to switch off a profile or switch to another one. On some Android 13/14 and Samsung One UI 6.1 devices, [9eSIM warns](https://www.9esim.com/pages/faq) that turning off the physical slot in system settings can prevent it from turning back on.
 
+**No signal? Keep the profile for now.** In the 9eSIM app or SIM Toolkit, check that the correct profile is enabled, then check your plan’s coverage, expiry, and first-use activation rules. Some QR codes only work once. Before deleting the profile, ask your provider whether it can be reissued or transferred.
+
 ## Verification test shown in the source
 
 The source author used the loaded profile during a Google Account flow:
