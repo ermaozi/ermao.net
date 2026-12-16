@@ -27,6 +27,7 @@ description: JiSou announced its shutdown on December 2. Find Telegram channels 
 | Use Shenma in a Telegram group | **[Shenma Search group (@shmsos)](https://t.me/shmsos)** |
 | Check the same query in a different bot | **[Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O)** |
 | Discuss how to use Kuai Search | **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)** |
+| Search 540k+ Chinese channels/posts & audit fake-follower rate (`/check`) | **[SouLuo Search (@souluo1bot)](https://t.me/souluo1bot?start=sh_ermao)** |
 
 Open either bot, select **Start**, and send the name or a keyword. If one bot misses it, try the other. For an official channel, confirm the exact username on the organization's website.
 
