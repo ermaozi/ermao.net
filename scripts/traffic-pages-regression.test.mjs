@@ -104,6 +104,13 @@ test('Apple ID and Shadowrocket guides link directly to the monthly plan compari
   for (const id of ['monthly-airport-plans', 'one-time-airport-plans', 'ios-subscription', 'airport-comparison']) {
     assert.equal(summary.split(`{#${id}}`).length - 1, 1, id)
   }
-  assert.match(summary, /306 元.*25\.50 元\/月/)
+  const quotes = JSON.parse(await readFile(new URL('../docs/.vuepress/data/airport-quotes.json', import.meta.url), 'utf8'))
+  const price = cycle => quotes['一翻云'].offers.find(([kind, , , , name]) => kind === cycle && name === '轻享版')?.[1]
+  const example = summary.match(/\[一翻云\]\(#一翻云\)的轻享版.*?年付 ([\d.]+) 元.*?算下来一个月 ([\d.]+) 元.*?单买一个月得花 ([\d.]+) 元/)
+  assert.ok(example, 'Show the annual total, monthly average and single-month price for the same tier')
+  const [annual, average, monthly] = example.slice(1).map(Number)
+  assert.equal(annual, price('year'))
+  assert.equal(average, Number((annual / 12).toFixed(2)))
+  assert.equal(monthly, price('monthly'))
   assert.doesNotMatch(summary.split('### 一次性不限时流量包')[0].split('### 月付套餐记录')[1].split('年付另算')[0], /年付|折合|Firefly/)
 })
