@@ -48,7 +48,7 @@ This file contains links to all documentation sections.
 - [✈️机场推荐【纵云梯】 - 新机场、节点通畅](/article/e5lzcgzg/index.md): 纵云梯机场是一个全自研开发平台，台湾家宽，隧道晚高峰自动切BGP入口、三网专线、GPT不降智。累计消费最高可以享七五折。 纵云梯官网地址：https://zongyunti.com/
 - [2026 Edge-X机场评测：IEPL专线+低倍率策略，22.8元档到底值不值](/article/edge-x/index.md): Edge-X主打IEPL专线与闲时0.5倍率策略，直连节点0.2倍率，支持流媒体和AI工具解锁。本文基于已公开信息整理核心事实、套餐建议、风险边界与购买配置路径。
 - [Clash for Android 下载与安装：Clash Meta 安卓订阅教程（2026）](/article/eh8f4n86/index.md): Clash for Android 下载与安装指南：找到 Clash Meta 官方 APK，选择 universal 或 arm64 版本，导入订阅并排查 Android 连接问题。
-- [2026 翻墙工具推荐及下载（Clash、小火箭、v2rayN、v2rayNG）](/article/fanqiang-tools/index.md): 把我之前写的电脑和手机翻墙教程整理到一起，附 Clash Verge Rev、Clash Meta for Android、Clash Mi、小火箭、v2rayN、v2rayNG 的官方下载地址。
+- [2026 翻墙工具推荐及下载（Clash、小火箭、v2rayN、v2rayNG）](/article/fanqiang-tools/index.md): 按 Windows、macOS、安卓、iPhone 和 Linux 选翻墙工具。整理 Clash Verge Rev、小火箭、Clash Mi、v2rayN 等 11 款客户端的图标、版本、更新日期、官方下载地址和订阅导入步骤。
 - [路由器怎么配置 VPN？原厂客户端与 OpenWrt 旁路由](/article/fanqiang/index.md): 先确认路由器能否导入 OpenVPN 或 WireGuard 配置，再选原厂客户端或 OpenWrt 旁路由。附连接验证与回退步骤。
 - [什么是翻墙？2026年最新Clash代理工具完整指南](/article/fanqiang2/index.md): 2026年最新翻墙指南，详细介绍Clash、V2Ray等代理工具的使用方法，科学上网、网络安全、跨区解锁一次搞懂！
 - [✈️【机场推荐】小牛云 - 老牌机场、稳定可靠](/article/fhvr729f/index.md): ~~小牛云于2024年正式上线，依托母公司小牛VPN近5年的行业经验，拥有深厚的技术积淀和良好的品牌信誉，用户无需担心跑路风险~~。 小牛云官网地址：xiaoniuyun.cc
