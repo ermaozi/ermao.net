@@ -1,0 +1,94 @@
+{
+  "verge": {
+    "repo": "clash-verge-rev/clash-verge-rev",
+    "github": {
+      "version": "v2.6.0",
+      "date": "2026-12-15"
+    }
+  },
+  "meta": {
+    "repo": "MetaCubeX/ClashMetaForAndroid",
+    "github": {
+      "version": "v2.11.38",
+      "date": "2026-12-12"
+    }
+  },
+  "clashmi": {
+    "app": "clash-mi/id6744321968",
+    "repo": "KaringX/clashmi",
+    "github": {
+      "version": "v1.0.34.2003",
+      "date": "2026-12-07"
+    },
+    "ios": {
+      "version": "1.0.34.2003",
+      "date": "2026-12-09"
+    }
+  },
+  "shadowrocket": {
+    "app": "shadowrocket/id932747118",
+    "ios": {
+      "version": "2.2.93",
+      "date": "2026-10-29"
+    }
+  },
+  "v2rayn": {
+    "repo": "2dust/v2rayN",
+    "github": {
+      "version": "7.25.6",
+      "date": "2026-10-11"
+    }
+  },
+  "v2rayng": {
+    "repo": "2dust/v2rayNG",
+    "github": {
+      "version": "2.3.15",
+      "date": "2026-11-01"
+    }
+  },
+  "flclash": {
+    "repo": "concord-net/FlClash",
+    "github": {
+      "version": "v0.9.6",
+      "date": "2026-12-15"
+    }
+  },
+  "bettbox": {
+    "repo": "appshubcc/Bettbox",
+    "github": {
+      "version": "v1.20.4",
+      "date": "2026-12-09"
+    }
+  },
+  "karing": {
+    "repo": "KaringX/karing",
+    "app": "karing/id6472431552",
+    "github": {
+      "version": "v1.2.28.3100",
+      "date": "2026-12-13"
+    },
+    "ios": {
+      "version": "1.2.28.3100",
+      "date": "2026-12-14"
+    }
+  },
+  "hiddify": {
+    "repo": "hiddify/hiddify-app",
+    "app": "hiddify-proxy-vpn/id6596777532",
+    "github": {
+      "version": "v5.9.15",
+      "date": "2026-11-19"
+    },
+    "ios": {
+      "version": "5.9.15",
+      "date": "2026-11-25"
+    }
+  },
+  "sfa": {
+    "repo": "SagerNet/sing-box",
+    "github": {
+      "version": "v1.14.9",
+      "date": "2026-12-11"
+    }
+  }
+}
