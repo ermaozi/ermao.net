@@ -216,7 +216,7 @@ function checkQuotedExample(example, quote) {
   example.evidence = 'manual_quote'
   example.quoteDate = quote.date
   example.stale = quote.stale
-  const period = example.cycle === 'month' ? 'monthly' : 'once'
+  const periods = example.cycle === 'month' ? ['monthly'] : ['once', 'single', 'onceAnnualReset']
   const amount = /^(\d+(?:\.\d+)?)\s*元$/.exec(example.price)
   const quota = /^(\d+(?:\.\d+)?)\s*(GB|GiB|TB|TiB)$/.exec(example.traffic)
   if (quote.issues.length || quote.disabled) {
@@ -224,7 +224,7 @@ function checkQuotedExample(example, quote) {
   } else if (!amount || !quota) {
     example.issues.push('请写明示例的固定价格和流量单位')
   } else {
-    const row = quote.offers.find(o => o.period === period && o.price === Number(amount[1])
+    const row = quote.offers.find(o => periods.includes(o.period) && o.price === Number(amount[1])
       && o.quota === Number(quota[1]) && o.unit === quota[2])
     if (!row) example.issues.push('官网核价记录中未找到同周期、同价和同流量单位的档位')
     else {
@@ -278,11 +278,11 @@ function checkExamples(markdown, entries, items, documents, manualQuotes) {
 }
 
 
-// Keep shared quotas, unknown validity and starting prices out of monthly and no-expiry examples.
+// Preserve the original terms even when multiple payment types share a filter.
 const quotePeriods = {
   monthly: '月付', once: '一次性', quarter: '季付', year: '年付', trial: '试用', unclear: '周期未明确',
-  halfYear: '半年付', threeYear: '三年付', daily30: '30天按日重置', daily90: '90天按日重置', daily365: '365天按日重置',
-  yearPack: '全年共享', days90: '90天共享', days365: '365天共享',
+  halfYear: '半年付', twoYear: '两年付', threeYear: '三年付', daily30: '30天按日重置', daily90: '90天按日重置', daily365: '365天按日重置',
+  yearPack: '全年共享', twoYearPack: '两年付按年重置', threeYearPack: '三年付按年重置', days90: '90天共享', days365: '365天共享',
   onceAnnualReset: '一次付费（每年重置）', single: '一次性（未写明有效期）', starting: '起价（未标明付款周期）',
 }
 const units = new Set(['GB', 'GiB', 'TB', 'TiB'])

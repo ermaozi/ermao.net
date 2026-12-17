@@ -21,6 +21,8 @@ const airport = computed(() =>
     : sourceAirport.value,
 )
 const archived = computed(() => !!props.listingOverride?.historicalPlansAsOf)
+// The SSONE listing intentionally retains a FlyBit link, which cannot sell these plans.
+const showPurchase = computed(() => !airport.value?.promotionReplacement && !archived.value && props.listingOverride?.id !== 'ssone')
 const plans = computed(() => airport.value?.plans ?? [])
 const fallback = computed(() => isEnglish.value ? 'See official site' : '以官网为准')
 const labels = computed(() => isEnglish.value
@@ -106,7 +108,7 @@ const planMeta = (plan: AirportPlan) => {
           <th>{{ labels.traffic }}</th>
           <th>{{ labels.cycle }}</th>
           <th>{{ labels.features }}</th>
-          <th v-if="!airport.promotionReplacement && !archived">{{ labels.purchase }}</th>
+          <th v-if="showPurchase">{{ labels.purchase }}</th>
         </tr>
       </thead>
       <tbody>
@@ -137,7 +139,7 @@ const planMeta = (plan: AirportPlan) => {
           <td class="plan-meta" :data-label="labels.features">
             {{ planMeta(plan) }}
           </td>
-          <td v-if="!airport.promotionReplacement && !archived" :data-label="labels.purchase">
+          <td v-if="showPurchase" :data-label="labels.purchase">
             <a v-if="!airport.officialEntryPending"
               :href="plan.purchaseHref || airport.officialHref"
               target="_blank"

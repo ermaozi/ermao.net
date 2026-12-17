@@ -52,7 +52,7 @@ parser.close()
 `
 
 function matches(html) {
-  const text = execFileSync('python3', ['-I', '-S', '-c', extractText], {
+  const text = execFileSync(process.platform === 'win32' ? 'python' : 'python3', ['-I', '-S', '-X', 'utf8', '-c', extractText], {
     input: html, encoding: 'utf8', timeout: 3000, maxBuffer: limit, stdio: 'pipe',
   })
   // A separate withdrawal notice invalidates the claim even if the old line remains.

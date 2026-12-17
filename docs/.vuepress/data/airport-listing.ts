@@ -6,29 +6,33 @@ import { pickPlan } from './airport-picker'
 // Dated observations belong to this article. Never overwrite the source reviews
 // or combine archived tiers and newly observed tiers in one offer list.
 type Cycle = 'monthly' | 'once' | 'quarter' | 'year' | 'trial' | 'unclear'
-  | 'halfYear' | 'threeYear' | 'daily30' | 'daily90' | 'daily365'
-  | 'yearPack' | 'days90' | 'days365' | 'single' | 'starting' | 'onceAnnualReset'
+  | 'halfYear' | 'twoYear' | 'threeYear' | 'daily30' | 'daily90' | 'daily365'
+  | 'yearPack' | 'twoYearPack' | 'threeYearPack' | 'days90' | 'days365' | 'single' | 'starting' | 'onceAnnualReset'
 type Quote = [Cycle, number, number, 'GB' | 'GiB' | 'TB' | 'TiB', string]
 type RecordSet = { date: string, note: string, offers: Quote[], reset?: string, valid30?: string[], nonExpiring?: 'unknown' | boolean, disabled?: boolean }
 const sets = data as unknown as Partial<Record<string, RecordSet>>
-// Payment, expiry and allowance refresh are independent. A one-off payment
-// for 365 days does not make the data non-expiring.
+// Group one-off purchases together, retaining any annual allowance reset.
+// Fixed-term pools (yearPack, days90, days365) and trials are separate.
+function isOneTime(kind: Cycle) {
+  return kind === 'once' || kind === 'single' || kind === 'onceAnnualReset'
+}
+
 const cycles: Record<Cycle, string> = {
   monthly: '月付', year: '年付', quarter: '季付', trial: '试用', once: '一次付清', unclear: '月付',
-  halfYear: '半年付', threeYear: '三年付', daily30: '30 天', daily90: '90 天', daily365: '365 天',
-  yearPack: '年包', days90: '90 天', days365: '365 天', single: '一次性', onceAnnualReset: '一次付费', starting: '付款周期待核',
+  halfYear: '半年付', twoYear: '两年付', threeYear: '三年付', daily30: '30 天', daily90: '90 天', daily365: '365 天',
+  yearPack: '年包', twoYearPack: '两年付', threeYearPack: '三年付', days90: '90 天', days365: '365 天', single: '一次性', onceAnnualReset: '一次付费', starting: '付款周期待核',
 }
 const term: Partial<Record<Cycle, string>> = {
-  year: '/年', yearPack: '/年', quarter: '/季', halfYear: '/半年', threeYear: '/三年', unclear: '/月', starting: '起',
+  year: '/年', yearPack: '/年', twoYearPack: '/两年', threeYearPack: '/三年', quarter: '/季', halfYear: '/半年', twoYear: '/两年', threeYear: '/三年', unclear: '/月', starting: '起',
   daily30: '/30天', daily90: '/90天', daily365: '/365天',
 }
 const allowancePeriod: Partial<Record<Cycle, string>> = {
-  onceAnnualReset: '年', yearPack: '年', days90: '90天', days365: '365天', daily30: '天', daily90: '天', daily365: '天',
+  onceAnnualReset: '年', yearPack: '年', twoYearPack: '年', threeYearPack: '年', days90: '90天', days365: '365天', daily30: '天', daily90: '天', daily365: '天',
 }
 const features: Partial<Record<Cycle, string>> = {
   onceAnnualReset: '每年重置，有效期未注明',
   trial: '试用价，未参与比价', unclear: '重置时间未注明', single: '有效期未注明', starting: '仅标起价',
-  yearPack: '全年共用', days90: '90 天共用', days365: '365 天共用',
+  yearPack: '全年共用', twoYearPack: '每年重置', threeYearPack: '每年重置', days90: '90 天共用', days365: '365 天共用',
 }
 // The date is the article edition, never a checkout observation. For providers
 // with an existing plan table the archive only corrects its summary and flags.
@@ -54,13 +58,13 @@ function reviewedListing(item: AirportRecord, review: Review): AirportRecord {
 
 function describe(offer: Quote, info: RecordSet) {
   const [kind, price, amount, unit, name] = offer
-  const pack = kind === 'once' || kind === 'trial'
+  const pack = isOneTime(kind)
   const days = info.reset === '30天' || !!info.valid30?.includes(name)
-  const period = allowancePeriod[kind] ?? (days ? '30天' : '月')
-  const traffic = amount + unit + (pack || kind === 'unclear' || kind === 'single' ? '' : '/' + period)
+  const period = allowancePeriod[kind] ?? (pack || kind === 'trial' || kind === 'unclear' ? '' : days ? '30天' : '月')
+  const traffic = amount + unit + (period ? '/' + period : '')
   const amountText = price + '元' + (term[kind] ?? '')
-  return { pack, traffic, amountText, days,
-    summary: amountText + ' ' + traffic + (pack ? ' 不限时' : kind === 'unclear' ? ' 周期待核' : '') }
+  const label = kind === 'onceAnnualReset' ? ' 不限时，每年重置' : pack ? ' 不限时' : kind === 'unclear' ? ' 周期待核' : ''
+  return { pack, traffic, amountText, days, period, summary: amountText + ' ' + traffic + label }
 }
 
 export function quoteDate(item: AirportRecord): string | undefined {
@@ -93,8 +97,10 @@ export function listing(item: AirportRecord): AirportRecord {
       type: pack ? '不限时流量包' : undefined, features: [detail], text: name + ' ' + cycle }
   })
   return { ...item, plans, description: info.note, historicalPlansAsOf: undefined,
+    name: item.id === 'runway' ? 'Runway（拼好连）' : item.name,
     minPlanText: describe(info.offers[0], info).summary,
-    hasOneTimePackage: info.nonExpiring ?? (plans.some(p => p.oneTime) || item.hasOneTimePackage) }
+    hasOneTimePackage: plans.some(p => p.oneTime)
+      || (info.nonExpiring ?? (item.hasOneTimePackage === false ? false : 'unknown')) }
 }
 
 // Use advertised units and nominal quota tiers, preserving GiB in the UI.
@@ -105,17 +111,17 @@ export function findOffer(item: AirportRecord, mode: 'monthly' | 'once', budget:
   if (!info) {
     if (reviews[item.id]) return
     const match = pickPlan(item, mode, budget, min)
-    return match && { ...match, amount: match.traffic + ' GB', period: '月' }
+    return match && { ...match, amount: match.traffic + ' GB', period: mode === 'once' ? '' : '月' }
   }
   if (info.disabled || ![budget, min].every(n => Number.isFinite(n) && n >= 0) || item.promotionReplacement) return
   let best: { price: number, title: string, amount: string, traffic: number, period: string } | undefined
   for (const offer of info.offers) {
     const [kind, price, quantity, unit, title] = offer
-    if (kind !== mode) continue
+    if (mode === 'once' ? !isOneTime(kind) : kind !== 'monthly') continue
     const traffic = quantity * (unit === 'TiB' ? 1024 : unit === 'TB' ? 1000 : 1)
     if (!(price > 0 && traffic > 0) || (budget && price > budget) || traffic < min) continue
     if (!best || price < best.price || (price === best.price && traffic > best.traffic))
-      best = { price, traffic, title, amount: quantity + ' ' + unit, period: describe(offer, info).days ? '30天' : '月' }
+      best = { price, traffic, title, amount: quantity + ' ' + unit, period: describe(offer, info).period }
   }
   return best
 }

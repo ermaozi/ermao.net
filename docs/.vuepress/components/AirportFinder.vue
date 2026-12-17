@@ -23,6 +23,11 @@ const norm = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[\s_-]+/g
 const bool = (v: AirportBoolean) => v === true ? '支持' : v === false ? '不支持' : '未知'
 const active = computed(() => !!(search.value || billing.value !== 'all' || universal.value || checked.value))
 const column = computed(() => billing.value === 'once' ? '不限时包' : billing.value === 'monthly' ? '月付套餐' : '入门套餐')
+function allowance(offer: ReturnType<typeof findOffer>, mode: Billing) {
+  if (!offer) return '暂无可比记录'
+  if (mode === 'monthly') return offer.amount + '/' + offer.period
+  return offer.amount + (offer.period === '年' ? ' 每年重置' : ' 总量')
+}
 const offers = computed(() => catalog.value.map((item, i) => {
   const match = billing.value === 'all' ? undefined : findOffer(props.airports[i], billing.value, budget.value, quota.value)
   const raw = item.minPlanText
@@ -30,7 +35,7 @@ const offers = computed(() => catalog.value.map((item, i) => {
   return {
     item, index: i + 1, match,
     price: match ? match.price + '元' : price,
-    data: match ? match.amount + (billing.value === 'monthly' ? '/' + match.period : ' 总量') : raw.slice(price?.length || 0).trim().replace(/^(\d+(?:\.\d+)?)([GT]i?B?)/i, '$1 $2'),
+    data: match ? allowance(match, billing.value) : raw.slice(price?.length || 0).trim().replace(/^(\d+(?:\.\d+)?)([GT]i?B?)/i, '$1 $2'),
   }
 }))
 const rows = computed(() => {
@@ -51,7 +56,7 @@ const choices = computed(() => selected.value.flatMap(id => {
   const offer = offers.value.find(o => o.item.id === id)
   if (!offer) return []
   const item = props.airports[offer.index - 1]
-  return [{ item, monthly: findOffer(item, 'monthly', billing.value === 'monthly' ? budget.value : 0, quota.value),
+  return [{ item: offer.item, monthly: findOffer(item, 'monthly', billing.value === 'monthly' ? budget.value : 0, quota.value),
     once: findOffer(item, 'once', billing.value === 'once' ? budget.value : 0, quota.value) }]
 }))
 function reset() {
@@ -118,8 +123,8 @@ function toggleCompare(id: string) {
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
       </label>
       <label class="find-select">
-        <select v-model.number="quota" :aria-label="billing === 'once' ? '流量包最低总量' : '每月最低流量'" @change="amountChanged">
-          <option :value="0">{{ billing === 'once' ? '总量不限' : '月流量不限' }}</option>
+        <select v-model.number="quota" :aria-label="billing === 'once' ? '流量包最低额度' : '每月最低流量'" @change="amountChanged">
+          <option :value="0">{{ billing === 'once' ? '流量不限' : '月流量不限' }}</option>
           <option v-for="n in [20,50,100,128,150,200,300,500,1000,2000]" :key="n" :value="n">≥ {{ n }} GB</option>
         </select>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
@@ -128,7 +133,7 @@ function toggleCompare(id: string) {
       <button type="button" class="find-reset" :disabled="!active" @click="reset">重置</button>
     </div>
     <div v-if="billing !== 'all'" class="finder-tip">
-      <span>{{ billing === 'monthly' ? '按月付或 30 天的实付价和流量筛选' : '按整包价格和总流量筛选' }}，每家显示符合条件的最低一档。</span>
+      <span>{{ billing === 'monthly' ? '按月付或 30 天的实付价和流量筛选' : '按整包价格和流量筛选，每年重置的看一年额度' }}，每家显示符合条件的最低一档。</span>
       <button type="button" :aria-pressed="byPrice" @click="byPrice = !byPrice">{{ byPrice ? '恢复原序' : '低价优先 ↑' }}</button>
     </div>
     <p v-if="!rows.length" class="ranking-empty">没找到符合条件的套餐。<button type="button" @click="reset">查看全部 {{ airports.length }} 家</button></p>
@@ -172,7 +177,9 @@ function toggleCompare(id: string) {
           </td>
           <td class="finder-links">
             <a v-if="row.item.reviewHref" :href="row.item.reviewHref" :aria-label="row.item.name + ' 评测'">评测</a>
-            <a v-if="!row.item.officialEntryPending" :href="row.item.officialHref" target="_blank" rel="sponsored nofollow noopener"
+            <a v-if="row.item.id === 'ssone'" :href="row.item.officialHref" target="_blank" rel="sponsored nofollow noopener"
+              aria-label="SSONE 旧入口，前往 FlyBit" title="旧入口会转到 FlyBit">FlyBit</a>
+            <a v-else-if="!row.item.officialEntryPending" :href="row.item.officialHref" target="_blank" rel="sponsored nofollow noopener"
               :aria-label="row.item.promotionReplacement ? '前往 ' + row.item.promotionReplacement : row.item.name + ' 官网'">{{ row.item.promotionReplacement ? '前往' : '官网' }}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
             <span v-else>入口待核</span>
             <a v-if="row.item.telegramHref" :href="row.item.telegramHref" target="_blank" rel="nofollow noopener" :aria-label="row.item.name + ' Telegram 群组或频道'" title="Telegram 群组或频道">
@@ -208,18 +215,19 @@ function toggleCompare(id: string) {
             <template v-for="kind in (['monthly','once'] as const)" :key="kind">
               <small>{{ kind === 'monthly' ? '月付' : '不限时包' }}</small>
               <b>{{ c[kind] ? c[kind]?.price + ' 元' : '—' }}</b>
-              <span>{{ c[kind] ? c[kind]?.amount + (kind === 'monthly' ? '/' + c[kind]?.period : ' 总量') : '暂无可比记录' }}</span>
+              <span>{{ allowance(c[kind], kind) }}</span>
             </template>
             <small>通用订阅</small><span>{{ bool(c.item.universalSubscription) }}</span>
             <a v-if="c.item.reviewHref" :href="c.item.reviewHref">读评测</a>
           </section>
         </div>
-        <p>月付看每月流量，不限时包看总量。未计优惠和年付折算。</p>
+        <p>不限时包看总量，标“每年重置”的看一年额度。未计优惠和年付折算。</p>
       </div>
     </dialog>
     <div id="price-source" class="finder-note">
       <p><strong>价格说明</strong>　点机场名看完整套餐。想看我在官网核对过的套餐，点“只看核价”。历史价不参与比价。</p>
-      <p>月付含 30 天套餐，不算折扣，也不把年费平摊到每月。不限时包没有到期日，365 天包不算。价格和流量取自同一档套餐，GB 和 GiB 按标称数字筛选，保留原单位。</p>
+      <p>月付含 30 天套餐，不算折扣，也不把年费平摊到每月。价格和流量取自同一档套餐，GB 和 GiB 按标称数字筛选，保留原单位。</p>
+      <p>官网标“一次性”的套餐归入“不限时”，写明 365 天等有效期的除外。标“每年重置”的只付一次钱，流量按年重置。</p>
       <p>勾选“通用订阅”后，只显示确认能导入第三方客户端的机场。<a href="#airport-comparison">返回汇总表 ↑</a></p>
     </div>
   </div>

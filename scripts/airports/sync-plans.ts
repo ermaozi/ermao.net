@@ -27,7 +27,10 @@ const tablesForSeed = (seed: (typeof airportSources)[number]) => {
   })
 
   const sorted = candidates.sort((a, b) => {
-    const score = (table: (typeof allTables)[number]) => (table.file.includes('/2026/') ? 30 : table.file.includes('/2025/') ? 20 : table.file.endsWith('/vpn.md') ? 10 : 0)
+    const score = (table: (typeof allTables)[number]) => {
+      const file = table.file.replaceAll('\\', '/')
+      return file.includes('/2026/') ? 30 : file.includes('/2025/') ? 20 : file.endsWith('/vpn.md') ? 10 : 0
+    }
     return score(b) - score(a) || b.rows.length - a.rows.length
   })
   if (!sorted[0]) return []
@@ -46,7 +49,7 @@ for (const seed of airportSources) {
     seen.add(key)
     return true
   })
-  sources.push(`// ${seed.id}: ${path.relative(process.cwd(), tables[0].file)} — ${tables.map(table => table.heading).join(' / ')}`)
+  sources.push(`// ${seed.id}: ${path.relative(process.cwd(), tables[0].file).replaceAll('\\', '/')} — ${tables.map(table => table.heading).join(' / ')}`)
 }
 
 const serialized = JSON.stringify(catalog, null, 2)

@@ -4710,7 +4710,6 @@ export const airportSources: AirportSource[] = [
   },
   {
     id: '二猫云',
-    officialEntryPending: true,
     name: '二猫云',
     description: '二猫云定位是新开业的专线型月付机场，套餐阶梯从 100GB 到 800GB，适合先用低档验证晚高峰稳定性后再升级。',
     rank: 39,

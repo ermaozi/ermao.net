@@ -25,7 +25,7 @@ const ready = () => new Promise((resolve, reject) => {
 
 async function main() {
   mkdirSync(output, { recursive: true })
-  const server = spawn('python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1', '--directory', 'docs/.vuepress/dist'], { stdio: 'ignore' })
+  const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1', '--directory', 'docs/.vuepress/dist'], { stdio: 'ignore' })
   let browser
   const results = []
   try {
@@ -42,13 +42,23 @@ async function main() {
           const path = `${language === 'en' ? '/en' : ''}/${kind === 'comparison' ? 'posts/vpn/' : 'airport/'}`
           await page.goto(`${base}${path}`, { waitUntil: 'networkidle' })
           await page.locator(kind === 'comparison' ? '.airport-ranking-table' : '.airport-card-grid').waitFor()
-          const pendingLabel = language === 'en' ? 'Link under review' : '入口待核'
-          assert.equal(await page.locator('a[href*="v01.2maoyunaff.cc"]').count(), 0)
+          const ermaoLink = 'a[href="https://v01.2maoyunaff.cc/#/register?code=6n2UaV1A"]'
+          const ermaoEntry = page.locator(kind === 'comparison' ? '.airport-ranking-table tbody tr' : '.airport-card').filter({
+            has: page.locator('a[href$="/blog/ermaoyun/"]'),
+          })
+          assert.equal(await ermaoEntry.count(), 1)
+          assert.equal(await ermaoEntry.locator(ermaoLink).getAttribute('rel'), 'sponsored nofollow noopener')
+          assert.doesNotMatch(await ermaoEntry.innerText(), /入口待核|Link under review/)
           if (kind === 'comparison') {
-            const pendingRow = page.locator('.airport-ranking-table tbody tr').filter({
-              has: page.locator('a[href$="/blog/ermaoyun/"]'),
-            })
-            assert.match(await pendingRow.innerText(), new RegExp(pendingLabel))
+            const ermaoDetails = page.locator('.airport-detail-item:has(#二猫云)')
+            assert.equal(await ermaoDetails.locator('.airport-detail-meta ' + ermaoLink).count(), 1)
+            // English uses the source plans. Chinese archived rows have no purchase column.
+            const ermaoArchived = language === 'zh' && !quotes['二猫云']
+            const ermaoPurchases = ermaoArchived ? 0 : await ermaoDetails.locator('tbody tr').count()
+            assert.equal(await ermaoDetails.locator('thead th:nth-child(2)').textContent(),
+              language === 'en' ? 'Price' : ermaoArchived ? '历史价' : '价格')
+            assert.equal(await ermaoDetails.locator('tbody a').count(), ermaoPurchases)
+            assert.equal(await ermaoDetails.locator('tbody ' + ermaoLink).count(), ermaoPurchases)
             const weitu = page.locator('.airport-ranking-table tbody tr').filter({
               has: page.locator('.airport-ranking-name a[href="#唯兔云"]'),
             })
@@ -148,20 +158,20 @@ async function main() {
               assert.equal(await shopRow('yunjing').getByRole('checkbox').isEnabled(), true)
               assert.match(await page.locator('#yunjing').innerText(), /11\s*云镜机场/)
               await input.fill('')
-              assert.equal(await shopRow('ssone').locator('.airport-ranking-plan').innerText(), '套餐待核')
+              assert.equal(compactText(await shopRow('ssone').locator('.finder-offer').innerText()), '15元60GB/月')
+              assert.equal(await shopRow('ssone').getByText('FlyBit', { exact: true }).count(), 1)
               assert.equal(await shopRow('ssone').locator('.finder-links a[target="_blank"]').first().getAttribute('href'),
                 'https://www.flybit6202.com/#/register?code=MmE2PsQJ')
               assert.equal(await page.locator('.airport-detail-list .airport-plan-empty').count(), 0)
               assert.equal(await page.locator('.airport-detail-list .airport-plan-table').count(), 71)
               assert.match(await shopRow('快狸').innerText(), /15元\/月/)
-              assert.match(await shopRow('civetnet').locator('.airport-ranking-plan').innerText(), /85元\/年\s*45\s*GB$/)
+              assert.match(await shopRow('civetnet').locator('.airport-ranking-plan').innerText(), /97元\/年\s*60\s*GB\/月$/)
               assert.equal(await shopRow('唯兔云').locator('.airport-ranking-plan').innerText(), '现价待核实')
               assert.equal(await page.locator('.airport-detail-item:has(#唯兔云) th:nth-child(2)').innerText(), '历史价')
               assert.doesNotMatch((await rows.locator('.airport-ranking-plan').allTextContents()).join(' '), /历史价|核价|12[/]15/)
               assert.equal(await page.locator('.airport-detail-item:has(#快狸) th:nth-child(2)').innerText(), '历史价')
               assert.equal(await page.locator('.airport-ranking-plan .quote-date, .airport-ranking-plan .quote-label').count(), 0)
               assert.equal(await page.locator('.airport-detail-item:has(#ssone) tbody a').count(), 0)
-              assert.equal(await page.locator('.airport-detail-item:has(#二猫云) tbody a').count(), 0)
               await page.locator('.filter-checked').click()
               assert.equal(await rows.count(), Object.keys(quotes).length)
               const checkedIds = await rows.locator('.airport-ranking-name a').evaluateAll(links => links.map(link => link.getAttribute('href').slice(1)))
@@ -169,13 +179,20 @@ async function main() {
               assert.doesNotMatch((await rows.locator('.airport-ranking-plan').allTextContents()).join(' '), /历史价|核价/)
               const pricing = await page.locator('.vpn-finder, .airport-detail-list').allTextContents()
               assert.doesNotMatch(pricing.join(' '), /12[/]15|2026-12-15|12 月 15 日/)
-              assert.equal(await shopRow('ssone').count(), 0)
+              assert.equal(await shopRow('ssone').count(), 1)
               for (const [id, price] of [
                 ['xsus', '12元168GB/月'], ['网际快车', '24元100GB不限时'], ['灯塔cloud', '69.99元/季80GB/30天'],
                 ['superbiu', '26元50GB/月'], ['阿达西', '3元10GB/30天'], ['miaomiaoyun', '6元128GB/30天'],
               ]) {
                 assert.equal(compactText(await shopRow(id).locator('.finder-offer').innerText()), price, id)
               }
+              await filters.getByRole('radio', { name: '月付' }).check()
+              for (const [id, price] of [
+                ['二猫云', '20元130GB/月'], ['一翻云', '20元150GB/月'], ['runway', '19.9元50GB/月'], ['随便云', '10元68GB/月'],
+              ]) {
+                assert.equal(compactText(await shopRow(id).locator('.finder-offer').innerText()), price, id)
+              }
+              await filters.getByRole('radio', { name: '全部' }).check()
               await page.getByLabel('月付预算上限').selectOption('15')
               await page.getByLabel('每月最低流量').selectOption('100')
               assert.equal(await shopRow('灯塔cloud').count(), 0)
@@ -218,7 +235,26 @@ async function main() {
               assert.equal(await rows.count(), 0)
               assert(await page.locator('.ranking-empty').isVisible())
               await universal.uncheck()
-              assert.equal(await rows.count(), 0, 'a single payment does not establish unlimited validity')
+              assert.equal(await rows.count(), 1, 'One-time plans belong in the non-expiring filter')
+              assert.equal(compactText(await shopRow('一翻云').locator('.finder-offer').innerText()), '100元100GB总量')
+              await input.clear()
+              for (const [id, price] of [
+                ['白羊星', '88元100GB总量'], ['二猫云', '100元100GB总量'], ['runway', '70元150GB总量'], ['yunjing', '59元180GiB每年重置'],
+                ['掌中世界', '589元5550GB总量'], ['miaomiaoyun', '88元100GB总量'],
+              ]) {
+                assert.equal(compactText(await shopRow(id).locator('.finder-offer').innerText()), price, id)
+              }
+              assert.equal(await shopRow('快狸').locator('.find-pending').innerText(), '查看套餐')
+              assert.equal(await shopRow('快狸').locator('.find-compare input').count(), 0)
+              assert.equal(await shopRow('ssone').count(), 0)
+              for (const id of ['yunjing', '一翻云', 'runway']) await shopRow(id).locator('.find-compare input').check()
+              await page.locator('.find-go').click()
+              assert.deepEqual(await comparisons.locator('b:nth-of-type(2)').allInnerTexts(), ['59 元', '100 元', '70 元'])
+              assert.deepEqual(await comparisons.locator('b:nth-of-type(2) + span').allInnerTexts(),
+                ['180 GiB 每年重置', '100 GB 总量', '150 GB 总量'])
+              await page.keyboard.press('Escape')
+              await page.locator('.find-clear').click()
+              assert.equal(await oneTime.isChecked(), true)
               await input.fill('唯兔云')
               assert.equal(await rows.count(), 0, 'historical traffic packs are not current non-expiring offers')
               await input.fill('u1s1')
@@ -334,7 +370,8 @@ async function main() {
                   return [id, rows.filter(row => row.cells[3].textContent.includes('不限时流量包')).length]
                 }),
               ))
-              assert.deepEqual(planCounts, { xsus: 4, 网际快车: 6, superbiu: 0, runway: 1, sogo云: 4 })
+              assert.deepEqual(planCounts, { xsus: 4, 网际快车: 5, superbiu: 0, runway: 1, sogo云: 4 })
+              assert.match(await page.locator('.airport-detail-item:has(#网际快车) tr').filter({ hasText: '不限时试用包' }).innerText(), /试用价[，；]未参与比价/)
               for (const [id, text] of [['极连云', '96元/年 60GB/月'], ['光速云', '99元/年 59GB/月']]) {
                 const annual = page.locator('.airport-ranking-table tbody tr').filter({ has: page.locator(`a[href="#${id}"]`) })
                 assert.equal(compactText(await annual.locator('.airport-ranking-plan').innerText()), compactText(text))

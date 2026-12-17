@@ -180,20 +180,40 @@ test('manual quote validation keeps original periods and units and allows an emp
   assert.equal(disabled.listed, 0)
 })
 
-test('shared quotas, unspecified validity and starting prices never qualify as monthly or no-expiry offers', () => {
+// Use both example prices for each cycle so only the billing rule can distinguish them.
+function auditCycle(kind, nonExpiring, summary = examplesPage) {
+  const offers = quote.offers.map(([, price, quota, unit]) => [kind, price, quota, unit, kind + '套餐'])
+  const report = auditOffers([item], [doc], summary, now, { test: { ...quote, offers, nonExpiring } })
+  assert.deepEqual(report.manualQuotes.issues, [], kind)
+  assert.equal(report.manualQuotes.offerCount, offers.length, kind)
+  return report
+}
+
+test('one-off offers match only once examples and retain their original cycle and unit', () => {
+  const kinds = { once: '一次性', single: '一次性（未写明有效期）', onceAnnualReset: '一次付费（每年重置）' }
+  for (const [kind, label] of Object.entries(kinds)) {
+    const report = auditCycle(kind, true)
+    assert.deepEqual(report.examples.map(e => e.status), ['review', 'quote_match'], kind)
+    assert.deepEqual(report.examples[1].reference, {
+      period: kind, price: 36, quota: 128, unit: 'GiB', name: kind + '套餐',
+    }, kind)
+    assert.ok(formatSummary(report).includes(kind + '套餐 ' + label + ' 36 元 128 GiB'), kind)
+    const wrongUnit = { ...examplesPage, content: examplesPage.content.replace('36 元 | 128 GiB', '36 元 | 128 GB') }
+    assert.equal(auditCycle(kind, true, wrongUnit).examples[1].status, 'review', kind)
+  }
+})
+
+test('fixed terms, trials, unknown cycles and starting prices qualify for neither filter', () => {
   const kinds = {
     yearPack: '全年共享', days90: '90天共享', days365: '365天共享',
-    onceAnnualReset: '一次付费（每年重置）', single: '一次性（未写明有效期）', starting: '起价（未标明付款周期）',
+    quarter: '季付', halfYear: '半年付', year: '年付', threeYear: '三年付',
+    daily30: '30天按日重置', daily90: '90天按日重置', daily365: '365天按日重置',
+    trial: '试用', unclear: '周期未明确', starting: '起价（未标明付款周期）',
   }
-  const offers = Object.keys(kinds).flatMap(kind =>
-    quote.offers.map(([, price, quota, unit]) => [kind, price, quota, unit, kind + '套餐']))
-  const report = auditOffers([item], [doc], examplesPage, now, { test: { ...quote, offers } })
-  assert.deepEqual(report.manualQuotes.issues, [])
-  assert.equal(report.manualQuotes.offerCount, offers.length)
-  assert.deepEqual(report.examples.map(e => e.status), ['review', 'review'])
-  const summary = formatSummary(report)
   for (const [kind, label] of Object.entries(kinds)) {
-    assert.ok(summary.includes(kind + '套餐 ' + label + ' 15 元 128 GiB'), kind)
+    const report = auditCycle(kind, 'unknown')
+    assert.deepEqual(report.examples.map(e => e.status), ['review', 'review'], kind)
+    assert.ok(formatSummary(report).includes(kind + '套餐 ' + label + ' 15 元 128 GiB'), kind)
   }
 })
 
