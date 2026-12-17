@@ -317,7 +317,7 @@
       ["monthly", 75, 500, "GB", "家庭套餐"],
       ["year", 750, 500, "GB", "家庭套餐"]
     ],
-    "nonExpiring": false
+    "nonExpiring": "unknown"
   },
   "edge-x": {
     "date": "2026-12-15",

@@ -294,6 +294,8 @@ test('shop price cards keep daily limits, monthly allowances and annual pools se
   assert.equal(findOffer(get('cocoduck'), 'monthly', 15, 100), undefined)
   assert.equal(findOffer(get('cocoduck'), 'monthly', 17, 100).price, 17)
   assert.equal(plan('cocoduck', 170).traffic, '100GB/月')
+  assert.equal(listing(get('cocoduck')).hasOneTimePackage, 'unknown')
+  assert.equal(findOffer(get('cocoduck'), 'once', 0, 0), undefined)
   assert.equal(findOffer(get('云图高速'), 'monthly', 20, 150).price, 20)
   assert.equal(findOffer(get('云图高速'), 'once', 78, 101), undefined)
 })
