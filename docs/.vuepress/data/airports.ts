@@ -787,67 +787,78 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
   ],
   "civetnet": [
     {
-      "name": "灵猫 · 年付小包",
-      "priceText": "¥85/年",
-      "traffic": "45GB（重置口径未说明）",
+      "name": "年付小包",
+      "priceText": "¥97/年",
+      "traffic": "60GB/月",
       "type": "周期订阅",
-      "audience": "低频备用、能接受年付风险",
       "purchaseHref": "https://ermaozi.civetaff.com/#/?code=Ammn9sdD",
-      "text": "灵猫 · 年付小包，¥85/年，45GB（重置口径未说明）"
+      "text": "年付小包，¥97/年，60GB/月"
     },
     {
-      "name": "灵猫 · 年付 Small",
-      "priceText": "¥195/年",
-      "traffic": "150GB（重置口径未说明）",
-      "type": "周期订阅",
-      "audience": "中低用量、已完成短周期测试",
-      "purchaseHref": "https://ermaozi.civetaff.com/#/?code=Ammn9sdD",
-      "text": "灵猫 · 年付 Small，¥195/年，150GB（重置口径未说明）"
-    },
-    {
-      "name": "灵猫 · 年付 Big",
-      "priceText": "¥295/年",
-      "traffic": "300GB（重置口径未说明）",
-      "type": "周期订阅",
-      "audience": "中等用量、能承担年付风险",
-      "purchaseHref": "https://ermaozi.civetaff.com/#/?code=Ammn9sdD",
-      "text": "灵猫 · 年付 Big，¥295/年，300GB（重置口径未说明）"
-    },
-    {
-      "name": "灵猫 · 季付 Small",
-      "priceText": "¥65/季",
-      "traffic": "150GB（重置口径未说明）",
-      "type": "周期订阅",
-      "audience": "想减少续费次数的轻中度用户",
-      "purchaseHref": "https://ermaozi.civetaff.com/#/?code=Ammn9sdD",
-      "text": "灵猫 · 季付 Small，¥65/季，150GB（重置口径未说明）"
-    },
-    {
-      "name": "灵猫 · 季付 Big",
-      "priceText": "¥125/季",
-      "traffic": "300GB（重置口径未说明）",
-      "type": "周期订阅",
-      "audience": "中等流量、先用季度验证",
-      "purchaseHref": "https://ermaozi.civetaff.com/#/?code=Ammn9sdD",
-      "text": "灵猫 · 季付 Big，¥125/季，300GB（重置口径未说明）"
-    },
-    {
-      "name": "灵猫 · 月付 Small",
+      "name": "Small",
       "priceText": "¥25/月",
-      "traffic": "150GB（重置口径未说明）",
+      "traffic": "150GB/月",
       "type": "周期订阅",
-      "audience": "首次体验、日常轻中度使用",
       "purchaseHref": "https://ermaozi.civetaff.com/#/?code=Ammn9sdD",
-      "text": "灵猫 · 月付 Small，¥25/月，150GB（重置口径未说明）"
+      "text": "Small，¥25/月，150GB/月"
     },
     {
-      "name": "灵猫 · 月付 Big",
+      "name": "Big",
       "priceText": "¥45/月",
-      "traffic": "300GB（重置口径未说明）",
+      "traffic": "300GB/月",
       "type": "周期订阅",
-      "audience": "多设备或较高流量需求",
       "purchaseHref": "https://ermaozi.civetaff.com/#/?code=Ammn9sdD",
-      "text": "灵猫 · 月付 Big，¥45/月，300GB（重置口径未说明）"
+      "text": "Big，¥45/月，300GB/月"
+    },
+    {
+      "name": "Small",
+      "priceText": "¥65/季",
+      "traffic": "150GB/月",
+      "type": "周期订阅",
+      "purchaseHref": "https://ermaozi.civetaff.com/#/?code=Ammn9sdD",
+      "text": "Small，¥65/季，150GB/月"
+    },
+    {
+      "name": "Big",
+      "priceText": "¥125/季",
+      "traffic": "300GB/月",
+      "type": "周期订阅",
+      "purchaseHref": "https://ermaozi.civetaff.com/#/?code=Ammn9sdD",
+      "text": "Big，¥125/季，300GB/月"
+    },
+    {
+      "name": "Small",
+      "priceText": "¥195/年",
+      "traffic": "150GB/月",
+      "type": "周期订阅",
+      "purchaseHref": "https://ermaozi.civetaff.com/#/?code=Ammn9sdD",
+      "text": "Small，¥195/年，150GB/月"
+    },
+    {
+      "name": "Big",
+      "priceText": "¥295/年",
+      "traffic": "300GB/月",
+      "type": "周期订阅",
+      "purchaseHref": "https://ermaozi.civetaff.com/#/?code=Ammn9sdD",
+      "text": "Big，¥295/年，300GB/月"
+    },
+    {
+      "name": "不限时 Small",
+      "priceText": "¥100",
+      "traffic": "100GB 总量",
+      "type": "不限时流量包",
+      "purchaseHref": "https://ermaozi.civetaff.com/#/?code=Ammn9sdD",
+      "text": "不限时 Small，¥100，100GB 总量",
+      "oneTime": true
+    },
+    {
+      "name": "不限时 Big",
+      "priceText": "¥157",
+      "traffic": "267GB 总量",
+      "type": "不限时流量包",
+      "purchaseHref": "https://ermaozi.civetaff.com/#/?code=Ammn9sdD",
+      "text": "不限时 Big，¥157，267GB 总量",
+      "oneTime": true
     }
   ],
   "miaomiaoyun": [
