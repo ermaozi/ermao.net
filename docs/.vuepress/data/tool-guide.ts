@@ -127,19 +127,21 @@ export const tools: Tool[] = [
   },
 ]
 
-type Release = { version: string, date: string }
+type Release = { version: string, date: string, publishedAt: string }
 type Source = { repo?: string, app?: string, github?: Release, ios?: Release }
+
+function channel(release: Release, href: string, label: string) {
+  const time = new Date(Date.parse(release.publishedAt) + 8 * 3600000).toISOString().slice(11, 16)
+  return { ...release, href, label, published: '北京时间 ' + release.date + ' ' + time }
+}
 
 export function channels(id: Tool['id'], selected: Device | '') {
   const { repo, app, github, ios }: Source = releases[id]
   const result = []
-  if (app && ios && (!selected || selected === 'iPhone / iPad')) {
-    const href = 'https://apps.apple.com/us/app/' + app
-    result.push({ ...ios, href, source: href, label: 'App Store' })
-  }
-  if (repo && github && selected !== 'iPhone / iPad') {
-    const url = 'https://github.com/' + repo + '/releases/'
-    result.push({ ...github, href: url + 'latest', source: url + 'tag/' + github.version, label: 'GitHub' })
-  }
+  if (app && ios && (!selected || selected === 'iPhone / iPad'))
+    result.push(channel(ios, 'https://apps.apple.com/us/app/' + app, 'App Store'))
+  // Keep the verified package list with its version even between scheduled checks.
+  if (repo && github && selected !== 'iPhone / iPad')
+    result.push(channel(github, 'https://github.com/' + repo + '/releases/tag/' + github.version, 'GitHub'))
   return result
 }

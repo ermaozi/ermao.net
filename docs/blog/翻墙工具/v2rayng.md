@@ -2,7 +2,7 @@
 title: 安卓手机用 v2rayNG，订阅和扫码分别点哪个加号？
 
 createTime: 2026/12/17 21:10:09
-updateTime: 2026/12/18 08:26:08
+updateTime: 2026/12/18 09:17:21
 pageClass: reader-page
 permalink: /blog/v2rayng/
 tags:
@@ -99,7 +99,7 @@ description: 安卓手机选 v2rayNG 的 arm64 还是 universal 包？按新版�
 
 如果所有 App 都连不上，先换同组另一个节点，再分别用 Wi-Fi 和手机流量试一下。安卓同一个用户下同时只能有一个活动的 VPN，手机上另一个用本地 VPN 的去广告工具也可能跟它冲突。
 
-[官方 APK 选包说明](https://github.com/2dust/v2rayNG/wiki/Release-files-introduction-for-Android) · [新版订阅分组说明](https://github.com/2dust/v2rayNG/releases/tag/2.3.15) · [电脑上用 v2rayN](/blog/v2rayn/)
+[官方 APK 选包说明](https://github.com/2dust/v2rayNG/wiki/Release-files-introduction-for-Android) · [2.3.15 订阅分组说明](https://github.com/2dust/v2rayNG/releases/tag/2.3.15) · [电脑上用 v2rayN](/blog/v2rayn/)
 
 <script setup>
 import ToolGuideHeader from '@source/.vuepress/components/ToolGuideHeader.vue'

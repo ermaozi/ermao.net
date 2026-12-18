@@ -125,7 +125,9 @@ CORE_ROUTES = ('/blog/yunjing/',) + tuple(
     for prefix in ('/', '/en/')
     for suffix in ('', 'page/2/', 'posts/vpn/', 'airport/', 'blog/freeappleid/', 'article/z747kgjd/', 'blog/flybit/', 'blog/danke/', 'blog/guangsuyun/', 'blog/asspp-download-guide/', 'blog/superbiu/', 'blog/telegram/', 'blog/9esim/', 'blog/shadowrocket-rules-config/', 'blog/clashmi/', 'article/anytls-guide/', 'article/6vxkmmuh/', 'article/fanqiang/', 'article/github/', 'blog/softrouter/', 'article/9zktdhyx/')
 ) + ('/article/choose-good-airport/', '/article/0gematwc/', '/article/eh8f4n86/',
-     '/blog/telegram-ios-update/', '/article/bsnuua0h/')
+     '/blog/telegram-ios-update/', '/article/bsnuua0h/',
+     '/article/fanqiang-tools/', '/blog/v2rayn/', '/blog/v2rayng/', '/blog/flclash/',
+     '/blog/bettbox-android-quick-settings/', '/blog/karing/', '/blog/hiddify/', '/blog/sing-box-android/')
 
 
 def probe_url(url, expected_revision, nonce):

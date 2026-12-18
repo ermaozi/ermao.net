@@ -1,7 +1,7 @@
 ---
 title: Bettbox 安卓使用教程，怎么把连接开关放到下拉菜单里？
 createTime: 2026/12/02 15:36:00
-updateTime: 2026/12/18 08:15:44
+updateTime: 2026/12/18 09:17:21
 permalink: /blog/bettbox-android-quick-settings/
 pageClass: reader-page
 description: 在安卓下拉菜单里添加 Bettbox 快捷磁贴，点一下连接，再点一下断开。讲清磁贴为什么变成了机场名、点了怎么没反应，以及 APK 怎么选、Clash 订阅往哪儿填。
@@ -54,7 +54,7 @@ Bettbox 支持 Android 7.0 及以上。给原来的 App 升级，先备份配置
 
 ::: details 电脑也装 Bettbox，下载哪个文件？
 
-- Windows 上常见的 Intel、AMD 电脑选 `windows-amd64-setup.exe`，ARM 电脑选 `windows-arm64-setup.exe`。老电脑遇到指令集不兼容，再看[发布页里的 Compatible 版](https://github.com/appshubcc/Bettbox/releases/latest)。
+- Windows 上常见的 Intel、AMD 电脑选 `windows-amd64-setup.exe`，ARM 电脑选 `windows-arm64-setup.exe`。老电脑遇到指令集不兼容，在上面「GitHub 下载」的文件列表里找 `Compatible` 版。
 - Mac 的 M 系列芯片选 `macos-arm64.dmg`，Intel 选 `macos-amd64.dmg`。
 - Linux 按发行版和架构选 `.deb`、`.rpm` 或 `.AppImage`。
 

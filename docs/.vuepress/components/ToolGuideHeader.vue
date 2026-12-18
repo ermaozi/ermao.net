@@ -20,11 +20,11 @@ const builds = computed(() => channels(props.tool, ''))
       <div class="channels">
         <div v-for="build in builds" :key="build.label" class="channel">
           <div>
-            <a class="version" :href="build.source" target="_blank" rel="noopener noreferrer"
+            <a class="version" :href="build.href" target="_blank" rel="noopener noreferrer"
               :aria-label="client.name + ' ' + build.label + ' ' + build.version + ' 发布说明'">
               {{ build.version.startsWith('v') ? build.version : 'v' + build.version }}
             </a>
-            <time :datetime="build.date">{{ build.date }} 更新</time>
+            <time :datetime="build.publishedAt" :title="build.published" :aria-label="build.published + ' 更新'">{{ build.date }} 更新</time>
           </div>
           <a class="get-client" :href="build.href" target="_blank" rel="noopener noreferrer"
             :aria-label="client.name + ' ' + build.label + ' 官方下载'">

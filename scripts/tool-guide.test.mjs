@@ -31,13 +31,18 @@ test('filtered downloads match device support and official release channels', ()
     for (const os of ['', ...devices.filter(device => platforms.includes(device))]) {
       const builds = channels(id, os)
       assert.ok(builds.length, id + ' ' + os)
-      for (const { href, source, version, date } of builds) {
+      for (const { href, version, date, publishedAt, published } of builds) {
         const store = new URL(href).hostname === 'apps.apple.com'
         if (os) assert.equal(store, os === 'iPhone / iPad', id)
-        assert.match(href, /^https:\/\/(?:github\.com\/[\w.-]+\/[\w.-]+\/releases\/latest|apps\.apple\.com\/us\/app\/[\w-]+\/id\d+)$/)
-        assert.equal(source, store ? href : href.replace(/latest$/, 'tag/' + version))
-        assert.ok(version)
-        assert.match(date, /^\d{4}-\d{2}-\d{2}$/)
+        if (store) assert.match(href, /^https:\/\/apps\.apple\.com\/us\/app\/[\w.-]+\/id\d+$/)
+        else {
+          assert.match(href, /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/tag\/v?\d+(?:\.\d+)+$/)
+          assert.equal(href.split('/').at(-1), version)
+        }
+        const local = new Date(Date.parse(publishedAt) + 8 * 3600000).toISOString()
+        assert.equal(date, local.slice(0, 10))
+        assert.equal(published, '北京时间 ' + date + ' ' + local.slice(11, 16))
+        assert.ok(channels(id, '').some(build => build.href === href && build.publishedAt === publishedAt))
       }
     }
   }

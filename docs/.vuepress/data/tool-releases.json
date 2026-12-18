@@ -3,14 +3,16 @@
     "repo": "clash-verge-rev/clash-verge-rev",
     "github": {
       "version": "v2.6.0",
-      "date": "2026-12-15"
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T10:03:04Z"
     }
   },
   "meta": {
     "repo": "MetaCubeX/ClashMetaForAndroid",
     "github": {
       "version": "v2.11.38",
-      "date": "2026-12-12"
+      "date": "2026-12-12",
+      "publishedAt": "2026-12-12T09:38:44Z"
     }
   },
   "clashmi": {
@@ -18,46 +20,53 @@
     "repo": "KaringX/clashmi",
     "github": {
       "version": "v1.0.34.2003",
-      "date": "2026-12-07"
+      "date": "2026-12-07",
+      "publishedAt": "2026-12-07T05:34:48Z"
     },
     "ios": {
       "version": "1.0.34.2003",
-      "date": "2026-12-09"
+      "date": "2026-12-09",
+      "publishedAt": "2026-12-09T13:34:28Z"
     }
   },
   "shadowrocket": {
     "app": "shadowrocket/id932747118",
     "ios": {
       "version": "2.2.93",
-      "date": "2026-10-29"
+      "date": "2026-10-29",
+      "publishedAt": "2026-10-29T03:15:39Z"
     }
   },
   "v2rayn": {
     "repo": "2dust/v2rayN",
     "github": {
       "version": "7.25.6",
-      "date": "2026-10-11"
+      "date": "2026-10-11",
+      "publishedAt": "2026-10-11T05:59:58Z"
     }
   },
   "v2rayng": {
     "repo": "2dust/v2rayNG",
     "github": {
       "version": "2.3.15",
-      "date": "2026-11-01"
+      "date": "2026-11-01",
+      "publishedAt": "2026-11-01T06:59:32Z"
     }
   },
   "flclash": {
     "repo": "concord-net/FlClash",
     "github": {
       "version": "v0.9.6",
-      "date": "2026-12-15"
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T10:39:25Z"
     }
   },
   "bettbox": {
     "repo": "appshubcc/Bettbox",
     "github": {
       "version": "v1.20.4",
-      "date": "2026-12-09"
+      "date": "2026-12-09",
+      "publishedAt": "2026-12-09T12:14:59Z"
     }
   },
   "karing": {
@@ -65,11 +74,13 @@
     "app": "karing/id6472431552",
     "github": {
       "version": "v1.2.28.3100",
-      "date": "2026-12-13"
+      "date": "2026-12-13",
+      "publishedAt": "2026-12-13T10:06:37Z"
     },
     "ios": {
       "version": "1.2.28.3100",
-      "date": "2026-12-14"
+      "date": "2026-12-14",
+      "publishedAt": "2026-12-14T00:42:39Z"
     }
   },
   "hiddify": {
@@ -77,18 +88,21 @@
     "app": "hiddify-proxy-vpn/id6596777532",
     "github": {
       "version": "v5.9.15",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "publishedAt": "2026-11-19T07:44:59Z"
     },
     "ios": {
       "version": "5.9.15",
-      "date": "2026-11-25"
+      "date": "2026-11-25",
+      "publishedAt": "2026-11-25T10:40:45Z"
     }
   },
   "sfa": {
     "repo": "SagerNet/sing-box",
     "github": {
       "version": "v1.14.9",
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "publishedAt": "2026-12-11T00:53:01Z"
     }
   }
 }

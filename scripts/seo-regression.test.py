@@ -161,6 +161,30 @@ class SeoContracts(unittest.TestCase):
         for route in ('/blog/guangsuyun/', '/en/blog/guangsuyun/', '/blog/asspp-download-guide/', '/en/blog/asspp-download-guide/', '/blog/superbiu/', '/en/blog/superbiu/'):
             self.assertIn(route, seo.CORE_ROUTES)
 
+    def test_tool_downloads_and_guides_are_probed_once_for_stale_cache(self):
+        routes = set()
+        for path in (Path(__file__).resolve().parents[1] / 'docs/blog/翻墙工具').glob('*.md'):
+            text = path.read_text(encoding='utf-8')
+            if '<ToolGuideHeader ' in text or '<ToolDownloads ' in text:
+                route = next(line.split()[1] for line in text.splitlines() if line.startswith('permalink:'))
+                self.assertNotIn(route, routes)
+                routes.add(route)
+        self.assertIn('/article/fanqiang-tools/', routes)
+        self.assertEqual(len(routes), 13)
+        seen = []
+
+        def response(url):
+            route = urlsplit(url).path
+            html = HEAD.replace(ROUTE, route) + canonical_fixture(route)
+            if route in routes:
+                seen.append(route)
+                html = html.replace(SHA, '0' * 40)
+            return 200, {'content-type': 'text/html'}, html
+
+        with redirect_stdout(StringIO()) as output:
+            self.assertEqual(seo.canonical_status(SHA, set(), response), 2, output.getvalue())
+        self.assertCountEqual(seen, routes)
+
     def test_content_corrections_cannot_pass_with_stale_copy(self):
         for route, good in [('/posts/vpn/', TUTORIAL_FIXTURES['/posts/vpn/']),
                             ('/blog/asspp-download-guide/', '停止安装，不要绕过告警；无法确认来源或完整性时停止安装'),

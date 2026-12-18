@@ -42,10 +42,10 @@ const symbols = {
           <div class="builds">
             <div v-for="build in channels(tool.id, device)" :key="build.label" class="tool-build">
               <div>
-                <a class="release" :href="build.source" :aria-label="tool.name + ' ' + build.label + ' ' + build.version + ' 版本信息'" target="_blank" rel="noopener noreferrer">
+                <a class="release" :href="build.href" :aria-label="tool.name + ' ' + build.label + ' ' + build.version + ' 版本信息'" target="_blank" rel="noopener noreferrer">
                   {{ build.version.startsWith('v') ? build.version : 'v' + build.version }}
                 </a>
-                <time :datetime="build.date">{{ build.date }} 更新</time>
+                <time :datetime="build.publishedAt" :title="build.published" :aria-label="build.published + ' 更新'">{{ build.date }} 更新</time>
               </div>
               <a :href="build.href" class="download" :aria-label="tool.name + ' ' + build.label + ' 官方下载'" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 12v4h14v-4" /></svg>

@@ -1,7 +1,7 @@
 ---
 title: Clash for Android 下载与安装：Clash Meta 安卓订阅教程（2026）
 createTime: 2024/09/17 17:26:51
-updateTime: '2026/12/17 21:13:35'
+updateTime: 2026/12/18 09:17:21
 pageClass: reader-page
 permalink: /article/eh8f4n86/
 tags:
@@ -31,7 +31,7 @@ description: 安卓手机安装 Clash Meta for Android，图解 APK 选包、机
 | 老设备只支持 32 位 ARM | `armeabi-v7a` |
 | 安卓模拟器 | 先看模拟器的架构，再选匹配的包，例如 `x86_64` |
 
-下载后点开 APK 安装。如果系统问是否允许这个来源安装应用，先核对下载页确实是 [MetaCubeX 的发布页](https://github.com/MetaCubeX/ClashMetaForAndroid/releases/latest)。只给这次用来打开 APK 的浏览器或文件管理器临时授权，装好后关掉[这项权限](https://developer.android.com/distribute/marketing-tools/alternative-distribution?hl=zh-cn)。
+下载后点开 APK 安装。如果系统问是否允许这个来源安装应用，先核对下载页确实是 上方「GitHub 下载」指向的 MetaCubeX 发布页。只给这次用来打开 APK 的浏览器或文件管理器临时授权，装好后关掉[这项权限](https://developer.android.com/distribute/marketing-tools/alternative-distribution?hl=zh-cn)。
 
 如果提示签名冲突，别急着卸载旧版。先备份订阅和自己改过的规则，核对新旧安装包来源。换成通用包只能解决部分架构问题，解决不了签名冲突。
 

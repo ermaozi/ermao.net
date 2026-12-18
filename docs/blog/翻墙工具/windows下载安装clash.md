@@ -1,7 +1,7 @@
 ---
 title: Clash Verge Rev 下载与安装：Windows、macOS、Linux 选包和订阅导入
 createTime: 2024/10/23 12:21:37
-updateTime: '2026/12/18 08:14:10'
+updateTime: 2026/12/18 09:17:21
 pageClass: reader-page
 permalink: /article/0gematwc/
 tags:
@@ -132,7 +132,7 @@ Arch 用户可参考[官方安装页](https://www.clashverge.dev/install.html)�
 
 ## 官方操作说明 {#其他}
 
-[最新正式版](https://github.com/clash-verge-rev/clash-verge-rev/releases/latest) · [官方界面图解](https://www.clashverge.dev/guide/quickstart.html) · [远程订阅与本地文件](https://www.clashverge.dev/guide/profile.html)
+[安装包怎么选](#下载安装-直链与镜像) · [官方界面图解](https://www.clashverge.dev/guide/quickstart.html) · [远程订阅与本地文件](https://www.clashverge.dev/guide/profile.html)
 
 <script setup>
 import ToolGuideHeader from '@source/.vuepress/components/ToolGuideHeader.vue'
