@@ -51,7 +51,8 @@ test('article identities, screenshot and existing commercial navigation remain i
   for (const [source, prefix] of [[zh, '/'], [en, '/en/']]) {
     assert.ok(source.includes(`permalink: ${prefix}blog/shadowrocket-rules-config/`))
     assert.ok(source.includes('createTime: 2026/02/28 13:55:39'))
-    assert.ok(source.includes('updateTime: 2026/10/09 18:07:00'))
+    const updated = prefix === '/' ? '2026/12/17 21:12:56' : '2026/10/09 18:07:00'
+    assert.ok(source.includes(`updateTime: ${updated}`))
     assert.equal((source.match(/!\[/g) || []).length, 1)
     assert.ok(source.includes('https://image.ermao.net/images/blog/shadowrocket-rules-config/20260228_135641-134ec6.png'))
     for (const route of ['posts/vpn/', 'article/z747kgjd/', 'blog/freeappleid/', 'blog/asspp-download-guide/', 'blog/how-to-vpn-on-mobile/', 'blog/how-to-vpn-on-computer/']) {

@@ -30,9 +30,9 @@ const symbols = {
 
     <div class="tool-cards">
       <template v-for="tool in list" :key="tool.id">
-        <article class="tool-card" :aria-label="tool.name" :class="{ expanded: active === tool.id }">
+        <article :id="'tool-' + tool.id" class="tool-card" :aria-label="tool.name" :class="{ expanded: active === tool.id }">
           <div class="tool-identity">
-            <img :src="'/img/fanqiang-tools/' + tool.icon" alt="" width="46" height="46" data-no-viewer>
+            <img :src="'/img/fanqiang-tools/' + tool.icon" alt="" width="46" height="46" class="no-view" data-no-viewer>
             <div>
               <strong>{{ tool.name }}</strong>
               <span>{{ tool.platforms.length === devices.length ? 'Windows · macOS · Linux · Android · iOS' : tool.platforms.join(' · ') }}</span>
@@ -67,7 +67,7 @@ const symbols = {
               </summary>
               <ol><li v-for="step in tool.steps" :key="step">{{ step }}</li></ol>
             </details>
-            <a v-if="tool.guide" class="guide-link" :href="tool.guide[1]" :aria-label="tool.name + ' ' + tool.guide[0]">
+            <a class="guide-link" :href="tool.guide[1]" :aria-label="tool.name + ' ' + tool.guide[0]">
               {{ tool.guide[0] }}
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" /></svg>
             </a>
@@ -112,6 +112,7 @@ const symbols = {
 .platforms span { margin-left: auto; color: var(--hint); font-size: 13px; }
 .tool-cards { display: grid; grid-auto-flow: row dense; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
 .tool-card {
+  scroll-margin-top: calc(var(--vp-nav-height, 64px) + 16px);
   min-width: 0; display: flex; flex-direction: column; padding: 18px 18px 0;
   background: var(--vp-c-bg); border: 1px solid var(--line); border-radius: 14px;
   box-shadow: 0 2px 5px rgb(25 45 64 / 4%);

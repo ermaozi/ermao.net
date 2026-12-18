@@ -1,7 +1,8 @@
 ---
 title: Clash for Android 下载与安装：Clash Meta 安卓订阅教程（2026）
 createTime: 2024/09/17 17:26:51
-updateTime: 2026/10/01 17:30:00
+updateTime: '2026/12/17 21:13:35'
+pageClass: reader-page
 permalink: /article/eh8f4n86/
 tags:
   - 科学上网
@@ -10,99 +11,144 @@ tags:
   - android
   - 翻墙
   - Clash Meta
-description: Clash for Android 下载与安装指南：找到 Clash Meta 官方 APK，选择 universal 或 arm64 版本，导入订阅并排查 Android 连接问题。
-
+description: 安卓手机安装 Clash Meta for Android，图解 APK 选包、机场订阅导入、本地 YAML 导入、启动 VPN 和切换节点。找不到「代理」或仍显示旧节点时怎么查。
 ---
 
-**官方下载：[MetaCubeX / ClashMetaForAndroid Releases](https://github.com/MetaCubeX/ClashMetaForAndroid/releases/latest)。** 搜索“Clash for Android 下载”时，本教程推荐使用仍在维护的 Clash Meta for Android。打开发布页的 **Assets**，不确定手机架构时选择文件名含 `universal`、以 `.apk` 结尾的安装包；已知设备支持 ARM64 时可选 `arm64-v8a`。
-
-截至 2026 年 10 月 1 日，官方最新发布为 **v2.11.35**。下面说明安装、订阅 URL 导入和连接步骤，后续版本以发布页为准。
+刚装好 Clash Meta，首页只有「配置」，找不到「代理」？**先导入订阅，选中配置，回首页点一下「已停止」。** 等它变成「运行中」，下面才会多出「代理」这一项。
 
 <!-- more -->
 
+<ToolGuideHeader tool="meta" />
+
 ## 下载安装
 
-::: tabs
+搜「Clash for Android」会找到好几个版本。这篇用的是 **MetaCubeX 维护的 Clash Meta for Android**，简称 CMFA。打开上面的 GitHub 下载页，看「Assets」里以 `cmfa-` 开头、以 `.apk` 结尾的文件。
 
-@tab 官方 GitHub（推荐）
+| 你的情况 | 文件名里找这个词 |
+| --- | --- |
+| 不知道手机是什么架构 | `universal`，通用包大一点，省得猜 |
+| 手机支持 64 位 ARM | `arm64-v8a` |
+| 老设备只支持 32 位 ARM | `armeabi-v7a` |
+| 安卓模拟器 | 先看模拟器的架构，再选匹配的包，例如 `x86_64` |
 
-[MetaCubeX / ClashMetaForAndroid Releases](https://github.com/MetaCubeX/ClashMetaForAndroid/releases/latest)
+下载后点开 APK 安装。如果系统问是否允许这个来源安装应用，先核对下载页确实是 [MetaCubeX 的发布页](https://github.com/MetaCubeX/ClashMetaForAndroid/releases/latest)。只给这次用来打开 APK 的浏览器或文件管理器临时授权，装好后关掉[这项权限](https://developer.android.com/distribute/marketing-tools/alternative-distribution?hl=zh-cn)。
 
-@tab Clash Meta APK 镜像
-
-[https://down.shudongapi.monster/client-download/cmfa.apk](https://down.shudongapi.monster/client-download/cmfa.apk)
-
-@tab Clash for Android APK 镜像
-
-[https://down.shudongapi.monster/client-download/clash.apk](https://down.shudongapi.monster/client-download/clash.apk)
-
-:::
-
-优先使用官方 GitHub Release；两个 APK 直链由第三方镜像提供，如需核对发布来源，不要使用镜像。
-
-下载完成后打开 APK，按 Android 的安装提示继续。如果系统拦截，请只为当前用于打开 APK 的浏览器或文件管理器临时允许“安装未知应用”；安装完成后可关闭这项权限，再打开 Clash Meta。不同品牌的设置名称可能略有差异，具体机制可参考 [Android 官方说明](https://developer.android.com/distribute/marketing-tools/alternative-distribution?hl=zh-cn)。
-
-如果安装器提示不兼容，先检查下载的是 `.apk` 而非源码压缩包，再核对架构；不确定时回到官方发布页选择 `universal` 包。需要更换不同签名的版本时，先导出已有配置，避免卸载后丢失订阅和自定义规则。
+如果提示签名冲突，别急着卸载旧版。先备份订阅和自己改过的规则，核对新旧安装包来源。换成通用包只能解决部分架构问题，解决不了签名冲突。
 
 ## 配置
 
-![Android Clash配置界面，点击配置按钮 =596x839](https://image.ermao.net/images/article/eh8f4n86/image.png)
+先到机场后台点「复制 Clash 订阅」。只有机场的账号、密码还不够，软件本身不提供节点。没找到这个按钮的话，先看[订阅地址在哪儿](/article/jichang-subscription-guide/)，或者[对比机场套餐与风险，并核对 Clash Meta 订阅兼容性](/posts/vpn/#airport-comparison)。
 
-点击配置
+下面用以前截的图认位置。新版界面多了几项，跟着「配置」「URL」和「保存」这几个按钮走就行。
 
-![Android Clash添加配置，点击右上角加号 =595x358](https://image.ermao.net/images/article/eh8f4n86/image-1.png)
+### 1. 点「配置」，再点右上角的加号
 
-点击右上角的“+”号
+<div class="cmfa-shots">
 
-![Android Clash选择URL导入方式 =597x711](https://image.ermao.net/images/article/eh8f4n86/image-2.png)
+![首页的配置一栏显示未选择，点这一栏 =596x839](https://image.ermao.net/images/article/eh8f4n86/image.png)
 
-点击“URL”
+![在配置列表右上角点加号 =595x358](https://image.ermao.net/images/article/eh8f4n86/image-1.png)
 
-![Android Clash粘贴订阅URL链接 =594x897](https://image.ermao.net/images/article/eh8f4n86/image-3.png)
+</div>
 
-将获取到的 URL 粘贴到这里，点击确定
+### 2. 选「URL」，粘贴订阅地址
 
-如果没有订阅 URL，可先[对比机场套餐与风险，并核对 Clash Meta 订阅兼容性](/posts/vpn/#airport-comparison)，再向服务商取得适用的订阅 URL。
+「名称」可以直接填机场名。手里有两条订阅的话，起两个不同的名字，等会儿才好分辨。点「URL」这一行，把刚才复制的完整链接粘进去，点「确认」。普通 Clash 订阅把「Age 私钥」留空就行。
 
-![Android Clash设置自动更新时间 =596x828](https://image.ermao.net/images/article/eh8f4n86/image-4.png)
+<div class="cmfa-shots">
 
-这里的“自动更新”更新远程订阅配置，不是升级 APK。手动填写非零更新周期时至少为 15 分钟；首次导入且本地周期为 0 时，也可能采用订阅响应提供的周期。先确认订阅能够手动更新，再按需要设置周期并保存，不要仅凭输入框留空判断永不更新。
+![配置详情里的 URL 输入项 =597x711](https://image.ermao.net/images/article/eh8f4n86/image-2.png)
 
-![Android Clash保存配置按钮 =595x696](https://image.ermao.net/images/article/eh8f4n86/image-5.png)
+![把整条订阅粘贴到配置 URL，点确认 =594x897](https://image.ermao.net/images/article/eh8f4n86/image-3.png)
 
-完成后点击右上角的保存按钮
+</div>
 
-![Android Clash选择保存的配置 =599x258](https://image.ermao.net/images/article/eh8f4n86/image-6.png)
+### 3. 保存后，记得点选这条配置
 
-保存完成后选中刚才保存的配置
+「自动更新」管的是隔多久去机场拉一次新配置。图里填的 `60` 是 60 分钟，第一次可以先不改。自己填非零周期时，最短是 15 分钟。首次导入时如果本地周期为 0，客户端也可能采用[订阅返回的更新周期](https://github.com/MetaCubeX/ClashMetaForAndroid/blob/v2.11.38/service/src/main/java/com/github/kr328/clash/service/ProfileProcessor.kt#L59-L61)。
+
+**点右上角的小软盘保存。** 等它下载完回到列表，点一下新配置左边的圆圈。回首页，看看「配置」下面是不是你刚起的名字，旁边写着「已激活」。
+
+<div class="cmfa-shots">
+
+![自动更新以分钟为单位，图中举例填了 60 =596x828](https://image.ermao.net/images/article/eh8f4n86/image-4.png)
+
+![保存后在配置列表点选新配置左边的圆圈 =599x258](https://image.ermao.net/images/article/eh8f4n86/image-6.png)
+
+</div>
+
+下次想手动更新节点，打开「配置」，点这条订阅旁边的菜单，选「更新」。更新软件本身仍然要到发布页下载 APK。
+
+### 手里是 YAML 文件，怎么导入？
+
+用电脑上现成的 Clash 配置，走这条路就行。
+
+1. 把完整的 `.yaml` 文件传到自己的手机。回到「配置」点右上角的「＋」，这次选「文件」。
+2. 填好名称，点「浏览文件」。新配置里会有一个空的 `config.yaml`，点它旁边的菜单，选「导入」，再选手机里那份文件。
+3. 返回配置详情，点右上角保存。回到列表选中它。
+
+本地文件不会跟着机场的订阅地址更新。电脑上导出的是一份依赖其他本地文件的配置时，单拷这一份可能缺规则或节点。机场提供 Clash 订阅链接的话，直接用链接省事些。
 
 ## 开始使用
 
-![Android Clash启动VPN代理按钮 =598x439](https://image.ermao.net/images/article/eh8f4n86/image-7.png)
+回首页点最上面的「已停止」，第一次启动时按提示允许 Clash Meta 建立 VPN 连接。等上面显示「运行中」，再点下面新出现的「代理」。
 
-点这里运行
+<div class="cmfa-shots">
 
-![Android Clash科学上网成功界面 =593x592](https://image.ermao.net/images/article/eh8f4n86/image-8.png)
+![已激活配置后，点首页上方的已停止卡片启动 =598x439](https://image.ermao.net/images/article/eh8f4n86/image-7.png)
 
-然后就完成了。
+![状态变成运行中后，下面出现代理入口 =593x592](https://image.ermao.net/images/article/eh8f4n86/image-8.png)
+
+</div>
+
+在「代理」里先用「规则模式」，找到可以手动选择的代理组，点一个节点。**现在切回浏览器，重新打开刚才访问不了的网页。** 如果买机场就是为了用某个 App，再打开那个 App 试一次。首页的「运行中」只能说明服务启动了。
+
+用完想关掉，回首页再点一次「运行中」。下次点「已停止」就能启动，订阅不用重新导入。
 
 ## 连接失败先检查什么
 
-- **没有订阅地址：** 客户端本身不提供节点，需要从自己的服务商取得兼容的订阅 URL。
-- **导入后没有配置或节点：** 检查 URL 是否复制完整、订阅是否过期；不要把订阅凭证贴到公开评论中。
-- **VPN 已开启但网页打不开：** 先换节点，再比较 Wi-Fi 与移动网络；能连通某个节点不代表所有网站都能使用。
+| 遇到的情况 | 先试这一步 |
+| --- | --- |
+| 提示「没有选择配置文件」 | 看「配置」下面有没有显示「已激活」。如果列表里已经有名字，点一下它左边的圆圈。 |
+| 导入时报错 | 检查复制的是 Clash 订阅还是机场登录页，再核对链接是否完整、套餐是否过期。 |
+| 换了机场，看到的还是旧节点 | 看首页激活的配置名。选对了就手动更新这一条，留意有没有更新失败的提示。 |
+| 允许 VPN 后又停了 | 看看有没有别的 VPN 或用本地 VPN 过滤广告的软件正在运行。个人手机可以先停掉另一个再试。 |
+| 浏览器能用，某个 App 不行 | 先查「设置 → 网络」里的「访问控制模式」和「访问控制应用包列表」，看看这个 App 是否被排除。 |
+| 都打不开 | 换另一个节点试同一个网页。再固定节点，分别用 Wi-Fi 和移动数据试一次。 |
 
 ## 延伸阅读
 
-- [iOS Clash Mi 使用教程](/blog/clashmi/)
-- [手机如何翻墙（Android + iOS）](/blog/how-to-vpn-on-mobile/)
-- [电脑如何翻墙（Windows + Mac）](/blog/how-to-vpn-on-computer/)
-- [GKD 推荐与使用教程：减少 Android 上的重复点击](/blog/gkd-guide/)
+[电脑上用同一条订阅](/article/0gematwc/#配置) · [iPhone 上用 Clash Mi](/blog/clashmi/) · [手机教程](/blog/how-to-vpn-on-mobile/) · [电脑教程](/blog/how-to-vpn-on-computer/) · [安卓 GKD 教程](/blog/gkd-guide/)
 
 ## 其他
 
-任何问题都可以留言提问，知无不言。
+还有问题可以留言，或者发邮件给我 [admin@ermao.net](mailto:admin@ermao.net)。告诉我手机型号、安卓版本、卡在哪一步和具体报错就行。**订阅地址、节点二维码、私钥记得整块遮住**，别直接把配置文件发过来。
 
-回复如果回复不及时，可以给我发邮件：[admin@ermao.net](mailto:admin@ermao.net)
+<script setup>
+import ToolGuideHeader from '@source/.vuepress/components/ToolGuideHeader.vue'
+</script>
 
-如果当前内容过时，可以访问我的博客：[https://ermao.net](https://ermao.net)，其中内容将会保持更新。
+<style>
+.reader-page .vp-doc .cmfa-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+  max-width: 632px;
+  margin: 18px auto;
+}
+.reader-page .vp-doc .cmfa-shots > p {
+  margin: 0;
+}
+.reader-page .vp-doc > div:first-child .cmfa-shots p > img[width][height] {
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .reader-page .vp-doc .cmfa-shots {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 340px;
+  }
+}
+</style>

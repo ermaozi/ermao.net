@@ -9,7 +9,7 @@ type Tool = {
   platforms: readonly Device[]
   intro: string
   steps: [string, string, string]
-  guide?: [label: string, path: string]
+  guide: [label: string, path: `/${string}/`]
 }
 const desktop = ['Windows', 'macOS', 'Linux'] as const
 const multi = ['Android', ...desktop] as const
@@ -41,7 +41,7 @@ export const tools: Tool[] = [
     steps: [
       '打开「我的配置」，再点右上角「＋」，选「添加配置链接」。',
       '粘贴 Clash 订阅地址，保存。回到配置列表，点一下刚加的那一项。',
-      '回「首页」点圆形连接按钮。iPhone 第一次会问能不能添加 VPN 配置，点「允许」。',
+      '回首页打开连接开关。iPhone 第一次会问能不能添加 VPN 配置，点「允许」。',
     ],
     guide: ['iPhone 图解', '/blog/clashmi/'],
   },
@@ -63,17 +63,17 @@ export const tools: Tool[] = [
       '填好别名，把订阅链接填到「可选地址 (Url)」。确定后选中新分组，点「订阅分组」里的「更新当前订阅（不通过代理）」。',
       '右键一个节点，选「设为活动」。在「系统代理」里选「自动配置系统代理」。',
     ],
-    guide: ['项目文档', 'https://github.com/2dust/v2rayN/wiki'],
+    guide: ['图文教程', '/blog/v2rayn/'],
   },
   {
     id: 'v2rayng', name: 'v2rayNG', icon: 'v2rayng.png', platforms: ['Android'],
     intro: '名字比电脑版多一个 G。安卓手机拿到 V2Ray 订阅，或者想扫码加单个节点，用这个。',
     steps: [
       '打开侧边栏的「订阅分组」，点「＋」。',
-      '填备注，把订阅链接粘进 URL，保存后点这组旁边的更新按钮。',
+      '填备注，把链接粘进 URL。保存后点分组页顶部的更新按钮，勾选「更新订阅」并确认。',
       '回到列表，点选一个节点，点右下角启动。第一次连接按提示允许 VPN。',
     ],
-    guide: ['项目说明', 'https://github.com/2dust/v2rayNG#readme'],
+    guide: ['图文教程', '/blog/v2rayng/'],
   },
   {
     id: 'flclash', name: 'FlClash', icon: 'flclash.webp', platforms: multi,
@@ -83,7 +83,7 @@ export const tools: Tool[] = [
       '粘贴 Clash 订阅地址，点「提交」。选中新配置，到「代理」里选节点。',
       '回「仪表盘」启动。电脑上用浏览器试的时候，记得打开系统代理。',
     ],
-    guide: ['项目说明', 'https://github.com/concord-net/FlClash#readme'],
+    guide: ['图文教程', '/blog/flclash/'],
   },
   {
     id: 'bettbox', name: 'Bettbox', icon: 'bettbox.webp', platforms: multi,
@@ -93,7 +93,7 @@ export const tools: Tool[] = [
       '填名称和 Clash 订阅地址，保存。普通订阅的「Age 私钥」留空就行。',
       '选中配置，到「代理」选节点，回首页启动。安卓先在 App 里连通，再加快捷磁贴。',
     ],
-    guide: ['安卓磁贴教程', '/blog/bettbox-android-quick-settings/'],
+    guide: ['详细教程', '/blog/bettbox-android-quick-settings/'],
   },
   {
     id: 'karing', name: 'Karing', icon: 'karing.jpg', platforms: devices,
@@ -103,7 +103,7 @@ export const tools: Tool[] = [
       '粘贴订阅地址，填好备注，点右上角添加。要跟着机场更新节点，就用链接导入。',
       '回主屏打开连接开关。想换节点，点开关下面的服务器名称。',
     ],
-    guide: ['官方教程', 'https://karing.app/quickstart'],
+    guide: ['图文教程', '/blog/karing/'],
   },
   {
     id: 'hiddify', name: 'Hiddify', icon: 'hiddify.jpg', platforms: devices,
@@ -113,17 +113,17 @@ export const tools: Tool[] = [
       '确认顶部显示新配置。读不到剪贴板的话，选「手动」，填名称和 URL。',
       '点中间的「点击连接」，按系统提示授权，再打开网页试试。',
     ],
-    guide: ['官方教程', 'https://hiddify.com/app/How-to-use-Hiddify-app/'],
+    guide: ['图文教程', '/blog/hiddify/'],
   },
   {
     id: 'sfa', name: 'sing-box for Android', icon: 'sfa.png', platforms: ['Android'],
     intro: '有完整的 sing-box JSON 配置再选它。下载时认准 SFA 开头的 APK，普通 Clash 订阅不能直接用。',
     steps: [
-      '在「配置」里点「＋」，选「手动创建」。',
+      '打开「仪表」，点「配置」旁边的「＋」，选「手动创建」。',
       '填名称，类型选「远程」，粘贴能返回完整 sing-box 配置的链接，点「创建」。',
-      '选中新配置，回首页启动。配置里用了 TUN 的话，按提示允许 VPN 连接。',
+      '在「仪表」确认配置名，点右下角的启动按钮。配置里用了 TUN 的话，第一次按提示允许 VPN 连接。',
     ],
-    guide: ['官方文档', 'https://sing-box.sagernet.org/en/docs/clients/android/'],
+    guide: ['图文教程', '/blog/sing-box-android/'],
   },
 ]
 

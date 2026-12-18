@@ -354,7 +354,7 @@ html {
   overflow-wrap: normal;
 }
 
-/* Reading layout shared only by the ten opt-in articles. */
+/* Reading layout for opt-in articles. */
 .theme-plume.reader-page {
   --reader-ink: #116d70;
   --reader-alt: #5365bb;
@@ -414,6 +414,47 @@ html {
   border-radius: 9px;
   margin: 1rem auto;
 }
+
+.reader-page .vp-doc .guide-shot,
+.reader-page .vp-doc .guide-pair {
+  margin: 1.15rem auto 1.4rem;
+  max-width: 100%;
+}
+.reader-page .vp-doc .guide-shot img {
+  display: block;
+  margin: 0 auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 680px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--reader-rule);
+}
+.reader-page .vp-doc .guide-shot.release img { max-width: min(100%, 440px); }
+.reader-page .vp-doc .guide-shot.phone img { max-width: min(100%, 320px); max-height: 550px; }
+.reader-page .vp-doc .guide-shot figcaption {
+  margin: .55rem auto 0;
+  max-width: 44em;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--reader-muted);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.reader-page .vp-doc .guide-shot figcaption a { white-space: nowrap; color: var(--reader-ink); text-underline-offset: 3px; }
+.reader-page .vp-doc .guide-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+  max-width: 656px;
+}
+.reader-page .vp-doc .guide-pair .guide-shot { margin: 0; }
+@media (max-width: 559px) {
+  .reader-page .vp-doc .guide-pair { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+}
+
 /* No changes to provider grids or device/incident layouts on phones. */
 .reader-page .vp-doc > div:first-child > table,
 .reader-page .vp-doc > div:first-child > details > table,

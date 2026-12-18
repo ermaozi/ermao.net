@@ -1,7 +1,8 @@
 ---
 title: Clash Verge Rev 下载与安装：Windows、macOS、Linux 选包和订阅导入
 createTime: 2024/10/23 12:21:37
-updateTime: '2026/12/16 09:51:23'
+updateTime: '2026/12/18 08:14:10'
+pageClass: reader-page
 permalink: /article/0gematwc/
 tags:
   - 科学上网
@@ -10,62 +11,129 @@ tags:
   - windows
   - 翻墙
   - clash verge
-description: 从官方 Releases 下载 Clash Verge Rev，按 Windows、macOS、Linux 和 x64/ARM64 选安装包，导入 Clash 订阅并验证连接。
+description: Windows 选 x64 还是 arm64，Mac 和 Linux 下哪个包？从 Clash Verge Rev 安装、导入 Clash 订阅或 YAML 文件，到查看具体网站走的节点。
 ---
 
-第一次用 Clash Verge Rev，按这个顺序来：**下载对应系统的安装包 → 导入 Clash 订阅 → 开系统代理并验证网页**。客户端不自带节点，你需要一条支持 Clash 或 Mihomo 的订阅链接，或者已有的 Clash YAML 配置文件。
+Windows 电脑下载 Clash Verge Rev，先打开「设置 → 系统 → 关于」。如果「系统类型」里写着 **基于 x64 的处理器**，下载文件名里带 `x64-setup.exe` 的那个就行。写着 ARM64，选 `arm64-setup.exe`。
+
+已经装好了，打开「代理」一个节点也没有？直接跳到[导入订阅](#配置)。
 
 <!-- more -->
 
-## 1. 下载：按系统和芯片选包 {#下载安装-直链与镜像}
+<ToolGuideHeader tool="verge" />
 
-打开 [Clash Verge Rev 最新正式版](https://github.com/clash-verge-rev/clash-verge-rev/releases/latest)，展开 **Assets**。下载安装包，不选页面底部的 **Source code** 压缩包。
+## 1. 下载哪个安装包？ {#下载安装-直链与镜像}
 
-| 你的电脑 | 安装包怎么选 |
+打开上面的 GitHub 下载页，往下翻到 **Assets**。文件没列全就点「Show all assets」。文件名中间的版本号会变，认准后缀就行。
+
+| 电脑 | 选这个文件 |
 | --- | --- |
-| Windows 10 / 11 | 打开「设置 → 系统 → 关于」，看「系统类型」。x64 处理器选 `x64-setup.exe`，ARM64 选 `arm64-setup.exe`。两者都是 64 位，但不能当成同一个包。 |
-| macOS 12 或更新版本 | 苹果菜单 →「关于本机」。显示 Apple 芯片选 `aarch64.dmg`；显示 Intel 处理器选 `x64.dmg`。 |
-| Debian / Ubuntu / Deepin | 运行 `dpkg --print-architecture`。`amd64` 对应 `amd64.deb`，`arm64` 对应 `arm64.deb`。 |
-| Fedora 等使用 RPM 的系统 | 运行 `uname -m`。选择与输出对应的 `.rpm`，例如 `x86_64.rpm` 或 `aarch64.rpm`。 |
+| Windows 10 / 11 | x64 选 `x64-setup.exe`，ARM64 选 `arm64-setup.exe` |
+| [Mac 安装教程](/article/6vxkmmuh/) | M 系列选 `aarch64.dmg`，Intel 选 `x64.dmg` |
+| Ubuntu、Debian、Deepin | 运行 `dpkg --print-architecture`，输出 `amd64` 选 `amd64.deb`，输出 `arm64` 选 `arm64.deb` |
+| Fedora | 运行 `uname -m`，按结果选 `x86_64.rpm` 或 `aarch64.rpm` |
 
-Windows 安装包带 `fixed_webview2` 的版本包含 WebView2。普通安装包能正常打开界面就不用下载它。Arch 系统可看[官方安装说明](https://www.clashverge.dev/install.html)的 AUR 路径；AUR 是社区打包渠道。
+**怎么还有一个 `x64_fixed_webview2-setup.exe`？** 它把显示软件界面要用的 WebView2 也打包进去了。先下普通版就行。装完能看见托盘里的图标，打开面板却一片空白，再试这个带 WebView2 的包。
 
-## 2. 安装并打开客户端 {#快速安装要点}
+文件名最后还有个 `.sig` 的是签名文件，最底下两个 `Source code` 是源码，都不用装。
 
-- **Windows**：双击下载的 `.exe`，按向导安装。已装 WinGet 的电脑也可运行 `winget install --id ClashVergeRev.ClashVergeRev --exact --source winget`。
-- **macOS**：打开 `.dmg`，把 Clash Verge 拖到「应用程序」，再从那里打开。遇到系统拦截时先核对下载来源，不要关闭系统安全功能。
-- **Linux**：在终端进入安装包所在目录，再运行与你发行版对应的命令。下面用 v2.6.0 的 x64 安装包举例。文件名以实际下载的为准，可以输入开头后按 Tab 补全；手动输入时，路径有空格要加引号。
+## 2. 安装 Clash Verge Rev {#快速安装要点}
 
-```bash
-# Debian / Ubuntu / Deepin，.deb 示例
-sudo apt install "./Clash Verge_2.6.0_amd64.deb"
+**Windows** 双击下载好的 `.exe`，跟着安装向导走。平时用 WinGet 的同学也可以在终端里运行下面这行，两种方法挑一种就行。
 
-# Fedora，.rpm 示例
-sudo dnf install "./Clash Verge-2.6.0-1.x86_64.rpm"
+```powershell
+winget install --id ClashVergeRev.ClashVergeRev --exact --source winget
 ```
 
-安装后从应用菜单打开 **Clash Verge**。
+**Mac** 先确认是 macOS 12 或更高版本。打开 `.dmg`，把 Clash Verge 拖到「应用程序」，再从那里启动。碰到安全提示，先看[怎么核对安装包](/article/6vxkmmuh/#安装过程)。
 
-## 3. 导入订阅并选节点 {#配置}
+**Linux** 在安装包所在的目录打开终端。下面以 [v2.6.0](https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0) 的 x64 安装包为例。换了版本或架构，输入 `./Clash.Verge` 后按 Tab，让终端帮你补全文件名。
 
-1. 打开左侧「订阅」，把链接粘贴到顶部输入框，点「导入」。如果拿到的是本地 YAML，在订阅页点「新建」，类型选「本地」，选择文件后保存。
-2. 看到新的配置卡后，点选它；打开「代理」，确认能看到节点列表。在要用的策略组里选一个节点，并把模式设为「规则」。
-3. 只需要让浏览器使用代理时，先在「设置」打开「系统代理」，保持 TUN 关闭。macOS 若提示权限不足，按应用提示安装系统服务后再试。规则模式是否让某个网站走所选节点，取决于订阅本身的规则。
+Ubuntu、Debian、Deepin 用这一行。
 
-还没有订阅？可先[对比机场套餐与风险，并核对 Clash 订阅兼容性](/posts/vpn/#airport-comparison)。订阅链接通常带有账户令牌，不要贴到评论区、截图或在线转换网站。
+```bash
+sudo apt install ./Clash.Verge_2.6.0_amd64.deb
+```
 
-## 4. 验证连接 {#测试}
+Fedora 用这一行。
 
-重新打开原来访问失败的网页，再到客户端「连接」页按域名查看「链路」；活跃列表找不到时看一下「已关闭」。**页面能打开、链路显示经所选代理组或节点转发**，才说明这次请求确实走了代理。只看到节点延迟，不代表目标网站一定能用。
+```bash
+sudo dnf install ./Clash.Verge-2.6.0-1.x86_64.rpm
+```
 
-如果仅某个 app 不使用系统代理，再考虑 TUN。按[官方说明](https://www.clashverge.dev/guide/quickstart.html)和当前版本提示启用所需服务，单独验证那个 app。不必为了测试浏览器把两个开关都打开。
+Arch 用户可参考[官方安装页](https://www.clashverge.dev/install.html)列出的 AUR 社区包。
+
+## 3. 订阅那一栏，点「导入」还是「新建」？ {#配置}
+
+打开左边的「订阅」。看下面这张图，右上角的「新建」是蓝的，「导入」却是灰的。手里有链接的话，先别急着点那个蓝按钮。
+
+**机场给了订阅地址**
+
+在机场后台点「复制 Clash 订阅」，回来点一下「订阅文件链接」那个框，按 `Ctrl + V` 粘贴。这时候旁边的「导入」就能点了。Mac 上用 `⌘ V`。
+
+<figure class="guide-shot">
+<img src="/img/fanqiang-tools/guides/verge-import.png" width="2006" height="952" alt="Clash Verge 订阅页，链接输入框右边依次是「导入」和「新建」" loading="lazy" decoding="async">
+<figcaption>有链接就粘在左边，点紧挨着输入框的「导入」。（<a href="https://www.clashverge.dev/guide/quickstart.html">官方快速入门，旧版 Mac 界面</a>）</figcaption>
+</figure>
+
+浏览器地址栏里那一串一般是机场的登录页。后台有好几个复制按钮的，先看[该复制哪条订阅](/article/jichang-subscription-guide/)。还没买套餐的同学，可以先[对比机场套餐与风险，并核对 Clash 订阅兼容性](/posts/vpn/#airport-comparison)。
+
+**电脑里已经有个 YAML 文件**
+
+把 `.yaml` 或 `.yml` 文件直接拖进「订阅」页就行。拖不进去，再点右边的「新建」，类型选「本地」，点「选择文件」，选好再保存。少了选文件这一步，点保存也会多一张卡片，只不过里面是空的。
+
+举个例子，桌面上有个 `home.yaml`，导进去以后又在桌面上给它加了个节点，Clash 里怎么找也找不到。因为软件[把文件复制了一份](https://www.clashverge.dev/guide/profile.html)。**桌面上的文件改完了，得重新导入，再选中改过的那一份。**
+
+### 换了节点，怎么还在走原来那条线？
+
+回「订阅」点一下新加的卡片，再打开「代理」，右上角选「规则」。如果看见好几排带箭头的名字，先看每一排下面那行小字。
+
+<figure class="guide-shot">
+<img src="/img/fanqiang-tools/guides/verge-groups.png" width="1862" height="1994" alt="代理组示例，YouTube 选中默认代理，默认代理又选中了故障转移" loading="lazy" decoding="async">
+<figcaption>从下面的 YouTube 往上找，「默认代理」选的是「故障转移」。（<a href="https://github.com/clash-verge-rev/clash-verge-rev/blob/v2.6.0/README.md">官方仓库的代理组示例</a>）</figcaption>
+</figure>
+
+就拿图里的 YouTube 来说，它选的是「默认代理」。再往上翻到第一行，「默认代理」选的又是「故障转移」。这时候你去「冷门自选」里换个节点，YouTube 压根儿没走那个组，当然没变化。
+
+想单独给 YouTube 换条线，点开这一行右边的小箭头。能直接选节点，就选一个。要是里面只有几个组，就顺着选中的组找下去。每家机场起的名字都不一样，**看自己那一行选了谁**就行。
+
+最后到「设置」打开「系统代理」。用完在这里关掉，订阅会留着。
+
+## 4. 我刚打开的网站，走了哪个节点？ {#测试}
+
+把「连接」页放在浏览器旁边。还拿刚才的 YouTube 举例，先搜 `youtube.com`，再切到浏览器刷新首页。先看「活跃」，找不到就翻翻「已关闭」。有些请求一眨眼就结束了。
+
+看同一条记录里的「规则」和「链路」。**链路里有刚才选的节点名**，这条请求就走了它。要是首页能打开，视频却一直转圈，清掉刚才的搜索词，点播放，再搜 `googlevideo.com`。输送视频的请求和打开首页的请求，走的可能是两条线。
+
+| 你看到的情况 | 接下来查哪里 |
+| --- | --- |
+| 链路是 `DIRECT` | 这次请求走了直连。看它命中了哪条[分流规则](/blog/clash-rules-config/)，在别的组里换节点没用。 |
+| 链路是另一个节点 | 看这条连接用的是哪个代理组。比如视频站单独分到「流媒体」，就去这个组里选。换好后重新建立连接再看。 |
+| 一条记录都没有 | 先确认系统代理还开着，再用浏览器新开一个隐私窗口访问同一网址，排除已缓存的页面。 |
+| 节点测得出延迟，网页打不开 | 测延迟用的地址跟你访问的网站可能不同。换个地区的节点，再试同一页。 |
 
 ## 常见问题 {#常见问题-faq}
 
-- **订阅导入失败**：核对是否复制了完整的 Clash/Mihomo 订阅链接，再检查套餐状态。证书报错时先确认系统时间并询问订阅提供方，不要跳过证书校验。
-- **网页能用，另一个程序不行**：先确认那个程序是否使用系统代理，别先重装。需要时才测试 TUN。
-- **打开后连原本正常的网站也打不开**：先关闭刚打开的系统代理或 TUN，重试原网站，再按影响范围查规则、节点或与其他代理软件的冲突。
+**「尚未激活订阅」和「未获取到代理信息」有什么区别？**
+
+前者先回「订阅」选中配置。后者先看订阅里有没有可用的代理组和节点，尤其检查刚导入的本地文件。配置没问题，再重启内核看日志。
+
+**导入时报错，重新装软件有用吗？**
+
+先核对套餐是否到期、链接有没有复制完整、机场是否支持 Clash 或 Mihomo。遇到证书错误，先校准电脑时间，再联系订阅提供方核对域名和证书。不要勾选「允许无效证书」，也别把带令牌的订阅贴到评论里。
+
+**浏览器能用，另一个程序不行，切全局有用吗？**
+
+如果「连接」里始终没有这个程序的新请求，先看程序是否支持系统代理。确实不支持，再按[官方快速入门](https://www.clashverge.dev/guide/quickstart.html)检查服务和 TUN（虚拟网卡）设置。切「全局」只会改变已经进了 Clash 的请求往哪儿走。
+
+**打开代理后，原来能上的网站也打不开了。**
+
+先关掉刚才打开的系统代理或 TUN，确认原来的网络恢复。电脑同时开着其他代理软件的话，先停掉其中一个，再单独试。
 
 ## 官方操作说明 {#其他}
 
-[下载与安装](https://www.clashverge.dev/install.html) · [订阅导入](https://www.clashverge.dev/guide/profile.html) · [快速入门及界面示例](https://www.clashverge.dev/guide/quickstart.html)
+[最新正式版](https://github.com/clash-verge-rev/clash-verge-rev/releases/latest) · [官方界面图解](https://www.clashverge.dev/guide/quickstart.html) · [远程订阅与本地文件](https://www.clashverge.dev/guide/profile.html)
+
+<script setup>
+import ToolGuideHeader from '@source/.vuepress/components/ToolGuideHeader.vue'
+</script>

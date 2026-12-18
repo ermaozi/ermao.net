@@ -28,7 +28,7 @@ test('expected links use exact URL membership rather than substring matches', ()
   assert.equal(urls(`[correct](${expected})`).has(expected), true)
 })
 
-test('macOS guide identities, original dates, mirror URLs, and comparison navigation are preserved', () => {
+test('macOS guide identities, original dates and navigation stay intact while Chinese links avoid expired mirrors', () => {
   const zh = matter(pages.zh).data
   const en = matter(pages.en).data
   assert.equal(zh.title, 'macOS ClashVergeRev 安装与使用指南')
@@ -39,7 +39,13 @@ test('macOS guide identities, original dates, mirror URLs, and comparison naviga
   assert.equal(en.lang, 'en-US')
   for (const data of [zh, en]) assert.equal(data.createTime, '2025/01/22 22:50:41')
   for (const source of [pages.zh, pages.en]) {
-    for (const url of ['https://github.com/Clash-Verge-rev/clash-verge-rev/releases', 'https://file.ermao.net/files/clash-verge-rev/Clash.Verge.Mac.x64.dmg', 'https://file.ermao.net/files/clash-verge-rev/Clash.Verge.Mac.aarch64.dmg']) assert.ok(urls(source).has(url), url)
+    assert.ok(urls(source).has('https://github.com/Clash-Verge-rev/clash-verge-rev/releases'))
+  }
+  for (const arch of ['x64', 'aarch64']) {
+    const obsolete = `https://file.ermao.net/files/clash-verge-rev/Clash.Verge.Mac.${arch}.dmg`
+    assert.ok(urls(pages.en).has(obsolete))
+    assert.ok(!pages.zh.includes(obsolete))
+    assert.ok(pages.zh.includes(`${arch}.dmg`))
   }
   assert.ok(urls(pages.zh).has('https://www.ermao.net/posts/vpn'))
   assert.ok(urls(pages.en).has('/en/posts/vpn/'))
