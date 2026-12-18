@@ -1,178 +1,138 @@
 ---
 url: /blog/clashmi/index.md
-description: 2026年最新 Clash Mi 使用教程，覆盖 iPhone/iPad 安装、订阅链接导入、连接设置、TUN 覆写和常见报错解决。新手可按步骤快速上手。
+description: >-
+  给 iPhone、iPad 装 Clash Mi，按截图导入 Clash 订阅、选节点和查看连接。再看 YAML
+  报错、刚连上就断、切了订阅还有旧节点怎么办。
 ---
-Clash Mi 是一款内置 `mihomo`（Clash Meta）内核的代理工具，支持 iOS、macOS、Android 和 Windows，开源且完全免费。我个人把手机的主力代理客户端切换到 Clash Mi 已经有一个月左右的时间了，整体体验非常棒，不仅没有杂乱的广告，后台刷新和连接也相当稳定，可以说它是目前苹果设备上最良心的免费科学上网工具之一。
+刚写这篇教程那会儿，我把手机上的主力客户端换成 Clash Mi 已经有一个来月了。电脑上用的是 Clash Verge Rev，换到 iPhone 上，机场后台复制的还是那条 Clash 订阅。
 
-如果你是第一次接触 Clash Mi，不用担心，这篇文章会用更轻松的大白话，按「怎么下载 -> 导入订阅 -> 开启连接 -> 遇到问题怎么办」的顺序，手把手带你完成基础配置。
+第一次打开，首页上「我的配置」和「代理」挨在一起。**先点「我的配置」**，[把地址粘进去](#第-1-步-把订阅链接导进去)，等节点出来了再去「代理」里选。
 
-::: tip 装好 Clash Mi，但还没有节点？
-客户端免费不代表节点服务免费。先确认机场提供 Clash / Mihomo 订阅，再看[机场套餐与 iPhone 订阅选择说明](/posts/vpn/#ios-subscription)；已有订阅可以直接按下文导入，无需重新购买。
-:::
-
-![Clash Mi 官网与应用概览 =256x256](https://image.ermao.net/images/blog/clashmi/20260305_103545-57abfa.png)
-
-官网地址：<https://clashmi.app/>
-
-## 聊聊 Clash Mi 到底好在哪
-
-* **订阅格式**：内置 `mihomo`（Clash Meta）内核，优先选服务商提供的 Clash / Mihomo 订阅。能否导入取决于链接返回的配置，不是把文件后缀改成 YAML 就能兼容。
-* **导入简单**：把兼容的 Clash 订阅链接粘贴到「我的配置」，保存后选中配置即可。
-* **界面清爽**：没有花里胡哨的多余按钮，主界面干干净净的。对于新手来说，一眼就能看懂该点哪里，可以说非常贴心了。
-
-![Clash Mi 主界面预览 =480x651](https://image.ermao.net/images/blog/clashmi/20260305_103743-3935fc.png)
-
-## 使用前准备
-
-| 项目 | 要求 |
-| --- | --- |
-| iOS | >= 15 |
-| macOS | >= 12 |
-| Android | >= 8 |
-| Windows | >= 10 |
-
-::: tip 先准备好订阅链接
-Clash Mi 只是客户端，连接外网还需要可用的 Clash 订阅。
-
-还没有节点可以先看：[便宜好用的翻墙机场推荐评测](/posts/vpn/)
-:::
-
-## 一、怎么下载并安装 Clash Mi？
-
-想要用上这个神器，第一步当然是把它装到手机或电脑里。
+## iPhone 上下载哪个？ {#一、怎么下载并安装-clash-mi}
 
 ### iOS / iPadOS
 
-iPhone 和 iPad 用户可以选择以下下载渠道：
+iPhone 和 iPad 用户直接装 [App Store 正式版](https://apps.apple.com/us/app/clash-mi/id6744321968)，免费下载，开发者是 **Supernova Nebula LLC**，需要 iOS 或 iPadOS 15 及以上。链接打开的是美区商店，实际能不能获取要看自己账号所在的地区。
 
-* **求稳就选它（App Store 正式版）**：[点击前往 App Store 下载](https://apps.apple.com/us/app/clash-mi/id6744321968)。2026 年 12 月 11 日核对，美区正式版为 1.0.34.2003，需 iOS / iPadOS 15 或以上。
-* **喜欢尝鲜（TestFlight Beta 版）**：[查看 TestFlight 测试名额](https://testflight.apple.com/join/bjHXktB3)
+::: details 商店里好几个叫 Clash 的，怎么认？
+![Clash Mi 的蓝色猫咪图标 =100x100](https://image.ermao.net/images/blog/clashmi/20260305_103545-57abfa.png)
 
-测试名额可能已满，以 TestFlight 页面显示为准；满员时优先使用上方 App Store 正式版。
+这是我写教程时的图标。图标以后可能换，点进商店看开发者和上面的链接，App ID 是 `6744321968`。
+:::
 
-**几点需要特别唠叨的注意事项：**
-
-* 大家都懂的，国区 Apple ID 肯定是搜不到也下不了的，你得换成美区或者港区等海外账号。如果自己没有海外 Apple ID，大家可以使用我每日更新维护的免费共享账号来下载：
-
-**其他账号渠道（推广）：** 如需比较 Apple ID 类商品，也可查看 Apple ID 商品类别（推广）。所提供的商品图片列有苹果 ID 类别，但本站未核实具体商品；购买前先确认商店地区是否提供目标应用、账号控制权及后续验证方式。Apple ID 不等于包含付费应用或其购买授权。优先使用自己注册并管理的账号；不要将不受信任的账号登录到设备设置或 iCloud。
-
-* 对了，App Store 的正式版和 TestFlight 的测试版只能“二选一”，同时装的话，其中一个会把另一个给覆盖掉。
-
-切换版本前，先按当前版本支持的方式备份订阅、自定义配置和设置，并确认目标版本仍可下载、自己使用的账号可获取它，以及备份的恢复或重新导入方法。备份可能包含订阅凭证，不要公开分享。[Apple 的 TestFlight 条款](https://www.apple.com/legal/internet-services/itunes/testflight/)提醒，版本切换或删除测试版可能造成数据丢失；备份也不保证跨版本完整恢复。不要把卸载作为切换版本的默认第一步。
+[官方 TestFlight](https://testflight.apple.com/join/bjHXktB3) 是给想试新功能的朋友用的，名额有限。正式版和测试版会互相覆盖，平时用正式版就行。要切换，先看[备份和重装](#_6-无法下载或更新-clash-mi)。
 
 ### macOS
 
-Mac 版通过官方 **DMG 安装包**安装和更新，要求 **macOS 12（Monterey）或更高版本**。前往[官方下载页面的 macOS 栏目](https://clashmi.app/download#macos)，选择稳定版或测试版；打开下载的 DMG，将 Clash Mi 拖入“应用程序”文件夹。详细步骤见[官方 macOS 安装指南](https://clashmi.app/guide/macos)。
+Mac 版通过官方 DMG 安装包安装和更新，需要 macOS 12（Monterey）或更高版本。到[官网下载稳定版](https://clashmi.app/download#macos)，打开 `macos_universal.dmg` 结尾的文件，把应用拖到「应用程序」。详见[官方 macOS 安装指南](https://clashmi.app/guide/macos)。
 
 ### Android / Harmony / Windows / Linux 用户
 
-安卓、鸿蒙或者电脑端的朋友，可以直接去官网下载对应系统的安装包：
+[官网下载页](https://clashmi.app/download)里按系统分别放了安装包，安卓手机和安卓电视的包也分开了。下文拿 iPhone 演示。
 
-👉 [前往官网下载页面](https://clashmi.app/download)
+## 要复制哪一条订阅？ {#使用前准备}
 
-## 二、只需 3 步，轻松连上外网（以 iOS 为例）
+打开机场会员中心，找「一键订阅」或「复制订阅」。有好几个按钮，优先点 **Clash / Mihomo**。只看到「通用订阅」就先确认是否支持 Clash。还没订阅的，可以先看[小火箭和 Clash 订阅有什么区别](/posts/vpn/#ios-subscription)。
 
-别看它功能强大，其实真用起来特别简单，新手跟着这三步走就行了：
+Clash Mi 用的是 mihomo 内核，要拿到一份 Clash 配置。链接末尾带一长串字符很正常，不一定会写 `.yaml`。直接复制当前网页的网址，拿到的往往是会员中心的登录页。
+
+先认一下首页。下面这张图里，「我的配置」显示现在用的订阅，「代理」显示这份配置选了哪个节点。换机场看前者，换地区看后者。
+
+![Clash Mi 首页，「我的配置」和「代理」上下相邻 =320x434](https://image.ermao.net/images/blog/clashmi/20260305_103743-3935fc.png)
+
+## 导入订阅、选节点、连接 {#二、只需-3-步-轻松连上外网-以-ios-为例}
 
 ### 第 1 步：把订阅链接导进去
 
-打开应用底部菜单的 `我的配置`，稍微抬眼看下右上角，会发现有个 `+` 号。点它，然后选 `添加配置链接`，把你买好的机场订阅 URL 直接粘贴进去。
+打开「我的配置」，点右上角 `＋`，选「添加配置链接」。把整条地址粘到上面的大框里，下面的「备注」写机场名。填完点右上角的对勾。
 
-![Clash Mi 添加配置 =706x480](https://image.ermao.net/images/blog/clashmi/20260305_103809-b1ab1b.png)
+![Clash Mi 的「配置链接/内容」框、备注和右上角保存按钮 =560x381](https://image.ermao.net/images/blog/clashmi/20260305_103809-b1ab1b.png)
 
-### 第 2 步：告诉软件“我要用这个配置”
+### 第 2 步，点一下刚加的配置 {#第-2-步-告诉软件-我要用这个配置}
 
-导完之后还不算完，你得在配置列表里找一找，点击选中你刚刚费劲添加进去的那个订阅卡片，让软件知道你打算用它。
+同一台手机里可以存好几份订阅。回到列表，**点一下刚加的那一项**。再看首页「我的配置」后面的名字变了没有。明明换了机场却还显示旧节点，先检查这儿。
 
-![Clash Mi 配置列表 =854x422](https://image.ermao.net/images/blog/clashmi/20260305_103816-7c1edf.png)
+![Clash Mi 配置列表，点要使用的那一项 =560x277](https://image.ermao.net/images/blog/clashmi/20260305_103816-7c1edf.png)
 
-### 第 3 步：一键起飞
+### 第 3 步，打开连接，选一个节点 {#第-3-步-一键起飞}
 
-这下配置完了。点击底部的 `首页` 退回去，看到那个圆溜溜的连接按钮了吗？点它！这时候如果系统弹出让你允许添加 VPN 配置之类的提示框，记得点允许哦。
+回首页，先用「规则」，打开图中箭头指着的开关。第一次会弹出添加 VPN 配置的系统提示，确认是刚打开的 Clash Mi 再允许。
 
-![Clash Mi 开启连接 =480x543](https://image.ermao.net/images/blog/clashmi/20260305_103836-d45527.png)
+![Clash Mi 开启连接，首页显示「已连接」和当前代理 =320x362](https://image.ermao.net/images/blog/clashmi/20260305_103836-d45527.png)
 
-## 三、关于在线面板的小知识
+点「代理」，找到配置里的「节点选择」或类似名称的组。想指定地区就直接点一个具体节点。选「自动选择」时，过一会儿节点可能自己换掉。组名由配置决定，不一定跟图里一样。
 
-可能有的老玩家习惯了以前那种网页端管理台。在 Clash Mi 里，你直接划拉一下底部菜单里面的“面板”就能搞定绝大部分平时需要网页端做的事。
+## 怎么知道网页走了哪个节点？ {#三、关于在线面板的小知识}
 
-* 面板默认是需要密码的，也就是那个 `secret`，怎么看呢？你可以去 `核心设置` 里查到。
-* 假如软件自带的控制面板你用着不适应，或者因为什么情况没法用了，它也支持让你临时换成其他的局域网管理面板（不过要注意，只认 `http` 协议哦）。
+用 Safari 打开你打算访问的网页，再回 Clash Mi，打开「面板 → 连接」，按域名找刚才那次请求。网页载入很快时，可以重新刷新一次，或去「已关闭」里找。
 
-## 四、那些大家最容易卡住的问题（FAQ）
+* **看到节点名**，再对一下地区。要是跟刚选的不一样，看看这条请求匹配的组。有的订阅给视频单独分了组，改总开关下面的节点不一定能管到它。
+* **看到 `DIRECT`**，说明这条请求走了直连。国内网站经常会这样，想让它走代理得看匹配了哪条规则。
 
-这里整理了新手第一次用十有八九会遇到的坑，出了问题来这儿看：
+用完回首页关掉连接。下次再打开，订阅还在，不用重新添加。
 
-### 1) 开了“全局（GLOBAL）”却还是上不了网
+## 常见问题 {#四、那些大家最容易卡住的问题-faq}
 
-**为啥会这样：** 很多从其他代理软件转过来的小伙伴最爱踩这个坑，以为点全局就行了，结果发现还是翻不出去。
+### 1. 开了「全局」还是走直连 {#\_1-开了-全局-global-却还是上不了网}
 
-**怎么自救：**
-
-* 第一种办法：去 `代理 -> GLOBAL` 这个分组下面，老老实实选一下“节点选择”或者“自动选择”，别让它空着。
-* 第二种办法：稍微懂点代码的朋友，可以直接去你订阅配置那个 `yaml` 文件的 `proxy-groups` 下边自己加个 `GLOBAL`，配好节点选择就行了。
+「全局」有自己的一组选项。打开「代理 → GLOBAL」，如果里面选的是 `DIRECT`，改成可用的节点或「节点选择」，再刷新原来的网页。排查完记得切回「规则」。
 
 ### 2 连接成功但流量一直为 0
 
-解决：
-
-* 开启 TUN 覆写并启用后重连
-* Windows 需用管理员身份重新启动 Clash Mi 后再启用 TUN
-* 如果你完全使用机场下发配置且未开启覆写，联系服务商优化订阅
+不打开网页时速度为零很正常。刷新网页仍没流量，「连接」里也没记录，再看「核心设置 → TUN」。如果由 Clash Mi 管理 TUN，记下原来的开关状态，按[官方 FAQ](https://clashmi.app/guide/faq)打开「覆写」和「启用」后重连。没改善就恢复。一直用机场原配置的，可以先让服务商确认配置是否适配 iOS。
 
 ### 3 订阅添加失败
 
-排查顺序：
-
-* 订阅链接要返回 Clash 兼容的 YAML 配置；sing-box 或 V2Ray 订阅不能直接导入。
-* 公开的 GitHub 配置可以在浏览器里确认能否访问。个人订阅请在 Clash Mi 里更新或重试，不要把完整链接发到聊天、截图或第三方转换网站。
-* 浏览器能打开，不代表返回的是 Clash 配置。先确认服务商提供 Clash/Mihomo 格式；如需指定 `User-Agent`，按服务商说明在应用设置里修改。
-* 若订阅域名被拦截，先临时使用其他代理打开再导入
-
-提示：若要关闭默认覆写，可在订阅链接参数加 `overwrite=false`。
+| 提示或现象 | 先查什么 |
+| --- | --- |
+| 提示 `yaml: line` | 重新复制 Clash 链接。只有这份配置报错，把行号和报错内容发给服务商，记得遮住链接。 |
+| 浏览器里看得到套餐，应用里更新失败 | 重新登录会员中心确认订阅地址有没有重置。服务商明确要求指定 `UserAgent` 时，再去「应用设置」按说明填写。 |
+| 只有 V2Ray 或 sing-box 链接 | 问服务商能不能提供 Clash 配置。改文件后缀没用，也别把私人订阅交给陌生转换网站。 |
 
 ### 4 iOS 点击连接后立刻断开
 
-先看 Clash Mi 显示的报错。没有明确提示时，换一份已知可用的精简配置再试。如果小配置能连、原配置一连就断，再检查规则过多或内存占用；可以先减少 `geosite/geoip/ip-asn` 规则，配置支持时再试 `mrs` 格式规则集。
+先看报错。没有具体提示，试一下同一家提供的精简配置。精简版能连、原版一启动就断，再考虑 iOS 的 VPN 扩展内存限制。可以请服务商减少 `geosite`、`geoip`、`ip-asn` 规则，或在支持时换成 `mrs` 规则集。
 
 ### 5 Windows 报错 `configure tun interface: Access is denied`
 
-以管理员身份启动 Clash Mi，然后重新连接。
+这是电脑启用 TUN 时的权限提示。确认安装包来自官网、确实需要 TUN，再退出应用，以管理员身份重开 Clash Mi。
 
 ### 6 无法下载或更新 Clash Mi
 
 #### iOS / iPadOS
 
-* 改用可下载 Clash Mi 的 Apple ID（如美区）
-* 如果之前装过 TestFlight 版，[Clash Mi 官方 FAQ](https://clashmi.app/guide/faq)将卸载后重装列为下载或更新失败时的排错方法。先按当前版本支持的方式备份订阅、自定义配置和设置，确认目标版本仍可重新下载、账号可获取它及恢复或重新导入方法，再考虑必要的卸载重装；备份可能含凭证，不要公开。官方同时提醒，某些系统卸载会清除 X-HWID，重装后会生成新值；如订阅服务依赖它，应先确认服务商的重新绑定流程。备份不保证跨版本恢复或保留 X-HWID。
+先确认自己的 Apple ID 在当前商店能重新下载，再考虑移除应用。尤其是装过 TestFlight 的，先把订阅地址、自定义配置和设置单独备份好，确认知道怎么恢复。[苹果也提示](https://www.apple.com/legal/internet-services/itunes/testflight/)，切换版本可能丢数据。
+
+如果机场把订阅绑到了 `X-HWID`，先问清怎么重新绑定。有些系统卸载后会生成新值，恢复备份也未必能找回来。
 
 #### macOS
 
-* 确认系统为 macOS 12 或更高版本
-* 从[官方下载页面的 macOS 栏目](https://clashmi.app/download#macos)获取 DMG 安装包，按[官方 macOS 指南](https://clashmi.app/guide/macos)安装或更新
+先看系统是否达到 macOS 12。自动更新失败，可以到[官网](https://clashmi.app/download#macos)重新下载 DMG，照[安装指南](https://clashmi.app/guide/macos)更新。
 
 ### 7 Clash Mi 会泄露数据吗
 
-* [App Store 的「App 隐私」信息](https://apps.apple.com/us/app/clash-mi/id6744321968)由开发者 Supernova Nebula LLC 申报为“不收集数据”，Apple 明确注明尚未验证该信息。这是开发者声明，不是本站的独立隐私审计，也不能据此保证订阅服务商或所访问网站不收集数据。
-* 面板默认启用 `secret`，即使开启非本机访问也需要有效 secret 才能访问
+[商店「App 隐私」](https://apps.apple.com/us/app/clash-mi/id6744321968)里的「不收集数据」来自开发者申报，苹果没有验证。它也不涵盖你用的机场。订阅链接、二维码、配置备份和面板的 `secret` 都要自己保管。日常选节点，用内置面板就够了。
 
 ### 8 如何通过外部链接控制连接
 
-* 连接：`clash://connect?background=true`
-* 断开：`clash://disconnect?background=true`
-* 重连：`clash://reconnect?background=true`
+在 iOS「快捷指令」里使用「打开 URL」时，按需要选一条。先在 App 里完成配置和首次授权。
 
-## 五、进阶补充
+| 操作 | URL |
+| --- | --- |
+| 连接 | `clash://connect?background=true` |
+| 断开 | `clash://disconnect?background=true` |
+| 重连 | `clash://reconnect?background=true` |
 
-* `geo ruleset` 不支持手动更新，可在核心设置里配置自动更新间隔。
-* 面板中“更新核心/重启核心/重载配置/更新 GEO”等功能在部分平台受限。
-* macOS 某些机型需要授予“完全磁盘访问权限”，否则系统扩展可能无法读取配置文件。
+## 自己写配置时注意这几项 {#五、进阶补充}
+
+* 按[官方说明](https://clashmi.app/guide/faq)，添加订阅时可用 `overwrite=false` 关闭默认覆写。服务商签过名的地址别自行改参数。
+* Geo Ruleset 在「核心设置」里设更新间隔。面板里某些更新按钮受平台限制。
+* [内置面板](https://clashmi.app/guide/online-panel)需要的 `secret` 在「核心设置」里。别为了打开面板把它发给别人。
 
 ## 延伸阅读
 
-* [手机如何翻墙（Android + iOS 全流程）](/blog/how-to-vpn-on-mobile/)
-* [Android 手机 Clash 使用教程](/article/eh8f4n86/)
-* [Shadowrocket 新手使用教程](/article/z747kgjd/)
-* [小火箭规则配置教程（分流与去广告）](/blog/shadowrocket-rules-config/)
-* [电脑如何翻墙（Windows + Mac）](/blog/how-to-vpn-on-computer/)
-* [免费美区 Apple ID 共享账号](/blog/freeappleid/)
+[手机上怎么选客户端](/blog/how-to-vpn-on-mobile/) · [安卓 Clash Meta](/article/eh8f4n86/) · [电脑上用 Clash](/blog/how-to-vpn-on-computer/)
+
+[小火箭订阅图解](/article/z747kgjd/) · [小火箭分流规则](/blog/shadowrocket-rules-config/) · [机场套餐对比](/posts/vpn/)
+
+查看 Apple ID 商品类别（推广）。本站未核实具体商品。获取账号不等于取得应用授权，请先确认商店地区、账号归属和后续验证方式。
