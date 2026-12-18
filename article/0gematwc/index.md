@@ -108,4 +108,4 @@ Arch 用户可参考[官方安装页](https://www.clashverge.dev/install.html)�
 
 ## 官方操作说明 {#其他}
 
-[最新正式版](https://github.com/clash-verge-rev/clash-verge-rev/releases/latest) · [官方界面图解](https://www.clashverge.dev/guide/quickstart.html) · [远程订阅与本地文件](https://www.clashverge.dev/guide/profile.html)
+[安装包怎么选](#下载安装-直链与镜像) · [官方界面图解](https://www.clashverge.dev/guide/quickstart.html) · [远程订阅与本地文件](https://www.clashverge.dev/guide/profile.html)

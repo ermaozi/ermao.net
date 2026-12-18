@@ -482,7 +482,7 @@ Arch 用户可参考[官方安装页](https://www.clashverge.dev/install.html)�
 
 ## 官方操作说明 {#其他}
 
-[最新正式版](https://github.com/clash-verge-rev/clash-verge-rev/releases/latest) · [官方界面图解](https://www.clashverge.dev/guide/quickstart.html) · [远程订阅与本地文件](https://www.clashverge.dev/guide/profile.html)
+[安装包怎么选](#下载安装-直链与镜像) · [官方界面图解](https://www.clashverge.dev/guide/quickstart.html) · [远程订阅与本地文件](https://www.clashverge.dev/guide/profile.html)
 
 ---
 
@@ -4876,7 +4876,7 @@ description: >-
 | 老设备只支持 32 位 ARM | `armeabi-v7a` |
 | 安卓模拟器 | 先看模拟器的架构，再选匹配的包，例如 `x86_64` |
 
-下载后点开 APK 安装。如果系统问是否允许这个来源安装应用，先核对下载页确实是 [MetaCubeX 的发布页](https://github.com/MetaCubeX/ClashMetaForAndroid/releases/latest)。只给这次用来打开 APK 的浏览器或文件管理器临时授权，装好后关掉[这项权限](https://developer.android.com/distribute/marketing-tools/alternative-distribution?hl=zh-cn)。
+下载后点开 APK 安装。如果系统问是否允许这个来源安装应用，先核对下载页确实是 上方「GitHub 下载」指向的 MetaCubeX 发布页。只给这次用来打开 APK 的浏览器或文件管理器临时授权，装好后关掉[这项权限](https://developer.android.com/distribute/marketing-tools/alternative-distribution?hl=zh-cn)。
 
 如果提示签名冲突，别急着卸载旧版。先备份订阅和自己改过的规则，核对新旧安装包来源。换成通用包只能解决部分架构问题，解决不了签名冲突。
 
@@ -10536,7 +10536,7 @@ Bettbox 支持 Android 7.0 及以上。给原来的 App 升级，先备份配置
 
 ::: details 电脑也装 Bettbox，下载哪个文件？
 
-* Windows 上常见的 Intel、AMD 电脑选 `windows-amd64-setup.exe`，ARM 电脑选 `windows-arm64-setup.exe`。老电脑遇到指令集不兼容，再看[发布页里的 Compatible 版](https://github.com/appshubcc/Bettbox/releases/latest)。
+* Windows 上常见的 Intel、AMD 电脑选 `windows-amd64-setup.exe`，ARM 电脑选 `windows-arm64-setup.exe`。老电脑遇到指令集不兼容，在上面「GitHub 下载」的文件列表里找 `Compatible` 版。
 * Mac 的 M 系列芯片选 `macos-arm64.dmg`，Intel 选 `macos-amd64.dmg`。
 * Linux 按发行版和架构选 `.deb`、`.rpm` 或 `.AppImage`。
 
@@ -20035,7 +20035,7 @@ description: >-
 
 如果所有 App 都连不上，先换同组另一个节点，再分别用 Wi-Fi 和手机流量试一下。安卓同一个用户下同时只能有一个活动的 VPN，手机上另一个用本地 VPN 的去广告工具也可能跟它冲突。
 
-[官方 APK 选包说明](https://github.com/2dust/v2rayNG/wiki/Release-files-introduction-for-Android) · [新版订阅分组说明](https://github.com/2dust/v2rayNG/releases/tag/2.3.15) · [电脑上用 v2rayN](/blog/v2rayn/)
+[官方 APK 选包说明](https://github.com/2dust/v2rayNG/wiki/Release-files-introduction-for-Android) · [2.3.15 订阅分组说明](https://github.com/2dust/v2rayNG/releases/tag/2.3.15) · [电脑上用 v2rayN](/blog/v2rayn/)
 
 ---
 

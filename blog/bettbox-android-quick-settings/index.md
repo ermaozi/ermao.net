@@ -37,7 +37,7 @@ Bettbox 支持 Android 7.0 及以上。给原来的 App 升级，先备份配置
 
 ::: details 电脑也装 Bettbox，下载哪个文件？
 
-* Windows 上常见的 Intel、AMD 电脑选 `windows-amd64-setup.exe`，ARM 电脑选 `windows-arm64-setup.exe`。老电脑遇到指令集不兼容，再看[发布页里的 Compatible 版](https://github.com/appshubcc/Bettbox/releases/latest)。
+* Windows 上常见的 Intel、AMD 电脑选 `windows-amd64-setup.exe`，ARM 电脑选 `windows-arm64-setup.exe`。老电脑遇到指令集不兼容，在上面「GitHub 下载」的文件列表里找 `Compatible` 版。
 * Mac 的 M 系列芯片选 `macos-arm64.dmg`，Intel 选 `macos-amd64.dmg`。
 * Linux 按发行版和架构选 `.deb`、`.rpm` 或 `.AppImage`。
 

@@ -69,4 +69,4 @@ description: >-
 
 如果所有 App 都连不上，先换同组另一个节点，再分别用 Wi-Fi 和手机流量试一下。安卓同一个用户下同时只能有一个活动的 VPN，手机上另一个用本地 VPN 的去广告工具也可能跟它冲突。
 
-[官方 APK 选包说明](https://github.com/2dust/v2rayNG/wiki/Release-files-introduction-for-Android) · [新版订阅分组说明](https://github.com/2dust/v2rayNG/releases/tag/2.3.15) · [电脑上用 v2rayN](/blog/v2rayn/)
+[官方 APK 选包说明](https://github.com/2dust/v2rayNG/wiki/Release-files-introduction-for-Android) · [2.3.15 订阅分组说明](https://github.com/2dust/v2rayNG/releases/tag/2.3.15) · [电脑上用 v2rayN](/blog/v2rayn/)
