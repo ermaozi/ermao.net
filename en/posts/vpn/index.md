@@ -321,9 +321,7 @@ Avoid buying a long plan immediately; prefer monthly or pay-as-you-go packages. 
 
 **Examples in this guide:**
 
-* [Adaxi](./2025/机场推荐阿达西.md) — CNY 3 for 20 GB/month;
-* [Chongshangyunxiao](./2025/机场推荐冲上云霄.md) — CNY 5 for 80 GB/30 days;
-* [Wangji Kuaiche](./2026/机场推荐网际快车.md) — CNY 6.80 for 20 GB with no fixed expiration;
+* [Adaxi](./2025/机场推荐阿达西.md), [Chongshang Yunxiao](./2025/机场推荐冲上云霄.md), and [Wangji Express](./2026/机场推荐网际快车.md): see the [comparison table](#airport-comparison) for recorded entry plans, separate from trials and older prices.
 * [Weitu Cloud](./2026/机场推荐唯兔云.md) — historical record: CNY 79.90 paid annually, 45 GB/month; current price and reset cycle not verified.
 
 **Usage advice:**
