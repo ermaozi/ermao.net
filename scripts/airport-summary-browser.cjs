@@ -50,6 +50,24 @@ async function main() {
           assert.equal(await ermaoEntry.locator(ermaoLink).getAttribute('rel'), 'sponsored nofollow noopener')
           assert.doesNotMatch(await ermaoEntry.innerText(), /入口待核|Link under review/)
           if (kind === 'comparison') {
+            if ([390, 1440].includes(width)) {
+              for (const [id, price] of [
+                ['阿达西', language === 'en' ? /CNY\s*3.*10\s*GB/s : /3元.*10\s*GB/s],
+                ['网际快车', language === 'en' ? /CNY\s*24.*100\s*GB/s : /24元.*100\s*GB/s],
+                ['冲上云霄', language === 'en' ? /Historical:.*CNY\s*10.*300\s*GB/s : /10元.*300\s*GB.*历史价.*2025-02-25/s],
+              ]) {
+                const entry = page.locator('.airport-ranking-table tbody tr').filter({
+                  has: page.locator(`.airport-ranking-name a[href="#${id}"]`),
+                })
+                assert.equal(await entry.count(), 1)
+                assert.match(await entry.innerText(), price)
+                if (id === '冲上云霄') {
+                  const detail = page.locator(`.airport-detail-item:has([id="${id}"])`)
+                  assert.match(await detail.locator('thead').textContent(), language === 'en' ? /Historical price/ : /历史价/)
+                  assert.equal(await detail.locator('tbody a').count(), 0)
+                }
+              }
+            }
             const ermaoDetails = page.locator('.airport-detail-item:has(#二猫云)')
             assert.equal(await ermaoDetails.locator('.airport-detail-meta ' + ermaoLink).count(), 1)
             // English uses the source plans. Chinese archived rows have no purchase column.
@@ -168,7 +186,9 @@ async function main() {
               assert.match(await shopRow('civetnet').locator('.airport-ranking-plan').innerText(), /97元\/年\s*60\s*GB\/月$/)
               assert.equal(await shopRow('唯兔云').locator('.airport-ranking-plan').innerText(), '现价待核实')
               assert.equal(await page.locator('.airport-detail-item:has(#唯兔云) th:nth-child(2)').innerText(), '历史价')
-              assert.doesNotMatch((await rows.locator('.airport-ranking-plan').allTextContents()).join(' '), /历史价|核价|12[/]15/)
+              const currentRows = rows.filter({ hasNot: page.locator('.airport-ranking-name a[href="#冲上云霄"]') })
+              assert.doesNotMatch((await currentRows.locator('.airport-ranking-plan').allTextContents()).join(' '), /历史价|核价|12[/]15/)
+              assert.match(await shopRow('冲上云霄').locator('.airport-ranking-plan').innerText(), /历史价 · 2025-02-25/)
               assert.equal(await page.locator('.airport-detail-item:has(#快狸) th:nth-child(2)').innerText(), '历史价')
               assert.equal(await page.locator('.airport-ranking-plan .quote-date, .airport-ranking-plan .quote-label').count(), 0)
               assert.equal(await page.locator('.airport-detail-item:has(#ssone) tbody a').count(), 0)

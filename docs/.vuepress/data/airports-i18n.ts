@@ -1,4 +1,4 @@
-import { listing } from './airport-listing'
+import { listing, quoteDate } from './airport-listing'
 import type { AirportPlan, AirportRecord, AirportSource } from './airports'
 
 const HAN_RE = /[\u3400-\u9fff]/u
@@ -344,7 +344,7 @@ const localizePlanName = (value: string | undefined, index: number) =>
   value === 'Lite 套餐（历史记录）' ? 'Lite (historical)' : genericEnglish(value, `Plan ${index + 1}`)
 
 const localizePlanDetail = (value: string | undefined) =>
-  value ? genericEnglish(value, 'See the current plan terms') : undefined
+  value ? genericEnglish(value.replace(/(\d+)\s*天/g, '$1 days'), 'See the current plan terms') : undefined
 
 export const localizeAirportPlan = (plan: AirportPlan, index: number): AirportPlan => {
   const name = localizePlanName(plan.name || plan.text, index)
@@ -372,6 +372,43 @@ const localizeTags = (tags: string[] | undefined) =>
   (tags ?? [])
     .map(tag => englishTags[tag] ?? genericEnglish(tag, ''))
     .filter(Boolean)
+
+const comparisonOverrides = new Set(['阿达西', '网际快车', '冲上云霄'])
+
+const comparisonPlanNames: Record<string, Record<string, string>> = {
+  阿达西: { 烤馕饼: 'Baked flatbread', 烤包子: 'Baked bun', 烤羊排: 'Grilled lamb chops' },
+  网际快车: { 标准套餐: 'Standard', 优选套餐: 'Select', 高级套餐: 'Advanced',
+    大神套餐: 'Pro', 至尊套餐: 'Ultimate', 不限时试用包: 'One-time trial pack', 日享包: 'Daily allowance plan' },
+  冲上云霄: { 基础套餐: 'Basic', 进阶套餐: 'Plus', 高级套餐: 'Advanced',
+    基础季付: 'Basic quarterly', 进阶季付: 'Plus quarterly',
+    轻量纯享: 'Light data pack', 进阶纯享: 'Plus data pack', 高级纯享: 'Advanced data pack' },
+}
+const comparisonFeature = (value: string) => {
+  const speed = /^限速\s*(\d+)\s*Mbps$/.exec(value)
+  if (speed) return `Speed capped at ${speed[1]} Mbps`
+  return ({
+    '每天凌晨重置': 'Resets daily at midnight',
+    '每 30 天重置': 'Resets every 30 days',
+    '有效期 30 天': 'Valid for 30 days',
+    '用完为止': 'Valid until the data is used up',
+    '试用价，未参与比价': 'Trial price; excluded from comparisons',
+    '90天有效期，不限速': 'Valid for 90 days; no listed speed cap',
+    '永不过期，不限速': 'No listed expiry or speed cap',
+    '不限速': 'No listed speed cap',
+  } as Record<string, string>)[value] ?? value
+}
+export const englishComparisonListing = (item: AirportRecord): AirportRecord | undefined => {
+  if (!comparisonOverrides.has(item.id)) return
+  const resolved = listing(item)
+  return {
+    ...resolved,
+    plans: resolved.plans.map(plan => ({
+      ...plan,
+      name: comparisonPlanNames[item.id]?.[plan.name ?? ''] ?? plan.name,
+      features: plan.features?.map(comparisonFeature),
+    })),
+  }
+}
 
 const englishDescription = (item: AirportSource | AirportRecord) => {
   if (item.promotionReplacement) return `We no longer promote ${item.name}. Consider ${item.promotionReplacement} instead.`
@@ -416,7 +453,7 @@ export const localizeAirportSource = (item: AirportSource): AirportSource => ({
     : item.tags),
 })
 
-const localizeResolvedAirportRecord = (item: AirportRecord): AirportRecord => ({
+export const localizeResolvedAirportRecord = (item: AirportRecord): AirportRecord => ({
   ...item,
   name: localizeAirportName(item.name),
   description: englishDescription(item),
@@ -465,6 +502,19 @@ const localizeResolvedAirportRecord = (item: AirportRecord): AirportRecord => ({
   }),
 })
 
+
+export const localizeEnglishComparisonRecord = (item: AirportRecord): AirportRecord => {
+  const resolved = englishComparisonListing(item)
+  if (!resolved) return localizeAirportRecord(item)
+  const localized = localizeResolvedAirportRecord(resolved)
+  const recorded = quoteDate(resolved)
+  const historical = !!resolved.historicalPlansAsOf
+  const description = historical
+    ? ('Archived review (' + resolved.historicalPlansAsOf + '). The cheaper trial was not a regular plan. Current prices and availability are unverified.')
+    : recorded ? `Prices recorded on ${recorded}; check checkout for current availability. Trial offers are not used as entry prices.` : localized.description
+  return { ...localized, description,
+    minPlanText: historical ? `Historical: ${localized.minPlanText}` : localized.minPlanText }
+}
 
 export const localizeAirportRecord = (item: AirportRecord): AirportRecord =>
   localizeResolvedAirportRecord(item.id === 'cocoduck' ? listing(item) : item)

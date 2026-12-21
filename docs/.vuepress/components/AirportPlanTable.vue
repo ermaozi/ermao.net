@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useLang } from 'vuepress/client'
 import { airportRecords, type AirportPlan, type AirportRecord } from '../data/airports'
-import { localizeAirportRecord } from '../data/airports-i18n'
+import { localizeAirportRecord, localizeResolvedAirportRecord } from '../data/airports-i18n'
 
 const props = defineProps<{
   airportId: string
@@ -17,7 +17,7 @@ const lang = useLang()
 const isEnglish = computed(() => lang.value?.startsWith('en'))
 const airport = computed(() =>
   sourceAirport.value && isEnglish.value
-    ? localizeAirportRecord(sourceAirport.value)
+    ? (props.listingOverride ? localizeResolvedAirportRecord(sourceAirport.value) : localizeAirportRecord(sourceAirport.value))
     : sourceAirport.value,
 )
 const archived = computed(() => !!props.listingOverride?.historicalPlansAsOf)

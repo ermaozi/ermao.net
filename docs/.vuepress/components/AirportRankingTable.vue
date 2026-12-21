@@ -3,7 +3,7 @@ import AirportFinder from './AirportFinder.vue'
 import { computed } from 'vue'
 import { useLang } from 'vuepress/client'
 import { getAirportSummaryList, type AirportBoolean } from '../data/airports'
-import { localizeAirportRecord } from '../data/airports-i18n'
+import { localizeEnglishComparisonRecord } from '../data/airports-i18n'
 
 const props = defineProps<{ filterable?: boolean; includeNewListings?: boolean; newListingIds?: string[] }>()
 const listedAirports = computed(() =>
@@ -13,7 +13,7 @@ const listedAirports = computed(() =>
 const lang = useLang()
 const isEnglish = computed(() => lang.value?.startsWith('en'))
 const airports = computed(() =>
-  listedAirports.value.map(item => isEnglish.value ? localizeAirportRecord(item) : item),
+  listedAirports.value.map(item => isEnglish.value ? localizeEnglishComparisonRecord(item) : item),
 )
 
 const boolText = (value: AirportBoolean) => {

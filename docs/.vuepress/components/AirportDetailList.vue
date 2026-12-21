@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useLang } from 'vuepress/client'
 import { getAirportSummaryList, type AirportBoolean } from '../data/airports'
-import { localizeAirportRecord } from '../data/airports-i18n'
+import { englishComparisonListing, localizeEnglishComparisonRecord } from '../data/airports-i18n'
 import { listing } from '../data/airport-listing'
 import AirportPlanTable from './AirportPlanTable.vue'
 
@@ -14,8 +14,10 @@ const listedAirports = computed(() =>
 const lang = useLang()
 const isEnglish = computed(() => lang.value?.startsWith('en'))
 const airports = computed(() =>
-  listedAirports.value.map(item => isEnglish.value ? localizeAirportRecord(item) : listing(item)),
+  listedAirports.value.map(item => isEnglish.value ? localizeEnglishComparisonRecord(item) : listing(item)),
 )
+
+const comparisonOverrides = computed(() => new Map(listedAirports.value.map(item => [item.id, englishComparisonListing(item)])))
 
 const boolText = (value: AirportBoolean) => {
   if (value === true) return isEnglish.value ? 'Yes' : '是'
@@ -92,7 +94,7 @@ const labels = computed(() => isEnglish.value
         {{ item.description }}
       </p>
 
-      <AirportPlanTable v-if="!item.promotionReplacement" :airport-id="item.id" :listing-override="!isEnglish ? item : undefined" />
+      <AirportPlanTable v-if="!item.promotionReplacement" :airport-id="item.id" :listing-override="!isEnglish ? item : comparisonOverrides.get(item.id)" />
     </article>
   </section>
 </template>

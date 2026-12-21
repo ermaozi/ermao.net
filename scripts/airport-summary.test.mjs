@@ -206,3 +206,31 @@ test('XXYUN plan refresh preserves creation date and the independent redacted sp
     assert.doesNotMatch(article, /本次重写：|Rewritten on/)
   }
 })
+
+test('The three English comparison rows resolve the same plans as Chinese without changing original entries', () => {
+  const source = path => stripTypeScriptTypes(read(path)).replace(/^import .*$/gm, '').replace(/^export /gm, '')
+  const listing = runInNewContext(source('docs/.vuepress/data/airport-listing.ts') + '\n;({listing,quoteDate})', {
+    data: JSON.parse(read('docs/.vuepress/data/airport-quotes.json')),
+    reviewData: JSON.parse(read('docs/.vuepress/data/airport-review-prices.json')),
+  })
+  const { localizeEnglishComparisonRecord } = runInNewContext(source('docs/.vuepress/data/airports-i18n.ts') + '\n;({localizeEnglishComparisonRecord})', listing)
+  for (const [id, price, traffic, historical] of [
+    ['阿达西', /CNY 3.*30 days/, /10GB/, false],
+    ['网际快车', /CNY 24/, /100GB.*expiry/, false],
+    ['冲上云霄', /Historical: CNY 10\/30 days/, /300GB/, true],
+  ]) {
+    const raw = getAirportSummaryList().find(item => item.id === id)
+    const resolved = listing.listing(raw)
+    const english = localizeEnglishComparisonRecord(raw)
+    assert.match(english.minPlanText, price, id)
+    assert.match(english.minPlanText, traffic, id)
+    assert.equal(!!english.historicalPlansAsOf, historical, id)
+    assert.equal(english.plans.length, resolved.plans.length, id)
+    assert.doesNotMatch(english.plans[0].name, /^Plan \d+$/, id)
+    if (id === '阿达西') assert.match(english.plans[0].features.join(' '), /50 Mbps/)
+    if (id === '网际快车') assert.match(english.plans[0].features.join(' '), /until the data is used up/)
+    assert.equal(english.officialHref, raw.officialHref, id)
+    assert.equal(english.reviewHref, raw.reviewHref, id)
+    if (!historical) assert.match(english.description, /2026-12-15/, id)
+  }
+})

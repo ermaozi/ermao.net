@@ -164,6 +164,7 @@ function toggleCompare(id: string) {
             </template>
             <template v-else-if="row.price">
               <span class="finder-offer" :title="row.match?.title"><strong>{{ row.price }}</strong><span>{{ row.data }}</span></span>
+              <span v-if="row.item.id === '冲上云霄' && row.item.historicalPlansAsOf && !row.match" class="find-pending">历史价 · {{ row.item.historicalPlansAsOf }}</span>
             </template>
             <span v-else class="find-pending">{{ row.data }}</span>
           </td>
