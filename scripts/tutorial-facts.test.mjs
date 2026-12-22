@@ -46,7 +46,7 @@ test('Article identity, historical screenshots and existing English factual boun
   for (const [source, route, created, images] of [[telegram, 'telegram', '2025/10/15 01:31:07', 10], [esim, '9esim', '2025/10/14 11:14:12', 21]]) {
     assert.ok(source.includes(`permalink: /blog/${route}/`))
     assert.ok(source.includes(`createTime: ${created}`))
-    assert.ok(source.includes(`updateTime: ${route === 'telegram' ? '2026/12/14' : '2026/10/09'} `))
+    assert.ok(source.includes(`updateTime: ${route === 'telegram' ? '2026/12/22' : '2026/10/09'} `))
     assert.equal((source.match(/!\[/g) || []).length, images)
   }
   assert.match(telegram, /title: 2026年最新 telegram（电报、飞机）注册使用教程/)
@@ -54,6 +54,11 @@ test('Article identity, historical screenshots and existing English factual boun
   const enTelegram = read('docs/en/blog/guides/telegram注册使用教程.md')
   const enEsim = read('docs/en/blog/guides/9esim使用指南.md')
   assert.match(enTelegram, /This is separate from the account's two-step-verification password/)
+  for (const source of [telegram, enTelegram]) {
+    assert.ok(source.includes('https://t.me/souluo1bot?start=sh_ermao'))
+    assert.ok(source.includes('https://t.me/kuai?start=a_O1BY2O'))
+    assert.ok(source.includes('https://t.me/shmsos'))
+  }
   assert.match(enEsim, /physical, SIM-shaped programmable eUICC card/)
   assert.match(enEsim, /does not prove future support/)
   assert.match(enEsim, /permanent number or lifetime service/)
