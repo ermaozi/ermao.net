@@ -39,10 +39,19 @@ async function main() {
     for (const language of ['zh', 'en']) {
       for (const width of [390, 1440]) {
         const page = await browser.newPage({ viewport: { width, height: 900 } })
+        const avatarRequests = []
+        page.on('requestfailed', req => { if (req.url().includes('sellvpn.net')) avatarRequests.push(['failed', req.url(), req.failure()?.errorText]) })
+        page.on('response', res => { if (res.url().includes('sellvpn.net')) avatarRequests.push(['response', res.url(), res.status()]) })
         await page.route('**/*', async route => {
           const url = route.request().url()
+          if (url.includes('sellvpn.net')) avatarRequests.push(['route', url])
           if (url.startsWith(`${base}/`)) return route.continue()
-          if (['https://github.com/pengzhanbo.png', 'https://sellvpn.net/favicon.ico'].includes(url)) {
+          if (url === 'https://sellvpn.net/favicon.ico') {
+            // A real 1x1, 32-bit ICO fixture avoids mismatched MIME/extension.
+            const ico = Buffer.from('0000010001000101000001002000300000001600000028000000010000000200000001002000000000000400000000000000000000000000000000000000ff6600ff00000000', 'hex')
+            return route.fulfill({ contentType: 'image/x-icon', body: ico })
+          }
+          if (url === 'https://github.com/pengzhanbo.png') {
             return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="blue"/></svg>' })
           }
           return route.abort()
@@ -67,7 +76,7 @@ async function main() {
             }, { href, expectedSrc }, { timeout: 15000 })
           } catch (error) {
             const observed = await image.evaluate(el => ({ src: el.src, complete: el.complete, naturalWidth: el.naturalWidth, visibility: getComputedStyle(el).visibility }))
-            throw new Error(`Avatar ${language}/${width}/${href}: expected ${expectedSrc}, observed ${JSON.stringify(observed)}`, { cause: error })
+            throw new Error(`Avatar ${language}/${width}/${href}: expected ${expectedSrc}, observed ${JSON.stringify(observed)}; network ${JSON.stringify(avatarRequests)}`, { cause: error })
           }
         }
         assert.equal(await card('https://sellvpn.net/').locator('a.title').innerText(), 'SellVPN')

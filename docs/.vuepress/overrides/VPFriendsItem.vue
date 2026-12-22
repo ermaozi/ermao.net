@@ -47,9 +47,10 @@ function resetAvatar() {
   avatarSrc.value = friend.avatar || placeholder
 }
 
-function recoverAvatar() {
+function recoverAvatar(event?: Event) {
   const image = avatar.value
-  if (!image || !image.complete || image.naturalWidth > 0) return
+  if (!image || (event && event.currentTarget !== image) || image.naturalWidth > 0) return
+  if (!event && !image.complete) return
   // Ignore a late event from a previous source while Vue is updating the node.
   const current = new URL(avatarSrc.value, document.baseURI).href
   if (current !== image.src) return
@@ -58,7 +59,6 @@ function recoverAvatar() {
   const candidates = [...friendAvatarCandidates(friend.link, document.baseURI), localFallback]
   const next = candidates.find(url => !attempted.has(url))
   if (next) {
-    attempted.add(next)
     avatarSrc.value = next
   } else {
     avatarHidden.value = true
@@ -101,7 +101,7 @@ const friendStyle = computed(() => {
     }"
   >
     <div class="avatar">
-      <img ref="avatar" :src="avatarSrc" :alt="friend.name" :style="{ visibility: avatarHidden ? 'hidden' : undefined }" @error="recoverAvatar">
+      <img :key="avatarSrc" ref="avatar" :src="avatarSrc" :alt="friend.name" :style="{ visibility: avatarHidden ? 'hidden' : undefined }" @error="recoverAvatar">
     </div>
 
     <div class="content">
