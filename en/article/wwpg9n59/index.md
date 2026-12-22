@@ -2,8 +2,8 @@
 url: /en/article/wwpg9n59/index.md
 description: >-
   JiSou announced its shutdown on December 2. Find Telegram channels and groups
-  with Shenma Search or Kuai, join the Kuai group, or check the JiSou refund
-  notice.
+  with Shenma Search, Kuai or Souluo, join the Kuai group, or check the JiSou
+  refund notice.
 ---
 **Why isn't JiSou responding?** On December 2, 2026, the JiSou team [announced the shutdown of its resource search service](https://t.me/jisou1/306). It said there was no replacement JiSou bot or data migration. If you still have a balance, see the [closure and refund notice](/blog/jisou-shutdown/) (in Chinese). The announced deadline is **December 7**. In its [latest fraud warning](https://t.me/jisou1/311), JiSou says its former support account `@jisoukfbot` is no longer official. Refunds do not require extra registration or payment.
 
@@ -15,10 +15,13 @@ description: >-
 | Use Shenma in a Telegram group | **[Shenma Search group (@shmsos)](https://t.me/shmsos)** |
 | Check the same query in a different bot | **[Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O)** |
 | Discuss how to use Kuai Search | **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)** |
+| Check channel metrics | **[Souluo (@souluo1bot)](https://t.me/souluo1bot?start=sh_ermao)** |
 
 Open either bot, select **Start**, and send the name or a keyword. If one bot misses it, try the other. For an official channel, confirm the exact username on the organization's website.
 
-Shenma and Kuai are independent tools. They aren't run by JiSou and don't handle JiSou refunds.
+Shenma, Kuai and Souluo are independent tools. They aren't run by JiSou and don't handle JiSou refunds.
+
+According to the provider, the bot searches public groups and channels and offers `/check @channel_name` to show median views over the past 30 days and past username changes. These are screening signals, not proof of identity; confirm important channels with their official source.
 
 ## Download Telegram
 

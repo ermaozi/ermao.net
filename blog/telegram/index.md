@@ -114,6 +114,8 @@ Telegram 的验证码不一定同时发送到邮箱和手机号。登录邮箱�
 
 还可以用[快搜机器人](https://t.me/kuai?start=a_O1BY2O)搜，或者到[快搜群](https://t.me/kuaiso12)、[神马搜索群](https://t.me/shmsos)看看，具体用法写在[这篇文章](./tg搜索.md)里。这些都是第三方服务，发给机器人的内容开发者能收到，别把自己的隐私也发过去。想自己做一个机器人的，可以从 [BotFather](https://core.telegram.org/bots/tutorial) 开始。
 
+也可以试试[搜罗（@souluo1bot）](https://t.me/souluo1bot?start=sh_ermao)，交叉搜索公开频道和群组。
+
 ## 刚注册就被限制了 {#telegram常见问题-faq}
 
 哪怕你一条消息都没发过，这个号码的上一任使用者也可能用过 Telegram。部分虚拟号码同样可能遇到限制，[官方的说明](https://telegram.org/faq_spam)里专门提到了这两种情况。

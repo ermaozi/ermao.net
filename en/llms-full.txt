@@ -2944,7 +2944,7 @@ Compare current providers in the [2026 proxy-service review list](/en/posts/vpn/
 ---
 url: /en/article/bsnuua0h/index.md
 description: >-
-  Search Telegram channels and groups with Shenma Search and Kuai Search,
+  Search Telegram channels and groups with Shenma, Kuai and Souluo Search,
   compare results, and verify sources. Updated after JiSou announced its
   closure.
 ---
@@ -2987,6 +2987,9 @@ The source author observed the following tendencies. They are not independently 
 
 3. **[Kuai Search (@kuai)](https://t.me/kuai?start=a_O1BY2O)** · **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**
    Try the same keywords here to compare results.
+
+4. **[Souluo (@souluo1bot)](https://t.me/souluo1bot?start=sh_ermao)**
+   According to the provider, the bot searches public groups and channels and offers `/check @channel_name` to show median views over the past 30 days and past username changes. These are screening signals, not proof of identity; confirm important channels with their official source.
 
 Repeat the same query in at least two indexes. Agreement does not prove authenticity, but it can reveal omissions and ranking differences.
 
@@ -3062,7 +3065,7 @@ Look for stable publishing history, primary-source links, transparent correction
 
 ## Summary
 
-Search bots can reduce discovery time, but they also introduce an unverified intermediary. Define the target, vary the query, compare more than one index, verify the source outside the bot, and inspect before downloading. The three examples—[@soso](https://t.me/soso?start=a_1453425105), [@smss](https://t.me/smss?start=spread_1453425105), and [@kuai](https://t.me/kuai?start=a_O1BY2O)—are starting points, not trust endorsements.
+Search bots can reduce discovery time, but they also introduce an unverified intermediary. Define the target, vary the query, compare more than one index, verify the source outside the bot, and inspect before downloading. The examples—[@soso](https://t.me/soso?start=a_1453425105), [@smss](https://t.me/smss?start=spread_1453425105), and [@kuai](https://t.me/kuai?start=a_O1BY2O)—are starting points, not trust endorsements.
 
 ---
 
@@ -7061,7 +7064,9 @@ description: >-
 
 The [official announcement](https://t.me/jisou1/306) set **December 7, 2026** as the refund application deadline. That date has passed. If a balance is still unresolved, keep your balance, order, and application records, and use the original notice to verify the wind-down support contact. Do not use the old referral bot to withdraw funds.
 
-If you only want to search Telegram, try [Shenma Search](https://t.me/smss?start=spread_1453425105) ([Shenma Search group (@shmsos)](https://t.me/shmsos)) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) (**[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**). Neither service is a JiSou successor or a way to redeem JiSou balances. Details: [closure and refund summary](/blog/jisou-shutdown/) (in Chinese).
+If you only want to search Telegram, try [Shenma Search](https://t.me/smss?start=spread_1453425105) ([Shenma Search group (@shmsos)](https://t.me/shmsos)) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) (**[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**). None of these search services is a JiSou successor or a way to redeem JiSou balances. Details: [closure and refund summary](/blog/jisou-shutdown/) (in Chinese).
+
+You can also try [Souluo (@souluo1bot)](https://t.me/souluo1bot?start=sh_ermao) to cross-check searches for public channels and groups.
 
 ---
 
@@ -8056,10 +8061,10 @@ This page is a dated technical and purchasing record. Follow the laws and servic
 url: /en/article/wwpg9n59/index.md
 description: >-
   JiSou announced its shutdown on December 2. Find Telegram channels and groups
-  with Shenma Search or Kuai, join the Kuai group, or check the JiSou refund
-  notice.
+  with Shenma Search, Kuai or Souluo, join the Kuai group, or check the JiSou
+  refund notice.
 ---
-# JiSou Shut Down: Telegram Search Alternatives, Shenma and Kuai
+# JiSou Shut Down: Telegram Search Alternatives, Shenma, Kuai and Souluo
 **Why isn't JiSou responding?** On December 2, 2026, the JiSou team [announced the shutdown of its resource search service](https://t.me/jisou1/306). It said there was no replacement JiSou bot or data migration. If you still have a balance, see the [closure and refund notice](/blog/jisou-shutdown/) (in Chinese). The announced deadline is **December 7**. In its [latest fraud warning](https://t.me/jisou1/311), JiSou says its former support account `@jisoukfbot` is no longer official. Refunds do not require extra registration or payment.
 
 ## Telegram search alternatives to JiSou
@@ -8070,10 +8075,13 @@ description: >-
 | Use Shenma in a Telegram group | **[Shenma Search group (@shmsos)](https://t.me/shmsos)** |
 | Check the same query in a different bot | **[Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O)** |
 | Discuss how to use Kuai Search | **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)** |
+| Check channel metrics | **[Souluo (@souluo1bot)](https://t.me/souluo1bot?start=sh_ermao)** |
 
 Open either bot, select **Start**, and send the name or a keyword. If one bot misses it, try the other. For an official channel, confirm the exact username on the organization's website.
 
-Shenma and Kuai are independent tools. They aren't run by JiSou and don't handle JiSou refunds.
+Shenma, Kuai and Souluo are independent tools. They aren't run by JiSou and don't handle JiSou refunds.
+
+According to the provider, the bot searches public groups and channels and offers `/check @channel_name` to show median views over the past 30 days and past username changes. These are screening signals, not proof of identity; confirm important channels with their official source.
 
 ## Download Telegram
 
@@ -12203,6 +12211,8 @@ Public Apple IDs offer temporary access to another App Store region but sacrific
 
 The interface below loads account data and its update timestamp, not a live sign-in test for each account. Regions, purchase histories, and availability can differ; an account may not own paid apps such as Shadowrocket. Do not change passwords, attach a payment method, or alter two-factor-authentication settings.
 
+Another reference is the [Taozi ID Guide](https://www.taozi55.com/gongxiang/), whose page states that it refreshes every 60 minutes. You can check the original site directly; it is not the data source for the account pool below.
+
 ::: tip After downloading the app
 **A shared Apple ID does not provide servers, and installing a client does not supply a network service.** If you came here to install Shadowrocket or Clash Mi, read the [iPhone subscription selection notes](/en/posts/vpn/#ios-subscription), then follow the [Shadowrocket](/en/article/z747kgjd/) or [Clash Mi](/en/blog/clashmi/) import guide. Keep using an existing compatible subscription; there is no need to buy another.
 :::
@@ -12424,6 +12434,8 @@ Telegram cloud chats are not end-to-end encrypted. Secret Chats provide a differ
 See the [Telegram setup guide](/en/blog/telegram/) for a safer starting configuration.
 
 To find public channels or groups, search by keyword with the [Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O). To discuss how to search, **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**. You can also search in the [Shenma Search group (@shmsos)](https://t.me/shmsos).
+
+You can also try [Souluo (@souluo1bot)](https://t.me/souluo1bot?start=sh_ermao) to cross-check searches for public channels and groups.
 
 ### X
 
@@ -15831,6 +15843,81 @@ This article is based on provider-supplied material and is for technical informa
 ---
 
 ---
+url: /en/blog/punyo/index.md
+description: >-
+  Punyo lists a seven-day 30 GB trial, CNY 15/month for 150 GB (CNY 12 first
+  month), universal subscriptions and one-time data packs. Compare the full plan
+  prices.
+---
+# Punyo Proxy Review — CNY 12 First Month, 150 GB and a Free Trial
+Punyo is a proxy service with a reported operating history of about one year. It advertises a **seven-day 30 GB trial and 20% off the first month for new users**. Its regular 150 GB monthly plan costs CNY 15, or CNY 12 for the first month. One-time data packs are also available.
+
+Visit Punyo and check the trial · [Telegram @Punyo1](https://t.me/Punyo1)
+
+![Punyo promotional image showing the trial and monthly plans =1280x539](/images/punyo/offer.webp)
+
+## Overview
+
+| Item | Details |
+| --- | --- |
+| Regions | Asia-Pacific, North America and Europe; the supplied graphic lists 12 regions and 29 routes |
+| Traffic accounting | Advertised 1.0× on all routes |
+| Devices | No advertised device-count limit |
+| Universal subscription | Supported |
+| Payments | Alipay and WeChat Pay |
+| Telegram | [@Punyo1](https://t.me/Punyo1) |
+
+These details come from provider materials. Universal subscription delivery is useful when you use several devices; test your own client during the trial.
+
+## Plan prices
+
+Prices were supplied on 22 December 2026.
+
+### Recurring plans
+
+| Plan | Monthly allowance | Monthly | Quarterly | Annual |
+| --- | ---: | ---: | ---: | ---: |
+| Standard | 150 GB | CNY 15 | CNY 40.50 | CNY 144 |
+| High data | 300 GB | CNY 25 | CNY 67.50 | CNY 240 |
+
+The advertised new-user first-month prices are **CNY 12 for 150 GB** and **CNY 20 for 300 GB**. Regular prices apply on renewal. Confirm the exact allowance reset terms for quarterly and annual purchases.
+
+### One-time data packs without advertised expiry
+
+| Data allowance | Price |
+| ---: | ---: |
+| 100 GB | CNY 20 |
+| 300 GB | CNY 58 |
+| 500 GB | CNY 88 |
+| 1,000 GB | CNY 168 |
+
+Regular users may prefer the monthly Standard plan; occasional users can consider the 100 GB pack to consume data as needed. Start with the advertised free trial before choosing a paid plan.
+
+View plans and register
+
+## Speed, routes and daily use
+
+The provider advertises DNS and WebRTC leak protection and access to streaming and AI services. Those outcomes also depend on client settings and the selected node, so check them on your own network during the trial.
+
+See the [provider's Telegram speed-test post](https://t.me/Punyo1/19) for its published test material. No independent speed test was performed for this article. Test the regions you use, evening streaming and the AI services you need.
+
+## Getting started
+
+1. Open the Punyo registration page, register and check the seven-day 30 GB trial in the dashboard.
+2. Copy the universal subscription URL in a format supported by your client.
+3. Import it, refresh the node list and connect. Test before purchasing.
+
+Client guides: [Windows / Linux (Clash Verge Rev)](/en/article/0gematwc/) · [Android](/en/article/eh8f4n86/) · [iPhone (Shadowrocket)](/en/article/z747kgjd/).
+
+Compare other providers in the [proxy-service summary](/en/posts/vpn/#airport-comparison).
+
+Questions and experiences are welcome in the comments.
+
+[Affiliate disclosure](/en/affiliate-disclosure/)
+
+---
+
+---
 url: /en/blog/quanqiuyun/index.md
 description: >-
   Global Cloud's CNY 20 monthly tier, CNY 99 annual tier, three one-time
@@ -17717,6 +17804,9 @@ Telegram's official FAQ currently lists uploads of up to **2 GB per file for fre
 ### Everyday workflow
 
 * **Search:** To find public channels or groups, search by keyword with the [Kuai Search bot (@kuai)](https://t.me/kuai?start=a_O1BY2O). To discuss how to search, **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**. You can also search in the [Shenma Search group (@shmsos)](https://t.me/shmsos). See the [Telegram search-bot guide](/en/article/bsnuua0h/) for more.
+
+You can also try [Souluo (@souluo1bot)](https://t.me/souluo1bot?start=sh_ermao) to cross-check searches for public channels and groups.
+
 * **Saved Messages:** use the private self-chat as a cross-device note and file inbox.
 * **Folders and archives:** group conversations by topic and archive low-priority chats.
 * **Scheduled or silent send:** hold the send button where the client supports these options.

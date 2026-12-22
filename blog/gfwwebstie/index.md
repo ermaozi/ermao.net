@@ -87,6 +87,8 @@ description: >-
 
 想找公开频道或群组，可以用[快搜机器人（@kuai）](https://t.me/kuai?start=a_O1BY2O)搜关键词；想交流搜索用法，可以\*\*[加入快搜群 @kuaiso12](https://t.me/kuaiso12)\*\*。 也可以进[神马搜索群 @shmsos](https://t.me/shmsos)，群里有神马搜索机器人。
 
+也可以试试[搜罗（@souluo1bot）](https://t.me/souluo1bot?start=sh_ermao)，交叉搜索公开频道和群组。
+
 ### 2. X (原 Twitter)
 
 ![X (Twitter) 社交平台 logo =150x150](https://image.ermao.net/images/blog/gfwwebstie/image-1.png)

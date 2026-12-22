@@ -35,7 +35,7 @@ This file contains links to all documentation sections.
 - [✈️机场推荐【XSUS】 - 高性价比、老牌机场](/article/bc6o8acd/index.md): XSUS旧版资料记录8元168G/月；2026详情记录10元168GB/月，变价时间与优惠条件未确认。此页保留历史资料，当前价格和服务状态待核实。
 - [2026 边缘节点机场评测：9元/月起，IPLC低门槛方案适合谁](/article/bianyuanjiedian/index.md): 边缘节点主打 IPLC 定位与低门槛年付。本文基于已知资料整理套餐选择建议、证据边界、风险提示和上手路径，帮你快速判断值不值得买。
 - [✈️机场推荐【闪狐云】 - 高性价比、新机场、优质节点](/article/bls8yo25/index.md): https://erozi01.ffvipaff.cc 闪狐云跨境专线，畅享全球网络无缝连接。 ⚡ 高速稳定，全球畅游 通过五大运营商BGP+IPLC动态优化和国际多个出口节点，闪狐云的网络连接稳定无忧，确保您随时随地享受如本地般的极速上网体验。无论是高清流媒体观看、在线游戏，还是重要的工作会议，网络质量始终如一...
-- [Telegram 搜索机器人实用指南：推荐、技巧与风险边界](/article/bsnuua0h/index.md): 极搜宣布关停后，Telegram 怎么搜索群组、频道和文件？提供神马搜索、快搜入口，介绍关键词搜索和核对来源的方法。
+- [Telegram 搜索机器人实用指南：推荐、技巧与风险边界](/article/bsnuua0h/index.md): 极搜宣布关停后，Telegram 怎么搜索群组、频道和文件？提供神马、快搜和搜罗入口，介绍关键词搜索和核对来源的方法。
 - [Python生成器详解](/article/btszw3im/index.md): 通过示例理解 Python 生成器与 yield 的暂停和恢复机制，学习惰性迭代、生成器表达式，以及文件读取、无限序列和流水线处理的常见用法。
 - [通过Ollama本地部署DeepSeek代码大模型：从硬件配置到VSCode实战指南](/article/c3gj5lqy/index.md): Ollama 本地部署 DeepSeek Coder 教程：区分各系统安装方式，检查模型与内存，通过 Continue config.yaml 连接 VS Code，并验证本地接口和 GPU 占用。
 - [⚠️【机场跑路】2025年2月27日阿童木机场跑路](/article/cge8887u/index.md): 2025年2月23日起，阿童木机场大量节点断连、客服失联、官网可以正常访问与购买。 **高度预警！** 立即停止购买与续费！
@@ -84,7 +84,7 @@ This file contains links to all documentation sections.
 - [TrueNAS虚拟机备份](/article/vgf2ez1r/index.md): TrueNAS Scale 虚拟机备份教程，记录如何找到 ZVOL 虚拟磁盘路径，并使用 dd 命令导出 raw 镜像，适合迁移和灾备前参考。
 - [安卓TV软件推荐与下载](/article/vw1nq52m/index.md): 安卓 TV、电视盒子和平板常用软件推荐与下载整理，包含第三方哔哩哔哩客户端、影视播放、K 歌和家庭影音相关应用说明。
 - [唯兔云（OnlyRabbit）现状：官网入口、历史套餐与连接排查](/article/weituyun/index.md): 唯兔云（OnlyRabbit）当前价格与服务状态尚未核实。整理原官网入口和历史套餐，说明网页打不开、客户端连不上时怎样排查。
-- [极搜跑路了吗？Telegram 搜索平替：神马、快搜和快搜群](/article/wwpg9n59/index.md): 极搜 12 月 2 日宣布关停，没有新机器人接班。本文整理 Telegram 搜索平替：神马搜索、快搜机器人、快搜群，以及极搜退款入口和基本用法。
+- [极搜跑路了吗？Telegram 搜索平替：神马、快搜、搜罗](/article/wwpg9n59/index.md): 极搜 12 月 2 日宣布关停，没有新机器人接班。本文整理 Telegram 搜索平替：神马搜索、快搜与搜罗，以及极搜退款入口和基本用法。
 - [2026 星岛梦机场评测：16元100G IEPL专线机场推荐｜不限速/流媒体/ChatGPT解锁](/article/xingdaomeng/index.md): 星岛梦机场怎么样？本文实测星岛梦机场速度、稳定性与流媒体解锁能力，月付仅16元享100G流量、IEPL专线不限速不限设备，支持Netflix/Disney+/ChatGPT/TikTok解锁，另有1T不限时套餐可选，附购买教程。
 - [2026 一翻云机场评测：30元150GB起，轻中度用户怎么选更稳妥](/article/yifanyun/index.md): 一翻云机场怎么样？本文整理30元150GB起步套餐、港日新美常用节点、速度证据、通用订阅限制、套餐建议和风险边界，适合轻中度用户下单前参考。
 - [使用Vim上班看小说](/article/yifph1jd/index.md): 据媒体报导，2022届高校毕业生规模预计达1076万人，同比增加167万人，再创历史新高。 如此大规模的毕业生涌入人才市场，企业该如何消化呢？又有什么办法能够降低就业难度呢？ 以我拙见，这并非老板需要考虑的问题，而是需要我们在职社畜来进行努力。努力的方向也很简单：停止内卷、投身摸鱼事业，降低单人工作量以增加就业岗...
@@ -135,8 +135,8 @@ This file contains links to all documentation sections.
 - [快连（LetsVPN）宣布退出中国大陆：传统VPN时代的眼泪？](/blog/j0qbrzgj/index.md): 知名一键翻墙工具快连（LetsVPN）宣布终止面向中国大陆的业务。为你拆解LetsVPN跑路背后的技术真相，并提供靠谱的订阅机场替代方案。
 - [2026 极连云机场评测：全IPLC专线不限设备机场推荐｜Netflix/ChatGPT解锁](/blog/jilianyun/index.md): 极连云机场怎么样？本文实测极连云(JiLianCloud)速度、稳定性与流媒体解锁能力，全线企业级IPLC/IEPL专线、60+节点、不限设备数量，支持Netflix/Disney+/ChatGPT解锁，附专属8折优惠码JLY888与购买教程。
 - [2026 锦云机场推荐：6 元月付 50GB 起，含不限时流量包](/blog/jinyun-airport/index.md): 锦云机场怎么样？本文整理 6 元月付 50GB 起的小流量套餐、100GB 与 500GB 不限时流量包、通用订阅、付款方式和服务商提供的测速截图信息。
-- [极搜（JISOU）公告：旧客服号被抢注！退款前务必核对账号](/blog/jisou-scam-warning/index.md): 极搜退款申请截止 2026 年 12 月 7 日。核对官方退款机器人和清退客服，避开已被抢注的旧号 @jisoukfbot。附神马搜索、快搜机器人和搜索群入口。
-- [极搜（JISOU）关停了：退款截止 12 月 7 日，Telegram 搜索用什么替代？](/blog/jisou-shutdown/index.md): 极搜为什么打不开？极搜已宣布关闭 Telegram 资源搜索业务，退款申请截止 2026 年 12 月 7 日。本文整理官方退款说明，以及神马搜索、快搜两个替代入口。
+- [极搜（JISOU）公告：旧客服号被抢注！退款前务必核对账号](/blog/jisou-scam-warning/index.md): 极搜退款申请截止 2026 年 12 月 7 日。核对官方退款机器人和清退客服，避开已被抢注的旧号 @jisoukfbot。附神马、快搜、搜罗及群组入口。
+- [极搜（JISOU）关停了：退款截止 12 月 7 日，Telegram 搜索用什么替代？](/blog/jisou-shutdown/index.md): 极搜为什么打不开？极搜已宣布关闭 Telegram 资源搜索业务，退款申请截止 2026 年 12 月 7 日。本文整理官方退款说明，以及神马、快搜和搜罗三个替代入口。
 - [Karing 使用教程，两家机场都有「香港 01」，怎么分清？](/blog/karing/index.md): Karing 怎么导入两条机场订阅，怎样确认选中了哪家的节点？对照界面截图找备注、延迟检测和更新配置的入口，分清流量刷新和节点更新。
 - [2026 可信云机场推荐：9元45GB起，IPLC 专线与不限设备](/blog/kexinyun/index.md): 可信云机场怎么样？本文整理其9元45GB起的月付套餐、96元60GB年付方案、IPLC 专线、流媒体与 AI 服务支持，以及购买和测速截图解读。
 - [2026 跨界云机场推荐：20 元月付 120GB，全专线升级宣传](/blog/kuajiecloud-airport/index.md): 跨界云机场怎么样？本文整理 20 元月付 120GB 起的套餐、全专线升级宣传、通用订阅、微信与支付宝付款，以及服务商提供的测速和流媒体解锁截图。
@@ -147,6 +147,7 @@ This file contains links to all documentation sections.
 - [2026 梦想云机场评测：8.8元300GB起，直连与BGP跨境专线怎么选](/blog/mengxiangyun/index.md): 梦想云机场怎么样？本文整理8.8元300GB起步套餐、三网直连、BGP跨境专线、流媒体与AI解锁能力、测速观察和购买建议，适合追求稳定主力线路的用户。
 - [2026 秒秒云机场推荐：14 元月付 128GB，含不限时流量包](/blog/miaomiaoyun-airport/index.md): 秒秒云机场怎么样？本文整理 14 元 128GB 月付套餐、79 元年付特惠、100GB 与 300GB 不限时流量包、通用订阅、付款方式和购买建议。
 - [后量子加密是什么？用 RSA 和 ML-KEM 两个实验看懂原理](/blog/post-quantum-cryptography/index.md): 后量子加密为什么要用？用可操作的 RSA 与 ML-KEM 原理实验看懂公钥、私钥、密文和先收集后解密，再对照 HTTPS、SSH、Tailscale 和机场节点。
+- [Punyo 机场推荐与套餐评测：首月12元150GB、7天30GB试用](/blog/punyo/index.md): Punyo 支持通用订阅，注册可试用7天30GB，标准套餐15元/月150GB、新客首月12元，还有不限时流量包。整理官网入口、价格和测速资料。
 - [2026 全球云机场推荐：20元120GB起，VLESS 与 IPLC/IEPL 宣传](/blog/quanqiuyun/index.md): 全球云机场怎么样？本文整理其20元120GB月付、99元59GB年付、三档不限时流量包、VLESS 客户端兼容性，以及服务商宣传的 IPLC/IEPL、70+ 节点和流媒体支持。
 - [2026年软路由搭建教程：ImmortalWRT 刷机 + OpenClash 全屋科学上网](/blog/router-setup-guide/index.md): 2026年软路由搭建保姆级教程，从零刷入 ImmortalWRT，配置 OpenClash 实现全屋设备无感科学上网。含磊科 N60Pro 实战刷机步骤、U-Boot 防砖写入、SSH 备份原厂固件及 OpenClash 订阅配置全流程，约 30 分钟完成。
 - [2026 Runway机场评测：9.9元100G起的Shadowsocks机场推荐｜4K流媒体解锁](/blog/runway/index.md): Runway机场怎么样？本文整理Runway最新套餐价格与核心特点：9.9元100G起，Shadowsocks协议，支持Netflix/YouTube解锁，含商务舱、头等舱与一次性流量包购买建议。
