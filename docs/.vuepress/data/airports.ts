@@ -3761,6 +3761,18 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
 // airport:sync-plans:end
 
 const curatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
+  punyo: [
+    { name: '标准 月付', priceText: '¥15/月', traffic: '150GB/月', billingCycle: '月付', type: '周期订阅', text: '标准 月付，¥15/月，150GB/月' },
+    { name: '标准 季付', priceText: '¥40.5/季', traffic: '150GB', billingCycle: '季付', type: '周期订阅', text: '标准 季付，¥40.5/季，150GB' },
+    { name: '标准 年付', priceText: '¥144/年', traffic: '150GB', billingCycle: '年付', type: '周期订阅', text: '标准 年付，¥144/年，150GB' },
+    { name: '大流量 月付', priceText: '¥25/月', traffic: '300GB/月', billingCycle: '月付', type: '周期订阅', text: '大流量 月付，¥25/月，300GB/月' },
+    { name: '大流量 季付', priceText: '¥67.5/季', traffic: '300GB', billingCycle: '季付', type: '周期订阅', text: '大流量 季付，¥67.5/季，300GB' },
+    { name: '大流量 年付', priceText: '¥240/年', traffic: '300GB', billingCycle: '年付', type: '周期订阅', text: '大流量 年付，¥240/年，300GB' },
+    { name: '100GB 不限时', priceText: '¥20/次', traffic: '100GB', billingCycle: '一次性', type: '不限时流量包', text: '100GB 不限时，¥20/次', oneTime: true },
+    { name: '300GB 不限时', priceText: '¥58/次', traffic: '300GB', billingCycle: '一次性', type: '不限时流量包', text: '300GB 不限时，¥58/次', oneTime: true },
+    { name: '500GB 不限时', priceText: '¥88/次', traffic: '500GB', billingCycle: '一次性', type: '不限时流量包', text: '500GB 不限时，¥88/次', oneTime: true },
+    { name: '1000GB 不限时', priceText: '¥168/次', traffic: '1000GB', billingCycle: '一次性', type: '不限时流量包', text: '1000GB 不限时，¥168/次', oneTime: true },
+  ],
   flybit: [
     { name: '每月-128G', priceText: '15元/月', traffic: '128G/月', billingCycle: '月付', type: '周期订阅', features: ['不限设备', '解锁流媒体/ChatGPT'], text: '每月-128G，15元/月，128G/月' },
     { name: '每月-192G', priceText: '22元/月', traffic: '192G/月', billingCycle: '月付', type: '周期订阅', features: ['不限设备', '解锁流媒体/ChatGPT'], text: '每月-192G，22元/月，192G/月' },
@@ -4887,6 +4899,23 @@ export const airportSources: AirportSource[] = [
     reviewHref: '/blog/8svdlqds/',
     image: 'https://image.ermao.net/images/blog/8svdlqds/20260407_102504-14e480.png',
     tags: ['自研 App', '自动恢复', '新手'],
+  },
+  {
+    id: 'punyo',
+    name: 'Punyo',
+    description: '注册送 7 天 30GB 试用，标准套餐常规 15 元 150GB/月，新客首月 12 元。支持通用订阅与不限时流量包，线路及解锁说明来自服务商。',
+    officialHref: 'https://punyo.top/#/register?invite=ICpqqoi3',
+    universalSubscription: true,
+    minPlanText: '15元 150GB/月',
+    hasOneTimePackage: true,
+    telegramHref: 'https://t.me/Punyo1',
+    reviewHref: '/blog/punyo/',
+    rankChangeLabel: '新上',
+    newListing: true,
+    image: '/images/punyo/logo.webp',
+    imageAlt: 'Punyo 标识',
+    imageFit: 'contain',
+    tags: ['免费试用', '通用订阅', '不限时流量包'],
   },
 ]
 

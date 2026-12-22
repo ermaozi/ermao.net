@@ -41,11 +41,12 @@ test('SuperBiu retains historical plans but makes current pricing and availabili
 
 test('Only verified monthly tiers enter the selector, not historical prices or annual totals', () => {
   const results = selector(airportRecords)
-  assert.equal(results.length, 29)
+  assert.equal(results.length, 30)
   assert.deepEqual(plain(results.find(item => item.id === 'xxyun').comparablePlans.map(({ price, traffic }) => [price, traffic])), [[9.99, 100], [19.9, 300], [39.9, 1000]])
-  assert.equal(results.reduce((total, item) => total + item.comparablePlans.length, 0), 99)
+  assert.equal(results.reduce((total, item) => total + item.comparablePlans.length, 0), 101)
   assert.deepEqual(plain(results.find(item => item.id === 'cocoduck').comparablePlans.map(({ price, traffic }) => [price, traffic])), [[17, 100], [31, 200], [75, 500]])
   assert.deepEqual(plain(results.find(item => item.id === 'civetnet').comparablePlans.map(({ price, traffic }) => [price, traffic])), [[25, 150], [45, 300]])
+  assert.deepEqual(plain(results.find(item => item.id === 'punyo').comparablePlans.map(({ price, traffic }) => [price, traffic])), [[15, 150], [25, 300]])
   assert.ok(!results.some(item => item.id === 'superbiu' || item.id === 'xsus'))
   const monthly = { id: 'example', name: 'Example', reviewHref: '/blog/example/', plans: [{ name: 'Small', text: 'Small', priceText: '¥11/月', traffic: '50GB' }] }
   assert.equal(selector([monthly]).length, 1)

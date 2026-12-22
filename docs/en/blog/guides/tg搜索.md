@@ -1,7 +1,7 @@
 ---
 title: Telegram Search Bots—Practical Techniques and Safety Limits
 createTime: 2026/4/22 13:28:46
-updateTime: 2026/12/02 21:32:13
+updateTime: 2026/12/22 15:24:41
 permalink: /en/article/bsnuua0h/
 lang: en-US
 translationOf: /article/bsnuua0h/
@@ -11,7 +11,7 @@ tags:
   - channels and groups
   - file discovery
   - online safety
-description: Search Telegram channels and groups with Shenma Search and Kuai Search, compare results, and verify sources. Updated after JiSou announced its closure.
+description: Search Telegram channels and groups with Shenma, Kuai and Souluo Search, compare results, and verify sources. Updated after JiSou announced its closure.
 ---
 
 Looking for a public channel, group, or file in Telegram? Start with [Shenma Search](https://t.me/smss?start=spread_1453425105) or [Kuai Search](https://t.me/kuai?start=a_O1BY2O) and compare results before opening unfamiliar links.
@@ -54,6 +54,9 @@ The source author observed the following tendencies. They are not independently 
 
 3. **[Kuai Search (@kuai)](https://t.me/kuai?start=a_O1BY2O)** · **[Join the Kuai Search group (@kuaiso12)](https://t.me/kuaiso12)**
    Try the same keywords here to compare results.
+
+4. **[Souluo (@souluo1bot)](https://t.me/souluo1bot?start=sh_ermao)**
+   According to the provider, the bot searches public groups and channels and offers `/check @channel_name` to show median views over the past 30 days and past username changes. These are screening signals, not proof of identity; confirm important channels with their official source.
 
 Repeat the same query in at least two indexes. Agreement does not prove authenticity, but it can reveal omissions and ranking differences.
 
@@ -129,4 +132,4 @@ Look for stable publishing history, primary-source links, transparent correction
 
 ## Summary
 
-Search bots can reduce discovery time, but they also introduce an unverified intermediary. Define the target, vary the query, compare more than one index, verify the source outside the bot, and inspect before downloading. The three examples—[@soso](https://t.me/soso?start=a_1453425105), [@smss](https://t.me/smss?start=spread_1453425105), and [@kuai](https://t.me/kuai?start=a_O1BY2O)—are starting points, not trust endorsements.
+Search bots can reduce discovery time, but they also introduce an unverified intermediary. Define the target, vary the query, compare more than one index, verify the source outside the bot, and inspect before downloading. The examples—[@soso](https://t.me/soso?start=a_1453425105), [@smss](https://t.me/smss?start=spread_1453425105), and [@kuai](https://t.me/kuai?start=a_O1BY2O)—are starting points, not trust endorsements.

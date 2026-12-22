@@ -15,7 +15,7 @@ tags:
   - reviews
   - low-cost proxy services
 title: '2026 Proxy-Service and VPN Reviews: Prices, Subscriptions, and Risks'
-updateTime: 2026/11/09 05:12:41
+updateTime: 2026/12/22 15:18:30
 permalink: /en/posts/vpn/
 pageClass: vpn-comparison-page
 description: Compare 2026 proxy-service prices, monthly and non-expiring plans, Clash and Shadowrocket compatibility, full reviews, and shutdown risks. Start with a short plan.
@@ -226,7 +226,7 @@ The ranked entries below are based primarily on **monthly sales, including new p
 
 *[Group]: An active community group, usually on Telegram. Before purchasing, prefer a group where users can speak and support replies reasonably quickly.
 
-<AirportRankingTable :new-listing-ids="['dalaoyun']" />
+<AirportRankingTable :new-listing-ids="['dalaoyun', 'punyo']" />
 
 ### Four checks before paying {#before-payment}
 
@@ -251,7 +251,7 @@ Use the table to open a review or provider website. If an existing subscription 
 
 ## Detailed provider reviews and plan prices
 
-<AirportDetailList :new-listing-ids="['dalaoyun']" />
+<AirportDetailList :new-listing-ids="['dalaoyun', 'punyo']" />
 
 ## Beginner guide: choosing and using a proxy service
 

@@ -44,6 +44,8 @@ Public Apple IDs offer temporary access to another App Store region but sacrific
 
 The interface below loads account data and its update timestamp, not a live sign-in test for each account. Regions, purchase histories, and availability can differ; an account may not own paid apps such as Shadowrocket. Do not change passwords, attach a payment method, or alter two-factor-authentication settings.
 
+Another reference is the [Taozi ID Guide](https://www.taozi55.com/gongxiang/), whose page states that it refreshes every 60 minutes. You can check the original site directly; it is not the data source for the account pool below.
+
 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding: 10px 16px; background-color: var(--vp-c-bg-alt); border-radius: 8px;">
   <div style="color: var(--vp-c-text-2); font-size: 14px;">
     Updated: {{ updateTime || (loading ? 'Loading...' : 'No data timestamp available') }}

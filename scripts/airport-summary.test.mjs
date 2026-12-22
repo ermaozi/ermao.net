@@ -234,3 +234,24 @@ test('The three English comparison rows resolve the same plans as Chinese withou
     if (!historical) assert.match(english.description, /2026-12-15/, id)
   }
 })
+
+test('Punyo is appended as a new unranked listing with matching bilingual plans and assets', () => {
+  const provider = getAirportSummaryList(true).at(-1)
+  assert.equal(provider.id, 'punyo')
+  assert.equal(provider.rank, undefined)
+  assert.equal(provider.minPlanText, '15元 150GB/月')
+  assert.equal(provider.universalSubscription, true)
+  assert.equal(provider.hasOneTimePackage, true)
+  assert.equal(provider.plans.length, 10)
+  assert.equal(provider.plans.filter(plan => plan.oneTime).length, 4)
+  assert.equal(provider.officialHref, 'https://punyo.top/#/register?invite=ICpqqoi3')
+  assert.equal(localizeAirportRecord(provider).plans[0].priceText, '¥15/month')
+  for (const path of ['docs/blog/机场推荐/2026/机场推荐punyo.md', 'docs/en/blog/proxy-reviews/2026/机场推荐punyo.md']) {
+    const article = read(path)
+    assert.ok(article.includes('<AffiliateLink href="' + provider.officialHref + '">'))
+    assert.ok(article.includes('https://t.me/Punyo1/19'))
+    assert.ok(article.includes('/images/punyo/offer.webp'))
+    for (const amount of ['40.50', '67.50', '144', '240', '20', '58', '88', '168']) assert.ok(article.includes(amount))
+  }
+  assert.match(read('docs/en/blog/proxy-reviews/vpn.md'), /\['dalaoyun', 'punyo'\]/)
+})

@@ -65,6 +65,8 @@ description: 美区及其他地区的共享 Apple ID。更新 App 时弹出别�
 
 下面的时间是列表的更新时间。标签颜色只区分地区，不代表账号通过了登录检测。美区账号也不一定买过小火箭。别拿共享账号充值、绑卡或者存自己的资料。
 
+另一个可参考的来源是[桃子 ID 指南](https://www.taozi55.com/gongxiang/)，该站页面标注每 60 分钟刷新一次，可直接访问原站了解最新信息；它并非下方本站账号池的数据来源。
+
 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding: 10px 16px; background-color: var(--vp-c-bg-alt); border-radius: 8px;">
   <div style="color: var(--vp-c-text-2); font-size: 14px;">
     更新时间：{{ updateTime || (loading ? '加载中...' : '暂无更新时间') }}

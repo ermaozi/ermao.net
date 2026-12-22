@@ -43,7 +43,7 @@ test('a separately quoted monthly price stays distinct from annualized costs and
 })
 
 test('unsupported, historical and conflicting records stay in the overview only', () => {
-  assert.equal(all.length, 72)
+  assert.equal(all.length, 73)
   for (const id of ['xsus', 'danke', 'superbiu', '迅达', '网际快车', '梦想云', '二猫云', '快狸', 'sogo云', '唯兔云', '无忧链接', '大哥云']) {
     assert.equal(requiresReview(get(id)), true, id)
     for (const mode of ['monthly', 'once']) assert.equal(pickPlan(get(id), mode, 0, 0), undefined, id)
@@ -329,4 +329,13 @@ test('云镜 13 个官网标价按周期筛选，Air 一次付费、每年重置
   assert.deepEqual([match.title, match.price, match.amount, match.period], ['Air', 59, '180 GiB', '年'])
   assert.equal(findOffer(source, 'once', 59, 181), undefined)
   assert.equal(findOffer(source, 'once', 58.99, 180), undefined)
+})
+
+ test('Punyo keeps regular monthly price and one-time packs distinct', () => {
+  const item = get('punyo')
+  assert.equal(pickPlan(item, 'monthly', 12, 150), undefined)
+  assert.equal(pickPlan(item, 'monthly', 15, 150).price, 15)
+  assert.equal(pickPlan(item, 'monthly', 25, 300).price, 25)
+  assert.equal(pickPlan(item, 'once', 20, 100).price, 20)
+  assert.equal(pickPlan(item, 'once', 168, 1000).price, 168)
 })

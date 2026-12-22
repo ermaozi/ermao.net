@@ -1,5 +1,6 @@
 // Source frontmatter updateTime snapshot, 2026-10-03. Editorial dates, not live verification.
 export const selectorSourceDates: Record<string, string> = {
+  "/blog/punyo/": "2026-12-22",
   "/blog/yunjing/": "2026-12-15",
   "/blog/dalaoyun/": "2026-11-05",
   "/article/kewe92tu/": "2026-07-22",
