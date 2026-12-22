@@ -65,7 +65,7 @@ description: 美区及其他地区的共享 Apple ID。更新 App 时弹出别�
 
 下面的时间是列表的更新时间。标签颜色只区分地区，不代表账号通过了登录检测。美区账号也不一定买过小火箭。别拿共享账号充值、绑卡或者存自己的资料。
 
-另一个可参考的来源是[桃子 ID 指南](https://www.taozi55.com/gongxiang/)，该站页面标注每 60 分钟刷新一次，可直接访问原站了解最新信息；它并非下方本站账号池的数据来源。
+另一个可参考的来源是[桃子 ID 指南](https://www.taozi55.com/gongxiang/)，该站页面标注每 60 分钟刷新一次，可直接访问原站了解最新信息。
 
 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding: 10px 16px; background-color: var(--vp-c-bg-alt); border-radius: 8px;">
   <div style="color: var(--vp-c-text-2); font-size: 14px;">
@@ -80,17 +80,6 @@ description: 美区及其他地区的共享 Apple ID。更新 App 时弹出别�
 <section class="account-options" aria-labelledby="account-options-title">
   <h3 id="account-options-title">免费 Apple ID 列表与购买选项</h3>
   <p>打算长期使用或购买应用，请先<a href="https://support.apple.com/zh-cn/108647">按 Apple 官方指引创建自己的账户</a>。</p>
-  <div class="official-store-region" style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0;">
-    <label for="official-store-region">官方 App Store 地区</label>
-    <select id="official-store-region" v-model="officialStoreRegion" style="min-height:36px;padding:4px 8px;border:1px solid var(--vp-c-divider);border-radius:6px;background:var(--vp-c-bg);color:var(--vp-c-text-1);">
-      <option value="us">美国</option>
-      <option value="cn">中国大陆</option>
-      <option value="hk">中国香港</option>
-      <option value="jp">日本</option>
-      <option value="kr">韩国</option>
-    </select>
-    <a :href="'https://apps.apple.com/' + officialStoreRegion + '/iphone/today'">查看该地区 App Store</a>
-  </div>
   <p v-if="!loading && !error && unavailableCount > 0" class="account-unavailable" role="status">部分免费账号暂不可用。</p>
   <a class="account-offer-link" href="https://hxlacc.com/?aff=76RSGSX9" rel="sponsored nofollow noopener" aria-label="查看 Apple ID 购买选项 — hxlacc.com">查看 Apple ID 购买选项</a>
   <p class="account_warring">不要把别人的账户登录到系统设置或 iCloud。</p>
@@ -261,8 +250,6 @@ description: 美区及其他地区的共享 Apple ID。更新 App 时弹出别�
 
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
-
-const officialStoreRegion = ref('us')
 
 // Only these two account-field placeholders are offers, never account credentials.
 const isAccountOfferStatus = (value) => typeof value === 'string' &&

@@ -44,7 +44,7 @@ Public Apple IDs offer temporary access to another App Store region but sacrific
 
 The interface below loads account data and its update timestamp, not a live sign-in test for each account. Regions, purchase histories, and availability can differ; an account may not own paid apps such as Shadowrocket. Do not change passwords, attach a payment method, or alter two-factor-authentication settings.
 
-Another reference is the [Taozi ID Guide](https://www.taozi55.com/gongxiang/), whose page states that it refreshes every 60 minutes. You can check the original site directly; it is not the data source for the account pool below.
+Another reference is the [Taozi ID Guide](https://www.taozi55.com/gongxiang/), whose page states that it refreshes every 60 minutes. You can check the original site directly.
 
 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding: 10px 16px; background-color: var(--vp-c-bg-alt); border-radius: 8px;">
   <div style="color: var(--vp-c-text-2); font-size: 14px;">
@@ -63,17 +63,6 @@ Another reference is the [Taozi ID Guide](https://www.taozi55.com/gongxiang/), w
 <section class="account-options" aria-labelledby="account-options-title">
   <h3 id="account-options-title">Free Apple ID list and purchase options</h3>
   <p>Refresh the list below. If shared accounts are unavailable, <a href="https://support.apple.com/en-us/108647">follow Apple’s guide to create your own account</a> for long-term use.</p>
-  <div class="official-store-region" style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0;">
-    <label for="official-store-region">Official App Store region</label>
-    <select id="official-store-region" v-model="officialStoreRegion" style="min-height:36px;padding:4px 8px;border:1px solid var(--vp-c-divider);border-radius:6px;background:var(--vp-c-bg);color:var(--vp-c-text-1);">
-      <option value="us">United States</option>
-      <option value="cn">China mainland</option>
-      <option value="hk">Hong Kong</option>
-      <option value="jp">Japan</option>
-      <option value="kr">South Korea</option>
-    </select>
-    <a :href="'https://apps.apple.com/' + officialStoreRegion + '/iphone/today'">Open regional App Store</a>
-  </div>
   <p v-if="!loading && !error && unavailableCount > 0" class="account-unavailable" role="status">Some free account entries are temporarily unavailable.</p>
   <a class="account-offer-link" href="https://hxlacc.com/?aff=76RSGSX9" rel="sponsored nofollow noopener" aria-label="View Apple ID purchase options — hxlacc.com">View Apple ID purchase options</a>
   <p class="account_warring">App Store only. Do not sign in to device Settings or iCloud.</p>
@@ -252,8 +241,6 @@ If the device is still usable, follow [Apple's sign-out guide](https://support.a
 
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
-
-const officialStoreRegion = ref('us')
 
 // Only these two account-field placeholders are offers, never account credentials.
 const isAccountOfferStatus = (value) => typeof value === 'string' &&
