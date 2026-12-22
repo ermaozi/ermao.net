@@ -46,12 +46,11 @@ async function main() {
           const url = route.request().url()
           if (url.includes('sellvpn.net')) avatarRequests.push(['route', url])
           if (url.startsWith(`${base}/`)) return route.continue()
-          if (url === 'https://sellvpn.net/favicon.ico') {
-            // A real 1x1, 32-bit ICO fixture avoids mismatched MIME/extension.
-            const ico = Buffer.from('0000010001000101000001002000300000001600000028000000010000000200000001002000000000000400000000000000000000000000000000000000ff6600ff00000000', 'hex')
-            return route.fulfill({ contentType: 'image/x-icon', body: ico })
-          }
-          if (url === 'https://github.com/pengzhanbo.png') {
+          // Playwright 1.56's Request._isFavicon treats URLs ending in
+          // /favicon.ico as browser favicons and aborts them before route().
+          // The production ICO-first order is unit-tested; here exercise the
+          // next website-owned icon using an interceptable SVG fixture.
+          if (['https://github.com/pengzhanbo.png', 'https://sellvpn.net/favicon.svg'].includes(url)) {
             return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="blue"/></svg>' })
           }
           return route.abort()
@@ -60,7 +59,7 @@ async function main() {
         const card = href => page.locator('.vp-friend').filter({ has: page.locator(`a[href="${href}"]`) })
         const checks = [
           ['https://github.com/pengzhanbo', 'https://github.com/pengzhanbo.png'],
-          ['https://sellvpn.net/', 'https://sellvpn.net/favicon.ico'],
+          ['https://sellvpn.net/', 'https://sellvpn.net/favicon.svg'],
           ['https://www.nxcoding.com/', `${base}/images/friend-avatar-placeholder.svg`],
         ]
         for (const [href, expectedSrc] of checks) {
