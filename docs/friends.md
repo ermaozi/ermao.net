@@ -32,6 +32,10 @@ list:
     link: 'https://www.nxcoding.com/'
     avatar: 'https://www.nxcoding.com/upload/logo.svg'
     desc: 'We are all in the gutter, but some of us are looking at the stars'
+  - name: SellVPN
+    link: 'https://sellvpn.net/'
+    avatar: 'https://sellvpn.net/sellvpn-logo.svg'
+    desc: 分享机场测评、VPN 使用经验和客户端配置教程。
 tags:
   - 友情链接
   - 推荐

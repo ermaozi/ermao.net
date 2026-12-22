@@ -34,6 +34,10 @@ list:
     link: 'https://www.nxcoding.com/'
     avatar: 'https://www.nxcoding.com/upload/logo.svg'
     desc: 'We are all in the gutter, but some of us are looking at the stars.'
+  - name: SellVPN
+    link: 'https://sellvpn.net/'
+    avatar: 'https://sellvpn.net/sellvpn-logo.svg'
+    desc: Proxy service reviews, VPN tips, and client configuration tutorials.
 tags:
   - friends
   - recommendations

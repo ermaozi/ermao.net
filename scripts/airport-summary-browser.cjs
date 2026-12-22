@@ -552,6 +552,39 @@ async function main() {
         await page.close()
       }
     }
+    // Friends: original success, site icon fallback, and all remote icons failing.
+    // Use local fixtures so these checks never contact third-party websites.
+    for (const language of ['zh', 'en']) {
+      for (const width of [390, 1440]) {
+        const page = await browser.newPage({ viewport: { width, height: 900 } })
+        await page.route('**/*', async route => {
+          const url = route.request().url()
+          if (url.startsWith(`${base}/`)) return route.continue()
+          if (['https://github.com/pengzhanbo.png', 'https://sellvpn.net/favicon.ico'].includes(url)) {
+            return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="blue"/></svg>' })
+          }
+          return route.abort()
+        })
+        await page.goto(`${base}${language === 'en' ? '/en' : ''}/friends/`, { waitUntil: 'networkidle' })
+        const card = href => page.locator('.vp-friend').filter({ has: page.locator(`a[href="${href}"]`) })
+        const checks = [
+          ['https://github.com/pengzhanbo', 'https://github.com/pengzhanbo.png'],
+          ['https://sellvpn.net/', 'https://sellvpn.net/favicon.ico'],
+          ['https://www.nxcoding.com/', `${base}/images/friend-avatar-placeholder.svg`],
+        ]
+        for (const [href, expectedSrc] of checks) {
+          const item = card(href)
+          assert.equal(await item.count(), 1, href)
+          const image = item.locator('.avatar img')
+          await page.waitForFunction(({ image, expectedSrc }) => image.src === expectedSrc && image.complete && image.naturalWidth > 0, { image: await image.elementHandle(), expectedSrc })
+        }
+        assert.equal(await card('https://sellvpn.net/').locator('a.title').innerText(), 'SellVPN')
+        const documentOverflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)
+        results.push({ language, width, kind: 'friends-avatar', errors: [], documentOverflow })
+        await page.locator('.vp-friends').screenshot({ path: resolve(output, `${language}-friends-${width}.png`) })
+        await page.close()
+      }
+    }
     const failed = results.filter(result => result.documentOverflow || result.errors.length)
     assert.deepEqual(failed.map(({ numbers, detailNumbers, ...result }) => result), [], 'Comparison components must not overflow at any tested width')
     console.log(`Airport UI: ${results.length} built-page cases passed (320–1440px, Chinese/English); numbered list/detail anchors and guide navigation verified.`)

@@ -1,5 +1,6 @@
 import { defineAsyncComponent, onMounted, onUnmounted } from 'vue'
 import { installToolAnalytics } from './utils/tool-analytics.js'
+import { installFriendAvatarFallback } from './utils/friend-avatar-fallback.js'
 import { defineClientConfig } from 'vuepress/client'
 import AffiliateLink from './components/AffiliateLink.vue'
 import SeoRouteHeading from './components/SeoRouteHeading.vue'
@@ -9,8 +10,15 @@ export default defineClientConfig({
   rootComponents: [SeoRouteHeading],
   setup() {
     let stop: (() => void) | undefined
-    onMounted(() => { stop = installToolAnalytics() })
-    onUnmounted(() => stop?.())
+    let stopAvatars: (() => void) | undefined
+    onMounted(() => {
+      stopAvatars = installFriendAvatarFallback()
+      stop = installToolAnalytics()
+    })
+    onUnmounted(() => {
+      stopAvatars?.()
+      stop?.()
+    })
   },
   enhance({ app, router }) {
     app.component('PqcExperiment', defineAsyncComponent(() => import('./components/PqcExperiment.vue')))
