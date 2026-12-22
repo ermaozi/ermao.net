@@ -76,6 +76,9 @@ const homepagePostsSsrPlugin = () => ({
     '@theme/Posts/VPPostList.vue': fileURLToPath(
       new URL('./overrides/VPPostList.vue', import.meta.url),
     ),
+    '@theme/VPFriendsItem.vue': fileURLToPath(
+      new URL('./overrides/VPFriendsItem.vue', import.meta.url),
+    ),
   },
 })
 

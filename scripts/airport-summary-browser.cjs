@@ -34,6 +34,49 @@ async function main() {
       catch (error) { if (i === 30) throw error; await delay(200) }
     }
     browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) })
+    // Friends: original success, site icon fallback, and all remote icons failing.
+    // Use local fixtures so these checks never contact third-party websites.
+    for (const language of ['zh', 'en']) {
+      for (const width of [390, 1440]) {
+        const page = await browser.newPage({ viewport: { width, height: 900 } })
+        await page.route('**/*', async route => {
+          const url = route.request().url()
+          if (url.startsWith(`${base}/`)) return route.continue()
+          if (['https://github.com/pengzhanbo.png', 'https://sellvpn.net/favicon.ico'].includes(url)) {
+            return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="blue"/></svg>' })
+          }
+          return route.abort()
+        })
+        await page.goto(`${base}${language === 'en' ? '/en' : ''}/friends/`, { waitUntil: 'networkidle' })
+        const card = href => page.locator('.vp-friend').filter({ has: page.locator(`a[href="${href}"]`) })
+        const checks = [
+          ['https://github.com/pengzhanbo', 'https://github.com/pengzhanbo.png'],
+          ['https://sellvpn.net/', 'https://sellvpn.net/favicon.ico'],
+          ['https://www.nxcoding.com/', `${base}/images/friend-avatar-placeholder.svg`],
+        ]
+        for (const [href, expectedSrc] of checks) {
+          const item = card(href)
+          assert.equal(await item.count(), 1, href)
+          const image = item.locator('.avatar img')
+          await image.scrollIntoViewIfNeeded()
+          try {
+            await page.waitForFunction(({ href, expectedSrc }) => {
+              const card = Array.from(document.querySelectorAll('.vp-friend')).find(el => el.querySelector('a.title')?.getAttribute('href') === href)
+              const img = card?.querySelector('.avatar img')
+              return img && img.src === expectedSrc && img.complete && img.naturalWidth > 0
+            }, { href, expectedSrc }, { timeout: 15000 })
+          } catch (error) {
+            const observed = await image.evaluate(el => ({ src: el.src, complete: el.complete, naturalWidth: el.naturalWidth, visibility: getComputedStyle(el).visibility }))
+            throw new Error(`Avatar ${language}/${width}/${href}: expected ${expectedSrc}, observed ${JSON.stringify(observed)}`, { cause: error })
+          }
+        }
+        assert.equal(await card('https://sellvpn.net/').locator('a.title').innerText(), 'SellVPN')
+        const documentOverflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)
+        results.push({ language, width, kind: 'friends-avatar', errors: [], documentOverflow })
+        await page.locator('.vp-friends').screenshot({ path: resolve(output, `${language}-friends-${width}.png`) })
+        await page.close()
+      }
+    }
     for (const language of ['zh', 'en']) {
       for (const width of [320, 390, 719, 720, 960, 1440]) {
         const page = await browser.newPage({ viewport: { width, height: 900 } })
@@ -549,39 +592,6 @@ async function main() {
         await page.locator('a[href="/posts/vpn/#airport-comparison"]').waitFor()
         assert.ok(await page.locator('a[href="/posts/vpn/#airport-comparison"]').isVisible())
         assert.equal(await page.locator('a[href="/posts/vpn/#airport-comparison"]').count(), 1)
-        await page.close()
-      }
-    }
-    // Friends: original success, site icon fallback, and all remote icons failing.
-    // Use local fixtures so these checks never contact third-party websites.
-    for (const language of ['zh', 'en']) {
-      for (const width of [390, 1440]) {
-        const page = await browser.newPage({ viewport: { width, height: 900 } })
-        await page.route('**/*', async route => {
-          const url = route.request().url()
-          if (url.startsWith(`${base}/`)) return route.continue()
-          if (['https://github.com/pengzhanbo.png', 'https://sellvpn.net/favicon.ico'].includes(url)) {
-            return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="blue"/></svg>' })
-          }
-          return route.abort()
-        })
-        await page.goto(`${base}${language === 'en' ? '/en' : ''}/friends/`, { waitUntil: 'networkidle' })
-        const card = href => page.locator('.vp-friend').filter({ has: page.locator(`a[href="${href}"]`) })
-        const checks = [
-          ['https://github.com/pengzhanbo', 'https://github.com/pengzhanbo.png'],
-          ['https://sellvpn.net/', 'https://sellvpn.net/favicon.ico'],
-          ['https://www.nxcoding.com/', `${base}/images/friend-avatar-placeholder.svg`],
-        ]
-        for (const [href, expectedSrc] of checks) {
-          const item = card(href)
-          assert.equal(await item.count(), 1, href)
-          const image = item.locator('.avatar img')
-          await page.waitForFunction(({ image, expectedSrc }) => image.src === expectedSrc && image.complete && image.naturalWidth > 0, { image: await image.elementHandle(), expectedSrc })
-        }
-        assert.equal(await card('https://sellvpn.net/').locator('a.title').innerText(), 'SellVPN')
-        const documentOverflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)
-        results.push({ language, width, kind: 'friends-avatar', errors: [], documentOverflow })
-        await page.locator('.vp-friends').screenshot({ path: resolve(output, `${language}-friends-${width}.png`) })
         await page.close()
       }
     }
