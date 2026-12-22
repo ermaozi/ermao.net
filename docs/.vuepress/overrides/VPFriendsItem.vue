@@ -125,6 +125,7 @@ const friendStyle = computed(() => {
 <style scoped>
 .vp-friend {
   position: relative;
+  min-width: 0;
   display: flex;
   gap: 16px;
   align-items: flex-start;
@@ -141,6 +142,7 @@ const friendStyle = computed(() => {
 }
 
 .avatar {
+  flex: 0 0 88px;
   width: 88px;
   height: 88px;
   overflow: hidden;
@@ -158,6 +160,8 @@ const friendStyle = computed(() => {
 
 .content {
   flex: 1 2;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .vp-friend.only-title .content {
@@ -223,5 +227,35 @@ const friendStyle = computed(() => {
 
 .content :deep(.vp-social-link) {
   color: var(--vp-friends-name-color);
+}
+@media (max-width: 639px) {
+  :global(.vp-friends .friends-list) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .vp-friend {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .avatar {
+    flex-basis: 64px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .content .title {
+    font-size: 18px;
+  }
+
+  .vp-friend.only-title .content {
+    margin-top: 18px;
+  }
+
+  .content .desc.offset {
+    margin-left: -76px;
+  }
 }
 </style>

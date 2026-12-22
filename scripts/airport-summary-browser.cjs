@@ -80,6 +80,9 @@ async function main() {
         }
         assert.equal(await card('https://sellvpn.net/').locator('a.title').innerText(), 'SellVPN')
         const documentOverflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)
+        if (documentOverflow) {
+          console.error('Friend page overflowing nodes', await page.evaluate(() => Array.from(document.querySelectorAll('.vp-friends, .vp-friends *')).filter(el => el.getBoundingClientRect().right > innerWidth + 2 && getComputedStyle(el).position !== 'fixed').slice(0, 12).map(el => ({ tag: el.tagName, cls: String(el.className).slice(0, 100), right: Math.round(el.getBoundingClientRect().right), scroll: el.scrollWidth, client: el.clientWidth }))))
+        }
         results.push({ language, width, kind: 'friends-avatar', errors: [], documentOverflow })
         await page.locator('.vp-friends').screenshot({ path: resolve(output, `${language}-friends-${width}.png`) })
         await page.close()
