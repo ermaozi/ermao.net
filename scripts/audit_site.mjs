@@ -318,6 +318,15 @@ for (const page of pages) {
         if (await exists(absoluteMarkdown)) continue
       }
 
+      // Public files can be deliberately linked, e.g. a full-size illustration or its license.
+      // Require a real file within the published public directory, not just a matching prefix.
+      const publicDir = path.join(root, 'docs/.vuepress/public')
+      const publicTarget = path.resolve(publicDir, decodeURI(target.replace(/^\//, '')))
+      if (publicTarget.startsWith(publicDir + path.sep)) {
+        const stat = await fs.stat(publicTarget).catch(() => null)
+        if (stat?.isFile()) continue
+      }
+
       addIssue(errors, 'broken-absolute-link', page.file, url)
     }
     else if (!await hasExistingCandidate(resolveRelativeCandidates(page.file, target))) {
