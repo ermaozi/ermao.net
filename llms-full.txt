@@ -10141,7 +10141,7 @@ AGI 是 Artificial General Intelligence 的缩写，中文叫作通用人工智�
 
 ![ARC-AGI公开示例：观察前五组彩色方格的变化规律，推理最后一组图案](/images/blog/agi-gpt-ada/arc-visual-example.webp)
 
-*图：公开训练题 00d62c1b，来自 [ARC-AGI 数据集](https://github.com/fchollet/ARC-AGI)，图示由 [arckit](https://github.com/mxbi/arckit) 提供（[查看大图](/images/blog/agi-gpt-ada/arc-visual-example.webp)），[Apache 2.0](/images/blog/agi-gpt-ada/ARC-LICENSE.txt)，仅转换网页图片格式，保留图形内容。*
+*图：ARC-AGI 推理题 00d62c1b（[数据集](https://github.com/fchollet/ARC-AGI) · [arckit](https://github.com/mxbi/arckit) · [Apache 2.0](/images/blog/agi-gpt-ada/ARC-LICENSE.txt) · [查看大图](/images/blog/agi-gpt-ada/arc-visual-example.webp)）。*
 
 这里没有现成的文字题目和公式。你需要从少数示例中发现规则，再把它用到新图案上。这类测试考察的正是智能系统从有限经验中归纳规律的能力。
 
@@ -10208,7 +10208,7 @@ GPT-Ada 是 OpenAI 于 2026 年 12 月 21 日公布的 [Voyager 计划](https://
 
 ![NASA WMAP 宇宙演化示意图：宇宙早期快速膨胀，晚期再次加速](/images/blog/agi-gpt-ada/universe-history.webp)
 
-*图：宇宙演化时间线（[NASA/WMAP Science Team，公有领域](https://commons.wikimedia.org/wiki/File:CMB_Timeline75.jpg)）。从左往右代表时间推移，图的右侧逐渐变宽，表示宇宙尺度在晚期加速增大。这不是宇宙外形或此次 GPT-Ada 理论模型的实拍。*
+*图：宇宙演化，右侧显示晚期加速膨胀（[NASA/WMAP，公有领域](https://commons.wikimedia.org/wiki/File:CMB_Timeline75.jpg)）。*
 
 物理学家希望能够把这一现象纳入同时描述引力和量子力学的理论之中，而 M 理论正是他们探索的方向之一。
 
@@ -10218,7 +10218,7 @@ GPT-Ada 是 OpenAI 于 2026 年 12 月 21 日公布的 [Voyager 计划](https://
 
 ![小球位于凹形势能曲线最低处，受到轻微扰动时有回到低点的趋势](/images/blog/agi-gpt-ada/stable-equilibrium.webp)
 
-*图：稳定平衡的通用示意，作者 [OrdinaryArtery，Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Diagram_of_a_ball_placed_in_a_stable_equilibrium.svg)，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，仅转换格式并增加白底，未改变图形内容。*
+*图：稳定平衡示意（[OrdinaryArtery](https://commons.wikimedia.org/wiki/File:Diagram_of_a_ball_placed_in_a_stable_equilibrium.svg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · 白底与格式调整）。*
 
 物理学家要找的，是一种能够让额外维度保持稳定，同时使我们熟悉的宇宙加速膨胀的理论结构。这比找出一个看似成立的数学公式困难得多。
 
@@ -10236,7 +10236,7 @@ GPT-Ada 是 OpenAI 于 2026 年 12 月 21 日公布的 [Voyager 计划](https://
 
 ![简体中文版基本粒子标准模型图：夸克、轻子和玻色子的分类与相互作用](/images/blog/agi-gpt-ada/standard-model-zh.webp)
 
-*图：基本粒子标准模型，作者 Yinweichen（ZenSake 后续修订）[原图](https://commons.wikimedia.org/wiki/File:Standard_Model_of_Elementary_Particles_zh-hans.svg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。仅转换格式并增加白底；图中粒子质量为绘制版本所采用的数值；此处主要用于认识粒子分类。*
+*图：基本粒子标准模型（Yinweichen、ZenSake · [原图](https://commons.wikimedia.org/wiki/File:Standard_Model_of_Elementary_Particles_zh-hans.svg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · 白底与格式调整）。*
 
 为了让计算机能够处理这些理论，研究人员会把连续的空间划分为许多小格子，在格点上进行计算。
 
