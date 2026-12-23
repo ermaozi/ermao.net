@@ -95,6 +95,7 @@ This file contains links to all documentation sections.
 - [VPS 自建翻墙节点教程：Ubuntu 24.04 搭建 3x-ui、VLESS + REALITY](/blog/3x-ui-vless-reality/index.md): 已有 VPS 怎么自建翻墙节点？用 Ubuntu 24.04 安装 3x-ui，配置 VLESS + REALITY，导入 v2rayN、小火箭、v2rayNG 或 Mihomo，并检查连接和出口 IP。
 - [2026 传送门机场评测：自研App免折腾，99元/年起套餐怎么选](/blog/8svdlqds/index.md): 传送门机场怎么样？本文基于公开套餐与服务信息，整理其自研 App、订阅自动恢复、节点异常切换与套餐价格。当前最低门槛为 99 元/年，含按月、按年与一次性流量档位。
 - [9esim使用指南 - 获取国外手机号，注册Google、Telegram等账号](/blog/9esim/index.md): 9esim使用指南：了解实体可编程卡与另购eSIM套餐的区别、设备兼容性、写卡流程及号码有效期。保留历史Google验证体验，说明短信与第三方平台注册不保证成功。
+- [2026 AI会员怎么开通？ChatGPT Plus/Pro、Claude、Gemini 的订阅支付与实名认证指南](/blog/ai-membership-payment-kyc/index.md): 整理 ChatGPT、Claude、Gemini、Grok 的官方订阅入口、网页和应用商店付款区别、信用卡拒付排查、Claude 本人身份认证及账号安全注意事项。
 - [2026年四月机场断线潮详解：通报、拔线与涨价预期下，普通用户该怎么应对](/blog/april-airport-outage-2026/index.md): 2026年4月，多地机场服务出现断线、拔线、降配与停服。本文基于公开通告与从业反馈，梳理本轮波动的核心原因、潜在趋势与用户可执行的应对方案。
 - [Asspp下载使用教程：iPhone多账号切换App Store、跨区下载应用神器](/blog/asspp-download-guide/index.md): Asspp 下载安装教程：介绍 iPhone 和 Mac 上的多 Apple ID 管理、跨区 App Store 浏览与 IPA 下载，以及项目归档后安装前要确认的事项。
 - [Bettbox 安卓使用教程，怎么把连接开关放到下拉菜单里？](/blog/bettbox-android-quick-settings/index.md): 在安卓下拉菜单里添加 Bettbox 快捷磁贴，点一下连接，再点一下断开。讲清磁贴为什么变成了机场名、点了怎么没反应，以及 APK 怎么选、Clash 订阅往哪儿填。
