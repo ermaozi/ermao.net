@@ -15,6 +15,8 @@ A virtual card, gift card, proxy, or third-party seller does not change where yo
 :::
 
 ::: warning Third-party disclosure
+**Do not purchase a product that asks for your signed-in session, token, cookie, password, verification code, or recovery code.**
+
 [CZGPT](https://www.czgptai.com/) says in its [terms](https://www.czgptai.com/terms) that it is an independent third-party payment and account-delivery service with no official relationship to OpenAI. Its prices, delivery times, testimonials, payment channels, inventory, and support promises are CZGPT's claims. This site has not independently verified each claim and does not guarantee the service.
 
 The original submitted article promotes CZGPT. Read this site's [affiliate disclosure](/en/affiliate-disclosure/) before using a commercial link.
@@ -136,7 +138,7 @@ These are not equivalent. A seller-created account may never be fully controlled
 | Official mobile purchase | User | None beyond OpenAI and app store | Apple or Google | Wrong ChatGPT account or store region | Good official alternative |
 | Virtual or prepaid card | User | Identity and funding data go to card issuer | Multiple providers | Card-provider failure and compliance | Only for experienced, eligible users |
 | Shared account | Seller or several strangers | Full account content | Usually seller-only | Privacy, misuse, loss of access | Do not use |
-| CZGPT or another third party | Depends on product | May include session or account data | Seller terms | Upstream source, credentials, refund limits | High-risk; inspect before purchase |
+| CZGPT or another third party | Depends on product | May include session or account data | Seller terms | Upstream source, credentials, refund limits | Skip any product requesting login credentials |
 
 ## Codex, ChatGPT plans, and API billing
 
@@ -172,7 +174,7 @@ The submitted screenshots show categories for ChatGPT, Claude, Gemini, Grok, Sun
 Before paying, obtain written answers to all of these questions:
 
 1. Is the product an upgrade to an account you created, a code, a gift card, credits, or a completed account?
-2. Will you be asked for a password, verification code, recovery code, session, cookie, token, or browser extension?
+2. Will you be asked for a password, verification code, recovery code, session, cookie, token, or browser extension? If so, do not buy.
 3. Is delivery one-time, or does the seller manage later renewals?
 4. Does the official plan remain visible in ChatGPT billing settings?
 5. Who receives renewal notices and controls cancellation?
@@ -185,7 +187,7 @@ The source workflow asks for contact information used to retrieve the CZGPT orde
 
 ![CZGPT order details form =1263x661](https://image.ermao.net/images/blog/chatgpt-chongzhi-2026-guide/20260727_172540-36506f.jpeg)
 
-Do not enter a ChatGPT password, email verification code, authenticator code, recovery code, API key, or session token in a contact-information field.
+Never send a seller a ChatGPT password, email verification code, authenticator code, recovery code, API key, cookie or session token.
 
 The submitted checkout screenshot shows a QR-code payment flow.
 
@@ -216,7 +218,7 @@ The next screen asks the buyer to confirm the target account.
 ::: danger Stop before submitting an authenticated session
 Session tokens, cookies, and similar browser data can allow someone to act as you without knowing your password. "We do not need your password" is not a sufficient security guarantee.
 
-CZGPT's published privacy policy describes collection of order details, contact information, IP address, and browser information, but the public text reviewed for this article does not explain a retention and deletion process for OpenAI session credentials. If a product requests them, stop unless you fully understand the method, receive an adequate written privacy explanation, and accept the account risk.
+CZGPT's published privacy policy describes collection of order details, contact information, IP address, and browser information, but the public text reviewed for this article does not explain a retention and deletion process for OpenAI session credentials. If a product requests them, stop. Do not paste them into its page or send them to support; use official billing instead.
 :::
 
 Never install an unknown browser extension or paste code into developer tools to complete a subscription. Those methods can expose every account accessible in the browser.
@@ -248,7 +250,7 @@ If you exposed a session or suspect unauthorized access:
 5. revoke exposed API keys separately; and
 6. contact official OpenAI support for unexplained account activity.
 
-OpenAI notes that logging out all sessions may take up to 30 minutes and that Codex CLI sessions or third-party sessions may not all appear in the same active-session list.
+OpenAI notes that logging out all sessions may take up to 30 minutes and that Codex CLI sessions or third-party sessions may not all appear in the same active-session list. See the [OpenAI account security guide](https://help.openai.com/en/articles/8304786-keeping-your-openai-account-secure).
 
 ## What CZGPT's published terms actually say
 
