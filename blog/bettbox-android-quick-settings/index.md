@@ -24,7 +24,7 @@ description: >-
 
 ## Bettbox 下载哪个安装包？
 
-在上面的 GitHub 下载页展开 `Assets`，搜 `android`。普通安卓手机导入 Clash 订阅，认准下面两个文件名的末尾就够了。
+在 [GitHub 最新正式版](https://github.com/appshubcc/Bettbox/releases/latest) 展开 `Assets`，搜 `android`。普通安卓手机导入 Clash 订阅，认准下面两个文件名的末尾就够了。
 
 | 手机 | 选这个 |
 | --- | --- |
@@ -33,7 +33,7 @@ description: >-
 
 **怎么还有个 `standard`？** 打个比方，同样是通用包，`android-universal.apk` 和 `android-standard-universal.apk` 都能适配多种处理器。后一个还把 [EasyTier、Tailscale、ZeroTier 等组网功能](https://github.com/appshubcc/Bettbox/blob/v1.20.4/setup.dart)编进去了。只为了加个快捷开关，下载前一个就行。
 
-Bettbox 支持 Android 7.0 及以上。给原来的 App 升级，先备份配置，沿用原来的包型，别急着卸载。
+当前正式版要求 Android 8.0 或更新版本。也可以到 [AFQKit 下载页](https://afqkit.com/tools/bettbox/) 按设备选包。给原来的 App 升级，先备份配置，沿用原来的包型，别急着卸载。
 
 ::: details 电脑也装 Bettbox，下载哪个文件？
 

@@ -7,7 +7,7 @@ description: >-
 ---
 Shadowrocket is a rule-based proxy client. **It does not supply servers or a proxy service.** You need a compatible subscription or server configuration to connect.
 
-**Official download: [Shadowrocket on the U.S. App Store](https://apps.apple.com/us/app/shadowrocket/id932747118).** Apple's listing and public lookup interface, checked on November 9, 2026, show version **2.2.93**, a price of **US$2.99**, iOS 13 or later, and developer **Shadow Launch Technology Limited**. Store availability and prices can change; use your account's current checkout information.
+**Official download: [Shadowrocket on the U.S. App Store](https://apps.apple.com/us/app/shadowrocket/id932747118).** The App Store listing checked on December 24, 2026 shows version **2.2.94**, a price of **US$2.99**, a minimum of iOS/iPadOS 15, and developer **Shadow Launch Technology Limited**. Store availability and prices can change; use your account's current checkout information.
 
 **Version 2.2.93 was released on October 29, 2026.** The [developer announcement](https://t.me/ShadowrocketNews/1666) lists a macOS Launch in Menu Bar option, improved window restoration, local-network exclusions with Enforce Routes, and an iCloud sync fix after clearing local servers. Back up your subscriptions and configuration before updating.
 

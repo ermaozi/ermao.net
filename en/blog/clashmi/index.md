@@ -29,7 +29,7 @@ Website: <https://clashmi.app/>
 | Platform | Minimum version listed by the source |
 | --- | --- |
 | iOS | 15 or later |
-| macOS | 12 or later |
+| macOS | 13 or later (current DMG release) |
 | Android | 8 or later |
 | Windows | 10 or later |
 
@@ -62,7 +62,7 @@ Before switching versions, back up subscriptions, custom configurations, and set
 
 ### macOS
 
-The Mac version is installed and updated using an official **DMG package** and requires **macOS 12 (Monterey) or later**. Open the [macOS section of the official download page](https://clashmi.app/download#macos), choose the stable or beta release, open the downloaded DMG, and drag Clash Mi into Applications. See the [official macOS installation guide](https://clashmi.app/guide/macos) for details.
+The Mac version is installed and updated using an official **DMG package** and requires **macOS 13 (Ventura) or later for the current stable release** ([release notes](https://github.com/KaringX/clashmi/releases/tag/v1.0.35.3002)). Open the [macOS section of the official download page](https://clashmi.app/download#macos), choose the stable or beta release, open the downloaded DMG, and drag Clash Mi into Applications. See the [official macOS installation guide](https://clashmi.app/guide/macos) for details.
 
 ### Android, HarmonyOS, Windows, and Linux
 
@@ -144,7 +144,7 @@ Run Clash Mi as administrator, then reconnect.
 
 #### macOS
 
-* Confirm that the system runs macOS 12 or later.
+* Confirm that the system runs macOS 13 or later. If you still use macOS 12, keep your working older installation rather than overwriting it with the current release.
 * Get the DMG package from the [macOS section of the official download page](https://clashmi.app/download#macos), then follow the [official macOS guide](https://clashmi.app/guide/macos) to install or update it.
 
 ### 7) Does Clash Mi collect data?

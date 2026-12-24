@@ -116,7 +116,7 @@ This file contains links to all documentation sections.
 - [2026 二猫云机场评测：20元100GB起，IPLC/IEPL新站怎么选](/blog/ermaoyun/index.md): 二猫云机场怎么样？本文整理20元100GB起步套餐、IPLC/IEPL线路、自研客户端、测速样本、通用订阅限制和选购风险，适合想低成本观察新开机场的用户。
 - [2026 Firefly 机场推荐：年付折合8元/月，IPLC 与 VLESS](/blog/firefly-airport/index.md): Firefly 机场怎么样？本文整理其96元年付、25元150GB起的月付套餐、100元100GB一次性流量包，以及 IPLC、VLESS、专用客户端、流媒体和 AI 工具支持情况。
 - [FlClash 下载与使用教程（安卓、Windows、Mac 和 Linux）](/blog/flclash/index.md): FlClash 安卓 APK、Windows、Mac 和 Linux 安装包怎么选，Clash 订阅和 YAML 文件分别从哪儿导入。用「请求」查网页走了哪个节点，排查更新后节点变少、浏览器没走代理的问题。
-- [FlyBit 机场，15 元一个月和 36 元不限时，都是 128G](/blog/flybit/index.md): FlyBit 有两个 128G 的套餐，一个按月买，一个用完再买。拿每月用 40G 和 60G 举例，算算哪种合适。
+- [FlyBit 机场套餐：15 元月付与 36 元不限时 128G 历史价格对比](/blog/flybit/index.md): 按 2026 年 3 月记录的 FlyBit 月付和一次性流量包价格，以每月 40G、60G 举例比较两种计费；当前价格以结算页为准。
 - [飞牛OS虚拟机安装openwrt作为旁路由](/blog/fnoswrt/index.md): 飞牛OS虚拟机安装OpenWrt作为旁路由的详细教程，帮助你在飞牛OS上轻松搭建OpenWrt旁路由，实现家庭网络管理与优化。
 - [免费美区 Apple ID 共享账号，附 App Store 更新问题](/blog/freeappleid/index.md): 美区及其他地区的共享 Apple ID。更新 App 时弹出别人的邮箱是怎么回事，误登 iCloud 了怎么办。
 - [极客湾视频被B站下架怎么看？2026翻墙观看YouTube完整视频教程](/blog/geekwan-video-removed/index.md): 2026年极客湾揭露手机厂商测评作弊的视频被B站下架，网盘链接也已失效。本文教你如何通过翻墙访问YouTube观看完整视频，附详细电脑和手机翻墙教程。

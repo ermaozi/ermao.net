@@ -9204,7 +9204,7 @@ description: 小火箭点了加号还要填地址和密码？看图找 Subscribe
 
 ## 下载小火箭 {#\_1-下载与安装}
 
-[美区 App Store 的 Shadowrocket](https://apps.apple.com/us/app/shadowrocket/id932747118) 卖 **2.99 美元**，认准开发者 **Shadow Launch Technology Limited**，需要 iOS 13 或 iPadOS 13 及以上。其他地区的价格和上架情况看你自己商店的页面。
+[美区 App Store 的 Shadowrocket](https://apps.apple.com/us/app/shadowrocket/id932747118) 卖 **2.99 美元**，认准开发者 **Shadow Launch Technology Limited**，当前版本需要 iOS 15 或 iPadOS 15 及以上。其他地区的价格和上架情况看你自己商店的页面。
 
 这个钱只买了软件。第一次打开，服务器列表空空的，得自己往里加节点。还没买的可以先看看[机场提供哪种订阅](/posts/vpn/#ios-subscription)。有 Clash 订阅、手机系统又在 iOS 15 以上的，也能用免费的 [Clash Mi](/blog/clashmi/)。
 
@@ -10805,7 +10805,7 @@ description: >-
 
 ## Bettbox 下载哪个安装包？
 
-在上面的 GitHub 下载页展开 `Assets`，搜 `android`。普通安卓手机导入 Clash 订阅，认准下面两个文件名的末尾就够了。
+在 [GitHub 最新正式版](https://github.com/appshubcc/Bettbox/releases/latest) 展开 `Assets`，搜 `android`。普通安卓手机导入 Clash 订阅，认准下面两个文件名的末尾就够了。
 
 | 手机 | 选这个 |
 | --- | --- |
@@ -10814,7 +10814,7 @@ description: >-
 
 **怎么还有个 `standard`？** 打个比方，同样是通用包，`android-universal.apk` 和 `android-standard-universal.apk` 都能适配多种处理器。后一个还把 [EasyTier、Tailscale、ZeroTier 等组网功能](https://github.com/appshubcc/Bettbox/blob/v1.20.4/setup.dart)编进去了。只为了加个快捷开关，下载前一个就行。
 
-Bettbox 支持 Android 7.0 及以上。给原来的 App 升级，先备份配置，沿用原来的包型，别急着卸载。
+当前正式版要求 Android 8.0 或更新版本。也可以到 [AFQKit 下载页](https://afqkit.com/tools/bettbox/) 按设备选包。给原来的 App 升级，先备份配置，沿用原来的包型，别急着卸载。
 
 ::: details 电脑也装 Bettbox，下载哪个文件？
 
@@ -12075,7 +12075,7 @@ iPhone 和 iPad 用户直接装 [App Store 正式版](https://apps.apple.com/us/
 
 ### macOS
 
-Mac 版通过官方 DMG 安装包安装和更新，需要 macOS 12（Monterey）或更高版本。到[官网下载稳定版](https://clashmi.app/download#macos)，打开 `macos_universal.dmg` 结尾的文件，把应用拖到「应用程序」。详见[官方 macOS 安装指南](https://clashmi.app/guide/macos)。
+Mac 版通过官方 DMG 安装包安装和更新，当前正式版需要 macOS 13（Ventura）或更高版本（[官方版本说明](https://github.com/KaringX/clashmi/releases/tag/v1.0.35.3002)）。到[官网下载稳定版](https://clashmi.app/download#macos)，打开 `macos_universal.dmg` 结尾的文件，把应用拖到「应用程序」。详见[官方 macOS 安装指南](https://clashmi.app/guide/macos)。
 
 ### Android / Harmony / Windows / Linux 用户
 
@@ -12158,7 +12158,7 @@ Clash Mi 用的是 mihomo 内核，要拿到一份 Clash 配置。链接末尾�
 
 #### macOS
 
-先看系统是否达到 macOS 12。自动更新失败，可以到[官网](https://clashmi.app/download#macos)重新下载 DMG，照[安装指南](https://clashmi.app/guide/macos)更新。
+先看系统是否达到 macOS 13。如果还在用 macOS 12，先保留能正常运行的旧版，不要直接覆盖安装新版。自动更新失败，可以到[官网](https://clashmi.app/download#macos)重新下载 DMG，照[安装指南](https://clashmi.app/guide/macos)更新。
 
 ### 7 Clash Mi 会泄露数据吗
 
@@ -13331,12 +13331,12 @@ description: >-
 
 ---
 url: /blog/flybit/index.md
-description: FlyBit 有两个 128G 的套餐，一个按月买，一个用完再买。拿每月用 40G 和 60G 举例，算算哪种合适。
+description: 按 2026 年 3 月记录的 FlyBit 月付和一次性流量包价格，以每月 40G、60G 举例比较两种计费；当前价格以结算页为准。
 ---
-# FlyBit 机场，15 元一个月和 36 元不限时，都是 128G
+# FlyBit 机场套餐：15 元月付与 36 元不限时 128G 历史价格对比
 [2025 年写 flybit](/article/q8yp9r2b/) 那会儿，10 块钱一个月能买到 100G 流量。到写这篇的时候，月付是 15 块钱 128G。
 
-往下翻还有个 36 块钱的，也是 128G，不过这个可以慢慢用，用完了再买。
+当时还有 36 元的 128G 一次性流量包。下面按 2026 年 3 月 2 日的记录价算账；12 月 24 日未核实新订单价格。
 
 ## 这 128G 够用几个月 {#flybit机场套餐价格}
 
@@ -13352,13 +13352,13 @@ description: FlyBit 有两个 128G 的套餐，一个按月买，一个用完再
 
 goflybit.com
 
-2026 年 12 月 14 日看官网导航页，上面写着注册可以试用 2G，没写能用多久。这次没领试用，也没重新下单。上面算账用的是文章里原来记的价格，官网要是改了价，就得重新算了。
+12 月 24 日官网导航页仍写着注册可以试用 2G，没写能用多久。这次没领试用，也没重新下单。
 
 这是我的邀请链接，通过链接购买我可能会拿到佣金。[推广披露](/affiliate-disclosure/) · [评测方法](/review-methodology/)
 
 ### 其他套餐 {#flybit-plans}
 
-前四个按月算，后四个是一次性流量包。要是准备买一包放很久，记得问问客服，长时间不用会不会回收账号。
+以下是 2026 年 3 月记录的套餐，并非当前结算报价。前四个按月算，后四个是一次性流量包。要是准备买一包放很久，记得问问客服，长时间不用会不会回收账号。
 
 ## 试用的 2G 怎么用 {#flybit机场怎么样}
 
@@ -16657,13 +16657,13 @@ description: Karing 怎么导入两条机场订阅，怎样确认选中了哪家
 
 ## Karing 下载哪个包？
 
-iPhone 和 iPad 点上面的 App Store，认准开发者 **Supernova Nebula LLC**，需要 iOS 或 iPadOS 15 及以上。其他设备点 GitHub 下载，展开 `Assets`，对照文件名的后半截找。
+iPhone 和 iPad 点上面的 App Store，认准开发者 **Supernova Nebula LLC**，需要 iOS 或 iPadOS 15 及以上。其他设备点 GitHub 下载，展开 `Assets`，对照文件名的后半截找。Mac 的最低系统要求参见 [官方版本说明](https://github.com/KaringX/karing/releases/tag/v1.2.29.3210)，旧系统先别覆盖正常运行的旧版。
 
 | 设备 | 安装包 |
 | --- | --- |
 | 安卓手机 | 现在的 64 位 ARM 手机选 `arm64-v8a.apk`，旧的 32 位 ARM 手机选 `armeabi-v7a.apk` |
 | Windows | x64 电脑选 `windows_x64.exe` |
-| Mac | M 系列和 Intel 都选 `macos_universal.dmg`，打开后把 Karing 拖进「应用程序」 |
+| Mac（当前正式版要求 macOS 13 或更新版本） | M 系列和 Intel 都选 `macos_universal.dmg`，打开后把 Karing 拖进「应用程序」 |
 | Linux | x86\_64 电脑看 `linux_amd64`，Ubuntu、Debian 选 `.deb`，Fedora 选 `.rpm` |
 
 [Karing 主屏上各个数字的意思](https://karing.app/app-manual/home) · [能导入哪些配置](https://karing.app/app-manual/add-profiles) · [换到 Hiddify 怎么选节点](/blog/hiddify/)
@@ -23537,7 +23537,7 @@ description: >-
 
 ## 云镜和 FlyBit，我会怎么挑？ {#compare}
 
-只图月费便宜、流量给得多，我会先看 [FlyBit](/blog/flybit/)。它家月付 15 元标的是 128 GiB，云镜 18 元标的是 100 GiB。两家放在一块比，价目表上云镜没占到便宜。
+[FlyBit](/blog/flybit/) 2026 年 3 月记录的月付是 15 元 128G，云镜记录的是 18 元 100 GiB。前者当前结算价和流量单位尚未核实，买之前先对上两家报价、倍率和扣量。
 
 不过，假如每个月都要出几天差，回家又用不上，我倒是会考虑云镜下面这个套餐。
 
@@ -23545,7 +23545,7 @@ description: >-
 
 [云镜商店](https://yunjingjc.com/#/shop)里写的是**一次付 59 元，180 GiB，每年重置**。假如想买一包放在手机里慢慢用，先翻翻过去一年的用量。
 
-这里拿两家各自按倍率计算后的扣量来比。假如一年就扣 60 GiB，我会买 36 块的 FlyBit。要是隔三差五都用，一年得扣 150 GiB，**买 Air 第一次能少掏 9 块**。不过，FlyBit 剩下的 106 GiB 可以接着用，Air 到了重置日就要重新算了。
+前两档是 FlyBit 旧价，不能直接当作现在的比价结果。选备用包时，看的是扣量、重置日期和实际结算金额。比如云镜 Air 一年扣 150 GiB，重置前还剩 30 GiB；到了重置日就要重新算。
 
 至于 Air 到了第二年、第三年还能不能一直重置，商店没写一共给几年。冲着长期备用去的，先问清楚这个再付钱。
 
