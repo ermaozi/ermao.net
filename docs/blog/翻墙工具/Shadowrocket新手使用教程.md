@@ -1,7 +1,7 @@
 ---
 title: Shadowrocket（小火箭）下载安装与节点订阅教程（2026）
 createTime: 2025/01/03 18:18:11
-updateTime: 2026/12/18 08:23:03
+updateTime: 2026/12/24 13:47:45
 pageClass: reader-page
 permalink: /article/z747kgjd/
 tags:
@@ -26,7 +26,7 @@ description: 小火箭点了加号还要填地址和密码？看图找 Subscribe
 
 ## 下载小火箭 {#_1-下载与安装}
 
-[美区 App Store 的 Shadowrocket](https://apps.apple.com/us/app/shadowrocket/id932747118) 卖 **2.99 美元**，认准开发者 **Shadow Launch Technology Limited**，需要 iOS 13 或 iPadOS 13 及以上。其他地区的价格和上架情况看你自己商店的页面。
+[美区 App Store 的 Shadowrocket](https://apps.apple.com/us/app/shadowrocket/id932747118) 卖 **2.99 美元**，认准开发者 **Shadow Launch Technology Limited**，当前版本需要 iOS 15 或 iPadOS 15 及以上。其他地区的价格和上架情况看你自己商店的页面。
 
 这个钱只买了软件。第一次打开，服务器列表空空的，得自己往里加节点。还没买的可以先看看[机场提供哪种订阅](/posts/vpn/#ios-subscription)。有 Clash 订阅、手机系统又在 iOS 15 以上的，也能用免费的 [Clash Mi](/blog/clashmi/)。
 

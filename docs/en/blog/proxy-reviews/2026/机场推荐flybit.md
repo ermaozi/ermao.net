@@ -1,7 +1,7 @@
 ---
-title: Flybit Review—CNY 15 for 128 GB and Non-Expiring Packages
+title: Flybit Review—Historical CNY 15 Monthly and Non-Expiring Data Prices
 createTime: 2026/03/02 10:00:00
-updateTime: 2026/11/09 05:55:20
+updateTime: 2026/12/24 13:48:02
 permalink: /en/blog/flybit/
 lang: en-US
 translationOf: /blog/flybit/
@@ -16,9 +16,9 @@ faqFromContent: Frequently asked questions
 
 ---
 
-Flybit's entry plan was recorded at CNY 15 per month for 128 GB. Its source catalog also lists larger monthly tiers and one-time packages whose data does not expire. The provider advertises IEPL routes, no device limit, streaming access, and ChatGPT access.
+Flybit's entry plan was recorded on March 2, 2026 at CNY 15 per month for 128 GB. The historical prices below are not current checkout quotes; the December 24 public navigation page still listed a 2G trial but did not show new prices. Its source catalog also lists larger monthly tiers and one-time packages whose data does not expire. The provider advertises IEPL routes, no device limit, streaming access, and ChatGPT access.
 
-These are useful attributes to test, not guaranteed outcomes. Begin with the smallest monthly tier and verify evening-peak performance on the actual ISP.
+These are useful attributes to test, not guaranteed outcomes. If the provider offers a trial or small monthly tier, verify evening-peak performance on your own ISP.
 
 <!-- more -->
 
@@ -73,7 +73,7 @@ The archived article described normal operation and added nodes, but it does not
 
 ### Is it a good value?
 
-The CNY 15 entry price is low relative to the recorded 128 GB allowance. Value still depends on route quality, peak-hour behavior, node availability, and whether the required applications work from the user's network.
+The recorded CNY 15 entry price was low relative to its 128 GB allowance. Check the current checkout price and units before comparing. Value still depends on route quality, peak-hour behavior, node availability, and whether the required applications work from the user's network.
 
 ### Why is a node not working?
 

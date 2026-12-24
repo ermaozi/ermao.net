@@ -47,7 +47,7 @@ export const tools: Tool[] = [
   },
   {
     id: 'shadowrocket', name: 'Shadowrocket', icon: 'shadowrocket.jpg', platforms: ['iPhone / iPad'],
-    intro: '大家说的「小火箭」就是它。美区 App Store 付费下载，用买过的账号可以重新安装。旧手机也能用，最低支持 iOS 13。',
+    intro: '大家说的「小火箭」就是它。美区 App Store 付费下载，用买过的账号可以重新安装。当前版本要求 iOS/iPadOS 15 或更新版本。',
     steps: [
       '复制小火箭订阅，点首页右上角「＋」，把「类型」改成 Subscribe。',
       '把链接粘进 URL，点「完成」。回首页展开订阅，点「连通性测试」。',

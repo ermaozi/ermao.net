@@ -25,7 +25,7 @@ for (const { source, route, mobile, faq, title } of pages) {
     ]) {
       assert.ok(section, `Missing macOS ${heading} section`)
       assert.match(section, /DMG/)
-      assert.match(section, /macOS 12/)
+      assert.match(section, /macOS 13/)
       assert.ok(links(section).has('https://clashmi.app/download#macos'))
       assert.ok(links(section).has('https://clashmi.app/guide/macos'))
       assert.doesNotMatch(section, /Apple ID|App Store|TestFlight/)
@@ -42,7 +42,7 @@ for (const { source, route, mobile, faq, title } of pages) {
     assert.ok(source.includes(`title: ${title}\n`))
     assert.ok(source.includes(`permalink: ${route}\n`))
     assert.match(source, /createTime: 2026\/03\/05 10:34:23/)
-    assert.match(source, route.startsWith('/en/') ? /updateTime: 2026\/10\/09 / : /updateTime: 2026\/12\/18 08:23:03/)
+    assert.match(source, /updateTime: 2026\/12\/24 /)
     const imageNames = ['20260305_103545-57abfa.png', '20260305_103743-3935fc.png', '20260305_103809-b1ab1b.png', '20260305_103816-7c1edf.png', '20260305_103836-d45527.png']
     const images = [...source.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map(match => match[1])
     assert.deepEqual(images, imageNames.map(name => `https://image.ermao.net/images/blog/clashmi/${name}`))

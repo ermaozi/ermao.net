@@ -1,7 +1,7 @@
 ---
 title: Karing 使用教程，两家机场都有「香港 01」，怎么分清？
 createTime: 2026/12/17 21:09:11
-updateTime: 2026/12/18 08:26:08
+updateTime: 2026/12/24 13:47:45
 pageClass: reader-page
 permalink: /blog/karing/
 tags:
@@ -73,13 +73,13 @@ description: Karing 怎么导入两条机场订阅，怎样确认选中了哪家
 
 ## Karing 下载哪个包？
 
-iPhone 和 iPad 点上面的 App Store，认准开发者 **Supernova Nebula LLC**，需要 iOS 或 iPadOS 15 及以上。其他设备点 GitHub 下载，展开 `Assets`，对照文件名的后半截找。
+iPhone 和 iPad 点上面的 App Store，认准开发者 **Supernova Nebula LLC**，需要 iOS 或 iPadOS 15 及以上。其他设备点 GitHub 下载，展开 `Assets`，对照文件名的后半截找。Mac 的最低系统要求参见 [官方版本说明](https://github.com/KaringX/karing/releases/tag/v1.2.29.3210)，旧系统先别覆盖正常运行的旧版。
 
 | 设备 | 安装包 |
 | --- | --- |
 | 安卓手机 | 现在的 64 位 ARM 手机选 `arm64-v8a.apk`，旧的 32 位 ARM 手机选 `armeabi-v7a.apk` |
 | Windows | x64 电脑选 `windows_x64.exe` |
-| Mac | M 系列和 Intel 都选 `macos_universal.dmg`，打开后把 Karing 拖进「应用程序」 |
+| Mac（当前正式版要求 macOS 13 或更新版本） | M 系列和 Intel 都选 `macos_universal.dmg`，打开后把 Karing 拖进「应用程序」 |
 | Linux | x86_64 电脑看 `linux_amd64`，Ubuntu、Debian 选 `.deb`，Fedora 选 `.rpm` |
 
 [Karing 主屏上各个数字的意思](https://karing.app/app-manual/home) · [能导入哪些配置](https://karing.app/app-manual/add-profiles) · [换到 Hiddify 怎么选节点](/blog/hiddify/)

@@ -1,7 +1,7 @@
 ---
 title: iOS Clash Mi 使用教程（2026最新版）：下载安装、订阅导入与常见问题
 createTime: 2026/03/05 10:34:23
-updateTime: 2026/12/18 08:23:03
+updateTime: 2026/12/24 13:47:45
 pageClass: reader-page
 permalink: /blog/clashmi/
 description: 给 iPhone、iPad 装 Clash Mi，按截图导入 Clash 订阅、选节点和查看连接。再看 YAML 报错、刚连上就断、切了订阅还有旧节点怎么办。
@@ -37,7 +37,7 @@ iPhone 和 iPad 用户直接装 [App Store 正式版](https://apps.apple.com/us/
 
 ### macOS
 
-Mac 版通过官方 DMG 安装包安装和更新，需要 macOS 12（Monterey）或更高版本。到[官网下载稳定版](https://clashmi.app/download#macos)，打开 `macos_universal.dmg` 结尾的文件，把应用拖到「应用程序」。详见[官方 macOS 安装指南](https://clashmi.app/guide/macos)。
+Mac 版通过官方 DMG 安装包安装和更新，当前正式版需要 macOS 13（Ventura）或更高版本（[官方版本说明](https://github.com/KaringX/clashmi/releases/tag/v1.0.35.3002)）。到[官网下载稳定版](https://clashmi.app/download#macos)，打开 `macos_universal.dmg` 结尾的文件，把应用拖到「应用程序」。详见[官方 macOS 安装指南](https://clashmi.app/guide/macos)。
 
 ### Android / Harmony / Windows / Linux 用户
 
@@ -122,7 +122,7 @@ Clash Mi 用的是 mihomo 内核，要拿到一份 Clash 配置。链接末尾�
 
 #### macOS
 
-先看系统是否达到 macOS 12。自动更新失败，可以到[官网](https://clashmi.app/download#macos)重新下载 DMG，照[安装指南](https://clashmi.app/guide/macos)更新。
+先看系统是否达到 macOS 13。如果还在用 macOS 12，先保留能正常运行的旧版，不要直接覆盖安装新版。自动更新失败，可以到[官网](https://clashmi.app/download#macos)重新下载 DMG，照[安装指南](https://clashmi.app/guide/macos)更新。
 
 ### 7 Clash Mi 会泄露数据吗
 
