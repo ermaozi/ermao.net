@@ -36,6 +36,10 @@ list:
     link: 'https://sellvpn.net/'
     avatar: 'https://sellvpn.net/sellvpn-logo.svg'
     desc: 分享机场测评、VPN 使用经验和客户端配置教程。
+  - name: 秋码记录
+    link: 'https://qiucode.cn/'
+    avatar: 'https://qiucode.cn/static/front/images/qiu-logo.png'
+    desc: 一个游离于山间之上的Java爱好者
 tags:
   - 友情链接
   - 推荐

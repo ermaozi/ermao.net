@@ -38,6 +38,10 @@ list:
     link: 'https://sellvpn.net/'
     avatar: 'https://sellvpn.net/sellvpn-logo.svg'
     desc: Proxy service reviews, VPN tips, and client configuration tutorials.
+  - name: 秋码记录
+    link: 'https://qiucode.cn/'
+    avatar: 'https://qiucode.cn/static/front/images/qiu-logo.png'
+    desc: A Java lover living in the mountains.
 tags:
   - friends
   - recommendations
