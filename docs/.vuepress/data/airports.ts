@@ -1359,11 +1359,11 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
     {
       "name": "暮光 · 年付轻量版",
       "priceText": "¥109/年",
-      "traffic": "70GB/年",
+      "traffic": "70GB（历史，重置待确认）",
       "type": "周期订阅",
-      "audience": "低频使用、年付小流量备用",
+      "audience": "低频备用，先核重置规则",
       "purchaseHref": "https://ermaozi01.twilightaff.com/#/?code=4lhDLNFL",
-      "text": "暮光 · 年付轻量版，¥109/年，70GB/年"
+      "text": "暮光 · 年付轻量版，¥109/年，70GB（历史，重置待确认）"
     },
     {
       "name": "独享私人定制节点",
@@ -2110,7 +2110,7 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
       "priceText": "¥20/月；¥57/季；¥108/半年；¥204/年；¥384/两年；¥540/三年",
       "traffic": "100GB/月",
       "type": "周期订阅",
-      "audience": "轻度日常使用，适合先月付体验",
+      "audience": "轻度日常使用，先确认订阅权限",
       "purchaseHref": "https://ermaozi01.lingdongaff.com/#/?code=aJUlcAOo",
       "text": "灵动·拂风，¥20/月；¥57/季；¥108/半年；¥204/年；¥384/两年；¥540/三年，100GB/月"
     },
