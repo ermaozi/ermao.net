@@ -53,6 +53,8 @@ faqFromContent: 翻墙机场推荐常见问题(FAQ)
 
 有些官网地址带了邀请链接，通过链接购买我可能会拿到佣金。[推广披露](/affiliate-disclosure/) · [评测方法](/review-methodology/)
 
+想先体验有长期免费额度的独立 VPN？可以参考 [ZoogVPN 免费版与付费套餐选购指南](/blog/zoogvpn/)，比较设备限制、价格和退款条件。
+
 ## 月付还是买流量包 {#quick-choice}
 
 假如你现在用的套餐是 200G 一个月，月底一看还剩 160G。下个月换个 100G 的照样用不完。要是每个月都剩这么多，倒是可以算算买个[不限时流量包](#one-time-airport-plans)划不划算。
