@@ -4334,15 +4334,15 @@ export const airportSources: AirportSource[] = [
   {
     id: '灵动云',
     name: '灵动云',
-    description: '灵动云于 2025 年开始运营，官方主打 Trojan 协议专线、流媒体与 ChatGPT 解锁，提供月付、年付小包和一次性不限时流量包，适合先用小档验证或作为备用线路。',
+    description: '灵动云于 2025 年开始运营，资料列有月付、年付小包与一次性不限时流量包。第三方订阅权限需按套餐确认，付款前先核订阅格式和退款条件。',
     officialHref: 'https://ermaozi01.lingdongaff.com/#/?code=aJUlcAOo',
-    universalSubscription: true,
+    universalSubscription: 'unknown',
     minPlanText: '20元 100GB/月',
     hasOneTimePackage: true,
     telegramHref: 'https://t.me/+6UadfRoVSC04Zjll',
     reviewHref: '/blog/lingdongyun/',
     image: 'https://image.ermao.net/images/blog/lingdongyun/20260723_121505-a742b5.png',
-    tags: ['Trojan', '通用订阅', '不限时流量包'],
+    tags: ['Trojan', '多档套餐', '不限时流量包'],
   },
   {
     id: 'superbiu',
