@@ -7,8 +7,8 @@ import test from 'node:test'
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const evaluate = (source, names) => runInNewContext(`${stripTypeScriptTypes(source)
   .replace(/^import .*$/gm, '').replace(/^export /gm, '')}\n;({ ${names.join(', ')} })`)
-const { airportSources, airportRanking, airportNewListings, getAirportSummaryList } = evaluate(read('docs/.vuepress/data/airports.ts'), [
-  'airportSources', 'airportRanking', 'airportNewListings', 'getAirportSummaryList',
+const { airportSources, airportRanking, airportNewListings, getAirportSummaryList, getAirportRecommendationList, isDeferredAirport, orderAirportRecommendations } = evaluate(read('docs/.vuepress/data/airports.ts'), [
+  'airportSources', 'airportRanking', 'airportNewListings', 'getAirportSummaryList', 'getAirportRecommendationList', 'isDeferredAirport', 'orderAirportRecommendations',
 ])
 const { localizeAirportPrice, localizeAirportSource, localizeAirportRecord } = evaluate(read('docs/.vuepress/data/airports-i18n.ts'), [
   'localizeAirportPrice', 'localizeAirportSource', 'localizeAirportRecord',
@@ -63,9 +63,9 @@ test('Display positions include new entries while source sales ranks remain unch
   assert.equal(localizeAirportRecord(after[12]).officialHref, after[12].officialHref)
   for (const name of ['AirportRankingTable', 'AirportDetailList']) {
     const source = read(`docs/.vuepress/components/${name}.vue`)
-    assert.match(source, /getAirportSummaryList\(props.includeNewListings, props.newListingIds\)/)
-    assert.match(source, /v-for="\(item, index\) in airports"/)
-    assert.match(source, /\{\{ index \+ 1 \}\}/)
+    assert.match(source, /getAirportRecommendationList\(props.includeNewListings, props.newListingIds\)/)
+    assert.match(source, /v-for="\(item, index\) in (?:airports|group.items)"/)
+    assert.match(source, /\{\{ (?:group.offset \+ )?index \+ 1 \}\}/)
     assert.doesNotMatch(source, /v-if="item.rank !== undefined"/)
   }
   assert.match(read('docs/blog/机场推荐/vpn.md'), /圆形数字仅为列表序号/)
@@ -254,4 +254,39 @@ test('Punyo is appended as a new unranked listing with matching bilingual plans 
     for (const amount of ['40.50', '67.50', '144', '240', '20', '58', '88', '168']) assert.ok(article.includes(amount))
   }
   assert.match(read('docs/en/blog/proxy-reviews/vpn.md'), /\['dalaoyun', 'punyo'\]/)
+})
+
+test('Recommendation default order is stable, does not alter source data, and groups all existing entries', () => {
+  const original = getAirportSummaryList(true)
+  const current = getAirportRecommendationList(true)
+  const primary = current.filter(item => !isDeferredAirport(item.id))
+  const deferred = current.filter(item => isDeferredAirport(item.id))
+  assert.equal(primary.length, 58)
+  assert.equal(deferred.length, 15)
+  assert.deepEqual(Array.from(primary, item => item.id), [
+    'flybit','xsus','xxyun','网际快车','cocoduck','老头vpn','阿达西','百变小樱','冲上云霄','龙猫云','青云梯',
+    '智联网络','edge-x','大哥云','星岛梦','随便云','u1s1','影子云','gwcloud','灯塔cloud','uuone','runway',
+    '加速啦','锦云','tnt','全球云','无忧链接','huanqiuti','闪狐云','shandianshu','civetnet','极连云','纵云梯',
+    '梯子云','速界','lumo','kuajiecloud','liulianyun','山水云','光年梯','shenxing','云图高速','miaomiaoyun',
+    'invisible','firefly','梦想云','二猫云','一翻云','寰宇云','superbiu','浪网','可信云','sogo云','边缘节点',
+    '掌中世界','yunjing','punyo','光速云',
+  ])
+  assert.deepEqual(Array.from(deferred, item => item.id), [
+    '迅达','yunjiexian','唯兔云','danke','cyberguard','白羊星','瞬云','ssone','_99bar','aladdin','好鸭云','xxai','快狸','twilight','dalaoyun',
+  ])
+  for (const item of current) {
+    const prior = original.find(row => row.id === item.id)
+    assert.equal(item.officialHref, prior.officialHref)
+    assert.equal(item.reviewHref, prior.reviewHref)
+    assert.equal(item.rank, prior.rank)
+    assert.equal(item.plans, prior.plans)
+    if (!item.newListing) assert.equal(item.rankChangeLabel, undefined)
+  }
+  const en = getAirportRecommendationList(false, ['dalaoyun','punyo'])
+  assert.equal(en.filter(item => !isDeferredAirport(item.id)).length, 57)
+  assert.equal(en.filter(item => isDeferredAirport(item.id)).length, 14)
+  const cards = orderAirportRecommendations(airportSources.filter(item => item.image && item.reviewHref))
+  assert.equal(cards.filter(item => !isDeferredAirport(item.id)).length, 46)
+  assert.equal(cards.filter(item => isDeferredAirport(item.id)).length, 10)
+  assert.deepEqual(Array.from(cards.slice(0,3), item => item.id), ['flybit','xsus','xxyun'])
 })

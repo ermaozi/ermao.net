@@ -314,3 +314,6 @@
   .vpn-comparison-page.reader-page .vp-doc .vpn-finder .finder-table th { top:var(--vf-sticky); }
   .vpn-comparison-page.reader-page .vp-doc .vpn-finder :is(.finder-filters,.filter-checked,.find-compare,.compare-heading) { display:none; }
 }
+
+.vpn-finder .airport-deferred { margin: 1rem 0; border: 1px solid var(--vp-c-border); border-radius: 6px; }
+.vpn-finder .airport-deferred > summary { padding: .6rem .8rem; cursor: pointer; font-weight: 600; }

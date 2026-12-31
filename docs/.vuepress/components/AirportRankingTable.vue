@@ -2,12 +2,12 @@
 import AirportFinder from './AirportFinder.vue'
 import { computed } from 'vue'
 import { useLang } from 'vuepress/client'
-import { getAirportSummaryList, type AirportBoolean } from '../data/airports'
+import { getAirportRecommendationList, isDeferredAirport, type AirportBoolean } from '../data/airports'
 import { localizeEnglishComparisonRecord } from '../data/airports-i18n'
 
 const props = defineProps<{ filterable?: boolean; includeNewListings?: boolean; newListingIds?: string[] }>()
 const listedAirports = computed(() =>
-  getAirportSummaryList(props.includeNewListings, props.newListingIds),
+  getAirportRecommendationList(props.includeNewListings, props.newListingIds),
 )
 
 const lang = useLang()
@@ -15,6 +15,15 @@ const isEnglish = computed(() => lang.value?.startsWith('en'))
 const airports = computed(() =>
   listedAirports.value.map(item => isEnglish.value ? localizeEnglishComparisonRecord(item) : item),
 )
+
+const groups = computed(() => {
+  const primary = airports.value.filter(item => !isDeferredAirport(item.id))
+  const deferred = airports.value.filter(item => isDeferredAirport(item.id))
+  return [
+    { deferred: false, items: primary, offset: 0 },
+    { deferred: true, items: deferred, offset: primary.length },
+  ].filter(group => group.items.length)
+})
 
 const boolText = (value: AirportBoolean) => {
   if (value === true) return '✔'
@@ -77,7 +86,9 @@ const labels = computed(() => isEnglish.value
 <template>
   <AirportFinder v-if="filterable && !isEnglish" :airports="airports" />
   <div v-else class="airport-ranking-wrap">
-    <table class="airport-ranking-table">
+    <component v-for="group in groups" :key="String(group.deferred)" :is="group.deferred ? 'details' : 'div'" :class="{ 'airport-deferred': group.deferred }">
+      <summary v-if="group.deferred">{{ isEnglish ? 'Entries under review and other links' : '暂未核实及其他入口' }}（{{ group.items.length }}）</summary>
+      <table class="airport-ranking-table">
       <colgroup>
         <col class="airport-ranking-col-name">
         <col class="airport-ranking-col-link">
@@ -101,10 +112,10 @@ const labels = computed(() => isEnglish.value
         </tr>
       </thead>
       <tbody>
-        <tr v-for="(item, index) in airports" :key="item.id">
+        <tr v-for="(item, index) in group.items" :key="item.id">
           <td class="airport-ranking-name" :data-label="labels.name">
             <span class="airport-ranking-provider">
-              <span class="airport-ranking-rank" :aria-label="`${labels.number} ${index + 1}`">{{ index + 1 }}</span>
+              <span class="airport-ranking-rank" :aria-label="`${labels.number} ${group.offset + index + 1}`">{{ group.offset + index + 1 }}</span>
               <a :href="`#${item.id}`">{{ item.name }}</a>
             </span>
           </td>
@@ -154,10 +165,13 @@ const labels = computed(() => isEnglish.value
         </tr>
       </tbody>
     </table>
+    </component>
   </div>
 </template>
 
 <style scoped>
+.airport-deferred { margin: 1rem 0; border: 1px solid var(--vp-c-border); border-radius: 6px; }
+.airport-deferred > summary { padding: .6rem .8rem; cursor: pointer; font-weight: 600; }
 .airport-ranking-wrap {
   width: 100%;
   max-width: 100%;

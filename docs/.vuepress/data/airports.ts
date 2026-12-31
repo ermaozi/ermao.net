@@ -4949,6 +4949,83 @@ export const getAirportSummaryList = (includeNewListings = false, newListingIds:
   return items
 }
 
+
+// 默认展示依本站推广合作表现排列，不覆盖历史销量字段，也不包含任何金额。
+const recommendationOrder = new Map<string, number>([
+  ['flybit', 1],
+  ['xsus', 2],
+  ['xxyun', 3],
+  ['网际快车', 4],
+  ['cocoduck', 5],
+  ['老头vpn', 6],
+  ['阿达西', 7],
+  ['百变小樱', 8],
+  ['冲上云霄', 9],
+  ['龙猫云', 10],
+  ['青云梯', 11],
+  ['智联网络', 12],
+  ['edge-x', 13],
+  ['大哥云', 14],
+  ['星岛梦', 15],
+  ['随便云', 16],
+  ['u1s1', 17],
+  ['影子云', 18],
+  ['gwcloud', 19],
+  ['灯塔cloud', 20],
+  ['uuone', 21],
+  ['runway', 22],
+  ['加速啦', 23],
+  ['锦云', 24],
+  ['tnt', 25],
+  ['全球云', 26],
+  ['无忧链接', 27],
+  ['huanqiuti', 28],
+  ['闪狐云', 29],
+  ['shandianshu', 30],
+  ['civetnet', 31],
+  ['极连云', 32],
+  ['纵云梯', 33],
+  ['梯子云', 34],
+  ['速界', 35],
+  ['lumo', 36],
+  ['kuajiecloud', 37],
+  ['liulianyun', 38],
+  ['山水云', 39],
+  ['光年梯', 40],
+  ['shenxing', 41],
+  ['云图高速', 42],
+  ['miaomiaoyun', 43],
+  ['invisible', 44],
+  ['firefly', 45],
+  ['梦想云', 46],
+  ['二猫云', 47],
+  ['一翻云', 48],
+  ['寰宇云', 49],
+  ['superbiu', 50],
+  ['浪网', 51],
+  ['可信云', 52],
+  ['sogo云', 53],
+  ['边缘节点', 54],
+  ['掌中世界', 55],
+  ['yunjing', 56],
+  ['punyo', 57],
+])
+const deferredRecommendationIds = new Set(["迅达","唯兔云","yunjiexian","dalaoyun","twilight","灵动云","cyberguard","白羊星","_99bar","aladdin","瞬云","xxai","快狸","好鸭云","传送门","danke","ssone","ccyz"])
+
+export const isDeferredAirport = (id: string) => deferredRecommendationIds.has(id)
+
+export function orderAirportRecommendations<T extends { id: string }>(records: T[]): T[] {
+  return [...records].sort((a, b) => {
+    const group = Number(isDeferredAirport(a.id)) - Number(isDeferredAirport(b.id))
+    if (group) return group
+    return (recommendationOrder.get(a.id) ?? Infinity) - (recommendationOrder.get(b.id) ?? Infinity) || 0
+  })
+}
+
+export const getAirportRecommendationList = (includeNewListings = false, newListingIds: string[] = []) =>
+  orderAirportRecommendations(getAirportSummaryList(includeNewListings, newListingIds))
+    .map(item => ({ ...item, rankChangeLabel: item.newListing ? item.rankChangeLabel : undefined }))
+
 // 官网链接可能包含推广参数，组件会统一输出 rel="sponsored nofollow noopener"。
 
 export const airportRisks: AirportRiskItem[] = []
