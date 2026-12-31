@@ -33,5 +33,5 @@ test('FlyBit historical prices are explicitly dated and YunJing uses separate un
  assert.doesNotMatch(yj,/FlyBit 一包 128 GiB|FlyBit 一包 256 GiB/)
  assert.match(yj,/<YunjingUsage \/>/)
  for(const s of [fly,flyEn]) assert.match(s,/https:\/\/goflybit\.com\/#\/register\?code=7h1NCdM7/)
- assert.match(yj,/https:\/\/invite\.yunjingvip\.com\/#\/register\?code=0d1FfEoV/)
+ assert.match(yj,/https:\/\/invite\.yunjingvip\.com\/#\/register\?code=KEGBPSBc/)
 })

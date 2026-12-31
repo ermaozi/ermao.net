@@ -3818,7 +3818,7 @@ export const airportSources: AirportSource[] = [
     reviewHref: '/blog/yunjing/',
     rankChangeLabel: '新上',
     newListing: true,
-    officialHref: 'https://invite.yunjingvip.com/#/register?code=0d1FfEoV',
+    officialHref: 'https://invite.yunjingvip.com/#/register?code=KEGBPSBc',
     minPlanText: '18元 100GiB/月',
     universalSubscription: true,
     hasOneTimePackage: 'unknown',
