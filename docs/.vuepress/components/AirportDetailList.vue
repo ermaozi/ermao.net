@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useLang } from 'vuepress/client'
-import { getAirportSummaryList, type AirportBoolean } from '../data/airports'
+import { getAirportRecommendationList, type AirportBoolean } from '../data/airports'
 import { englishComparisonListing, localizeEnglishComparisonRecord } from '../data/airports-i18n'
 import { listing } from '../data/airport-listing'
 import AirportPlanTable from './AirportPlanTable.vue'
 
 const props = defineProps<{ includeNewListings?: boolean; newListingIds?: string[] }>()
 const listedAirports = computed(() =>
-  getAirportSummaryList(props.includeNewListings, props.newListingIds),
+  getAirportRecommendationList(props.includeNewListings, props.newListingIds),
 )
 
 const lang = useLang()

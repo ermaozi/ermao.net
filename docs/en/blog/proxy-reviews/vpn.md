@@ -87,7 +87,7 @@ head:
 
 ![2026 proxy-service guide and reviews =1814x352](https://image.ermao.net/images/posts/vpn/20260315_110648-5171d6.png)
 
-Start with three checks: **the actual payment, client compatibility, and performance on your own network**. This page collects plans, subscription compatibility, full reviews, and risk records. The list is ordered by sales, which does not establish tested speed or reliability.
+Start with three checks: **the actual payment, client compatibility, and performance on your own network**. This page collects plans, subscription compatibility, full reviews, and risk records. The default order reflects this site’s affiliate partnership performance, not tested speed or reliability.
 
 Jump to the [plan comparison](#airport-comparison), [pre-payment checks](#before-payment), [offers and trials](#offers), [Shadowrocket / Clash Mi subscriptions](#ios-subscription), or [budget and non-expiring plan filter](/en/airport/). If you already have a working subscription, check its format and expiry before buying another.
 
@@ -195,7 +195,7 @@ Readers frequently ask for reviews of specific providers. These are selection pr
 - No large body of unresolved public disputes or serious negative reports.
 - Readers may suggest providers that meet these conditions in comments or private messages.
 
-The following dimensions guide further verification. Inclusion and sales rank do not establish completed speed tests, stability, trial availability, or refund rights:
+The following dimensions guide further verification. Inclusion and list position do not establish completed speed tests, stability, trial availability, or refund rights:
 
 | Review dimension | What is examined | Why it matters |
 | --- | --- | --- |
@@ -216,7 +216,7 @@ Some users cannot import subscriptions because their client is outdated or does 
 New protocols will likely continue to appear. The source article currently highlights [AnyTLS](/en/article/anytls-guide/) and VLESS with flow control as options designed to resist protocol identification; actual effectiveness depends on implementation and network conditions.
 :::
 
-The ranked entries below are based primarily on **monthly sales, including new purchases and renewals**. Providers with higher reported sales appear earlier. New listings follow the ranked entries and have no sales rank. Numbered badges identify list positions.
+The default order reflects this site’s affiliate partnership performance, not service quality or speed. Entries under review and other links are collapsed by default; this does not establish a shutdown. Numbered badges identify list positions.
 
 *[Provider name]: Select a name to jump to its summary, which includes more detail and a plan table.
 

@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useLang } from 'vuepress/client'
-import { airportSources } from '../data/airports'
+import { airportSources, orderAirportRecommendations, isDeferredAirport } from '../data/airports'
 import { localizeAirportSource } from '../data/airports-i18n'
 
 const lang = useLang()
 const isEnglish = computed(() => lang.value?.startsWith('en'))
 const airports = computed(() =>
-  airportSources
-    .filter(item => item.image && item.reviewHref)
+  orderAirportRecommendations(airportSources.filter(item => item.image && item.reviewHref))
     .map(item => isEnglish.value ? localizeAirportSource(item) : item),
 )
+const groups = computed(() => [
+  { deferred: false, items: airports.value.filter(item => !isDeferredAirport(item.id)) },
+  { deferred: true, items: airports.value.filter(item => isDeferredAirport(item.id)) },
+].filter(group => group.items.length))
 const localizedHref = (href?: string) =>
   href && isEnglish.value && href.startsWith('/') && !href.startsWith('/en/')
     ? `/en${href}`
@@ -32,8 +35,10 @@ const labels = computed(() => isEnglish.value
 </script>
 
 <template>
-  <section class="airport-card-grid" :aria-label="labels.section">
-    <article v-for="item in airports" :key="item.name" class="airport-card">
+  <component v-for="group in groups" :key="String(group.deferred)" :is="group.deferred ? 'details' : 'div'" :class="{ 'airport-deferred': group.deferred }">
+    <summary v-if="group.deferred">{{ isEnglish ? 'Entries under review and other links' : '暂未核实及其他入口' }}（{{ group.items.length }}）</summary>
+    <section class="airport-card-grid" :aria-label="labels.section">
+    <article v-for="item in group.items" :key="item.name" class="airport-card">
       <a
         class="airport-card-cover"
         :href="localizedHref(item.reviewHref)"
@@ -70,9 +75,13 @@ const labels = computed(() => isEnglish.value
       </div>
     </article>
   </section>
+  </component>
 </template>
 
 <style scoped>
+.airport-deferred { margin: 1rem 0; border: 1px solid var(--vp-c-border); border-radius: 6px; }
+.airport-deferred > summary { padding: .6rem .8rem; cursor: pointer; font-weight: 600; }
+.airport-deferred .airport-card-grid { padding: 0 .8rem; }
 .airport-card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));

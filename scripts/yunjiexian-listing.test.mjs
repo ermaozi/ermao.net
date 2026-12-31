@@ -10,7 +10,7 @@ const evaluate = (source, names, globals = {}) => {
   return runInNewContext(`${js}\n;({ ${names.join(', ')} })`, globals)
 }
 const data = evaluate(read('docs/.vuepress/data/airports.ts'), [
-  'airportRecords', 'airportRanking', 'airportNewListings', 'getAirportSummaryList',
+  'airportRecords', 'airportRanking', 'airportNewListings', 'getAirportSummaryList', 'getAirportRecommendationList', 'isDeferredAirport',
 ])
 const { selectorSourceDates } = evaluate(read('docs/.vuepress/data/selector-source-dates.ts'), ['selectorSourceDates'])
 const selector = evaluate(read('docs/.vuepress/data/connection-selector.ts'), [
@@ -84,13 +84,14 @@ for (const component of ['AirportRankingTable', 'AirportDetailList']) {
         computed: callback => ({ get value() { return callback() } }),
         defineProps: () => ({ includeNewListings }),
         useLang: () => ({ value: 'zh-CN' }),
-        getAirportSummaryList: data.getAirportSummaryList,
+        getAirportRecommendationList: data.getAirportRecommendationList,
+        isDeferredAirport: data.isDeferredAirport,
         airportRanking: data.airportRanking,
         airportNewListings: data.airportNewListings,
         localizeAirportRecord: item => item,
         listing,
       }).airports.value
-      assert.deepEqual(json(result.filter(item => item.rank !== undefined).map(item => item.id)), json(data.airportRanking.map(item => item.id)))
+      assert.deepEqual(json(result.filter(item => item.rank !== undefined).map(item => item.id)), json(data.getAirportRecommendationList(includeNewListings).filter(item => item.rank !== undefined).map(item => item.id)))
       assert.equal(result.some(item => item.id === record.id), includeNewListings)
     }
   })
@@ -101,7 +102,7 @@ test('Only the Chinese comparison page opts in; existing English detail routes a
   const english = read('docs/en/blog/proxy-reviews/vpn.md')
   assert.match(chinese, /<AirportRankingTable include-new-listings filterable \/>/)
   assert.match(chinese, /<AirportDetailList include-new-listings \/>/)
-  assert.match(chinese, /新收录条目可按编辑展示顺序排列，不代表销量排名/)
+  assert.match(chinese, /默认顺序参考本站推广合作表现，不代表速度、质量或稳定性排名/)
   assert.doesNotMatch(english, /include-new-listings/)
   // AirportList requires an image. Keep this Chinese-only intake out of its shared bilingual cards.
   assert.equal(record.image, undefined)

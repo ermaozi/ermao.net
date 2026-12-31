@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { AirportRecord, AirportBoolean } from '../data/airports'
+import { isDeferredAirport, type AirportRecord, type AirportBoolean } from '../data/airports'
 import { listing, findOffer, quoteDate } from '../data/airport-listing'
 
 type Billing = 'all' | 'monthly' | 'once'
@@ -52,6 +52,12 @@ const rows = computed(() => {
   if (byPrice.value) list.sort((a, b) => (a.match?.price ?? Infinity) - (b.match?.price ?? Infinity) || a.index - b.index)
   return list
 })
+const rowGroups = computed(() => [
+  { deferred: false, rows: rows.value.filter(row => !isDeferredAirport(row.item.id)) },
+  { deferred: true, rows: rows.value.filter(row => isDeferredAirport(row.item.id)) },
+].filter(group => group.rows.length))
+const primaryCount = computed(() => props.airports.filter(item => !isDeferredAirport(item.id)).length)
+const deferredCount = computed(() => props.airports.length - primaryCount.value)
 const choices = computed(() => selected.value.flatMap(id => {
   const offer = offers.value.find(o => o.item.id === id)
   if (!offer) return []
@@ -93,7 +99,7 @@ function toggleCompare(id: string) {
 <template>
   <div class="airport-ranking-wrap vpn-finder" :class="{ 'by-mode': billing !== 'all' }" @keydown.esc="!panel?.open && reset()">
     <div ref="heading" class="finder-heading">
-      <span class="finder-count" role="status" aria-atomic="true">{{ active ? rows.length + ' / ' : '' }}{{ airports.length }} 家</span>
+      <span class="finder-count" role="status" aria-atomic="true">{{ active ? rows.length + ' / ' + airports.length : primaryCount }} 家<span v-if="!active && deferredCount"> · 另有 {{ deferredCount }} 家</span></span>
       <div class="finder-shortcuts">
         <button type="button" class="filter-checked" :aria-pressed="checked" @click="checked = !checked; bringIntoView()">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 3 5v5q0 5 7 8 7-3 7-8V5Z"/><path d="m7 10 2 2 4-4"/></svg>只看核价
@@ -133,11 +139,14 @@ function toggleCompare(id: string) {
       <button type="button" class="find-reset" :disabled="!active" @click="reset">重置</button>
     </div>
     <div v-if="billing !== 'all'" class="finder-tip">
-      <span>{{ billing === 'monthly' ? '按月付或 30 天的实付价和流量筛选' : '按整包价格和流量筛选，每年重置的看一年额度' }}，每家显示符合条件的最低一档。</span>
+      <span>{{ billing === 'monthly' ? '按月付或 30 天的实付价和流量筛选' : '按整包价格和流量筛选，每年重置的看一年额度' }}，每家显示符合条件的最低一档，两组内分别排序。</span>
       <button type="button" :aria-pressed="byPrice" @click="byPrice = !byPrice">{{ byPrice ? '恢复原序' : '低价优先 ↑' }}</button>
     </div>
     <p v-if="!rows.length" class="ranking-empty">没找到符合条件的套餐。<button type="button" @click="reset">查看全部 {{ airports.length }} 家</button></p>
-    <table v-show="rows.length" id="provider-overview" class="airport-ranking-table finder-table" aria-label="机场套餐对照表">
+    <component v-for="group in rowGroups" :key="String(group.deferred)" :is="group.deferred ? 'details' : 'div'"
+      :class="{ 'airport-deferred': group.deferred }" :open="group.deferred && active ? true : undefined">
+      <summary v-if="group.deferred">暂未核实及其他入口（{{ group.rows.length }} 家）</summary>
+      <table :id="group.deferred ? 'secondary-provider-overview' : 'provider-overview'" class="airport-ranking-table finder-table" :aria-label="group.deferred ? '暂未核实及其他机场入口' : '机场套餐对照表'">
       <colgroup><col/><col/><col/><col/><col/><col/></colgroup>
       <thead><tr>
         <th scope="col">机场名称</th>
@@ -148,7 +157,7 @@ function toggleCompare(id: string) {
         <th scope="col" class="compare-heading">对比</th>
       </tr></thead>
       <tbody>
-        <tr v-for="row in rows" :key="row.item.id" :class="{ comparing: selected.includes(row.item.id) }">
+        <tr v-for="row in group.rows" :key="row.item.id" :class="{ comparing: selected.includes(row.item.id) }">
           <td class="airport-ranking-name">
             <div class="airport-ranking-provider">
               <span class="airport-ranking-rank" :aria-label="'列表序号 ' + row.index">{{ row.index }}</span>
@@ -199,6 +208,7 @@ function toggleCompare(id: string) {
         </tr>
       </tbody>
     </table>
+    </component>
     <div v-if="choices.length" class="compare-tray">
       <span aria-live="polite">已选 {{ choices.length }} / 3</span>
       <button v-for="c in choices" :key="c.item.id" class="find-chip" type="button" :aria-label="'移除 ' + c.item.name" @click="toggleCompare(c.item.id)">{{ c.item.name }} ×</button>
