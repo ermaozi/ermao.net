@@ -100,9 +100,9 @@
   "sfa": {
     "repo": "SagerNet/sing-box",
     "github": {
-      "version": "v1.14.12",
-      "date": "2026-12-28",
-      "publishedAt": "2026-12-28T15:13:30Z"
+      "version": "v1.14.13",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T11:13:32Z"
     }
   }
 }
