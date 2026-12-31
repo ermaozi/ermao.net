@@ -221,7 +221,7 @@ async function main() {
               assert.equal(await rows.count(), 1)
               assert.equal(await shopRow('yunjing').locator('.airport-ranking-rank').innerText(), '11')
               assert.equal(compactText(await shopRow('yunjing').locator('.finder-offer').innerText()), '18元100GiB/月')
-              assert.equal(await shopRow('yunjing').locator('.finder-links a[target="_blank"]').first().getAttribute('href'), 'https://invite.yunjingvip.com/#/register?code=0d1FfEoV')
+              assert.equal(await shopRow('yunjing').locator('.finder-links a[target="_blank"]').first().getAttribute('href'), 'https://invite.yunjingvip.com/#/register?code=KEGBPSBc')
               assert.equal(await shopRow('yunjing').getByText('评测').getAttribute('href'), '/blog/yunjing/')
               assert.equal(await page.locator('.airport-detail-item:has(#yunjing)').getByText('详细评测').getAttribute('href'), '/blog/yunjing/')
               assert.equal(await shopRow('yunjing').locator('.find-compare input').count(), 1)
