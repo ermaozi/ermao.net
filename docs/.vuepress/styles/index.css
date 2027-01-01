@@ -729,3 +729,37 @@ html {
   .vp-doc .ny-coupon-grid > li { padding: 9px 10px; gap: 6px; }
   .vp-doc .ny-coupon-grid a.ny-coupon-go { padding-block: 7px; }
 }
+
+/* Coupon list is a reference page, not a long article: bring the offers into view. */
+.theme-plume.ny-coupon-page .vp-doc-container.is-posts { padding-top: 18px; }
+.theme-plume.ny-coupon-page .vp-breadcrumb { margin-bottom: 10px; }
+.theme-plume.ny-coupon-page .vp-doc-title .page-title {
+  font-size: clamp(23px, 2.35vw, 31px);
+  line-height: 1.35;
+  letter-spacing: -.018em;
+  margin: 0 0 7px;
+  text-wrap: balance;
+}
+.theme-plume.ny-coupon-page .vp-doc-meta {
+  gap: 4px 12px;
+  padding: 2px 0 8px;
+  margin-bottom: 12px;
+}
+.theme-plume.ny-coupon-page .vp-doc-meta > p { margin: 0; font-size: 12px; }
+.theme-plume.ny-coupon-page .vp-doc-meta .create-time { display: none; }
+.theme-plume.ny-coupon-page .vp-doc > div:first-child > p:first-child { margin-top: 0; }
+.theme-plume.ny-coupon-page .vp-doc h2 { margin-top: 1.25em; }
+.theme-plume.ny-coupon-page .vp-doc .ny-coupon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.theme-plume.ny-coupon-page .vp-doc .ny-coupon-badge { color: color-mix(in srgb, var(--ny-accent) 60%, var(--vp-c-text-1)); }
+[data-theme="dark"] .theme-plume.ny-coupon-page .vp-doc .ny-coupon-badge,
+.dark .theme-plume.ny-coupon-page .vp-doc .ny-coupon-badge {
+  color: color-mix(in srgb, var(--ny-accent) 36%, var(--vp-c-text-1));
+}
+@media (max-width: 639px) {
+  .theme-plume.ny-coupon-page .vp-doc-container.is-posts { padding-top: 12px; }
+  .theme-plume.ny-coupon-page .vp-breadcrumb { display: none; }
+  .theme-plume.ny-coupon-page .vp-doc-title .page-title { font-size: 25px; line-height: 1.28; text-wrap: wrap; }
+  .theme-plume.ny-coupon-page .vp-doc .ny-coupon-grid { grid-template-columns: minmax(0, 1fr); }
+  .theme-plume.ny-coupon-page .vp-doc .ny-coupon-alert { margin-block: 9px 6px; }
+  .theme-plume.ny-coupon-page .vp-doc .ny-coupon-disclosure { line-height: 1.48; }
+}

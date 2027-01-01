@@ -84,9 +84,15 @@ async function main() {
         const archived = page.locator('details').filter({ hasText: language === 'zh' ? 'FapDSWLV' : 'FapDSWLV' })
         assert.equal(await archived.count(), 1, 'Historical archive remains a single disclosure')
         assert.equal(await archived.evaluate(el => el.open), false, 'Historical offers stay folded')
-        await page.locator('.ny-coupon-alert').scrollIntoViewIfNeeded()
+        // Review the initial viewport, not just a scrolled capture. The first
+        // mobile coupon should be visible without navigating past a long hero.
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+        const firstTop = await cards.first().evaluate(el => Math.round(el.getBoundingClientRect().top))
+        if (width === 390) assert.ok(firstTop < 690, `${language}/${scheme}: first coupon should be on the initial phone viewport, got ${firstTop}px`)
         await page.screenshot({ path: resolve(output, `${language}-coupon-${width}-${scheme}.png`) })
-        results.push({ language, width, kind: 'coupon-index', scheme, codes: expected.length, columns: layout.columns, documentOverflow: layout.documentOverflow, errors: [] })
+        await cards.first().evaluate(el => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 78, behavior: 'instant' }))
+        await page.screenshot({ path: resolve(output, `${language}-coupon-cards-${width}-${scheme}.png`) })
+        results.push({ language, width, kind: 'coupon-index', scheme, codes: expected.length, firstTop, columns: layout.columns, documentOverflow: layout.documentOverflow, errors: [] })
         await page.close()
       }
     }
