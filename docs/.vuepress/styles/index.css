@@ -603,3 +603,129 @@ html {
 .reader-page .vp-doc > div:first-child > table:not([class]) th:first-child:nth-last-child(2) {
   min-width: 5em;
 }
+
+/* New Year coupon index. Responsive, static, no global table or link overrides. */
+.vp-doc .ny-coupon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 292px), 1fr));
+  align-items: stretch;
+  gap: 9px;
+  list-style: none;
+  margin: 10px 0 18px;
+  padding: 0;
+}
+.vp-doc .ny-coupon-grid > li {
+  --ny-accent: #267a57;
+  --ny-tint: color-mix(in srgb, var(--ny-accent) 11%, var(--vp-c-bg));
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px 11px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg);
+  line-height: 1.45;
+}
+.vp-doc .ny-coupon-grid > li[data-discount="30"] { --ny-accent: #c25a24; }
+.vp-doc .ny-coupon-grid > li[data-discount="20"] { --ny-accent: #267a57; }
+.vp-doc .ny-coupon-grid > li[data-discount="15"] { --ny-accent: #3575b1; }
+.vp-doc .ny-coupon-grid > li[data-discount="12"],
+.vp-doc .ny-coupon-grid > li[data-discount="10"] { --ny-accent: #7462a8; }
+.vp-doc .ny-coupon-grid > li[data-discount="fixed"] { --ny-accent: #b66b21; }
+.vp-doc .ny-coupon-grid > li[data-discount="unknown"] { --ny-accent: #737b87; }
+.vp-doc .ny-coupon-top, .vp-doc .ny-coupon-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.vp-doc .ny-coupon-top { flex-wrap: nowrap; }
+.vp-doc .ny-coupon-badge {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--ny-tint);
+  color: var(--vp-c-text-1);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ny-accent) 32%, transparent);
+  font-weight: 750;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.vp-doc .ny-coupon-brand {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--vp-c-text-1);
+  overflow-wrap: anywhere;
+}
+.vp-doc .ny-coupon-grid a.ny-coupon-go {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 4px 8px;
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 42%, var(--vp-c-divider));
+  border-radius: 6px;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.vp-doc .ny-coupon-grid a.ny-coupon-go:hover {
+  background: var(--vp-c-brand-soft);
+}
+.vp-doc .ny-coupon-grid a.ny-coupon-go:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+.vp-doc .ny-coupon-meta { flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; }
+.vp-doc .ny-coupon-meta code {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 8px;
+  border: 1px dashed color-mix(in srgb, var(--vp-c-text-2) 38%, var(--vp-c-divider));
+  border-radius: 5px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .015em;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.vp-doc .ny-coupon-deadline {
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.vp-doc .ny-coupon-deadline[data-soon="true"] {
+  font-weight: 650;
+  color: var(--vp-c-warning-1, var(--vp-c-text-1));
+}
+.vp-doc .ny-coupon-grid .ny-coupon-terms {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+  overflow-wrap: anywhere;
+}
+.vp-doc .ny-coupon-alert {
+  margin: 12px 0 10px;
+  border-left: 3px solid var(--vp-c-brand-1);
+  padding: 7px 11px;
+  border-radius: 0 6px 6px 0;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+}
+.vp-doc .ny-coupon-disclosure { font-size: 13px; color: var(--vp-c-text-2); margin: 7px 0; }
+@media (max-width: 480px) {
+  .vp-doc .ny-coupon-grid { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .vp-doc .ny-coupon-grid > li { padding: 9px 10px; gap: 6px; }
+  .vp-doc .ny-coupon-grid a.ny-coupon-go { padding-block: 7px; }
+}
