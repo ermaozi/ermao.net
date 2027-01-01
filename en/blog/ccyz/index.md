@@ -10,6 +10,8 @@ There is an unresolved historical source inconsistency: the old headline and int
 
 Website: <https://xxyun.at/?code=HOWnn58c>
 
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
+
 ## Contents
 
 * [Overview](#overview)
@@ -130,7 +132,7 @@ CCYZ historically listed a CNY 15 entry price, advertised trial traffic, a liste
 
 ### More proxy reviews
 
-* [2026 proxy-service recommendations](/en/posts/vpn/)
+* [2027 proxy-service recommendations](/en/posts/vpn/)
 * [Popular budget proxy services](/en/airport/)
 
 ::: info Disclaimer

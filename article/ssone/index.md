@@ -7,6 +7,8 @@ SSONE机场怎么样？作为一款**月付仅10元**即可获得60G流量的[�
 
 SSONE机场官网地址：[https://hello-ssone.com](https://www.flybit6202.com/#/register?code=MmE2PsQJ)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ## 🎯 SSONE机场概览 {#overview}
 
 ![SSONE机场官网首页界面截图 =2048x2048](https://image.ermao.net/images/article/ssone/image.png)
@@ -231,7 +233,7 @@ SSone机场凭借其灵活的套餐和覆盖广泛的节点，适合以下几类
 
 ### 🏆 更多机场推荐
 
-* 🌟 [2026年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
+* 🌟 [2027年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
 * 💰 [热门便宜机场推荐](https://www.ermao.net/airport/)
 
 ## 📱 客户端下载与使用教程 {#client-usage}

@@ -8,6 +8,8 @@ Firefly 是海外团队在 2026 年新开的机场，年付版需一次支付 96
 
 官方购买入口：[注册并查看 Firefly 套餐](https://ermaozi01.fireflyaff.com/#/?code=BUtf2Bj2)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![Firefly 机场 Logo =60x60](https://image.ermao.net/images/blog/firefly-airport/20260723_161238-212580.png)
 
 ## Firefly 机场简介
@@ -135,7 +137,7 @@ Firefly 官网：[注册并选择套餐](https://ermaozi01.fireflyaff.com/#/?cod
 
 ## 更多机场推荐
 
-* [2026 机场推荐汇总](/posts/vpn/)
+* [2027 机场推荐汇总](/posts/vpn/)
 * [热门机场速览](/airport/)
 * [如何选择机场](/article/choose-good-airport/)
 

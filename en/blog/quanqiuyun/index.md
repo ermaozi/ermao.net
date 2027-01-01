@@ -106,7 +106,7 @@ The lower-risk path is to [start with the CNY 20 monthly tier](https://hueue09.g
 
 Related:
 
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [How to choose a provider](/en/article/choose-good-airport/)
 * [How to buy and import a subscription](/en/article/jichang-subscription-guide/)
 

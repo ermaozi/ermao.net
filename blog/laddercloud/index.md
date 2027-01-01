@@ -6,6 +6,8 @@ description: 梯子云（LadderCloud）怎么样？本文整理其25元125GB起�
 
 官方购买入口：[注册并查看梯子云套餐](https://ermaozi01.ladderaff.com/#/?code=VZVXWbiq)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![梯子云 LadderCloud 品牌图 =1024x559](https://image.ermao.net/images/blog/laddercloud/20260723_122808-23ba3e.png)
 
 ## 梯子云机场简介
@@ -123,7 +125,7 @@ description: 梯子云（LadderCloud）怎么样？本文整理其25元125GB起�
 
 ## 更多机场推荐
 
-* [2026 机场推荐汇总](/posts/vpn/)
+* [2027 机场推荐汇总](/posts/vpn/)
 * [热门机场速览](/airport/)
 * [如何选择机场](/article/choose-good-airport/)
 

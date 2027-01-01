@@ -8,6 +8,8 @@ description: >-
 
 光速云官网地址：[https://ermaozi01.gsyvipaff.com](https://ermaozi01.gsyvipaff.com/#/?code=d1eMb3ku)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ## 目录
 
 * [🎯 光速云机场概览](#overview)

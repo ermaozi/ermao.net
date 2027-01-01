@@ -127,4 +127,4 @@ If a report is disputed or appears inaccurate, this site will contact the person
 
 No proxy service is guaranteed never to shut down. Compare several options before buying and limit the amount paid in advance. The guide below lists services with relatively longer operating histories and more established reputations:
 
-**[View the 2025–2026 Proxy-Service Guide](/en/posts/vpn/)**
+**[View the 2027 Proxy-Service Guide](/en/posts/vpn/)**

@@ -8,6 +8,8 @@ According to provider-supplied material, Kuajie Cloud launched in 2026 and recen
 
 Official link: [View Kuajie Cloud plans](https://vipermaozi.kuajieaff.com/#/?code=lPz0u1LR)
 
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
+
 ![Kuajie Cloud logo =1024x1024](https://image.ermao.net/images/blog/kuajiecloud-airport/20260728_105101-44d498.png)
 
 ## Overview
@@ -137,7 +139,7 @@ Kuajie Cloud launched in 2026 and promotes a network-wide dedicated-line upgrade
 
 ## More proxy reviews
 
-* [2026 recommendations](/en/posts/vpn/)
+* [2027 recommendations](/en/posts/vpn/)
 * [Popular services overview](/en/airport/)
 * [How to choose a service](/en/article/choose-good-airport/)
 

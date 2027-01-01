@@ -82,7 +82,7 @@ The provider's personal-use rule means “ten devices” should not be interpret
 | Windows | Clash Verge Rev | [Windows setup](/en/article/0gematwc/) |
 | macOS | Clash Verge or a compatible client | [Desktop setup](/en/article/0gematwc/) |
 
-Compare it with the [2026 proxy-service review list](/en/posts/vpn/) and the [provider-selection checklist](/en/article/choose-good-airport/).
+Compare it with the [2027 proxy-service review list](/en/posts/vpn/) and the [provider-selection checklist](/en/article/choose-good-airport/).
 
 ::: info
 This page is a dated technical and purchasing record. Follow the laws and service terms that apply to you.

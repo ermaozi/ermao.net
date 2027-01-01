@@ -7,6 +7,8 @@ description: >-
 
 SuperBiu机场官网地址：[https://biubiux.online](https://biubiux.online/#/register?code=BasmsULb)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ::: warning 2026-10-09 资料复核
 本次更新仅复核服务商公开公告，未重新购买或测速；页面更新时间不代表测试日期。下文价格表来自本文2026-02-24版本，不是当前报价。
 
@@ -179,7 +181,7 @@ SuperBiu已公告调整价格、节点倍率、入口线路与协议，旧版11�
 
 ## 🏆 更多机场推荐 {#section-10}
 
-* 🌟 [2026年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
+* 🌟 [2027年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
 * 💰 [热门便宜机场推荐](https://www.ermao.net/airport/)
 
 ***

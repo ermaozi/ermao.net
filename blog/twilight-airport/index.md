@@ -7,6 +7,8 @@ description: >-
 
 官方购买入口：[注册并查看暮光加速套餐](https://ermaozi01.twilightaff.com/#/?code=4lhDLNFL)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![暮光加速机场 Logo =256x256](https://image.ermao.net/images/blog/twilight-airport/20260723_175315-d2350d.png)
 
 ## 暮光加速机场简介
@@ -165,7 +167,7 @@ description: >-
 
 ## 更多机场推荐
 
-* [2026 年最新机场推荐汇总](/posts/vpn/)
+* [2027 年最新机场推荐汇总](/posts/vpn/)
 * [热门机场速览](/airport/)
 * [如何选择机场](/article/choose-good-airport/)
 

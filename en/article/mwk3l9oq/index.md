@@ -13,7 +13,7 @@ During the alert period, the XSUS website was frequently inaccessible, customer 
 These were high-risk signals. **The advice at the time was to stop renewing immediately.**
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 ## XSUS shutdown risk signals

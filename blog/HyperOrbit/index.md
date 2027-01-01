@@ -1,7 +1,7 @@
 ---
 url: /blog/HyperOrbit/index.md
 description: >-
-  2026年 HyperOrbit 使用教程，覆盖 Android、iPhone、iPad、Apple TV 和 Apple Silicon Mac
+  2027年 HyperOrbit 使用教程，覆盖 Android、iPhone、iPad、Apple TV 和 Apple Silicon Mac
   安装、订阅导入、路由、测速及常见问题。
 ---
 # HyperOrbit 使用指南（Android / iPhone / iPad / Mac / Apple TV）
@@ -282,7 +282,7 @@ iOS 可能在 VPN 扩展超过内存限制时终止连接，该限制常被记�
 :::
 
 :::details Q：HyperOrbit 国区 App Store 能下载吗？
-截至 2026 年 8 月 15 日，中国大陆区的 App Store 页面不可用，需要使用已上架地区的账号下载。如果没有海外账号，可以先阅读 [2026 最新免费美区 Apple ID 共享账号](/blog/freeappleid/) 中的安全限制。
+截至 2026 年 8 月 15 日，中国大陆区的 App Store 页面不可用，需要使用已上架地区的账号下载。如果没有海外账号，可以先阅读 [2027 免费美区 Apple ID 共享账号](/blog/freeappleid/) 中的安全限制。
 :::
 
 :::details Q：Android 必须通过 Google Play 下载吗？

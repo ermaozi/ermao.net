@@ -12,6 +12,8 @@ The lowest monthly tier is CNY 30 for 150GB. An annual tier and several one-time
 
 **Registration link: [Open WaveNet](https://ermaozi01.wavenetaff.com/#/?code=hghwewpc)**
 
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
+
 ## Overview
 
 ![WaveNet logo =1254x1254](https://image.ermao.net/images/blog/wangwang-airport/20260723_112231-1e1ac2.png)
@@ -146,7 +148,7 @@ WaveNet's distinguishing points are VLESS, a custom client, high-traffic tiers, 
 
 ## More proxy reviews
 
-* [2026 recommendations](/en/posts/vpn/)
+* [2027 recommendations](/en/posts/vpn/)
 * [Popular services overview](/en/airport/)
 * [How to choose a service](/en/article/choose-good-airport/)
 

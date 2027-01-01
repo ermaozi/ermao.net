@@ -9,6 +9,8 @@ description: >-
 
 优惠码 **`ll88`**：**七折，每个账号限用一次**。适用套餐、计费周期和截止时间尚未提供，使用前请在结算页核对优惠与实付金额。
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![榴莲云机场 Logo =864x864](https://image.ermao.net/images/blog/liulianyun/20261002_145634-18a112.png)
 
 ## 榴莲云机场概览
@@ -125,7 +127,7 @@ description: >-
 * [iOS Shadowrocket 使用教程](/article/z747kgjd/)
 * [Windows Clash 安装教程](/article/0gematwc/)
 * [macOS Clash Verge Rev 使用指南](/article/6vxkmmuh/)
-* [2026 年机场推荐汇总](/posts/vpn/)
+* [2027 年机场推荐汇总](/posts/vpn/)
 * [热门机场速览](/airport/)
 
 ::: info 资料与推广说明

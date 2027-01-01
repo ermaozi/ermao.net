@@ -10,6 +10,8 @@ description: 浪网机场新用户首单6折，入门档150GB首单18元，常�
 
 **浪网官网及购买入口：[点击注册浪网](https://ermaozi01.wavenetaff.com/#/?code=hghwewpc)**
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ## 浪网机场简介
 
 ![浪网机场 Logo =1254x1254](https://image.ermao.net/images/blog/wangwang-airport/20260723_112231-1e1ac2.png)
@@ -170,7 +172,7 @@ description: 浪网机场新用户首单6折，入门档150GB首单18元，常�
 
 ## 更多机场推荐
 
-* [2026 机场推荐汇总](/posts/vpn/)
+* [2027 机场推荐汇总](/posts/vpn/)
 * [热门机场速览](/airport/)
 * [如何选择机场](/article/choose-good-airport/)
 

@@ -83,7 +83,7 @@ https://www.ermao.net/sub/v2ray/ermao.net
 ## 延伸阅读
 
 * [机场订阅是什么？购买、导入与新手避坑指南](/article/jichang-subscription-guide/)
-* [2026 年便宜好用的机场推荐与评测](/posts/vpn/)
+* [2027 年便宜好用的机场推荐与评测](/posts/vpn/)
 * [如何判断机场使用的是 IPLC、IEPL、CN2 还是 BGP 线路](/article/r50bpg9j/)
 
 [返回免费订阅地址](#免费订阅地址) · [订阅更新不了](#如何判断免费节点是否可用)

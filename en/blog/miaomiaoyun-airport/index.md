@@ -8,6 +8,8 @@ According to material supplied by the provider, Miaomiao Cloud has operated for 
 
 Official link: [Register and view Miaomiao Cloud plans](https://dl2.mmy8.com/#/register?code=jcr5CpCT)
 
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
+
 ![Miaomiao Cloud logo =640x640](https://image.ermao.net/images/blog/miaomiaoyun-airport/20260728_102306-7e2ba7.png)
 
 ## Overview
@@ -144,7 +146,7 @@ Miaomiao Cloud's catalog spans CNY 14 monthly access, discounted annual plans, u
 
 ## More proxy reviews
 
-* [2026 recommendations](/en/posts/vpn/)
+* [2027 recommendations](/en/posts/vpn/)
 * [Popular services overview](/en/airport/)
 * [How to choose a service](/en/article/choose-good-airport/)
 

@@ -117,7 +117,7 @@ The provider and source test report access to several services. Test the exact p
 * [Clash Verge for Windows, Linux, and macOS](/en/article/0gematwc/)
 * [Shadowrocket for iPhone and iPad](/en/article/z747kgjd/)
 
-See the [2026 proxy-service review list](/en/posts/vpn/) and [provider-selection guide](/en/article/choose-good-airport/) for comparisons.
+See the [2027 proxy-service review list](/en/posts/vpn/) and [provider-selection guide](/en/article/choose-good-airport/) for comparisons.
 
 ::: info
 This page is a dated technical and purchasing record, not a guarantee of continued service or platform access. Follow the laws and service terms that apply to you.

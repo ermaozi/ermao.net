@@ -8,6 +8,8 @@ description: >-
 
 官方购买入口：[注册并查看无忧链接套餐](https://ermaozi01.worryfreeaff.com/#/?code=xSLORrqb)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![无忧链接机场 Logo =1024x1024](https://image.ermao.net/images/blog/wuyoulink/20260723_155542-f42aee.png)
 
 ## 无忧链接机场简介
@@ -125,7 +127,7 @@ mini 链接按年付费，8 月截图标注为每月 40GB。舒心、省心和�
 
 ## 更多机场推荐
 
-* [2026 机场推荐汇总](/posts/vpn/)
+* [2027 机场推荐汇总](/posts/vpn/)
 * [热门机场速览](/airport/)
 * [如何选择机场](/article/choose-good-airport/)
 

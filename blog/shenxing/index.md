@@ -7,6 +7,8 @@ description: >-
 
 官方购买入口：[查看神行加速套餐与 sx0077 优惠](https://ermaozi01.shenxingaff.com/#/?code=5qNkAEW4)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![神行加速机场 Logo =1254x1254](https://image.ermao.net/images/blog/shenxing/20261002_151120-6c8096.png)
 
 ## 神行加速机场概览
@@ -169,7 +171,7 @@ description: >-
 * [iOS Shadowrocket 使用教程](/article/z747kgjd/)
 * [Windows Clash 安装教程](/article/0gematwc/)
 * [macOS Clash Verge Rev 使用指南](/article/6vxkmmuh/)
-* [2026 年机场推荐汇总](/posts/vpn/)
+* [2027 年机场推荐汇总](/posts/vpn/)
 * [热门机场速览](/airport/)
 
 ::: info 资料与推广说明

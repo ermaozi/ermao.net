@@ -11,6 +11,8 @@ description: >-
 
 🔥 **独家福利**：使用本站专属优惠码 `uuone`，全场套餐 **9折** 优惠！
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ## 目录
 
 * [🎯 uuone 机场怎么样？概览与官网](#overview)
@@ -111,7 +113,7 @@ A: IPLC 是内网专线，物理上不过墙；BGP 中转是通过国内优质�
 
 ## 🏆 更多机场推荐 {#section-7}
 
-* 🌟 [2026年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
+* 🌟 [2027年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
 * 💰 [热门便宜机场推荐](https://www.ermao.net/airport/)
 
 ***

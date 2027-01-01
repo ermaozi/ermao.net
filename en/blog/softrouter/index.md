@@ -125,7 +125,7 @@ Before importing a subscription:
 4. verify architecture and OpenWrt-version compatibility;
 5. understand whether the package uses firewall redirects, TProxy, policy routing, or another mode.
 
-For a provider subscription, use the [2026 proxy-service review guide](/en/posts/vpn/) and begin with the smallest monthly plan. A subscription URL is a credential; do not paste it into an unknown converter or screenshot it.
+For a provider subscription, use the [2027 proxy-service review guide](/en/posts/vpn/) and begin with the smallest monthly plan. A subscription URL is a credential; do not paste it into an unknown converter or screenshot it.
 
 ### PassWall example
 

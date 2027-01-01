@@ -7,6 +7,8 @@ description: >-
 
 官方购买入口：[注册并查看云图高速套餐](https://super.yuntujc.cc/#/register?code=8YGrHaR5)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![云图高速机场 Logo =969x478](https://image.ermao.net/images/blog/yuntu-airport/20260808_073657-89dffd.png)
 
 ## 云图高速机场概览
@@ -120,7 +122,7 @@ description: >-
 
 ## 更多机场推荐
 
-* [2026 机场推荐汇总](/posts/vpn/)
+* [2027 机场推荐汇总](/posts/vpn/)
 * [热门机场速览](/airport/)
 * [如何选择机场](/article/choose-good-airport/)
 

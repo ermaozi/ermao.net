@@ -6,6 +6,8 @@ description: 光年梯历史入门档为 18 元／月、110 GB。对照月付套
 
 [前往光年梯官网查看套餐](https://ermaozi02.gntvipaff.cc/#/?code=FSEQIfPr)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ## 目录
 
 * [🎯 光年梯机场概览](#overview)
@@ -95,7 +97,7 @@ description: 光年梯历史入门档为 18 元／月、110 GB。对照月付套
 
 ### 🏆 更多机场推荐 {#recommendations}
 
-* 🌟 [2026年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
+* 🌟 [2027年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
 * 💰 [热门便宜机场推荐](https://www.ermao.net/airport/)
 
 ***

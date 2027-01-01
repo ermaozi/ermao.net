@@ -9,6 +9,8 @@ Huanqiu Ti lists monthly, annual and one-time data packages. Its explicitly quot
 
 Purchase link: [View current Huanqiu Ti plans](https://ermaozi01.huanqiutiaff.com/#/?code=QIvL5wZs)
 
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
+
 ![Huanqiu Ti logo =640x640](https://image.ermao.net/images/blog/huanqiuti/20261002_152157-5f8e83.png)
 
 ## Provider overview
@@ -157,7 +159,7 @@ These are general guides. Confirm the exact client compatibility and subscriptio
 * [iOS Shadowrocket guide](/en/article/z747kgjd/)
 * [Windows Clash setup](/en/article/0gematwc/)
 * [macOS Clash Verge Rev guide](/en/article/6vxkmmuh/)
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [Provider list](/en/airport/)
 
 ::: info Sources and affiliate disclosure

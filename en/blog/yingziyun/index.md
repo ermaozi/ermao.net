@@ -8,6 +8,8 @@ description: >-
 
 The evidence boundary matters: this review mainly relies on the provider's website, price list, and supplied screenshots. Speed and access claims have not been established through extensive independent, long-term testing. If you require a service with a large public test record and mature community discussion, do not treat Yingzi Cloud as a blind purchase.
 
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
+
 ## Short conclusion and scope
 
 ![Yingzi Cloud logo =1283x459](https://image.ermao.net/images/blog/yingziyun/20260704_193846-0433db.png)
@@ -94,7 +96,7 @@ Begin with one device. Once the subscription works and your usual services pass 
 
 * [Guangsu Cloud review](/en/blog/guangsuyun/)
 * [All proxy-service reviews](/en/posts/vpn/)
-* [Popular proxy services for 2026](/en/airport/)
+* [Popular proxy services for 2027](/en/airport/)
 * [All proxy-service reviews](/en/posts/vpn/)
 
 ## Frequently asked questions {#faq}

@@ -4,7 +4,7 @@ description: >-
   A beginner guide to configuring proxy access on Android and iPhone, from
   installing Clash or Shadowrocket to importing a subscription and connecting.
 ---
-This beginner guide explains how to configure proxy access on Android phones, iPhones, and iPads in 2026. It covers client installation, subscription import, connection authorization, and common problems.
+This beginner guide explains how to configure proxy access on Android phones, iPhones, and iPads in 2027. It covers client installation, subscription import, connection authorization, and common problems.
 
 ## What you need
 

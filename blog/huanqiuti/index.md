@@ -7,6 +7,8 @@ description: >-
 
 官方购买入口：[查看环球梯当前套餐](https://ermaozi01.huanqiutiaff.com/#/?code=QIvL5wZs)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![环球梯机场 Logo =640x640](https://image.ermao.net/images/blog/huanqiuti/20261002_152157-5f8e83.png)
 
 ## 环球梯机场概览
@@ -155,7 +157,7 @@ description: >-
 * [iOS Shadowrocket 使用教程](/article/z747kgjd/)
 * [Windows Clash 安装教程](/article/0gematwc/)
 * [macOS Clash Verge Rev 使用指南](/article/6vxkmmuh/)
-* [2026 年机场推荐汇总](/posts/vpn/)
+* [2027 年机场推荐汇总](/posts/vpn/)
 * [热门机场速览](/airport/)
 
 ::: info 资料与推广说明

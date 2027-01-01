@@ -6,6 +6,8 @@ description: 小牛云机场怎么样？本文保留官网、套餐、测速和�
 
 小牛云官网地址：[xiaoniuyun.cc](https://www.xiaoniuyun.cc/register/cn?code=n31onhiT)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ## 目录
 
 * [小牛云官网地址](#section-1)

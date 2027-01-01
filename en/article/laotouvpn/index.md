@@ -10,6 +10,8 @@ There is a date inconsistency: a 2026 article repeatedly calls the service “ei
 
 Website: [https://www.chattous.net](https://www.chattous.net/register?code=3OWtZ9Bi)
 
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
+
 ## Contents
 
 * [Overview](#overview)
@@ -236,7 +238,7 @@ Laotou VPN presents a broader evidence trail and longer claimed history than man
 
 ## More proxy reviews
 
-* [2026 recommendations](/en/posts/vpn/)
+* [2027 recommendations](/en/posts/vpn/)
 * [Popular budget services](/en/airport/)
 
 ::: info Disclaimer

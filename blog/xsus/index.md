@@ -8,6 +8,8 @@ xsus机场官网地址：[https://xsus.cloud](https://xsus.cloud/register?code=x
 
 价格说明：2026 年 12 月 15 日的报价记录显示 P-Small 为 **12 元/月、168GB**；本文 2 月版记录为10元/月168GB，[旧版文章](/article/bc6o8acd/)记录为8元168G/月。旧资料没有说明 8 元是否是优惠价或何时变价。现在下单仍需核对结算页。
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ## 目录
 
 * [🎯 xsus机场概览](#overview)
@@ -126,7 +128,7 @@ A: 旧套餐资料有月付档，结算时确认当前可选周期。
 
 ### 🏆 更多机场推荐 {#recommendations}
 
-* 🌟 [2026年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
+* 🌟 [2027年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
 * 💰 [热门便宜机场推荐](https://www.ermao.net/airport/)
 
 ***

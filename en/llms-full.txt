@@ -116,10 +116,10 @@ Verify the current plans, refund policy, and terms of service, and favor a short
 ---
 url: /en/airport/index.md
 description: >-
-  Compare 2026 proxy services by price, traffic, route claims, subscription
+  Compare 2027 proxy services by price, traffic, route claims, subscription
   support, intended use, evidence level, and risk status.
 ---
-# Popular Proxy Services for Censorship Circumvention in 2026
+# Popular Proxy Services for Censorship Circumvention in 2027
 This is a **quick screening table**, not an overall ranking. The default order reflects affiliate partnership performance; entries under review and other links are collapsed, without implying shutdown. Narrow the list by budget, route type, universal subscription support, and risk status, then open each detailed review to check the test date, evidence source, weaknesses, and suitable users. For the complete selection method and review framework, read the [Proxy-Service Review and Buying Guide](/en/posts/vpn/).
 
 Prices, routes, and unblocking capabilities can change. When no test record from this site is available, the entry reflects only public information from the provider and does not represent independent verification. See the [Proxy-Service Review Methodology](/en/review-methodology/) for the evidence levels.
@@ -1167,7 +1167,7 @@ XSUS itself triggered a shutdown risk alert on April 28, 2025 and is not recomme
 When choosing a proxy service, a longer operating history may reduce—but cannot eliminate—shutdown risk. The source article used [Dageyun](https://ermao.666glc.com/#/register?code=peAVAa8D) as one example.
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 ## Initial assessment
@@ -1318,7 +1318,7 @@ This page contains an affiliate link. See the [affiliate disclosure](/en/affilia
 
 The screenshot is a time-specific observation rather than a continuing speed or availability commitment.
 
-Compare plans, route evidence, compatibility, and risk records in the [2026 proxy-service review guide](/en/posts/vpn/).
+Compare plans, route evidence, compatibility, and risk records in the [2027 proxy-service review guide](/en/posts/vpn/).
 
 ## Client setup
 
@@ -2961,7 +2961,7 @@ None of those statements proves the route used by a particular node or the perfo
 
 This page contains an affiliate link; see the [affiliate disclosure](/en/affiliate-disclosure/) and [review methodology](/en/review-methodology/).
 
-Compare current providers in the [2026 proxy-service review list](/en/posts/vpn/). Client setup:
+Compare current providers in the [2027 proxy-service review list](/en/posts/vpn/). Client setup:
 
 * [Clash Meta for Android](/en/article/eh8f4n86/)
 * [Clash Verge for Windows, Linux, and macOS](/en/article/0gematwc/)
@@ -3558,7 +3558,7 @@ Beginning February 23, 2025, many Atomu servers stopped connecting and customer 
 **High-risk alert: stop purchasing and renewing this service immediately.**
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. To avoid high-risk providers, consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/).
+Many proxy services have recently become unreachable after data centers removed their servers. To avoid high-risk providers, consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/).
 :::
 
 ## Messages from Atomu's official Telegram group
@@ -3594,7 +3594,7 @@ description: >-
   peak-hour tests, real service checks, responsive support, and shutdown-warning
   monitoring.
 ---
-# How to choose a proxy service in 2026
+# How to choose a proxy service in 2027
 
 A paid service can still be slow, congested at peak time, incompatible with a required client, or disappear without notice. This guide uses small initial payments, [route checks](/en/article/r50bpg9j/), peak-hour tests, and service-specific verification to reduce those risks.
 
@@ -3754,7 +3754,7 @@ Global Mode may be routing local traffic through a distant server. Switch to Rul
 
 See the [provider coupon index](/en/article/23w1svxa/) and verify each code at checkout.
 
-### What changed by 2026?
+### What changed by 2027?
 
 The source article reports increased disruption of older Shadowsocks deployments and greater provider use of Trojan, VLESS, Hysteria2, IEPL, and IPLC labels. Current effectiveness depends on implementation and network conditions. Regardless of protocol, monthly testing and shutdown-risk monitoring remain essential.
 
@@ -3770,7 +3770,7 @@ Continue with:
 
 * [Computer Access Guide for Windows and macOS](/en/blog/how-to-vpn-on-computer/)
 * [Mobile Access Guide for Android and iOS](/en/blog/how-to-vpn-on-mobile/)
-* [2026 Proxy-Service Selection and Review Guide](/en/posts/vpn/)
+* [2027 Proxy-Service Selection and Review Guide](/en/posts/vpn/)
 
 ---
 
@@ -4308,7 +4308,7 @@ Resolve the 100 GB versus 200 GB conflict, then confirm which nodes and time zon
 
 Edge-X's practical proposition is a primary dedicated-route label paired with lower-multiplier alternatives. It belongs on a test list when that billing design matches the workload, but the entry-plan conflict and incomplete public evidence argue for a small monthly purchase and an independent backup.
 
-See the [2026 proxy-service review list](/en/posts/vpn/) and [provider-selection guide](/en/article/choose-good-airport/) for comparisons.
+See the [2027 proxy-service review list](/en/posts/vpn/) and [provider-selection guide](/en/article/choose-good-airport/) for comparisons.
 
 ---
 
@@ -4318,7 +4318,7 @@ description: >-
   Find the official Clash Meta for Android APK, choose universal or arm64,
   install it, import a subscription, and troubleshoot connection problems.
 ---
-# Clash for Android Download and Setup: Clash Meta APK Guide (2026)
+# Clash for Android Download and Setup: Clash Meta APK Guide (2027)
 **Official download: [MetaCubeX / ClashMetaForAndroid Releases](https://github.com/MetaCubeX/ClashMetaForAndroid/releases/latest).** This guide uses the maintained Clash Meta for Android. Open **Assets** and choose an `.apk` file containing `universal` if you do not know your phone's architecture; use `arm64-v8a` if you know the device supports ARM64.
 
 The latest official release checked on October 1, 2026 was **v2.11.35**. Use the release page for subsequent versions; installation and subscription steps follow below.
@@ -4416,7 +4416,7 @@ description: >-
   Choose a client for Windows, macOS, Linux, Android, or iOS, then download it,
   import the matching subscription, and test your connection.
 ---
-# 2026 Proxy Client Guide: Clash, Shadowrocket, and v2rayNG
+# 2027 Proxy Client Guide: Clash, Shadowrocket, and v2rayNG
 Check your **subscription format** before installing a client. Choose a Clash client for a Clash subscription, or use the named client if your provider supplies a v2rayN, v2rayNG, or sing-box subscription. If you have a link for just one server, use the client's option to import a node, not its subscription form.
 
 ## Which client should I install?
@@ -4570,7 +4570,7 @@ description: >-
   privacy limits, free-versus-paid services, mainland China constraints, and
   provider selection.
 ---
-# Proxies, Clash, and VPNs—A Practical 2026 Guide
+# Proxies, Clash, and VPNs—A Practical 2027 Guide
 This guide explains proxy clients such as Clash-family applications, how they differ from VPNs and Tor, where encryption begins and ends, and how to evaluate a provider without treating marketing claims as security evidence.
 
 Internet access can be limited by geography, copyright licensing, employer policy, local law, network filtering, or a platform's own account controls. Public Wi-Fi and untrusted networks also create security concerns, although modern HTTPS already encrypts most website content in transit.
@@ -5480,7 +5480,7 @@ description: >-
   subscription into Clash or Shadowrocket, test nodes, and recognize outage or
   shutdown risks.
 ---
-# 2026 Proxy-Subscription Guide: Buying and Importing Clash Nodes
+# 2027 Proxy-Subscription Guide: Buying and Importing Clash Nodes
 The Chinese slang “airport” can be confusing in this context. It refers to a provider that sells proxy nodes through a subscription URL. This guide explains the relationship among providers, VPN apps, Clash, Shadowrocket, nodes, and subscriptions, then shows how to buy a first plan and test it safely.
 
 No protocol expertise is required. The goal is to understand what is being purchased, how the URL is imported, how to test the service, and which warning signs should stop a renewal.
@@ -5564,7 +5564,7 @@ Provider quality can change quickly. Buy a trial or the lowest monthly tier firs
 
 Annual, multi-year, and “lifetime” plans concentrate risk. Be especially cautious when a service suddenly launches an implausibly cheap lifetime promotion while muting its group or ignoring tickets.
 
-See [How to Choose a Proxy Service in 2026](/en/article/choose-good-airport/) for the full risk checklist.
+See [How to Choose a Proxy Service in 2027](/en/article/choose-good-airport/) for the full risk checklist.
 
 ### 2. Prefer an exportable, standard subscription
 
@@ -5676,7 +5676,7 @@ Stop renewing when several of these appear:
 * tickets unanswered for more than 48 hours;
 * repeated domain changes without clear notice.
 
-See the [2025–2026 Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/).
+See the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/).
 
 ## 9. Can a free provider serve as the primary connection?
 
@@ -5744,8 +5744,8 @@ This is a legal and policy question whose answer can change and depends on the f
 
 ## Related reading
 
-* [2026 Proxy-Service Selection and Review Guide](/en/posts/vpn/)
-* [How to Choose a Proxy Service in 2026](/en/article/choose-good-airport/)
+* [2027 Proxy-Service Selection and Review Guide](/en/posts/vpn/)
+* [How to Choose a Proxy Service in 2027](/en/article/choose-good-airport/)
 * [Clash Verge Rev for Windows, Linux, and macOS](/en/article/0gematwc/)
 * [Clash Meta for Android](/en/article/eh8f4n86/)
 * [Clash Mi for iOS](/en/blog/clashmi/)
@@ -6007,12 +6007,14 @@ description: >-
   Laotou VPN's current plan table, dedicated-line and streaming claims, test
   sample, privacy limits, client setup, and source inconsistencies.
 ---
-# 2026 Laotou VPN Review: Plans, IEPL Claims, and Evidence Limits
+# 2027 Laotou VPN Review: Plans, IEPL Claims, and Evidence Limits
 [Laotou VPN](https://www.chattous.net/register?code=3OWtZ9Bi) offers Lite, Standard, and Enterprise tiers from CNY 25 per month. The source promotes dedicated lines, streaming access, customer support, and an operating history beginning in 2016.
 
 There is a date inconsistency: a 2026 article repeatedly calls the service “eight years old,” although 2016 to 2026 is ten years. The beginning year, continuity, and exact duration were not independently verified here.
 
 Website: [https://www.chattous.net](https://www.chattous.net/register?code=3OWtZ9Bi)
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ## Contents
 
@@ -6240,7 +6242,7 @@ Laotou VPN presents a broader evidence trail and longer claimed history than man
 
 ## More proxy reviews
 
-* [2026 recommendations](/en/posts/vpn/)
+* [2027 recommendations](/en/posts/vpn/)
 * [Popular budget services](/en/airport/)
 
 ::: info Disclaimer
@@ -6314,7 +6316,7 @@ During the alert period, the XSUS website was frequently inaccessible, customer 
 These were high-risk signals. **The advice at the time was to stop renewing immediately.**
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 ## XSUS shutdown risk signals
@@ -6369,7 +6371,7 @@ XSUS triggered a shutdown risk alert on April 28, 2025. This site does not recom
 :::
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 ## Official announcement
@@ -6431,7 +6433,7 @@ description: >-
   Free Clash and V2Ray subscriptions updated every 12 hours, with import steps,
   availability checks, and clear privacy, reliability, and account-risk limits.
 ---
-# Free Clash and V2Ray Subscription Links, Updated Every 12 Hours (2026)
+# Free Clash and V2Ray Subscription Links, Updated Every 12 Hours (2027)
 This page provides two **free proxy subscription links**, one for Clash-compatible clients and one for V2Ray-compatible clients. The subscription content is **updated every 12 hours**. These shared nodes are suitable for temporary tests and emergencies, not for a stable long-term connection or sensitive accounts.
 
 ## Key facts
@@ -6559,7 +6561,7 @@ It is not recommended. A shared address may carry an abuse history and trigger a
 ## Further reading
 
 * [Proxy subscriptions: purchasing, importing, and avoiding common mistakes](/en/article/jichang-subscription-guide/)
-* [2026 proxy-service recommendations and reviews](/en/posts/vpn/)
+* [2027 proxy-service recommendations and reviews](/en/posts/vpn/)
 * [How to assess IPLC, IEPL, CN2, BGP, and public routes](/en/article/r50bpg9j/)
 
 ## Summary
@@ -6608,7 +6610,7 @@ These figures are an archived snapshot. Multi-month prepayment increases provide
 
 The screenshot shows only the tested nodes and network at that time. Recheck the required region, evening-peak performance, streaming or AI service, and subscription compatibility after a small purchase.
 
-For current comparisons, use the [2026 proxy-service review list](/en/posts/vpn/). Setup guides:
+For current comparisons, use the [2027 proxy-service review list](/en/posts/vpn/). Setup guides:
 
 * [Clash Meta for Android](/en/article/eh8f4n86/)
 * [Clash Verge for Windows, Linux, and macOS](/en/article/0gematwc/)
@@ -7269,7 +7271,7 @@ Not categorically. Shadowsocks, V2Ray-family protocols, and Trojan differ from c
 | iOS | [Shadowrocket setup](/en/article/z747kgjd/) |
 | Windows and macOS | [Clash Verge setup](/en/article/0gematwc/) |
 
-Compare it in the [2026 proxy-service review list](/en/posts/vpn/) and see [How to Identify a Route Type](/en/article/r50bpg9j/).
+Compare it in the [2027 proxy-service review list](/en/posts/vpn/) and see [How to Identify a Route Type](/en/article/r50bpg9j/).
 
 ::: info
 This page is a dated technical and purchasing record. Follow the laws and service terms that apply to you.
@@ -7283,12 +7285,14 @@ description: >-
   Sujie's recurring prices, IEPL claim, protocols, lack of universal
   subscriptions, absence of one-time traffic, tests, and purchase limits.
 ---
-# 2026 Sujie Review: Annual Plans from CNY 88 and IEPL Positioning
+# 2027 Sujie Review: Annual Plans from CNY 88 and IEPL Positioning
 Sujie is positioned as a recurring-plan service with a CNY 25 monthly entry tier and an CNY 88 annual trial package. Public material promotes IEPL and a broad range of billing terms.
 
 Its limits are equally important: no universal subscription, no listed Telegram group, and no one-time plan. Users who expect to paste one URL into arbitrary third-party clients should resolve device compatibility before paying.
 
 Website: [speedworld.cc](https://ermaozi01.speedworldaff.cc/#/register?code=SLWrHAPx)
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ## Short conclusion and scope
 
@@ -7376,7 +7380,7 @@ These general guides help explain common clients, but Sujie's lack of a universa
 
 ## More proxy reviews
 
-* [2026 recommendations](/en/posts/vpn/)
+* [2027 recommendations](/en/posts/vpn/)
 * [Popular services overview](/en/airport/)
 
 ## Frequently asked questions {#faq}
@@ -7597,7 +7601,7 @@ Verify real usable bandwidth, current regions, device and sharing rules, support
 | iOS | [Shadowrocket setup](/en/article/z747kgjd/) |
 | Windows and macOS | [Clash Verge setup](/en/article/0gematwc/) |
 
-Compare it in the [2026 proxy-service review list](/en/posts/vpn/) and see [How to Identify a Route Type](/en/article/r50bpg9j/).
+Compare it in the [2027 proxy-service review list](/en/posts/vpn/) and see [How to Identify a Route Type](/en/article/r50bpg9j/).
 
 ::: info
 This page is a dated technical and purchasing record. Follow the laws and service terms that apply to you.
@@ -8080,7 +8084,7 @@ Resolve the two domain references, check protocol compatibility and plan terms, 
 | iOS | [Shadowrocket setup](/en/article/z747kgjd/) |
 | Windows and macOS | [Clash Verge setup](/en/article/0gematwc/) |
 
-Compare it in the [2026 proxy-service review list](/en/posts/vpn/) and see [How to Identify a Route Type](/en/article/r50bpg9j/).
+Compare it in the [2027 proxy-service review list](/en/posts/vpn/) and see [How to Identify a Route Type](/en/article/r50bpg9j/).
 
 ::: info
 This page is a dated technical and purchasing record. Follow the laws and service terms that apply to you.
@@ -8159,10 +8163,12 @@ description: >-
   Xingdao Meng prices, IEPL and IPLC terminology, one-time traffic, payment
   methods, test samples, client setup, and purchase risks.
 ---
-# 2026 Xingdao Meng Review: CNY 16 for 100GB and Dedicated-Line Claims
+# 2027 Xingdao Meng Review: CNY 16 for 100GB and Dedicated-Line Claims
 [Xingdao Meng](https://vip06.xdmaffvip.com/#/?code=O9Q9H6VY) promotes dedicated lines using Trojan and Shadowsocks, streaming and AI-service access, and plans from CNY 16 for 100GB. The source alternates between the route labels IEPL and IPLC; buyers should ask which route actually applies to each node.
 
 Website: [https://vip06.xdmaffvip.com](https://vip06.xdmaffvip.com/#/?code=O9Q9H6VY)
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ## Contents
 
@@ -8273,7 +8279,7 @@ The provider markets the service for online stores, livestreaming, multi-region 
 
 ## More proxy reviews
 
-* [2026 proxy-service recommendations](/en/posts/vpn/)
+* [2027 proxy-service recommendations](/en/posts/vpn/)
 * [Popular budget services](/en/airport/)
 
 ## Frequently asked questions {#faq}
@@ -8634,7 +8640,7 @@ description: >-
   developer, install it on iPhone or iPad, import a subscription, and
   troubleshoot.
 ---
-# Shadowrocket Download, Installation, and Subscription Guide (2026)
+# Shadowrocket Download, Installation, and Subscription Guide (2027)
 Shadowrocket is a rule-based proxy client. **It does not supply servers or a proxy service.** You need a compatible subscription or server configuration to connect.
 
 **Official download: [Shadowrocket on the U.S. App Store](https://apps.apple.com/us/app/shadowrocket/id932747118).** The App Store listing checked on December 24, 2026 shows version **2.2.94**, a price of **US$2.99**, a minimum of iOS/iPadOS 15, and developer **Shadow Launch Technology Limited**. Store availability and prices can change; use your account's current checkout information.
@@ -8813,8 +8819,10 @@ description: >-
   Shanshui Cloud's monthly and one-time plans, device limits, payment methods,
   routing claims, setup, and evidence gaps.
 ---
-# 2026 Shanshui Cloud Review: Monthly Plans from CNY 14.99
+# 2027 Shanshui Cloud Review: Monthly Plans from CNY 14.99
 Shanshui Cloud presents a straightforward offer: inexpensive monthly entry, general-purpose subscriptions, and support for WeChat Pay and Alipay. It is best approached as a small trial rather than a service to purchase for several years without testing.
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ## Short conclusion
 
@@ -9356,7 +9364,7 @@ First ensure that a connection works, stays connected, and can switch nodes. Pur
 
 Starting points:
 
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [Proxy-service directory](/en/airport/)
 
 Two brands are not independent if they share the same operator or upstream resource. Verify the relationship where possible.
@@ -9390,7 +9398,7 @@ For an ordinary user, the more resilient choice was one primary service, one ind
 
 ## Related reading
 
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [Proxy-service directory](/en/airport/)
 * [How to Choose a Provider and Reduce Exit Risk](/en/article/choose-good-airport/)
 * [Clash Verge setup for Windows, Linux, and macOS](/en/article/0gematwc/)
@@ -9412,7 +9420,7 @@ description: >-
 # Asspp Guide: Switch App Store Accounts, Download Regional Apps, and Save IPA Files
 Downloading a U.S.-only app, a Japanese game, or an older version of an app normally requires changing App Store accounts or regions. **Asspp** is an open-source third-party tool designed to manage multiple Apple IDs, browse different App Store regions, download apps, and obtain IPA files without signing out of the device's main iCloud account.
 
-> 💡 Connecting to Apple's regional services may require a network route that can reach the relevant servers. See the [2026 proxy-service guide](/en/posts/vpn/) if the ordinary connection cannot reach them.
+> 💡 Connecting to Apple's regional services may require a network route that can reach the relevant servers. See the [2027 proxy-service guide](/en/posts/vpn/) if the ordinary connection cannot reach them.
 
 **Before installing:** The [official Asspp repository](https://github.com/Lakr233/Asspp) was archived on November 18, 2026. Existing versions are still listed under Releases, but re-signing a build will not fix a broken sign-in or download. If you only need to change regions, start with [Apple’s requirements for changing your account region](https://support.apple.com/en-us/118283).
 
@@ -9585,7 +9593,7 @@ Asspp needs an Apple ID for the target App Store region. See the [shared Apple I
 
 Apple's regional servers may not be reachable from every network. Related guides:
 
-* [2026 proxy-service selection guide](/en/posts/vpn/)
+* [2027 proxy-service selection guide](/en/posts/vpn/)
 * [Shadowrocket for iPhone](/en/article/z747kgjd/)
 * [Computer access guide](/en/blog/how-to-vpn-on-computer/)
 
@@ -9623,12 +9631,14 @@ description: >-
   CCYZ plan prices, its BGP and IEPL claims, a documented traffic inconsistency,
   sample tests, setup steps, and checks before buying.
 ---
-# 2026 CCYZ Review: CNY 15 IEPL Plans, Trial Traffic, and 5% Coupon
+# 2027 CCYZ Review: CNY 15 IEPL Plans, Trial Traffic, and 5% Coupon
 [CCYZ](https://xxyun.at/?code=HOWnn58c) advertises BGP transit plus IEPL routes, access to services such as Netflix, Disney+, and ChatGPT, 1GB of trial traffic, and a 5% coupon. Its historical lowest listed price was CNY 15 per month.
 
 There is an unresolved historical source inconsistency: the old headline and introduction said the entry plan contains 100GB, but the plan table and old structured FAQ said 150GB. Available public information does not establish the current quota. Neither figure is confirmed; use the actual allowance on the official checkout page before buying.
 
 Website: <https://xxyun.at/?code=HOWnn58c>
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ## Contents
 
@@ -9750,7 +9760,7 @@ CCYZ historically listed a CNY 15 entry price, advertised trial traffic, a liste
 
 ### More proxy reviews
 
-* [2026 proxy-service recommendations](/en/posts/vpn/)
+* [2027 proxy-service recommendations](/en/posts/vpn/)
 * [Popular budget proxy services](/en/airport/)
 
 ::: info Disclaimer
@@ -9872,10 +9882,10 @@ description: >-
   Compare official ChatGPT billing, mobile subscriptions, gift cards, virtual
   cards, shared accounts, and the third-party CZGPT purchase flow before paying.
 ---
-# ChatGPT Subscription Guide in 2026: Official Payment, App Stores, and CZGPT Risks
+# ChatGPT Subscription Guide in 2027: Official Payment, App Stores, and CZGPT Risks
 Paying for ChatGPT can be more difficult than using it. A payment may fail because of service-region eligibility, card issuance country, billing details, bank controls, app-store account rules, or fraud screening.
 
-This 2026 guide compares four routes: official web billing with a supported payment method, an official mobile-app subscription, shared accounts, and a third-party service called CZGPT. The third-party walkthrough is retained from the original article, but its marketing claims are clearly separated from independently verifiable facts.
+This 2027 guide compares four routes: official web billing with a supported payment method, an official mobile-app subscription, shared accounts, and a third-party service called CZGPT. The third-party walkthrough is retained from the original article, but its marketing claims are clearly separated from independently verifiable facts.
 
 ::: danger Check eligibility before payment
 OpenAI publishes a current list of [supported ChatGPT countries and territories](https://help.openai.com/en/articles/7947663-chatgpt-supported-countries). OpenAI warns that accessing or offering access outside that list may result in an account being blocked or suspended, and that payment methods from unsupported countries can also cause loss of service.
@@ -10404,7 +10414,7 @@ Prerequisites:
 
 * Windows, macOS, or Linux: [Install Clash Verge Rev](/en/article/0gematwc/)
 * Android: [Install Clash for Android](/en/article/eh8f4n86/)
-* Subscription: [2026 proxy-service guide](/en/posts/vpn/)
+* Subscription: [2027 proxy-service guide](/en/posts/vpn/)
 
 ## What Clash rules do
 
@@ -10702,7 +10712,7 @@ On iOS, see [Shadowrocket](/en/article/z747kgjd/) and the [Shadowrocket rules gu
 * [Computer Access Guide](/en/blog/how-to-vpn-on-computer/) · [Mobile Access Guide](/en/blog/how-to-vpn-on-mobile/)
 * [Clash Verge Rev](/en/article/0gematwc/) · [Clash for Android](/en/article/eh8f4n86/) · [Clash Verge Rev for macOS](/en/article/6vxkmmuh/)
 * [Shadowrocket](/en/article/z747kgjd/) · [Shadowrocket Rules](/en/blog/shadowrocket-rules-config/) · [Shared Apple IDs](/en/blog/freeappleid/)
-* [2026 Proxy-Service Guide](/en/posts/vpn/)
+* [2027 Proxy-Service Guide](/en/posts/vpn/)
 
 ---
 
@@ -10712,7 +10722,7 @@ description: >-
   Install Clash Mi on iPhone or iPad, import a Clash subscription, connect
   through TUN, and resolve common profile, memory, and permission errors.
 ---
-# Clash Mi for iOS: Installation, Subscription Import, and Troubleshooting (2026)
+# Clash Mi for iOS: Installation, Subscription Import, and Troubleshooting (2027)
 Clash Mi is a proxy client built around the `mihomo` core, also known as Clash Meta. It supports iOS, macOS, Android, and Windows and is distributed as open-source software at no charge. At the time of the source review, the author had used it as the primary mobile client for about a month and reported a clean interface, no intrusive advertising, reliable background refreshes, and stable connections.
 
 This guide follows four steps: download the client, import a subscription, connect, and troubleshoot common problems.
@@ -11552,7 +11562,7 @@ The source lists Trojan-compatible clients across Windows, macOS, Android, iOS, 
 | iOS | [Shadowrocket setup](/en/article/z747kgjd/) |
 | Windows and macOS | [Clash Verge setup](/en/article/0gematwc/) |
 
-Compare it in the [2026 proxy-service review list](/en/posts/vpn/) and see [How to Identify a Route Type](/en/article/r50bpg9j/).
+Compare it in the [2027 proxy-service review list](/en/posts/vpn/) and see [How to Identify a Route Type](/en/article/r50bpg9j/).
 
 ::: info
 This page is a dated technical and purchasing record. Follow the laws and service terms that apply to you.
@@ -11964,7 +11974,7 @@ The recorded CNY 15 entry price was low relative to its 128 GB allowance. Check 
 
 ## Related guides
 
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [How to choose a provider](/en/article/choose-good-airport/)
 * [How to buy and import a subscription](/en/article/jichang-subscription-guide/)
 
@@ -12223,7 +12233,7 @@ description: >-
   account data and prominent device-lock, privacy, update, and availability
   warnings.
 ---
-# Shared U.S. Apple IDs for App Store Downloads (2026)
+# Shared U.S. Apple IDs for App Store Downloads (2027)
 See the [shared account list and data timestamp](#shared-apple-id-pool) for the regions currently available. **Use shared accounts only inside the App Store, never in the device's Settings or iCloud.** A data update does not guarantee that an account will still work when you sign in.
 
 > 💡 To manage accounts for several App Store regions, see [Asspp, a third-party Apple ID manager](/en/blog/asspp-download-guide/). It cannot guarantee verification-free access, stable connections, or continued account availability. Read the [project's security notice](https://github.com/Lakr233/Asspp#-special-notice) and use only a secondary account you control; its unofficial communication method may stop working without a fix.
@@ -12408,7 +12418,7 @@ description: >-
   A practical guide to global AI, social, video, developer, and research
   services, with official links, privacy notes, and safer account practices.
 ---
-# What Can You Do After Connecting? Useful Global Websites in 2026
+# What Can You Do After Connecting? Useful Global Websites in 2027
 Reaching the global internet is only the first step. The more useful question is how to find reliable information, learn new skills, work with international communities, and enjoy media without giving up your privacy or account security.
 
 This directory covers widely used AI, social, entertainment, developer, and academic services. Product availability, prices, and features vary by country and can change, so use each official link to verify the terms that apply to your account.
@@ -13106,10 +13116,12 @@ description: >-
   A fact-checked guide to Guangnian Ti's plans, IEPL/Trojan claims, supported
   apps, refund claim, and important checks before buying.
 ---
-# 2026 Guangnian Ti Review: CNY 18 for 110GB on IEPL/Trojan Lines
+# 2027 Guangnian Ti Review: CNY 18 for 110GB on IEPL/Trojan Lines
 [Guangnian Ti](https://ermaozi02.gntvipaff.cc/#/?code=FSEQIfPr) is promoted as a Singapore-operated service using IEPL, Trojan, and Shadowsocks lines. Its entry plan is CNY 18 for 110GB per month. This review separates the provider's claims from details that you should verify on your own connection.
 
 Official access link: [https://ermaozi02.gntvipaff.cc](https://ermaozi02.gntvipaff.cc/#/?code=FSEQIfPr)
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ## Contents
 
@@ -13217,7 +13229,7 @@ No. The provider promotes its IEPL lines and smooth 4K playback during 20:00–2
 
 ### More proxy reviews {#recommendations}
 
-* [2026 proxy-service recommendations](/en/posts/vpn/)
+* [2027 proxy-service recommendations](/en/posts/vpn/)
 * [Popular budget proxy services](/en/airport/)
 
 ## Conclusion
@@ -13375,7 +13387,7 @@ These guides apply only if the provider confirms that it offers a compatible sub
 | iOS | [Shadowrocket setup](/en/article/z747kgjd/) |
 | Windows and macOS | [Clash Verge setup](/en/article/0gematwc/) |
 
-Compare it in the [2026 proxy-service review list](/en/posts/vpn/) and read the [provider-selection guide](/en/article/choose-good-airport/) before committing to a longer billing period.
+Compare it in the [2027 proxy-service review list](/en/posts/vpn/) and read the [provider-selection guide](/en/article/choose-good-airport/) before committing to a longer billing period.
 
 ::: info
 This page is a dated technical and purchasing record. Follow the laws and service terms that apply to you.
@@ -13513,7 +13525,7 @@ The lower-risk path is to [start with the CNY 15 monthly tier](https://ss.grrnc.
 
 Related:
 
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [Budget provider list](/en/airport/)
 * [How to choose a provider](/en/article/choose-good-airport/)
 
@@ -13645,8 +13657,8 @@ description: >-
   A beginner guide to installing Clash Verge Rev on Windows or macOS, importing
   a proxy subscription, enabling the system proxy, and fixing common issues.
 ---
-# Computer Internet Access Guide for Windows and macOS (2026)
-This beginner guide explains how to configure proxy access on a Windows PC or Mac in 2026. It covers the basic terminology, Clash Verge Rev installation, subscription import, the system proxy, and common problems.
+# Computer Internet Access Guide for Windows and macOS (2027)
+This beginner guide explains how to configure proxy access on a Windows PC or Mac in 2027. It covers the basic terminology, Clash Verge Rev installation, subscription import, the system proxy, and common problems.
 
 ## Core concepts: client and subscription
 
@@ -13744,8 +13756,8 @@ description: >-
   A beginner guide to configuring proxy access on Android and iPhone, from
   installing Clash or Shadowrocket to importing a subscription and connecting.
 ---
-# Mobile Internet Access Guide for Android and iOS (2026)
-This beginner guide explains how to configure proxy access on Android phones, iPhones, and iPads in 2026. It covers client installation, subscription import, connection authorization, and common problems.
+# Mobile Internet Access Guide for Android and iOS (2027)
+This beginner guide explains how to configure proxy access on Android phones, iPhones, and iPads in 2027. It covers client installation, subscription import, connection authorization, and common problems.
 
 ## What you need
 
@@ -13840,10 +13852,12 @@ description: >-
   subscriptions and advertised discount, with original provider speed and
   platform tests.
 ---
-# 2026 Huanqiu Ti Review: CNY 22 for 120 GB Monthly and One-Time Data Packs
+# 2027 Huanqiu Ti Review: CNY 22 for 120 GB Monthly and One-Time Data Packs
 Huanqiu Ti lists monthly, annual and one-time data packages. Its explicitly quoted lowest monthly option is **Light at CNY 22/month with 120 GB/month and up to three simultaneous devices**. The provider gives **CNY 15.40/month** as a price after a 30% discount, but supplies no code or eligibility conditions. Universal subscriptions require **contacting support to obtain the link**, so confirm your client before choosing a plan.
 
 Purchase link: [View current Huanqiu Ti plans](https://ermaozi01.huanqiutiaff.com/#/?code=QIvL5wZs)
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ![Huanqiu Ti logo =640x640](https://image.ermao.net/images/blog/huanqiuti/20261002_152157-5f8e83.png)
 
@@ -13993,7 +14007,7 @@ These are general guides. Confirm the exact client compatibility and subscriptio
 * [iOS Shadowrocket guide](/en/article/z747kgjd/)
 * [Windows Clash setup](/en/article/0gematwc/)
 * [macOS Clash Verge Rev guide](/en/article/6vxkmmuh/)
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [Provider list](/en/airport/)
 
 ::: info Sources and affiliate disclosure
@@ -14009,10 +14023,12 @@ description: >-
   annual plan and no-expiry data packages, with practical plan-selection advice
   and purchase links.
 ---
-# 2026 Huanyu Cloud Plans: CNY 18 for 150 GB and Flexible Backup Data
+# 2027 Huanyu Cloud Plans: CNY 18 for 150 GB and Flexible Backup Data
 **Use it regularly? Start by comparing the CNY 18 monthly plan with 150 GB. Need a secondary connection? Look at the 1,000 GB no-expiry package.** Huanyu Cloud's recorded lineup combines monthly subscriptions, a small annual plan and packages consumed by total data, giving different options for regular and occasional use.
 
 The amounts below come from this site's existing plan records; **current prices, available plans and offers depend on checkout.** For a first purchase, consider the small monthly tier and check your connection before committing to more data.
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ![Huanyu Cloud logo =320x320](https://image.ermao.net/images/blog/huanyuyun/20260417_082505-079a0c.png)
 
@@ -14128,7 +14144,7 @@ These are general setup references; follow Huanyu Cloud's instructions for its e
 * [iOS Shadowrocket guide](/en/article/z747kgjd/)
 * [Windows Clash setup](/en/article/0gematwc/)
 * [macOS Clash Verge Rev guide](/en/article/6vxkmmuh/)
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [Provider list](/en/airport/)
 
 ::: info Sources and affiliate disclosure
@@ -14809,7 +14825,7 @@ Refresh the subscription, verify the plan has data, synchronize system time, tes
 | iOS | [Shadowrocket setup](/en/article/z747kgjd/) |
 | Windows and macOS | [Clash Verge setup](/en/article/0gematwc/) |
 
-Compare it in the [2026 proxy-service review list](/en/posts/vpn/) and see [How to Identify a Route Type](/en/article/r50bpg9j/).
+Compare it in the [2027 proxy-service review list](/en/posts/vpn/) and see [How to Identify a Route Type](/en/article/r50bpg9j/).
 
 ::: info
 This page is a dated technical and purchasing record. Follow the laws and service terms that apply to you.
@@ -15033,10 +15049,12 @@ description: >-
   Kuajie Cloud's recurring plans, unspecified quota resets, dedicated-line
   upgrade claim, universal subscriptions, and provider-supplied tests.
 ---
-# 2026 Kuajie Cloud Review: CNY 20 for 120GB and Dedicated-Line Claims
+# 2027 Kuajie Cloud Review: CNY 20 for 120GB and Dedicated-Line Claims
 According to provider-supplied material, Kuajie Cloud launched in 2026 and recently upgraded its network to what it calls “all dedicated-line routes.” The lowest recurring tier, Light Cloud Lite, is CNY 20 and lists 120GB. Other tiers list 300GB, 700GB, and 1,500GB with monthly, quarterly, and annual billing.
 
 Official link: [View Kuajie Cloud plans](https://vipermaozi.kuajieaff.com/#/?code=lPz0u1LR)
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ![Kuajie Cloud logo =1024x1024](https://image.ermao.net/images/blog/kuajiecloud-airport/20260728_105101-44d498.png)
 
@@ -15167,7 +15185,7 @@ Kuajie Cloud launched in 2026 and promotes a network-wide dedicated-line upgrade
 
 ## More proxy reviews
 
-* [2026 recommendations](/en/posts/vpn/)
+* [2027 recommendations](/en/posts/vpn/)
 * [Popular services overview](/en/airport/)
 * [How to choose a service](/en/article/choose-good-airport/)
 
@@ -15390,12 +15408,14 @@ description: >-
   per month, no-expiry plan availability, universal subscriptions, payments and
   provider-supplied VLESS speed results.
 ---
-# 2026 Liulian Cloud Review: CNY 24 for 140 GB Monthly and a CNY 96 Annual Plan
+# 2027 Liulian Cloud Review: CNY 24 for 140 GB Monthly and a CNY 96 Annual Plan
 Liulian Cloud's monthly plans start at **CNY 24 for 140 GB/month**, with 260 GB, 420 GB and 750 GB tiers above it. A smaller plan costs **CNY 96 per year with 60 GB each month**, equivalent to CNY 8/month but requiring the annual payment upfront. The provider lists universal subscriptions, Alipay and WeChat Pay, and supports no-expiry plans. No expiry does not mean unlimited data; check the current allowance and usage conditions.
 
 Purchase link: [View current Liulian Cloud plans](https://ermaozi01.liulianyunaff.com/#/?code=CqEkCAgo)
 
 Coupon code **`ll88`** offers **30% off, once per account**. Eligible plans, billing periods and an expiry date have not been supplied; confirm the discount and final amount at checkout.
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ![Liulian Cloud logo =864x864](https://image.ermao.net/images/blog/liulianyun/20261002_145634-18a112.png)
 
@@ -15513,7 +15533,7 @@ These are general setup references; follow Liulian Cloud's instructions for its 
 * [iOS Shadowrocket guide](/en/article/z747kgjd/)
 * [Windows Clash setup](/en/article/0gematwc/)
 * [macOS Clash Verge Rev guide](/en/article/6vxkmmuh/)
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [Provider list](/en/airport/)
 
 ::: info Sources and affiliate disclosure
@@ -15729,10 +15749,12 @@ description: >-
   Miaomiao Cloud's monthly, annual, and one-time plans, unclear quota rules,
   universal-subscription claim, payment methods, and missing evidence.
 ---
-# 2026 Miaomiao Cloud Review: CNY 14 for 128GB and One-Time Traffic
+# 2027 Miaomiao Cloud Review: CNY 14 for 128GB and One-Time Traffic
 According to material supplied by the provider, Miaomiao Cloud has operated for about four years and began as a free public-interest service. It now offers monthly plans, discounted annual plans, and one-time traffic packages. The lowest regular monthly plan is CNY 14 for 128GB. A CNY 79 annual plan lists 68GB, and the provider says universal subscriptions are supported.
 
 Official link: [Register and view Miaomiao Cloud plans](https://dl2.mmy8.com/#/register?code=jcr5CpCT)
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ![Miaomiao Cloud logo =640x640](https://image.ermao.net/images/blog/miaomiaoyun-airport/20260728_102306-7e2ba7.png)
 
@@ -15870,7 +15892,7 @@ Miaomiao Cloud's catalog spans CNY 14 monthly access, discounted annual plans, u
 
 ## More proxy reviews
 
-* [2026 recommendations](/en/posts/vpn/)
+* [2027 recommendations](/en/posts/vpn/)
 * [Popular services overview](/en/airport/)
 * [How to choose a service](/en/article/choose-good-airport/)
 
@@ -16064,7 +16086,7 @@ The lower-risk path is to [start with the CNY 20 monthly tier](https://hueue09.g
 
 Related:
 
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [How to choose a provider](/en/article/choose-good-airport/)
 * [How to buy and import a subscription](/en/article/jichang-subscription-guide/)
 
@@ -16390,10 +16412,12 @@ description: >-
   Runway's CNY 9.90 entry plan, recurring and one-time packages, speed limits,
   route claims, client support, and purchase checks.
 ---
-# 2026 Runway Review: Shadowsocks Plans from CNY 9.90 for 100GB
+# 2027 Runway Review: Shadowsocks Plans from CNY 9.90 for 100GB
 [Runway](https://www.runwayhz.com/#/register?code=RiIDywqb) offers recurring subscriptions and a one-time traffic package, ranging from light browsing to the provider's advertised 4K and 8K streaming use cases.
 
 Website: [https://www.runwayhz.com](https://www.runwayhz.com/#/register?code=RiIDywqb)
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ## Contents
 
@@ -16518,7 +16542,7 @@ Runway's main attraction is a CNY 9.90 entry plan and clearly separated traffic 
 
 ## Related reading {#related}
 
-* [2026 proxy-service recommendations](/en/posts/vpn/)
+* [2027 proxy-service recommendations](/en/posts/vpn/)
 * [How to choose a proxy service and avoid common traps](/en/article/choose-good-airport/)
 * [Subscription purchase and import guide](/en/article/jichang-subscription-guide/)
 
@@ -16534,7 +16558,7 @@ description: >-
   Import Shadowrocket rules, check the lazy profile’s proxy fallback, compare
   separate ad-blocking variants, and verify configuration updates and policies.
 ---
-# Configure Shadowrocket Rules for Split Routing and Domain Blocking (2026)
+# Configure Shadowrocket Rules for Split Routing and Domain Blocking (2027)
 Shadowrocket uses its selected routing mode and configuration to determine which requests are proxied, direct, or rejected. This guide imports `lazy_group.conf` for split routing and policy groups. The checked file does not enable advertising-blocking rules; separate upstream variants provide that feature.
 
 Rules can reduce unnecessary detours and inconsistent exit locations. They do **not** guarantee that a social-media account will never be restricted, that every ad will disappear, or that a streaming platform will accept the chosen IP.
@@ -16654,7 +16678,7 @@ Under Global Routing, **Proxy** mode can send local services through the selecte
 
 ### 2. Avoid unnecessary node changes
 
-Changing among several countries in a short period gives remote services a rapidly changing IP location. Choose a stable, suitable node and switch only when necessary. Node stability still depends on the provider; see the [2026 proxy-service guide](/en/posts/vpn/).
+Changing among several countries in a short period gives remote services a rapidly changing IP location. Choose a stable, suitable node and switch only when necessary. Node stability still depends on the provider; see the [2027 proxy-service guide](/en/posts/vpn/).
 
 ### 3. Confirm that updates still work
 
@@ -16685,7 +16709,7 @@ Use the steps above as a starting point, then inspect the actual matched rule wh
 * [Computer Access Guide for Windows and macOS](/en/blog/how-to-vpn-on-computer/)
 * [Shared U.S. Apple IDs](/en/blog/freeappleid/)
 * [Asspp Guide](/en/blog/asspp-download-guide/)
-* [2026 Proxy-Service Guide](/en/posts/vpn/)
+* [2027 Proxy-Service Guide](/en/posts/vpn/)
 
 ---
 
@@ -16696,10 +16720,12 @@ description: >-
   subscription limits, and provider-supplied speed and streaming tests
   explained.
 ---
-# 2026 Shandianshu Review: CNY 96 Annual Plan, VLESS Nodes and sd88 Discount
+# 2027 Shandianshu Review: CNY 96 Annual Plan, VLESS Nodes and sd88 Discount
 Shandianshu advertises VLESS and dedicated-line routing. Its entry plan costs **CNY 96 per year with 60 GB every 30 days**, equivalent to CNY 8 per month before discounts. The lowest plan actually billed monthly is **CNY 22 for 120 GB**. The provider supplies the new-user code **`sd88`** for 30% off. If it applies to the annual entry plan, the payment becomes CNY 67.20 per year, equivalent to CNY 5.60 per month; it is not a plan you can buy for one month at CNY 5.60.
 
 Purchase link: [View Shandianshu plans and the sd88 offer](https://ermaozi01.shandianshuaff.com/#/?code=QtJroVdY)
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ![Shandianshu logo =640x640](https://image.ermao.net/images/blog/shandianshu/20261001_135041-4c2552.png)
 
@@ -16822,7 +16848,7 @@ These are general setup references, not confirmation that Shandianshu supports e
 * [iOS Shadowrocket guide](/en/article/z747kgjd/)
 * [Windows Clash setup](/en/article/0gematwc/)
 * [macOS Clash Verge Rev guide](/en/article/6vxkmmuh/)
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [Provider list](/en/airport/)
 * [How to choose a provider](/en/article/choose-good-airport/)
 
@@ -16839,10 +16865,12 @@ description: >-
   new users (annual special excluded), subscription restrictions and
   provider-supplied tests.
 ---
-# 2026 Shenxing Review: CNY 96 Annual Plan, sx0077 Discount and VLESS Nodes
+# 2027 Shenxing Review: CNY 96 Annual Plan, sx0077 Discount and VLESS Nodes
 Shenxing advertises VLESS, enterprise private-network dedicated lines and its own client. Submitted plans range from **CNY 96/year with 60 GB each month** to **CNY 23 for 120 GB/month**, CNY 40 for 260 GB/month and CNY 72 for 520 GB/month. An account announcement checked January 1, 2027 lists **`sx0077`** for 20% off eligible new-user plans, **excluding the annual special**. No specific expiry date was listed. The preceding base prices are from October 2026 and need checking before purchase.
 
 Purchase link: [View Shenxing plans and the sx0077 offer](https://ermaozi01.shenxingaff.com/#/?code=5qNkAEW4)
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ![Shenxing logo =1254x1254](https://image.ermao.net/images/blog/shenxing/20261002_151120-6c8096.png)
 
@@ -17006,7 +17034,7 @@ These are general setup references, not proof that Shenxing supports every versi
 * [iOS Shadowrocket guide](/en/article/z747kgjd/)
 * [Windows Clash setup](/en/article/0gematwc/)
 * [macOS Clash Verge Rev guide](/en/article/6vxkmmuh/)
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [Provider list](/en/airport/)
 
 ::: info Sources and affiliate disclosure
@@ -17111,7 +17139,7 @@ description: >-
   Plan an OpenWrt main-router or side-router setup, secure the device, configure
   IPv4 and IPv6 deliberately, add a proxy client, and test failover and DNS.
 ---
-# OpenWrt Side-Router Guide for a Whole-Home Proxy (2026)
+# OpenWrt Side-Router Guide for a Whole-Home Proxy (2027)
 A dedicated OpenWrt device can route selected phones, televisions, computers, and game consoles through a proxy without installing a client on every endpoint. It also becomes a critical part of the home network, so configuration, updates, DNS, IPv6, and recovery deserve more attention than the “plug it in and everything works” description often suggests.
 
 You only need one Apple TV connected? Check the [tvOS client steps](/en/blog/HyperOrbit/#apple-tv) and make sure your App Store region and subscription are compatible before changing the home network. For multiple devices, choose the main-router or side-router layout below.
@@ -17233,7 +17261,7 @@ Before importing a subscription:
 4. verify architecture and OpenWrt-version compatibility;
 5. understand whether the package uses firewall redirects, TProxy, policy routing, or another mode.
 
-For a provider subscription, use the [2026 proxy-service review guide](/en/posts/vpn/) and begin with the smallest monthly plan. A subscription URL is a credential; do not paste it into an unknown converter or screenshot it.
+For a provider subscription, use the [2027 proxy-service review guide](/en/posts/vpn/) and begin with the smallest monthly plan. A subscription URL is a credential; do not paste it into an unknown converter or screenshot it.
 
 ### PassWall example
 
@@ -17408,12 +17436,14 @@ description: >-
   SuiBian Cloud plan prices, BGP and IEPL claims, speed and device limits,
   one-time traffic, test samples, and checks before buying.
 ---
-# 2026 SuiBian Cloud Review: CNY 10 for 68GB and BGP/IEPL Claims
+# 2027 SuiBian Cloud Review: CNY 10 for 68GB and BGP/IEPL Claims
 [SuiBian Cloud](https://wcnm.one/register?code=YZxHwCws) promotes multi-carrier BGP return routing and dedicated nodes in Hong Kong, Singapore, the United States, and Japan. Its headline plan is CNY 10 per month for 68GB.
 
 [Open the SuiBian Cloud website](https://wcnm.one/register?code=YZxHwCws)
 
 The provider advertises support across iOS, Android, Windows, macOS, and routers, with plan-specific traffic and device limits.
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ## Contents
 
@@ -17507,7 +17537,7 @@ Yes: 100GB for CNY 28 and 288GB for CNY 68 in the source table. Confirm account-
 
 ## More proxy reviews
 
-* [2026 recommendations](/en/posts/vpn/)
+* [2027 recommendations](/en/posts/vpn/)
 * [Popular budget services](/en/airport/)
 
 ## Client guides {#client-usage}
@@ -17535,10 +17565,12 @@ description: >-
   2026-02-24 prices and test records. Current prices and one-time availability
   remain unverified.
 ---
-# 2026 SuperBiu Review: Price Changes, CN2 Entrances and Historical Tests
+# 2027 SuperBiu Review: Price Changes, CN2 Entrances and Historical Tests
 [SuperBiu](https://biubiux.online/#/register?code=BasmsULb) review update: the provider has announced higher plan prices, lower traffic multipliers, and changes to its entrance routing and protocol. Historical price tables and test records are retained for comparison; current prices, availability and performance need checking.
 
 Website: [https://biubiux.online](https://biubiux.online/#/register?code=BasmsULb)
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ::: warning Source review: 2026-10-09
 This update reviewed public provider notices only. No new purchase or performance test was conducted, and the page update date is not a test date. The price tables below come from the 2026-02-24 version of this article and are not current quotes.
@@ -17710,7 +17742,7 @@ SuperBiu has announced changes to prices, node multipliers, entrance routing and
 
 ## More proxy reviews
 
-* [2026 proxy-service recommendations](/en/posts/vpn/)
+* [2027 proxy-service recommendations](/en/posts/vpn/)
 * [Popular budget proxy services](/en/airport/)
 
 ::: info Disclaimer
@@ -17725,7 +17757,7 @@ description: >-
   Register and secure Telegram, understand cloud and Secret Chats, manage
   sessions and phone-number privacy, and use groups, channels, bots, and files.
 ---
-# Telegram Registration, Privacy, and Beginner's Guide for 2026
+# Telegram Registration, Privacy, and Beginner's Guide for 2027
 This beginner's guide covers Telegram registration, privacy settings, groups, channels, bots, cross-device sync, and account security. Interface details and verification methods can vary by app version, country, carrier, and account, so follow the prompts shown by the current official client.
 
 ## What is Telegram?
@@ -18222,7 +18254,7 @@ Refresh the subscription, confirm remaining data, synchronize system time, and t
 | iOS | [Shadowrocket setup](/en/article/z747kgjd/) |
 | Windows and macOS | [Clash Verge setup](/en/article/0gematwc/) |
 
-Compare it in the [2026 proxy-service review list](/en/posts/vpn/) and [provider-selection guide](/en/article/choose-good-airport/).
+Compare it in the [2027 proxy-service review list](/en/posts/vpn/) and [provider-selection guide](/en/article/choose-good-airport/).
 
 ::: info
 This page is a dated technical and purchasing record. Follow the laws and service terms that apply to you.
@@ -18835,7 +18867,7 @@ The provider and source test report access to several services. Test the exact p
 * [Clash Verge for Windows, Linux, and macOS](/en/article/0gematwc/)
 * [Shadowrocket for iPhone and iPad](/en/article/z747kgjd/)
 
-See the [2026 proxy-service review list](/en/posts/vpn/) and [provider-selection guide](/en/article/choose-good-airport/) for comparisons.
+See the [2027 proxy-service review list](/en/posts/vpn/) and [provider-selection guide](/en/article/choose-good-airport/) for comparisons.
 
 ::: info
 This page is a dated technical and purchasing record, not a guarantee of continued service or platform access. Follow the laws and service terms that apply to you.
@@ -18849,7 +18881,7 @@ description: >-
   WaveNet's VLESS and BGP claims, custom-client approach, monthly and one-time
   plans, lack of a standard universal subscription, and setup risks.
 ---
-# 2026 WaveNet Review: VLESS, Custom Apps, and Plans from CNY 30
+# 2027 WaveNet Review: VLESS, Custom Apps, and Plans from CNY 30
 WaveNet promotes VLESS, BGP multi-route scheduling, dedicated exits, and its own custom client. Its plans cover basic browsing, video, remote work, business use, and dedicated IP addresses.
 
 The custom client may help beginners who do not want to configure Clash, Shadowrocket, or sing-box manually. Experienced users are told that third-party client workflows are available, but the provider **does not offer a standard universal subscription**. Confirm the exact import process for your device before buying.
@@ -18857,6 +18889,8 @@ The custom client may help beginners who do not want to configure Clash, Shadowr
 The lowest monthly tier is CNY 30 for 150GB. An annual tier and several one-time traffic packages are also listed.
 
 **Registration link: [Open WaveNet](https://ermaozi01.wavenetaff.com/#/?code=hghwewpc)**
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ## Overview
 
@@ -18992,7 +19026,7 @@ WaveNet's distinguishing points are VLESS, a custom client, high-traffic tiers, 
 
 ## More proxy reviews
 
-* [2026 recommendations](/en/posts/vpn/)
+* [2027 recommendations](/en/posts/vpn/)
 * [Popular services overview](/en/airport/)
 * [How to choose a service](/en/article/choose-good-airport/)
 
@@ -20443,7 +20477,7 @@ Open the XSUS help center and use its online chat.
 | iOS | [Shadowrocket setup](/en/article/z747kgjd/) |
 | Windows and macOS | [Clash Verge setup](/en/article/0gematwc/) |
 
-Compare it in the [2026 proxy-service review list](/en/posts/vpn/) and [provider-selection guide](/en/article/choose-good-airport/).
+Compare it in the [2027 proxy-service review list](/en/posts/vpn/) and [provider-selection guide](/en/article/choose-good-airport/).
 
 ---
 
@@ -20532,7 +20566,7 @@ The provider's personal-use rule means “ten devices” should not be interpret
 | Windows | Clash Verge Rev | [Windows setup](/en/article/0gematwc/) |
 | macOS | Clash Verge or a compatible client | [Desktop setup](/en/article/0gematwc/) |
 
-Compare it with the [2026 proxy-service review list](/en/posts/vpn/) and the [provider-selection checklist](/en/article/choose-good-airport/).
+Compare it with the [2027 proxy-service review list](/en/posts/vpn/) and the [provider-selection checklist](/en/article/choose-good-airport/).
 
 ::: info
 This page is a dated technical and purchasing record. Follow the laws and service terms that apply to you.
@@ -21062,10 +21096,12 @@ description: >-
   Yingzi Cloud plan prices, public-cloud transit claims, one-time packages,
   client setup, evidence limits, and checks to make before buying.
 ---
-# 2026 Yingzi Cloud Review: Public-Cloud Transit and One-Time Plans
+# 2027 Yingzi Cloud Review: Public-Cloud Transit and One-Time Plans
 [Yingzi Cloud](https://www.yingzi01.com/register?code=TYHpo13G) promotes overseas public-cloud transit, with GCP, AWS, and Azure entry points, AnyTLS and Hysteria2, general-purpose subscriptions, and one-time packages. Its prices are not the lowest in the market, but the range may suit people who want a straightforward trial before committing.
 
 The evidence boundary matters: this review mainly relies on the provider's website, price list, and supplied screenshots. Speed and access claims have not been established through extensive independent, long-term testing. If you require a service with a large public test record and mature community discussion, do not treat Yingzi Cloud as a blind purchase.
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ## Short conclusion and scope
 
@@ -21153,7 +21189,7 @@ Begin with one device. Once the subscription works and your usual services pass 
 
 * [Guangsu Cloud review](/en/blog/guangsuyun/)
 * [All proxy-service reviews](/en/posts/vpn/)
-* [Popular proxy services for 2026](/en/airport/)
+* [Popular proxy services for 2027](/en/airport/)
 * [All proxy-service reviews](/en/posts/vpn/)
 
 ## Frequently asked questions {#faq}
@@ -21185,10 +21221,12 @@ description: >-
   its public plans, client support, reachable website status, and points to
   verify before purchase.
 ---
-# 2026 Yinyun Review: Custom App and Universal Subscription Modes
+# 2027 Yinyun Review: Custom App and Universal Subscription Modes
 Yinyun offers a custom app and universal subscriptions. On October 1, 2026, its original website entry was reachable and selected among several alternative access routes. This site has removed Yinyun from its shutdown and risk-warning lists. The change means it is no longer classified as a shutdown warning; it does not guarantee future availability, route quality, or long-term operation.
 
 Official entry: [View current Yinyun plans](https://wkacc.xyz/?code=db949e40)
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ## Provider information
 
@@ -21271,7 +21309,7 @@ Yinyun's main distinction is its custom-app and universal-subscription modes. It
 * [Android Clash guide](/en/article/eh8f4n86/)
 * [iOS Shadowrocket guide](/en/article/z747kgjd/)
 * [Windows Clash setup](/en/article/0gematwc/)
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 
 ::: info Source note
 This article organizes the provider's public pages and this site's historical material. Plans, offers, routes, and client support can change. Verify the official page and follow applicable law.
@@ -21402,7 +21440,7 @@ Given its short operating history, the lower-risk path is to [start with the CNY
 
 Related:
 
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [Budget provider list](/en/airport/)
 * [How to choose a provider](/en/article/choose-good-airport/)
 
@@ -21772,18 +21810,18 @@ This page translates and qualifies a July 2025 allegation. Screenshots and a soc
 ---
 url: /en/posts/vpn/index.md
 description: >-
-  Compare 2026 proxy-service prices, monthly and non-expiring plans, Clash and
+  Compare 2027 proxy-service prices, monthly and non-expiring plans, Clash and
   Shadowrocket compatibility, full reviews, and shutdown risks. Start with a
   short plan.
 ---
-# 2026 Proxy-Service and VPN Reviews: Prices, Subscriptions, and Risks
-![2026 proxy-service guide and reviews =1814x352](https://image.ermao.net/images/posts/vpn/20260315_110648-5171d6.png)
+# 2027 Proxy-Service and VPN Reviews: Prices, Subscriptions, and Risks
+![2027 proxy-service guide and reviews =1814x352](https://image.ermao.net/images/posts/vpn/20260315_110648-5171d6.png)
 
 Start with three checks: **the actual payment, client compatibility, and performance on your own network**. This page collects plans, subscription compatibility, full reviews, and risk records. The default order reflects this site’s affiliate partnership performance, not tested speed or reliability.
 
 Jump to the [plan comparison](#airport-comparison), [pre-payment checks](#before-payment), [offers and trials](#offers), [Shadowrocket / Clash Mi subscriptions](#ios-subscription), or [budget and non-expiring plan filter](/en/airport/). If you already have a working subscription, check its format and expiry before buying another.
 
-If proxy subscriptions, Clash nodes, Shadowrocket, and standard subscription formats are new to you, begin with [2026 Proxy-Subscription Guide: Buying and Importing Clash Nodes](/en/article/jichang-subscription-guide/). Understanding the relationship among a provider, VPN, client, and node will make plan selection easier.
+If proxy subscriptions, Clash nodes, Shadowrocket, and standard subscription formats are new to you, begin with [2027 Proxy-Subscription Guide: Buying and Importing Clash Nodes](/en/article/jichang-subscription-guide/). Understanding the relationship among a provider, VPN, client, and node will make plan selection easier.
 
 The editorial update date appears at the top of this page; it does not mean every plan and service was verified on that day. Reviews aim to record peak-hour stability, plan prices, node availability, support responses, and subscription compatibility. When a complete test environment is unavailable, the article labels the information as a document-based review or preliminary experience instead of presenting provider marketing as an independent test. See the [review methodology](/en/review-methodology/) for evidence standards and the [affiliate disclosure](/en/affiliate-disclosure/) for commercial relationships.
 
@@ -21876,7 +21914,7 @@ If you arrived from the shared Apple ID page, **the account downloads the app; a
 
 ## How providers are selected for review
 
-Readers frequently ask for reviews of specific providers. These are selection preferences, not verified properties of every listing; see [How to Choose a Proxy Service in 2026: Risk and Shutdown Warnings](/en/article/choose-good-airport/) for the detailed guide.
+Readers frequently ask for reviews of specific providers. These are selection preferences, not verified properties of every listing; see [How to Choose a Proxy Service in 2027: Risk and Shutdown Warnings](/en/article/choose-good-airport/) for the detailed guide.
 
 * Prefer verifiable operating history. Two years is a selection preference, not an inclusion requirement or a safety guarantee; new providers and providers with unknown history are also listed for comparison.
 * A website that intended users can access and payment methods they can use.
@@ -21897,7 +21935,7 @@ The following dimensions guide further verification. Inclusion and list position
 | Client compatibility | Clash, Shadowrocket, V2RayNG, and standard subscriptions | Determines whether Windows, macOS, Android, and iOS can all be used |
 | Risk signals | Ticket response, group status, website availability, and operating history | Helps reduce shutdown and prolonged-loss-of-contact risk |
 
-## 2026 proxy-service comparison {#airport-comparison}
+## 2027 proxy-service comparison {#airport-comparison}
 
 ::: warning
 Use a current client: [Android](/en/article/eh8f4n86/), [iOS](/en/blog/clashmi/), or [Windows](/en/article/0gematwc/).
@@ -22061,7 +22099,7 @@ After connecting, test several independent services:
 
 ## Frequently asked questions
 
-### How should I choose a more reliable proxy service in 2026?
+### How should I choose a more reliable proxy service in 2027?
 
 Prioritize providers with a longer operating history, standard subscription support, reachable ticket or group support, stable peak-hour performance, and payment methods you can use. Start with a trial or monthly plan, then test YouTube, ChatGPT, Google, and GitHub before considering longer use.
 
@@ -22148,7 +22186,7 @@ Avoid buying a long plan immediately; prefer monthly or pay-as-you-go packages. 
 
 ***
 
-## How to avoid poor or risky providers in 2026
+## How to avoid poor or risky providers in 2027
 
 ### Warning signs of a shutdown
 
@@ -22212,7 +22250,7 @@ The main selection principles are:
 * **Private-route priority:** [SSOne](./2026/机场推荐ssone.md), [Edge-X](./2026/机场推荐edge-x.md), or [U1S1](./2026/机场推荐u1s1.md), aimed at peak-hour, remote-work, or lower-latency use.
 * **Backup services:** [Wangji Kuaiche](./2026/机场推荐网际快车.md), [Adaxi](./2025/机场推荐阿达西.md), or [Chongshangyunxiao](./2025/机场推荐冲上云霄.md), chosen for lower-priced or non-expiring data packages.
 
-If you are unsure how to choose, read [How to Choose a Proxy Service in 2026: Risk and Shutdown Warnings](/en/article/choose-good-airport/), which covers routes, testing, and shutdown indicators.
+If you are unsure how to choose, read [How to Choose a Proxy Service in 2027: Risk and Shutdown Warnings](/en/article/choose-good-airport/), which covers routes, testing, and shutdown indicators.
 
 There is no perfect VPN or proxy service—only a service that fits a particular need and risk tolerance. Check this site's latest updates before purchasing or renewing.
 
@@ -22302,7 +22340,7 @@ As of July 1, 2026, CAC had been added to this site's watch list for providers u
 **Shutdown risk alert:** Existing CAC users should stop renewing or adding credit and preserve payment, subscription, and communication records.
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 ## Latest CAC update (July 1, 2026)
@@ -22386,7 +22424,7 @@ Since April 2026, Crelay has experienced widespread node failures and prolonged 
 **Shutdown risk alert:** Stop purchasing and renewing.
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 ## Latest Crelay update (April 10, 2026)
@@ -22463,7 +22501,7 @@ DlerCloud's shutdown was confirmed on February 26, 2026.
 :::
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 ## Evidence confirming the DlerCloud shutdown
@@ -22512,7 +22550,7 @@ description: >-
   A continuously updated list of proxy services that shut down or triggered
   high-risk alerts in 2025–2026, with dates, warning signs, and evidence pages.
 ---
-# ⚠️ 2025–2026 Proxy-Service Shutdown and Risk List
+# ⚠️ 2027 Proxy-Service Shutdown and Historical Risk List
 This page lists proxy services that shut down, or showed a high likelihood of shutting down, during 2025 and 2026. It is compiled from this site's tracking records as a quick reference for avoiding known risks.
 
 > **Overview:** As operating conditions have tightened and data centers have more strictly removed proxy infrastructure, many services have recently gone offline or lost contact with users. This page continuously tracks services that shut down or showed extremely high risk in 2025–2026. It includes the date each case was identified, signs of service failure, and links to the evidence page. Check this list before purchasing or renewing any service.
@@ -22636,7 +22674,7 @@ If a report is disputed or appears inaccurate, this site will contact the person
 
 No proxy service is guaranteed never to shut down. Compare several options before buying and limit the amount paid in advance. The guide below lists services with relatively longer operating histories and more established reputations:
 
-**[View the 2025–2026 Proxy-Service Guide](/en/posts/vpn/)**
+**[View the 2027 Proxy-Service Guide](/en/posts/vpn/)**
 
 ---
 
@@ -22703,7 +22741,7 @@ This wording reflects the evidence available to the source article; it does not 
 
 ## Further reading
 
-* [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/)
+* [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/)
 * [Proxy-Service Selection and Risk Guide](/en/posts/vpn/)
 
 ---
@@ -22722,7 +22760,7 @@ By April, the service was reportedly offline almost all day, and its dedicated a
 **High-risk alert:** Stop renewing and making new purchases. Migrate essential traffic and limit further losses.
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 ## Lray incident timeline
@@ -22796,7 +22834,7 @@ As of July 1, 2026, multiple users had reported unreachable Naiyun support, fail
 **Confirmed shutdown:** Existing users should stop renewing or adding credit and preserve subscription, plan, payment, and communication records.
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 ## Latest Naiyun update (July 1, 2026)
@@ -22916,7 +22954,7 @@ As of July 1, 2026, users had repeatedly reported route failures, inaccessible w
 **Shutdown risk alert:** Existing users should immediately stop renewing or adding account credit. Preserve screenshots of payment records, support tickets, conversations, and subscription status first.
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 ## Latest OKAC shutdown-risk update (July 1, 2026)
@@ -23045,7 +23083,7 @@ By April 10, 2026, all Renzhe Cloud nodes had reportedly disconnected after almo
 **High-risk notice:** Stop purchasing and renewing.
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 ## Latest Renzhe Cloud update (April 10, 2026)
@@ -23120,7 +23158,7 @@ Beginning April 3, 2026, every SugarHoney server was offline and support tickets
 **High-risk alert:** stop purchasing and renewing the service immediately.
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 ***
@@ -23187,7 +23225,7 @@ Since early 2026, Xiaohuojian has experienced widespread route failures, latency
 **High-risk alert:** Stop purchasing and renewing.
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 ## Analysis of Xiaohuojian's shutdown risk
@@ -23255,7 +23293,7 @@ From December 1, 2025, many Xiaoniu Cloud nodes failed and support became unreac
 **Moderate-risk alert:** Exercise caution and avoid renewing until the problems are resolved and independently verified.
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 ***

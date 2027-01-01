@@ -1,7 +1,7 @@
 ---
 url: /article/anytls-guide/index.md
 description: >-
-  2026年 AnyTLS 协议完整指南：从协议原理、填充机制、会话管理到 sing-box
+  2027年 AnyTLS 协议完整指南：从协议原理、填充机制、会话管理到 sing-box
   服务端部署、Windows/macOS/Linux/Android/iOS 客户端配置与常见问题排查，帮助你快速上手 AnyTLS。
 ---
 如果你正在找「AnyTLS 协议怎么用」，这篇可以直接当实战手册：先讲清 AnyTLS 是什么、和其他代理协议有什么差异，再一步步完成 sing-box 服务端部署与多平台客户端配置，最后给出常见报错和排查思路，方便你少踩坑、快速落地。

@@ -88,7 +88,7 @@ Provider quality can change quickly. Buy a trial or the lowest monthly tier firs
 
 Annual, multi-year, and “lifetime” plans concentrate risk. Be especially cautious when a service suddenly launches an implausibly cheap lifetime promotion while muting its group or ignoring tickets.
 
-See [How to Choose a Proxy Service in 2026](/en/article/choose-good-airport/) for the full risk checklist.
+See [How to Choose a Proxy Service in 2027](/en/article/choose-good-airport/) for the full risk checklist.
 
 ### 2. Prefer an exportable, standard subscription
 
@@ -200,7 +200,7 @@ Stop renewing when several of these appear:
 * tickets unanswered for more than 48 hours;
 * repeated domain changes without clear notice.
 
-See the [2025–2026 Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/).
+See the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/).
 
 ## 9. Can a free provider serve as the primary connection?
 
@@ -268,8 +268,8 @@ This is a legal and policy question whose answer can change and depends on the f
 
 ## Related reading
 
-* [2026 Proxy-Service Selection and Review Guide](/en/posts/vpn/)
-* [How to Choose a Proxy Service in 2026](/en/article/choose-good-airport/)
+* [2027 Proxy-Service Selection and Review Guide](/en/posts/vpn/)
+* [How to Choose a Proxy Service in 2027](/en/article/choose-good-airport/)
 * [Clash Verge Rev for Windows, Linux, and macOS](/en/article/0gematwc/)
 * [Clash Meta for Android](/en/article/eh8f4n86/)
 * [Clash Mi for iOS](/en/blog/clashmi/)

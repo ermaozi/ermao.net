@@ -6,7 +6,7 @@ description: >-
 ---
 Paying for ChatGPT can be more difficult than using it. A payment may fail because of service-region eligibility, card issuance country, billing details, bank controls, app-store account rules, or fraud screening.
 
-This 2026 guide compares four routes: official web billing with a supported payment method, an official mobile-app subscription, shared accounts, and a third-party service called CZGPT. The third-party walkthrough is retained from the original article, but its marketing claims are clearly separated from independently verifiable facts.
+This 2027 guide compares four routes: official web billing with a supported payment method, an official mobile-app subscription, shared accounts, and a third-party service called CZGPT. The third-party walkthrough is retained from the original article, but its marketing claims are clearly separated from independently verifiable facts.
 
 ::: danger Check eligibility before payment
 OpenAI publishes a current list of [supported ChatGPT countries and territories](https://help.openai.com/en/articles/7947663-chatgpt-supported-countries). OpenAI warns that accessing or offering access outside that list may result in an account being blocked or suspended, and that payment methods from unsupported countries can also cause loss of service.

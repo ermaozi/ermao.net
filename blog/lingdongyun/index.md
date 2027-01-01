@@ -6,6 +6,8 @@ description: 灵动云机场怎么样？本文整理灵动云20元100GB起的周
 
 官方购买入口：[注册并查看灵动云套餐](https://ermaozi01.lingdongaff.com/#/?code=aJUlcAOo)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![灵动云机场 Logo =1022x552](https://image.ermao.net/images/blog/lingdongyun/20260723_121505-a742b5.png)
 
 ## 灵动云机场简介
@@ -109,7 +111,7 @@ description: 灵动云机场怎么样？本文整理灵动云20元100GB起的周
 
 ## 更多机场推荐
 
-* [2026 年最新机场推荐汇总](/posts/vpn/)
+* [2027 年最新机场推荐汇总](/posts/vpn/)
 * [如何选择 VPN 机场避坑指南](/article/choose-good-airport/)
 * [翻墙机场订阅与导入指南](/article/jichang-subscription-guide/)
 

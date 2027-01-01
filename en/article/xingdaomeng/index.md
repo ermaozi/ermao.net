@@ -8,6 +8,8 @@ description: >-
 
 Website: [https://vip06.xdmaffvip.com](https://vip06.xdmaffvip.com/#/?code=O9Q9H6VY)
 
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
+
 ## Contents
 
 * [Overview](#overview)
@@ -117,7 +119,7 @@ The provider markets the service for online stores, livestreaming, multi-region 
 
 ## More proxy reviews
 
-* [2026 proxy-service recommendations](/en/posts/vpn/)
+* [2027 proxy-service recommendations](/en/posts/vpn/)
 * [Popular budget services](/en/airport/)
 
 ## Frequently asked questions {#faq}

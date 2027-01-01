@@ -12,6 +12,8 @@ description: >-
 
 优惠码：`FapDSWLV`（首次充值可减 2 元）
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ## 目录
 
 * [🎯 迅达机场概览](#overview)
@@ -72,7 +74,7 @@ description: >-
 
 ## 🔗 更多机场推荐 {#more}
 
-* 🌟 [2026年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
+* 🌟 [2027年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
 * 💰 [热门便宜机场推荐](https://www.ermao.net/airport/)
 
 ***

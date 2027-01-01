@@ -6,6 +6,8 @@ description: 秒秒云机场怎么样？本文整理 14 元 128GB 月付套餐�
 
 官方购买入口：[注册并查看秒秒云套餐](https://dl2.mmy8.com/#/register?code=jcr5CpCT)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![秒秒云机场 Logo =640x640](https://image.ermao.net/images/blog/miaomiaoyun-airport/20260728_102306-7e2ba7.png)
 
 ## 秒秒云机场简介
@@ -146,7 +148,7 @@ description: 秒秒云机场怎么样？本文整理 14 元 128GB 月付套餐�
 
 ## 更多机场推荐
 
-* [2026 年最新机场推荐汇总](/posts/vpn/)
+* [2027 年最新机场推荐汇总](/posts/vpn/)
 * [热门机场速览](/airport/)
 * [如何选择机场](/article/choose-good-airport/)
 

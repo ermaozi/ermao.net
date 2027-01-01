@@ -4,6 +4,8 @@ description: 二猫云机场怎么样？本文整理20元100GB起步套餐、IPL
 ---
 二猫云是近期上线的新开机场，定位偏向“专线体验优先”的月付订阅服务，主打 IPLC/IEPL 线路与自研客户端。当前最低门槛为 20元/月 100GB，价格区间覆盖到 160元/月 800GB，更适合先小流量验证后再升级。
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ## 官网与注册
 
 ![二猫云机场Logo =256x256](https://image.ermao.net/images/blog/ermaoyun/20260414_104113-5bbd8b.png)
@@ -91,6 +93,6 @@ description: 二猫云机场怎么样？本文整理20元100GB起步套餐、IPL
 
 ## 延伸阅读
 
-* [2026年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
+* [2027年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
 
 * [热门便宜机场推荐](https://www.ermao.net/airport/)

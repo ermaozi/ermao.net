@@ -9,6 +9,8 @@ Shenxing advertises VLESS, enterprise private-network dedicated lines and its ow
 
 Purchase link: [View Shenxing plans and the sx0077 offer](https://ermaozi01.shenxingaff.com/#/?code=5qNkAEW4)
 
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
+
 ![Shenxing logo =1254x1254](https://image.ermao.net/images/blog/shenxing/20261002_151120-6c8096.png)
 
 ## Provider overview
@@ -171,7 +173,7 @@ These are general setup references, not proof that Shenxing supports every versi
 * [iOS Shadowrocket guide](/en/article/z747kgjd/)
 * [Windows Clash setup](/en/article/0gematwc/)
 * [macOS Clash Verge Rev guide](/en/article/6vxkmmuh/)
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [Provider list](/en/airport/)
 
 ::: info Sources and affiliate disclosure

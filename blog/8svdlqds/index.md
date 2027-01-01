@@ -8,6 +8,8 @@ description: >-
 
 官网地址：[https://aa.csmfby.com](https://aa.csmfby.com/?code=b9eUUu00)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![传送门机场logo =243x243](https://image.ermao.net/images/blog/8svdlqds/20260407_102504-14e480.png)
 
 ## 核心信息速览
@@ -104,7 +106,7 @@ description: >-
 
 ## 延伸阅读 {#related}
 
-* [2026年最新机场推荐汇总](/posts/vpn/)
+* [2027年最新机场推荐汇总](/posts/vpn/)
 * [如何选择VPN机场避坑指南](/article/choose-good-airport/)
 * [翻墙机场订阅指南：Clash节点购买、导入与机场推荐](/article/jichang-subscription-guide/)
 

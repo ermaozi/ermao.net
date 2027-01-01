@@ -51,7 +51,7 @@ This page contains an affiliate link. See the [affiliate disclosure](/en/affilia
 
 The screenshot is a time-specific observation rather than a continuing speed or availability commitment.
 
-Compare plans, route evidence, compatibility, and risk records in the [2026 proxy-service review guide](/en/posts/vpn/).
+Compare plans, route evidence, compatibility, and risk records in the [2027 proxy-service review guide](/en/posts/vpn/).
 
 ## Client setup
 

@@ -6,7 +6,7 @@ description: >-
 ---
 Downloading a U.S.-only app, a Japanese game, or an older version of an app normally requires changing App Store accounts or regions. **Asspp** is an open-source third-party tool designed to manage multiple Apple IDs, browse different App Store regions, download apps, and obtain IPA files without signing out of the device's main iCloud account.
 
-> 💡 Connecting to Apple's regional services may require a network route that can reach the relevant servers. See the [2026 proxy-service guide](/en/posts/vpn/) if the ordinary connection cannot reach them.
+> 💡 Connecting to Apple's regional services may require a network route that can reach the relevant servers. See the [2027 proxy-service guide](/en/posts/vpn/) if the ordinary connection cannot reach them.
 
 **Before installing:** The [official Asspp repository](https://github.com/Lakr233/Asspp) was archived on November 18, 2026. Existing versions are still listed under Releases, but re-signing a build will not fix a broken sign-in or download. If you only need to change regions, start with [Apple’s requirements for changing your account region](https://support.apple.com/en-us/118283).
 
@@ -179,7 +179,7 @@ Asspp needs an Apple ID for the target App Store region. See the [shared Apple I
 
 Apple's regional servers may not be reachable from every network. Related guides:
 
-* [2026 proxy-service selection guide](/en/posts/vpn/)
+* [2027 proxy-service selection guide](/en/posts/vpn/)
 * [Shadowrocket for iPhone](/en/article/z747kgjd/)
 * [Computer access guide](/en/blog/how-to-vpn-on-computer/)
 

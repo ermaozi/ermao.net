@@ -8,6 +8,8 @@ description: >-
 
 官方购买入口：[注册并查看隐形人套餐](https://varnexa.invisibleaff.com/#/?code=8q7IHM5V)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![隐形人机场 Logo =1024x559](https://image.ermao.net/images/blog/invisible-airport/20260728_145938-6f3344.png)
 
 ## 隐形人机场简介
@@ -140,7 +142,7 @@ description: >-
 
 ## 更多机场推荐
 
-* [2026 年最新机场推荐汇总](/posts/vpn/)
+* [2027 年最新机场推荐汇总](/posts/vpn/)
 * [热门机场速览](/airport/)
 * [如何选择机场](/article/choose-good-airport/)
 

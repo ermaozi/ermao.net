@@ -7,6 +7,8 @@ description: >-
 
 官网地址：<https://ddd.jichang.best>
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![瞬云机场logo =938x540](https://image.ermao.net/images/blog/shunyun/20260407_101246-ab75d9.png)
 
 ## 瞬云核心信息速览 {#overview}
@@ -129,7 +131,7 @@ A：可通过工单系统和在线客服联系，官方宣称 7x24 真人支持�
 
 ## 延伸阅读 {#related}
 
-* [2026年最新机场推荐汇总](/posts/vpn/)
+* [2027年最新机场推荐汇总](/posts/vpn/)
 * [如何选择VPN机场避坑指南](/article/choose-good-airport/)
 * [翻墙机场订阅指南：Clash节点购买、导入与机场推荐](/article/jichang-subscription-guide/)
 

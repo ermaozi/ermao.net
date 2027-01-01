@@ -6,6 +6,8 @@ description: 锦云机场怎么样？本文整理 6 元月付 50GB 起的小流�
 
 官方购买入口：[进入锦云官网查看套餐](https://jybdw1.wanhlj.com:8888/#/register?code=7pcmThto)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![锦云机场 Logo =1044x1044](https://image.ermao.net/images/blog/jinyun-airport/20260728_101501-807523.png)
 
 ## 锦云机场简介
@@ -139,7 +141,7 @@ description: 锦云机场怎么样？本文整理 6 元月付 50GB 起的小流�
 
 ## 更多机场推荐
 
-* [2026 年最新机场推荐汇总](/posts/vpn/)
+* [2027 年最新机场推荐汇总](/posts/vpn/)
 * [热门机场速览](/airport/)
 * [如何选择机场](/article/choose-good-airport/)
 

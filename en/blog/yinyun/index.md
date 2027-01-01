@@ -9,6 +9,8 @@ Yinyun offers a custom app and universal subscriptions. On October 1, 2026, its 
 
 Official entry: [View current Yinyun plans](https://wkacc.xyz/?code=db949e40)
 
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
+
 ## Provider information
 
 | Item | Recorded information |
@@ -90,7 +92,7 @@ Yinyun's main distinction is its custom-app and universal-subscription modes. It
 * [Android Clash guide](/en/article/eh8f4n86/)
 * [iOS Shadowrocket guide](/en/article/z747kgjd/)
 * [Windows Clash setup](/en/article/0gematwc/)
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 
 ::: info Source note
 This article organizes the provider's public pages and this site's historical material. Plans, offers, routes, and client support can change. Verify the official page and follow applicable law.

@@ -9,6 +9,8 @@ Shandianshu advertises VLESS and dedicated-line routing. Its entry plan costs **
 
 Purchase link: [View Shandianshu plans and the sd88 offer](https://ermaozi01.shandianshuaff.com/#/?code=QtJroVdY)
 
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
+
 ![Shandianshu logo =640x640](https://image.ermao.net/images/blog/shandianshu/20261001_135041-4c2552.png)
 
 ## Provider overview
@@ -130,7 +132,7 @@ These are general setup references, not confirmation that Shandianshu supports e
 * [iOS Shadowrocket guide](/en/article/z747kgjd/)
 * [Windows Clash setup](/en/article/0gematwc/)
 * [macOS Clash Verge Rev guide](/en/article/6vxkmmuh/)
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [Provider list](/en/airport/)
 * [How to choose a provider](/en/article/choose-good-airport/)
 

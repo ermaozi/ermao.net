@@ -123,7 +123,7 @@ Under Global Routing, **Proxy** mode can send local services through the selecte
 
 ### 2. Avoid unnecessary node changes
 
-Changing among several countries in a short period gives remote services a rapidly changing IP location. Choose a stable, suitable node and switch only when necessary. Node stability still depends on the provider; see the [2026 proxy-service guide](/en/posts/vpn/).
+Changing among several countries in a short period gives remote services a rapidly changing IP location. Choose a stable, suitable node and switch only when necessary. Node stability still depends on the provider; see the [2027 proxy-service guide](/en/posts/vpn/).
 
 ### 3. Confirm that updates still work
 
@@ -154,4 +154,4 @@ Use the steps above as a starting point, then inspect the actual matched rule wh
 * [Computer Access Guide for Windows and macOS](/en/blog/how-to-vpn-on-computer/)
 * [Shared U.S. Apple IDs](/en/blog/freeappleid/)
 * [Asspp Guide](/en/blog/asspp-download-guide/)
-* [2026 Proxy-Service Guide](/en/posts/vpn/)
+* [2027 Proxy-Service Guide](/en/posts/vpn/)

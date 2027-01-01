@@ -6,6 +6,8 @@ description: >-
 ---
 Shanshui Cloud presents a straightforward offer: inexpensive monthly entry, general-purpose subscriptions, and support for WeChat Pay and Alipay. It is best approached as a small trial rather than a service to purchase for several years without testing.
 
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
+
 ## Short conclusion
 
 At CNY 14.99 per month, Shanshui Cloud has a low testing cost. General subscriptions and one-time packages add flexibility.

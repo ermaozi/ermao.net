@@ -131,7 +131,7 @@ It is not recommended. A shared address may carry an abuse history and trigger a
 ## Further reading
 
 * [Proxy subscriptions: purchasing, importing, and avoiding common mistakes](/en/article/jichang-subscription-guide/)
-* [2026 proxy-service recommendations and reviews](/en/posts/vpn/)
+* [2027 proxy-service recommendations and reviews](/en/posts/vpn/)
 * [How to assess IPLC, IEPL, CN2, BGP, and public routes](/en/article/r50bpg9j/)
 
 ## Summary

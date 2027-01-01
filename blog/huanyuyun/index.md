@@ -7,6 +7,8 @@ description: >-
 
 下面的金额沿用本站已有套餐记录，方便比较；**实时价格、在售套餐与优惠以结算页为准。** 第一次购买，优先看看 18 元月付档，在自己的网络里用顺手后，再按实际流量升级。
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![寰宇云机场 Logo =320x320](https://image.ermao.net/images/blog/huanyuyun/20260417_082505-079a0c.png)
 
 ## 三种买法，先看哪种适合你
@@ -121,7 +123,7 @@ description: >-
 * [iOS Shadowrocket 使用教程](/article/z747kgjd/)
 * [Windows Clash 安装教程](/article/0gematwc/)
 * [macOS Clash Verge Rev 使用指南](/article/6vxkmmuh/)
-* [2026 年机场推荐汇总](/posts/vpn/)
+* [2027 年机场推荐汇总](/posts/vpn/)
 * [热门机场速览](/airport/)
 
 ::: info 资料与推广说明

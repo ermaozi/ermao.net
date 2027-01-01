@@ -7,6 +7,8 @@ description: >-
 
 老头VPN官网地址：[https://www.chattous.net](https://www.chattous.net/register?code=3OWtZ9Bi)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ## 目录
 
 * [🎯 老头VPN机场概览](#overview)
@@ -326,7 +328,7 @@ Features:
 
 ### 🏆 更多机场推荐
 
-* 🌟 [2026年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
+* 🌟 [2027年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
 * 💰 [热门便宜机场推荐](https://www.ermao.net/airport/)
 
 ## 📱 客户端下载与使用教程 {#client-usage}

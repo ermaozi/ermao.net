@@ -9,6 +9,8 @@ description: >-
 
 随便云支持 **全平台可用**，包括 iOS、Android、Windows、macOS 以及路由器。所有套餐均提供 **流量独享**，面板透明，节点状态实时可见。
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ## 目录
 
 * [🎯 随便云(SuiBian) 机场怎么样？概览与官网](#overview)
@@ -108,7 +110,7 @@ A: 有的。随便云提供 100G 和 288G 的不限时流量包，适合流量�
 
 ## 🏆 更多机场推荐 {#section-7}
 
-* 🌟 [2026年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
+* 🌟 [2027年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
 * 💰 [热门便宜机场推荐](https://www.ermao.net/airport/)
 
 ## 📱 客户端下载与使用教程 {#client-usage}

@@ -7,6 +7,8 @@ GW云洞由服务商称已运营约 3 年，主打“精选优质线路，畅享
 
 官方购买入口：[注册并查看 GW云洞套餐](https://ss.grrnc.com/#/register?code=CphE8F0s)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![GW云洞机场 Logo =1280x480](https://image.ermao.net/images/blog/gw-cloud-tunnel/20260826_092350-24a64b.png)
 
 ## GW云洞机场概览
@@ -127,7 +129,7 @@ GW云洞目前提供 15 元 100GB、20 元 300GB、35 元 600GB 和 50 元 1000G
 
 ## 更多机场推荐
 
-* [2026 年最新机场推荐汇总](/posts/vpn/)
+* [2027 年最新机场推荐汇总](/posts/vpn/)
 * [热门机场速览](/airport/)
 * [如何选择机场](/article/choose-good-airport/)
 

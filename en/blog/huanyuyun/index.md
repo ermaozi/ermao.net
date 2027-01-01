@@ -9,6 +9,8 @@ description: >-
 
 The amounts below come from this site's existing plan records; **current prices, available plans and offers depend on checkout.** For a first purchase, consider the small monthly tier and check your connection before committing to more data.
 
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
+
 ![Huanyu Cloud logo =320x320](https://image.ermao.net/images/blog/huanyuyun/20260417_082505-079a0c.png)
 
 ## Three ways to choose
@@ -123,7 +125,7 @@ These are general setup references; follow Huanyu Cloud's instructions for its e
 * [iOS Shadowrocket guide](/en/article/z747kgjd/)
 * [Windows Clash setup](/en/article/0gematwc/)
 * [macOS Clash Verge Rev guide](/en/article/6vxkmmuh/)
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [Provider list](/en/airport/)
 
 ::: info Sources and affiliate disclosure

@@ -10,6 +10,8 @@ description: >-
 
 The provider advertises support across iOS, Android, Windows, macOS, and routers, with plan-specific traffic and device limits.
 
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
+
 ## Contents
 
 * [Overview](#overview)
@@ -102,7 +104,7 @@ Yes: 100GB for CNY 28 and 288GB for CNY 68 in the source table. Confirm account-
 
 ## More proxy reviews
 
-* [2026 recommendations](/en/posts/vpn/)
+* [2027 recommendations](/en/posts/vpn/)
 * [Popular budget services](/en/airport/)
 
 ## Client guides {#client-usage}

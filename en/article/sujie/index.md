@@ -10,6 +10,8 @@ Its limits are equally important: no universal subscription, no listed Telegram 
 
 Website: [speedworld.cc](https://ermaozi01.speedworldaff.cc/#/register?code=SLWrHAPx)
 
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
+
 ## Short conclusion and scope
 
 ![Sujie website =1280x1106](https://image.ermao.net/images/article/sujie/20260601_161523-e997ac.png)
@@ -96,7 +98,7 @@ These general guides help explain common clients, but Sujie's lack of a universa
 
 ## More proxy reviews
 
-* [2026 recommendations](/en/posts/vpn/)
+* [2027 recommendations](/en/posts/vpn/)
 * [Popular services overview](/en/airport/)
 
 ## Frequently asked questions {#faq}

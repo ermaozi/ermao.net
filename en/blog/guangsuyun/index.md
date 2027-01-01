@@ -138,7 +138,7 @@ These guides apply only if the provider confirms that it offers a compatible sub
 | iOS | [Shadowrocket setup](/en/article/z747kgjd/) |
 | Windows and macOS | [Clash Verge setup](/en/article/0gematwc/) |
 
-Compare it in the [2026 proxy-service review list](/en/posts/vpn/) and read the [provider-selection guide](/en/article/choose-good-airport/) before committing to a longer billing period.
+Compare it in the [2027 proxy-service review list](/en/posts/vpn/) and read the [provider-selection guide](/en/article/choose-good-airport/) before committing to a longer billing period.
 
 ::: info
 This page is a dated technical and purchasing record. Follow the laws and service terms that apply to you.

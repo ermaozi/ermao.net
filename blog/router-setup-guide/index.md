@@ -1,7 +1,7 @@
 ---
 url: /blog/router-setup-guide/index.md
 description: >-
-  2026年软路由搭建保姆级教程，从零刷入 ImmortalWRT，配置 OpenClash 实现全屋设备无感科学上网。含磊科 N60Pro
+  2027年软路由搭建保姆级教程，从零刷入 ImmortalWRT，配置 OpenClash 实现全屋设备无感科学上网。含磊科 N60Pro
   实战刷机步骤、U-Boot 防砖写入、SSH 备份原厂固件及 OpenClash 订阅配置全流程，约 30 分钟完成。
 ---
 开代理、等连通、确认能用……每天只要一开电脑，就要重复这三件小事，说实话确实挺烦的。

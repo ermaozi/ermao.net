@@ -111,7 +111,7 @@ First ensure that a connection works, stays connected, and can switch nodes. Pur
 
 Starting points:
 
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [Proxy-service directory](/en/airport/)
 
 Two brands are not independent if they share the same operator or upstream resource. Verify the relationship where possible.
@@ -145,7 +145,7 @@ For an ordinary user, the more resilient choice was one primary service, one ind
 
 ## Related reading
 
-* [2026 proxy-service reviews](/en/posts/vpn/)
+* [2027 proxy-service reviews](/en/posts/vpn/)
 * [Proxy-service directory](/en/airport/)
 * [How to Choose a Provider and Reduce Exit Risk](/en/article/choose-good-airport/)
 * [Clash Verge setup for Windows, Linux, and macOS](/en/article/0gematwc/)

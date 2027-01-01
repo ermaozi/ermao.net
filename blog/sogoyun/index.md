@@ -6,6 +6,8 @@ Sogo云是一个新开业的机场服务，定位是降低上手门槛，主打�
 
 官网与注册：[ermaozi.sogoaff.com](https://ermaozi.sogoaff.com/#/login?code=yxneZJKR)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![Sogo云机场logo =640x640](https://image.ermao.net/images/blog/sogo云/20260414_090807-edf50c.png)
 
 ## 核心测试结论
@@ -95,6 +97,6 @@ Sogo云的核心竞争点在于上手效率和订阅方式灵活性，而不是�
 
 ## 延伸阅读 {#related}
 
-* [2026年最新机场推荐汇总](/posts/vpn/)
+* [2027年最新机场推荐汇总](/posts/vpn/)
 * [如何选择VPN机场避坑指南](/article/choose-good-airport/)
 * [翻墙机场订阅指南：Clash节点购买、导入与机场推荐](/article/jichang-subscription-guide/)

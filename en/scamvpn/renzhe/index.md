@@ -9,7 +9,7 @@ By April 10, 2026, all Renzhe Cloud nodes had reportedly disconnected after almo
 **High-risk notice:** Stop purchasing and renewing.
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 ## Latest Renzhe Cloud update (April 10, 2026)

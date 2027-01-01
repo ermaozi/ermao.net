@@ -8,6 +8,8 @@ description: >-
 
 全球云机场官网地址：[https://hueue09.gcvipaff.com](https://hueue09.gcvipaff.com/#/?code=PGcNh6bA)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ## 全球云机场概览 {#overview}
 
 ![全球云机场logo =1271x1145](https://image.ermao.net/images/blog/quanqiuyun/20260205_093332-a4e9dc.png)
@@ -108,7 +110,7 @@ description: >-
 ## 延伸阅读 {#related}
 
 * [全球云机场套餐怎么选？月付、年付与不限时流量包费用对比](/blog/quanqiuyun-plan-guide/)
-* [2026年最新机场推荐汇总](/posts/vpn/)
+* [2027年最新机场推荐汇总](/posts/vpn/)
 * [如何选择VPN机场避坑指南](/article/choose-good-airport/)
 * [翻墙机场订阅指南：Clash节点购买、导入与机场推荐](/article/jichang-subscription-guide/)
 

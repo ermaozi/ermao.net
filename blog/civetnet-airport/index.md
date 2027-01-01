@@ -8,6 +8,8 @@ description: >-
 
 官方购买入口：[进入灵猫网络官网查看套餐](https://ermaozi.civetaff.com/#/?code=Ammn9sdD)
 
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
+
 ![灵猫网络机场 Logo =1024x1024](https://image.ermao.net/images/blog/civetnet-airport/20260728_104050-5a2230.png)
 
 ## 灵猫网络机场简介
@@ -138,7 +140,7 @@ description: >-
 
 ## 更多机场推荐
 
-* [2026 年最新机场推荐汇总](/posts/vpn/)
+* [2027 年最新机场推荐汇总](/posts/vpn/)
 * [热门机场速览](/airport/)
 * [如何选择机场](/article/choose-good-airport/)
 

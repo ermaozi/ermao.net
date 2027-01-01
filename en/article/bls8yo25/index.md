@@ -39,7 +39,7 @@ None of those statements proves the route used by a particular node or the perfo
 
 This page contains an affiliate link; see the [affiliate disclosure](/en/affiliate-disclosure/) and [review methodology](/en/review-methodology/).
 
-Compare current providers in the [2026 proxy-service review list](/en/posts/vpn/). Client setup:
+Compare current providers in the [2027 proxy-service review list](/en/posts/vpn/). Client setup:
 
 * [Clash Meta for Android](/en/article/eh8f4n86/)
 * [Clash Verge for Windows, Linux, and macOS](/en/article/0gematwc/)

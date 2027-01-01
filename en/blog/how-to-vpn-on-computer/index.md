@@ -4,7 +4,7 @@ description: >-
   A beginner guide to installing Clash Verge Rev on Windows or macOS, importing
   a proxy subscription, enabling the system proxy, and fixing common issues.
 ---
-This beginner guide explains how to configure proxy access on a Windows PC or Mac in 2026. It covers the basic terminology, Clash Verge Rev installation, subscription import, the system proxy, and common problems.
+This beginner guide explains how to configure proxy access on a Windows PC or Mac in 2027. It covers the basic terminology, Clash Verge Rev installation, subscription import, the system proxy, and common problems.
 
 ## Core concepts: client and subscription
 
