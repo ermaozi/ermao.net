@@ -1,7 +1,7 @@
 ---
 title: 2026 XSUS 机场评测：月付套餐、流量包与晚高峰测试
 createTime: 2026/01/29 14:23:34
-updateTime: 2026/02/24 10:00:00
+updateTime: 2027/01/01 19:48:00
 permalink: /blog/xsus/
 tags:
   - 科学上网
@@ -63,7 +63,7 @@ head:
 
 xsus机场官网地址：[https://xsus.cloud](https://xsus.cloud/register?code=xJFcT1Dw)
 
-价格说明：本文套餐资料记录为10元/月168GB；[旧版文章](/article/bc6o8acd/)记录为8元168G/月。旧资料没有说明 8 元是否是优惠价或何时变价。
+价格说明：2026 年 12 月 15 日的报价记录显示 P-Small 为 **12 元/月、168GB**；本文 2 月版记录为10元/月168GB，[旧版文章](/article/bc6o8acd/)记录为8元168G/月。旧资料没有说明 8 元是否是优惠价或何时变价。现在下单仍需核对结算页。
 
 <!-- more -->
 
@@ -99,7 +99,9 @@ xsus机场官网地址：[https://xsus.cloud](https://xsus.cloud/register?code=x
 
 ## 💳 xsus机场套餐价格 {#price}
 
-下面保留旧套餐的价格和流量，方便对照结算页。
+2026 年 12 月 15 日的报价记录：P-Small（168GB）12 元/月、P-Plus（336GB）24 元/月、P-Max（420GB）30 元/月、P-Ultra（1024GB）70 元/月。这些是当时的月付报价，并非今天的结算实测。
+
+下面保留 2026 年 2 月的旧套餐价格、流量及商家标称带宽，方便对照结算页。
 
 ### 月付套餐
 
