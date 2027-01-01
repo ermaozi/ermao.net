@@ -35,7 +35,7 @@ tags:
 
 **Intel 的电脑也选 `amd64`**，这个名字指的是 x86 的 64 位架构。Windows 想免安装就下 `portable.zip`，整个解压后再运行。Mac 打开 DMG，把 FlClash 拖到「应用程序」。
 
-安卓手机容易下错包。[0.9.6 的发布页](https://github.com/concord-net/FlClash/releases/tag/v0.9.6)列了三个 APK，`armv7` 给 32 位 ARM 系统用，`amd64` 给 x86_64 设备用，常见的 64 位 ARM 手机下 `arm64`。这一版没有通用包。iPhone 用 [Clash Mi](/blog/clashmi/) 也能导入 Clash 订阅。
+安卓手机容易下错包。[0.9.7 的发布页](https://github.com/concord-net/FlClash/releases/tag/v0.9.7)列了三个 APK，`armv7` 给 32 位 ARM 系统用，`amd64` 给 x86_64 设备用，常见的 64 位 ARM 手机下 `arm64`。这一版没有通用包。iPhone 用 [Clash Mi](/blog/clashmi/) 也能导入 Clash 订阅。
 
 ## 导入订阅，选中刚加的配置
 
@@ -80,6 +80,8 @@ tags:
 先回「配置」，核对选中的是哪一条，点「同步」看有没有报错。如果手机和电脑用的是同一条订阅，只有刚升级的那台少了节点，再到那台设备的「仪表盘」找 **「配置警告」**。
 
 从 [0.9.6](https://github.com/concord-net/FlClash/releases/tag/v0.9.6) 开始，FlClash 换用了 Concord 内核。原来的 Clash 配置仍然可以导入，遇到暂不支持的选项，有时会跳过那一项，其他节点照常加载。比如老配置里的 `relay` 组，就可能碰到这种情况。
+
+[0.9.7 的更新说明](https://github.com/concord-net/FlClash/releases/tag/v0.9.7)还提到，如果规则或映射出口指向配置中不存在的代理，新版会拒绝应用配置，而不是静默改用直连。遇到这种报错，先检查报错指向的代理名称是否与实际配置一致，不要为消除报错随意改成 `DIRECT`。
 
 先看警告里写的是哪个组、哪个选项，再对照 [Concord 兼容说明](https://github.com/concord-net/concord/blob/main/docs/compatibility.md)。如果用的是机场提供的配置，把那条提示里涉及账号和节点的信息遮住，问客服有没有适配的订阅。原来能用的配置先留着。
 

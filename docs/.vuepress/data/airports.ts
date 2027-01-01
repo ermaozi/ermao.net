@@ -1359,11 +1359,11 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
     {
       "name": "暮光 · 年付轻量版",
       "priceText": "¥109/年",
-      "traffic": "70GB/年",
+      "traffic": "70GB（历史，重置待确认）",
       "type": "周期订阅",
-      "audience": "低频使用、年付小流量备用",
+      "audience": "低频备用，先核重置规则",
       "purchaseHref": "https://ermaozi01.twilightaff.com/#/?code=4lhDLNFL",
-      "text": "暮光 · 年付轻量版，¥109/年，70GB/年"
+      "text": "暮光 · 年付轻量版，¥109/年，70GB（历史，重置待确认）"
     },
     {
       "name": "独享私人定制节点",
@@ -2110,7 +2110,7 @@ const generatedAirportPlanCatalog: Record<string, AirportPlan[]> = {
       "priceText": "¥20/月；¥57/季；¥108/半年；¥204/年；¥384/两年；¥540/三年",
       "traffic": "100GB/月",
       "type": "周期订阅",
-      "audience": "轻度日常使用，适合先月付体验",
+      "audience": "轻度日常使用，先确认订阅权限",
       "purchaseHref": "https://ermaozi01.lingdongaff.com/#/?code=aJUlcAOo",
       "text": "灵动·拂风，¥20/月；¥57/季；¥108/半年；¥204/年；¥384/两年；¥540/三年，100GB/月"
     },
@@ -4262,11 +4262,11 @@ export const airportSources: AirportSource[] = [
   {
     id: '龙猫云',
     name: '龙猫云',
-    description: '超高性价比，节点质量高，客服实时在线，晚高峰不限速，不限制设备。IPLC深港、沪美、沪日专线，流媒体完美解锁（包括Netflix , Disney+, HBO等） 完美解锁ChatGPT、Gemini、Copilot 支持Tiktok本土短视频运营和直播',
+    description: '2027年1月1日站内公告，100GB月付调至20元，另有200GB、400GB与1000GB档。月付85折按新价约17元，未实际核价；旧资料称使用IPLC专线，实际连接与平台可用性需自行确认。',
     rank: 10,
     officialHref: 'https://ermaozi01.lmvipaff.com/register?aff=aOkm2wPW',
     universalSubscription: true,
-    minPlanText: '15元 100G/月',
+    minPlanText: '20元 100G/月',
     hasOneTimePackage: false,
     telegramHref: 'https://t.me/totoro_clouds',
     reviewHref: '/article/b6t9mwuv/',
@@ -4334,15 +4334,15 @@ export const airportSources: AirportSource[] = [
   {
     id: '灵动云',
     name: '灵动云',
-    description: '灵动云于 2025 年开始运营，官方主打 Trojan 协议专线、流媒体与 ChatGPT 解锁，提供月付、年付小包和一次性不限时流量包，适合先用小档验证或作为备用线路。',
+    description: '灵动云于 2025 年开始运营，资料列有月付、年付小包与一次性不限时流量包。第三方订阅权限需按套餐确认，付款前先核订阅格式和退款条件。',
     officialHref: 'https://ermaozi01.lingdongaff.com/#/?code=aJUlcAOo',
-    universalSubscription: true,
+    universalSubscription: 'unknown',
     minPlanText: '20元 100GB/月',
     hasOneTimePackage: true,
     telegramHref: 'https://t.me/+6UadfRoVSC04Zjll',
     reviewHref: '/blog/lingdongyun/',
     image: 'https://image.ermao.net/images/blog/lingdongyun/20260723_121505-a742b5.png',
-    tags: ['Trojan', '通用订阅', '不限时流量包'],
+    tags: ['Trojan', '多档套餐', '不限时流量包'],
   },
   {
     id: 'superbiu',
@@ -4551,11 +4551,12 @@ export const airportSources: AirportSource[] = [
   {
     id: 'shenxing',
     name: '神行加速',
-    description: '96 元年付、每月 60GB，月付 23 元 120GB 起；服务商主打 VLESS 专线与自研客户端，新用户优惠码 sx0077，不支持通用订阅，第三方客户端需联系客服。',
+    description: '历史资料为96元年付每月60GB、23元月付120GB；2027年1月1日站内公告新用户优惠码 sx0077 八折，年付特惠除外。现价待核，第三方客户端订阅需联系客服。',
     rank: 18,
     officialHref: 'https://ermaozi01.shenxingaff.com/#/?code=5qNkAEW4',
     universalSubscription: false,
-    minPlanText: '96元/年 60GB/月',
+    minPlanText: '现价待核实',
+    historicalPlansAsOf: '2026-10-02',
     hasOneTimePackage: false,
     telegramHref: 'https://t.me/shenxingjs',
     reviewHref: '/blog/shenxing/',

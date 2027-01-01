@@ -426,6 +426,8 @@ const englishDescription = (item: AirportSource | AirportRecord) => {
   if (item.id === 'flybit') return 'Recorded plans start at CNY 15 per month for 128 GB, with non-expiring packages also listed. IEPL routes and streaming or ChatGPT access are provider claims. Archived tests lack complete timestamps and setup details, so verify current terms and test a small plan on your own network.'
   if (item.id === 'punyo') return 'Provider materials list a seven-day 30 GB trial, regular CNY 15/month for 150 GB (CNY 12 for the first month), universal subscriptions and non-expiring data packs.'
   if (item.id === 'cocoduck') return 'The public price list starts at CNY 17 for 100 GB each month. Annual payment does not change the monthly allowance.'
+  if (item.id === '龙猫云') return 'The January 1, 2027 provider announcement raised the monthly 100 GB tier from CNY 15 to CNY 20. At 15% off, it would be CNY 17; checkout was not independently tested.'
+  if (item.id === 'shenxing') return 'Historical October 2026 prices listed CNY 96/year for 60 GB each month and CNY 23/month for 120 GB. The January 1, 2027 announcement lists 20% off eligible new-user plans with sx0077, excluding the annual special. Current base prices and checkout eligibility remain unverified.'
   const name = localizeAirportName(item.name)
   const minimum = localizeAirportPrice(item.minPlanText)
   const subscription = item.universalSubscription === true

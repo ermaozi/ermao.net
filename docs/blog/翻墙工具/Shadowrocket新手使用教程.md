@@ -100,6 +100,8 @@ description: 小火箭点了加号还要填地址和密码？看图找 Subscribe
 
 用原来购买的账号打开 App Store，点头像 →「App 和购买记录」→「你的 App」，搜 `Shadowrocket`。苹果的[重新下载说明](https://support.apple.com/zh-cn/102417)和[找不到已购项目的几种情况](https://support.apple.com/zh-cn/108105)里有具体步骤。换了购买账号，可能需要重新付费。
 
+家里已经有人买过？App Store 标明支持家人共享。家庭成员采用相同的 Apple 账户国家或地区、开启购买项目共享后，可以用自己的账号在家人的已购项目中下载（以实际可用为准）。[苹果家人共享操作说明](https://support.apple.com/zh-cn/102599)。
+
 别为了更新一个软件，把别人的 Apple ID 登到手机设置或 iCloud 里。这里有[共享账号的风险说明](/blog/freeappleid/)和 [Apple 账户安全说明](https://support.apple.com/zh-cn/102614)。
 
 <a href="https://hxlacc.com/?aff=76RSGSX9" rel="sponsored nofollow noopener" class="hxl-offer-link">查看 Apple ID 商品类别（推广）</a>。本站未核实具体商品，有 Apple ID 不代表该账号买过小火箭。建议用自己的账号。
