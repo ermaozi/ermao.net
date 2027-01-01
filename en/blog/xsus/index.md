@@ -26,9 +26,11 @@ Those network, capacity, service-access, and support descriptions require curren
 | Device claim | Most plans advertised without a device-count limit |
 | Service access | Netflix, Disney+, HBO, TikTok, and YouTube |
 
-The [older article](/en/article/bc6o8acd/) records CNY 8 for 168 GB/month, while this review records CNY 10. The sources do not establish the change date or any discount conditions for CNY 8. The original source date is retained; neither record verifies the current checkout price.
+The [older article](/en/article/bc6o8acd/) records CNY 8 for 168 GB/month, while the February review records CNY 10. The December 15, 2026 price record lists P-Small at **CNY 12/month for 168 GB**. These records do not establish the exact change date or the discount conditions for CNY 8. Confirm the current price at checkout.
 
 ## Recorded plans
+
+The December 15, 2026 records list P-Small (168 GB) at CNY 12/month, P-Plus (336 GB) at CNY 24/month, P-Max (420 GB) at CNY 30/month and P-Ultra (1,024 GB) at CNY 70/month. The earlier February prices and stated bandwidth are preserved below as historical records.
 
 ### Monthly tiers
 
