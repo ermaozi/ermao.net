@@ -1,5 +1,5 @@
 ---
-title: iOS Clash Mi 使用教程（2026最新版）：下载安装、订阅导入与常见问题
+title: iOS Clash Mi 使用教程（2027最新版）：下载安装、订阅导入与常见问题
 createTime: 2026/03/05 10:34:23
 updateTime: 2026/12/24 13:47:45
 pageClass: reader-page

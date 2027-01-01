@@ -1,5 +1,5 @@
 ---
-title: 2026年最新 telegram（电报、飞机）注册使用教程
+title: 2027年最新 telegram（电报、飞机）注册使用教程
 createTime: 2025/10/15 01:31:07
 updateTime: 2026/12/22 15:24:41
 sticky: 98

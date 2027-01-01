@@ -21,7 +21,7 @@ By April, the service was reportedly offline almost all day, and its dedicated a
 **High-risk alert:** Stop renewing and making new purchases. Migrate essential traffic and limit further losses.
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 <!-- more -->

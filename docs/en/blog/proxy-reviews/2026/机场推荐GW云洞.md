@@ -139,7 +139,7 @@ The lower-risk path is to [start with the CNY 15 monthly tier](https://ss.grrnc.
 
 Related:
 
-- [2026 proxy-service reviews](/en/posts/vpn/)
+- [2027 proxy-service reviews](/en/posts/vpn/)
 - [Budget provider list](/en/airport/)
 - [How to choose a provider](/en/article/choose-good-airport/)
 

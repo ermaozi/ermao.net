@@ -5,8 +5,8 @@ import test from 'node:test'
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const links = source => new Set([...source.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)].map(match => match[1]))
 const pages = [
-  { source: read('docs/blog/翻墙工具/ios_clashmi使用教程.md'), route: '/blog/clashmi/', mobile: 'iOS / iPadOS', faq: '### 6 无法下载或更新 Clash Mi', title: 'iOS Clash Mi 使用教程（2026最新版）：下载安装、订阅导入与常见问题' },
-  { source: read('docs/en/blog/access-tools/ios_clashmi使用教程.md'), route: '/en/blog/clashmi/', mobile: 'iOS and iPadOS', faq: '### 6) Clash Mi cannot be downloaded or updated', title: "'Clash Mi for iOS: Installation, Subscription Import, and Troubleshooting (2026)'" },
+  { source: read('docs/blog/翻墙工具/ios_clashmi使用教程.md'), route: '/blog/clashmi/', mobile: 'iOS / iPadOS', faq: '### 6 无法下载或更新 Clash Mi', title: 'iOS Clash Mi 使用教程（2027最新版）：下载安装、订阅导入与常见问题' },
+  { source: read('docs/en/blog/access-tools/ios_clashmi使用教程.md'), route: '/en/blog/clashmi/', mobile: 'iOS and iPadOS', faq: '### 6) Clash Mi cannot be downloaded or updated', title: "'Clash Mi for iOS: Installation, Subscription Import, and Troubleshooting (2027)'" },
 ]
 
 for (const { source, route, mobile, faq, title } of pages) {

@@ -100,7 +100,7 @@ test('Every route.final in complete examples resolves to a configured outbound',
 
 test('Article identity and all existing navigation targets stay intact', () => {
   const data = matter(source).data
-  assert.equal(data.title, 'AnyTLS协议是什么？AnyTLS原理、sing-box部署与客户端配置完整指南（2026）')
+  assert.equal(data.title, 'AnyTLS协议是什么？AnyTLS原理、sing-box部署与客户端配置完整指南（2027）')
   assert.equal(data.permalink, '/article/anytls-guide/')
   assert.equal(data.createTime, '2026/05/08 08:33:10')
   const urls = [...source.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)].map(match => match[1])

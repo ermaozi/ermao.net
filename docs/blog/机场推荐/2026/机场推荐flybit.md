@@ -115,6 +115,6 @@ faqFromContent: 常见问题 (FAQ)
 
 ## 延伸阅读 {#related}
 
-- [2026年最新机场推荐汇总](/posts/vpn/)
+- [2027年最新机场推荐汇总](/posts/vpn/)
 - [如何选择VPN机场避坑指南](/article/choose-good-airport/)
 - [翻墙机场订阅指南：Clash节点购买、导入与机场推荐](/article/jichang-subscription-guide/)

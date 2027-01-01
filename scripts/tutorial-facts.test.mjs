@@ -49,7 +49,7 @@ test('Article identity, historical screenshots and existing English factual boun
     assert.ok(source.includes(`updateTime: ${route === 'telegram' ? '2026/12/22' : '2026/10/09'} `))
     assert.equal((source.match(/!\[/g) || []).length, images)
   }
-  assert.match(telegram, /title: 2026年最新 telegram（电报、飞机）注册使用教程/)
+  assert.match(telegram, /title: 2027年最新 telegram（电报、飞机）注册使用教程/)
   assert.match(esim, /title: 9esim使用指南 - 获取国外手机号，注册Google、Telegram等账号/)
   const enTelegram = read('docs/en/blog/guides/telegram注册使用教程.md')
   const enEsim = read('docs/en/blog/guides/9esim使用指南.md')

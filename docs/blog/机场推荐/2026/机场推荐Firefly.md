@@ -1,5 +1,5 @@
 ---
-title: 2026 Firefly 机场推荐：年付折合8元/月，IPLC 与 VLESS
+title: 2027 Firefly 机场推荐：年付折合8元/月，IPLC 与 VLESS
 description: Firefly 机场怎么样？本文整理其96元年付、25元150GB起的月付套餐、100元100GB一次性流量包，以及 IPLC、VLESS、专用客户端、流媒体和 AI 工具支持情况。
 date: 2026-07-23
 createTime: 2026/07/23 17:00:00
@@ -18,6 +18,8 @@ Firefly 是海外团队在 2026 年新开的机场，年付版需一次支付 96
 官方购买入口：[注册并查看 Firefly 套餐](https://ermaozi01.fireflyaff.com/#/?code=BUtf2Bj2)
 
 <!-- more -->
+
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
 
 ![Firefly 机场 Logo =60x60](https://image.ermao.net/images/blog/firefly-airport/20260723_161238-212580.png)
 
@@ -146,7 +148,7 @@ Firefly 官网：[注册并选择套餐](https://ermaozi01.fireflyaff.com/#/?cod
 
 ## 更多机场推荐
 
-- [2026 机场推荐汇总](/posts/vpn/)
+- [2027 机场推荐汇总](/posts/vpn/)
 - [热门机场速览](/airport/)
 - [如何选择机场](/article/choose-good-airport/)
 

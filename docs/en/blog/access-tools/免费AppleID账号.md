@@ -1,5 +1,5 @@
 ---
-title: Shared U.S. Apple IDs for App Store Downloads (2026)
+title: Shared U.S. Apple IDs for App Store Downloads (2027)
 createTime: 2026/3/22 09:22:04
 updateTime: 2026/10/01 17:30:00
 permalink: /en/blog/freeappleid/

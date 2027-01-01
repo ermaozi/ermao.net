@@ -22,7 +22,7 @@ As of July 1, 2026, users had repeatedly reported route failures, inaccessible w
 **Shutdown risk alert:** Existing users should immediately stop renewing or adding account credit. Preserve screenshots of payment records, support tickets, conversations, and subscription status first.
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 <!-- more -->

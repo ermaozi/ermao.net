@@ -22,7 +22,7 @@ As of July 1, 2026, CAC had been added to this site's watch list for providers u
 **Shutdown risk alert:** Existing CAC users should stop renewing or adding credit and preserve payment, subscription, and communication records.
 
 ::: tip Risk-monitoring board
-Many proxy services have recently become unreachable after data centers removed their servers. Consult the [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
+Many proxy services have recently become unreachable after data centers removed their servers. Consult the [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/) for additional records.
 :::
 
 <!-- more -->

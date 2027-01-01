@@ -1,5 +1,5 @@
 ---
-title: OpenClaw 初阶教程：从 0 到 1 搭建 Telegram AI 助手（2026）
+title: OpenClaw 初阶教程：从 0 到 1 搭建 Telegram AI 助手（2027）
 createTime: 2026/03/03 13:19:48
 permalink: /blog/yecv6pn6/
 description: 手把手带你完成 OpenClaw 入门：环境准备、安装配置、Telegram Bot 接入、模型接入、代理设置、安全加固与常见问题排查，并附站内相关教程导航。

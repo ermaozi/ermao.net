@@ -1,5 +1,5 @@
 ---
-title: "Clash for Android Download and Setup: Clash Meta APK Guide (2026)"
+title: "Clash for Android Download and Setup: Clash Meta APK Guide (2027)"
 createTime: 2024/09/17 17:26:51
 updateTime: 2026/10/01 17:30:00
 permalink: /en/article/eh8f4n86/

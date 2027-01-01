@@ -22,7 +22,7 @@ Prerequisites:
 
 - Windows, macOS, or Linux: [Install Clash Verge Rev](/en/article/0gematwc/)
 - Android: [Install Clash for Android](/en/article/eh8f4n86/)
-- Subscription: [2026 proxy-service guide](/en/posts/vpn/)
+- Subscription: [2027 proxy-service guide](/en/posts/vpn/)
 
 ## What Clash rules do
 
@@ -320,4 +320,4 @@ On iOS, see [Shadowrocket](/en/article/z747kgjd/) and the [Shadowrocket rules gu
 - [Computer Access Guide](/en/blog/how-to-vpn-on-computer/) · [Mobile Access Guide](/en/blog/how-to-vpn-on-mobile/)
 - [Clash Verge Rev](/en/article/0gematwc/) · [Clash for Android](/en/article/eh8f4n86/) · [Clash Verge Rev for macOS](/en/article/6vxkmmuh/)
 - [Shadowrocket](/en/article/z747kgjd/) · [Shadowrocket Rules](/en/blog/shadowrocket-rules-config/) · [Shared Apple IDs](/en/blog/freeappleid/)
-- [2026 Proxy-Service Guide](/en/posts/vpn/)
+- [2027 Proxy-Service Guide](/en/posts/vpn/)

@@ -208,7 +208,7 @@
       "说明本地默认 DNS 有问题",
       "140.82.113.4"
     ],
-    "title": "GitHub无法访问？2026年最新6种解决方法（含DNS修改与加速工具）",
+    "title": "GitHub无法访问？2027年最新6种解决方法（含DNS修改与加速工具）",
     "createTime": "'2026/02/15 10:07:16'",
     "headings": [
       "## 方法一：清理以前手动添加的 Hosts 项 {#方法一-修改-hosts-文件-最常用免费方案}",
@@ -257,7 +257,7 @@
       "git config --global https.proxy",
       "usually unnecessary"
     ],
-    "title": "\"GitHub Unreachable or Slow: Six Troubleshooting Methods for 2026\"",
+    "title": "\"GitHub Unreachable or Slow: Six Troubleshooting Methods for 2027\"",
     "createTime": "'2026/02/15 10:07:16'",
     "headings": [
       "## 1. Check GitHub and Identify the Failing Layer",
@@ -363,7 +363,7 @@
       "https://openwrt.org/docs/guide-user/network/ipv6/configuration",
       "https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html"
     ],
-    "title": "OpenWrt Side-Router Guide for a Whole-Home Proxy (2026)",
+    "title": "OpenWrt Side-Router Guide for a Whole-Home Proxy (2027)",
     "createTime": "'2026/02/19 01:42:48'",
     "headings": [
       "## What is a software router?",

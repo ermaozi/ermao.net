@@ -181,4 +181,4 @@ Open the XSUS help center and use its online chat.
 | iOS | [Shadowrocket setup](/en/article/z747kgjd/) |
 | Windows and macOS | [Clash Verge setup](/en/article/0gematwc/) |
 
-Compare it in the [2026 proxy-service review list](/en/posts/vpn/) and [provider-selection guide](/en/article/choose-good-airport/).
+Compare it in the [2027 proxy-service review list](/en/posts/vpn/) and [provider-selection guide](/en/article/choose-good-airport/).

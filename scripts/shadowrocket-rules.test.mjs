@@ -46,8 +46,8 @@ test('guides do not turn source review into security, performance or advertising
 })
 
 test('article identities, screenshot and existing commercial navigation remain intact', () => {
-  assert.match(zh, /title: 小火箭规则怎么配？2026 Shadowrocket 分流规则设置与去广告教程/)
-  assert.match(en, /title: Configure Shadowrocket Rules for Split Routing and Domain Blocking \(2026\)/)
+  assert.match(zh, /title: 小火箭规则怎么配？2027 Shadowrocket 分流规则设置与去广告教程/)
+  assert.match(en, /title: Configure Shadowrocket Rules for Split Routing and Domain Blocking \(2027\)/)
   for (const [source, prefix] of [[zh, '/'], [en, '/en/']]) {
     assert.ok(source.includes(`permalink: ${prefix}blog/shadowrocket-rules-config/`))
     assert.ok(source.includes('createTime: 2026/02/28 13:55:39'))

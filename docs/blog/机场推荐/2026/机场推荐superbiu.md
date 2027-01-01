@@ -1,5 +1,5 @@
 ---
-title: 2026 SuperBiu机场评测：套餐变价、CN2入口与历史测速参考
+title: 2027 SuperBiu机场评测：套餐变价、CN2入口与历史测速参考
 createTime: 2025/10/14 02:45:20
 updateTime: 2026/10/09 05:21:00
 permalink: /blog/superbiu/
@@ -64,6 +64,8 @@ head:
 SuperBiu机场官网地址：[https://biubiux.online](https://biubiux.online/#/register?code=BasmsULb)
 
 <!-- more -->
+
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
 
 ::: warning 2026-10-09 资料复核
 本次更新仅复核服务商公开公告，未重新购买或测速；页面更新时间不代表测试日期。下文价格表来自本文2026-02-24版本，不是当前报价。
@@ -235,7 +237,7 @@ SuperBiu已公告调整价格、节点倍率、入口线路与协议，旧版11�
 👉 **查看当前套餐**：[注册 SuperBiu](https://biubiux.online/#/register?code=BasmsULb)，按实际需求与测试结果决定是否续费。
 
 ## 🏆 更多机场推荐 {#section-10}
-- 🌟 [2026年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
+- 🌟 [2027年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
 - 💰 [热门便宜机场推荐](https://www.ermao.net/airport/)
 
 ---

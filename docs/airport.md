@@ -1,11 +1,11 @@
 ---
-title: 2026年热门翻墙机场推荐
+title: 2027年热门翻墙机场推荐
 createTime: '2027/01/01 12:22:00'
 updateTime: '2027/01/01 12:22:00'
 permalink: /airport/
 pageClass: airport-page
 cover: https://image.ermao.net/images/article/ssone/image.png
-description: 2026年翻墙机场快速筛选页，按价格、流量、线路、通用订阅、适用人群和风险状态对比；结论以详情页最近核验日期和证据等级为准。
+description: 2027年翻墙机场快速筛选页，按价格、流量、线路、通用订阅、适用人群和风险状态对比；结论以详情页最近核验日期和证据等级为准。
 tags:
   - 机场
   - 订阅

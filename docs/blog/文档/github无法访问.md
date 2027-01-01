@@ -1,5 +1,5 @@
 ---
-title: GitHub无法访问？2026年最新6种解决方法（含DNS修改与加速工具）
+title: GitHub无法访问？2027年最新6种解决方法（含DNS修改与加速工具）
 createTime: '2026/02/15 10:07:16'
 updateTime: '2026/12/16 09:51:23'
 permalink: /article/github/

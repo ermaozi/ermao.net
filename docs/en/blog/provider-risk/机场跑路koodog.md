@@ -70,5 +70,5 @@ This wording reflects the evidence available to the source article; it does not 
 
 ## Further reading
 
-- [2025–2026 Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/)
+- [Proxy-Service Shutdown and Risk List](/en/scamvpn/jichang-paolu-huizong/)
 - [Proxy-Service Selection and Risk Guide](/en/posts/vpn/)

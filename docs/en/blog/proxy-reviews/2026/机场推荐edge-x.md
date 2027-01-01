@@ -158,4 +158,4 @@ Resolve the 100 GB versus 200 GB conflict, then confirm which nodes and time zon
 
 Edge-X's practical proposition is a primary dedicated-route label paired with lower-multiplier alternatives. It belongs on a test list when that billing design matches the workload, but the entry-plan conflict and incomplete public evidence argue for a small monthly purchase and an independent backup.
 
-See the [2026 proxy-service review list](/en/posts/vpn/) and [provider-selection guide](/en/article/choose-good-airport/) for comparisons.
+See the [2027 proxy-service review list](/en/posts/vpn/) and [provider-selection guide](/en/article/choose-good-airport/) for comparisons.

@@ -1,5 +1,5 @@
 ---
-title: "2026 CCYZ Review: CNY 15 IEPL Plans, Trial Traffic, and 5% Coupon"
+title: "2027 CCYZ Review: CNY 15 IEPL Plans, Trial Traffic, and 5% Coupon"
 createTime: 2025/10/13 01:16:46
 updateTime: 2026/02/24 10:00:00
 permalink: /en/blog/ccyz/
@@ -64,6 +64,8 @@ There is an unresolved historical source inconsistency: the old headline and int
 Website: [https://xxyun.at/?code=HOWnn58c](https://xxyun.at/?code=HOWnn58c)
 
 <!-- more -->
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ## Contents
 
@@ -185,7 +187,7 @@ CCYZ historically listed a CNY 15 entry price, advertised trial traffic, a liste
 
 ### More proxy reviews
 
-- [2026 proxy-service recommendations](/en/posts/vpn/)
+- [2027 proxy-service recommendations](/en/posts/vpn/)
 - [Popular budget proxy services](/en/airport/)
 
 ::: info Disclaimer
