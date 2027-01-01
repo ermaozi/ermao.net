@@ -26,7 +26,11 @@ test('Every summary stays concise without hiding price uncertainty or annual com
     assert.match(item.description, /10元168GB|79.9元、每月45GB/)
     assert.match(localizeAirportSource(item).description, /CNY 10.*168 GB|CNY 79.90.*45 GB/)
   }
-  assert.equal(airportSources.find(item => item.id === 'shenxing').minPlanText, '96元/年 60GB/月')
+  const shenxing = airportSources.find(item => item.id === 'shenxing')
+  assert.equal(shenxing.minPlanText, '现价待核实')
+  assert.equal(shenxing.historicalPlansAsOf, '2026-10-02')
+  assert.match(localizeAirportSource(shenxing).description, /20% off.*excluding the annual special/)
+  assert.equal(airportSources.find(item => item.id === '龙猫云').minPlanText, '20元 100G/月')
   assert.equal(airportSources.find(item => item.id === 'liulianyun').minPlanText, '24元 140GB/月')
   assert.equal(airportSources.find(item => item.id === 'yunjiexian').minPlanText, '22元 150GB/月')
 })
