@@ -19,7 +19,7 @@ tags:
   - 翻墙VPN
   - 梯子
 title: 2026 年机场推荐与 VPN 评测
-updateTime: 2027/01/01 12:22:00
+updateTime: 2027/01/01 19:48:00
 permalink: /posts/vpn/
 pageClass: vpn-comparison-page reader-page
 description: 把博客里写过的机场和套餐放在一张表里。可以搜名字，比较月付和不限时流量包，查哪些机场支持小火箭、Clash。
@@ -67,7 +67,7 @@ faqFromContent: 翻墙机场推荐常见问题(FAQ)
 
 ## 几家便宜的机场 {#airport-plan-shortlist}
 
-XSUS 的 168G 月付从 10 块涨到了 12 块。[阿达西](#阿达西)倒还是 3 块钱，不过只剩 10G，能用 30 天。
+XSUS 的 P-Small 在 2026 年 12 月 15 日记录为 12 元/月、168GB，旧资料是 10 元/月。现价以结算页为准。[阿达西](#阿达西)的 3 元档也只够 10G，能用 30 天。
 
 ### 月付套餐记录 {#monthly-airport-plans}
 
