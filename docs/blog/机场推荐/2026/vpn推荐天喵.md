@@ -170,7 +170,7 @@ A：资料列出Clash、Shadowrocket、Quantumult X、v2rayN等工具；应先�
 **查看当前方案**：[访问天喵加速器官网](https://tianmiaovpn.com/register?code=6itxcjsx)，核对当前线路和套餐说明。
 
 ### 🏆 更多机场推荐
-- 🌟 [2026年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
+- 🌟 [2027年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
 - 💰 [热门便宜机场推荐](https://www.ermao.net/airport/)
 
 ---

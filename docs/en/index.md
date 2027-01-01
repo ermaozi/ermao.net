@@ -1,7 +1,7 @@
 ---
 home: true
 lang: en-US
-title: Proxy Service Reviews, VPN Guides, and Censorship Circumvention Tutorials for 2026
+title: Proxy Service Reviews, VPN Guides, and Censorship Circumvention Tutorials for 2027
 config:
   - type: blog
 description: Ermao publishes independent proxy-service reviews and risk records, together with practical guides to Clash, Shadowrocket, OpenWrt, and network troubleshooting.

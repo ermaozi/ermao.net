@@ -1,5 +1,5 @@
 ---
-title: "2026 Runway Review: Shadowsocks Plans from CNY 9.90 for 100GB"
+title: "2027 Runway Review: Shadowsocks Plans from CNY 9.90 for 100GB"
 createTime: 2026/03/10 10:22:12
 updateTime: 2026/03/10 11:05:00
 permalink: /en/blog/runway/
@@ -62,6 +62,8 @@ head:
 Website: [https://www.runwayhz.com](https://www.runwayhz.com/#/register?code=RiIDywqb)
 
 <!-- more -->
+
+The original plan records, screenshots and verification dates are preserved; the 2027 title does not imply a new speed test or price check. Verify current terms at checkout.
 
 ## Contents
 
@@ -186,7 +188,7 @@ Runway's main attraction is a CNY 9.90 entry plan and clearly separated traffic 
 
 ## Related reading {#related}
 
-- [2026 proxy-service recommendations](/en/posts/vpn/)
+- [2027 proxy-service recommendations](/en/posts/vpn/)
 - [How to choose a proxy service and avoid common traps](/en/article/choose-good-airport/)
 - [Subscription purchase and import guide](/en/article/jichang-subscription-guide/)
 

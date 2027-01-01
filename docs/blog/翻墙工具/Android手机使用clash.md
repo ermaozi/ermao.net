@@ -1,5 +1,5 @@
 ---
-title: Clash for Android 下载与安装：Clash Meta 安卓订阅教程（2026）
+title: Clash for Android 下载与安装：Clash Meta 安卓订阅教程（2027）
 createTime: 2024/09/17 17:26:51
 updateTime: 2026/12/18 09:17:21
 pageClass: reader-page

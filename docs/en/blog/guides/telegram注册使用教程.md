@@ -1,5 +1,5 @@
 ---
-title: Telegram Registration, Privacy, and Beginner's Guide for 2026
+title: Telegram Registration, Privacy, and Beginner's Guide for 2027
 createTime: 2025/10/15 01:31:07
 updateTime: 2026/12/22 15:24:41
 sticky: 98

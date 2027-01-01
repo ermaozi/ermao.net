@@ -66,5 +66,5 @@ description: 基于用户反馈与截图证据，Koodog出现官网异常跳转�
 
 ## 延伸阅读
 
-- [2025-2026翻墙机场跑路汇总](/scamvpn/jichang-paolu-huizong/)
+- [翻墙机场跑路及预警汇总](/scamvpn/jichang-paolu-huizong/)
 - [VPN机场推荐与避坑建议](/posts/vpn)

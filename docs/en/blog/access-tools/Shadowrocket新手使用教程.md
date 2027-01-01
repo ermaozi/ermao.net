@@ -1,5 +1,5 @@
 ---
-title: Shadowrocket Download, Installation, and Subscription Guide (2026)
+title: Shadowrocket Download, Installation, and Subscription Guide (2027)
 createTime: 2025/01/03 18:18:11
 updateTime: 2026/12/24 13:47:45
 permalink: /en/article/z747kgjd/

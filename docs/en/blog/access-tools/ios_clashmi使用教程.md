@@ -1,5 +1,5 @@
 ---
-title: 'Clash Mi for iOS: Installation, Subscription Import, and Troubleshooting (2026)'
+title: 'Clash Mi for iOS: Installation, Subscription Import, and Troubleshooting (2027)'
 createTime: 2026/03/05 10:34:23
 updateTime: 2026/12/24 13:47:45
 permalink: /en/blog/clashmi/

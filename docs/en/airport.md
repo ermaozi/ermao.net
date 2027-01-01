@@ -1,5 +1,5 @@
 ---
-title: Popular Proxy Services for Censorship Circumvention in 2026
+title: Popular Proxy Services for Censorship Circumvention in 2027
 createTime: '2027/01/01 12:22:00'
 updateTime: '2027/01/01 12:22:00'
 permalink: /en/airport/
@@ -7,7 +7,7 @@ lang: en-US
 translationOf: /airport/
 pageClass: airport-page
 cover: https://image.ermao.net/images/article/ssone/image.png
-description: Compare 2026 proxy services by price, traffic, route claims, subscription support, intended use, evidence level, and risk status.
+description: Compare 2027 proxy services by price, traffic, route claims, subscription support, intended use, evidence level, and risk status.
 tags:
   - proxy services
   - subscriptions

@@ -1,5 +1,5 @@
 ---
-title: 2026 CCYZ机场评测：套餐流量争议与IEPL专线资料｜Netflix/ChatGPT解锁
+title: 2027 CCYZ机场评测：套餐流量争议与IEPL专线资料｜Netflix/ChatGPT解锁
 createTime: 2025/10/13 01:16:46
 updateTime: 2026/02/24 10:00:00
 permalink: /blog/ccyz/
@@ -64,6 +64,8 @@ head:
 CCYZ机场官网地址：[https://xxyun.at/?code=HOWnn58c](https://xxyun.at/?code=HOWnn58c)
 
 <!-- more -->
+
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
 
 ## 目录
 - [🎯 CCYZ 机场概览](#overview)
@@ -186,12 +188,12 @@ A：可更换节点、切换协议或联系在线客服协助。
 - 🎬 流媒体与 AI 全解锁，影音娱乐、科研办公皆适用。
 - 🛎️ 全天候客服在线，体验更省心。
 
-如果你正在寻找一款价格亲民、专线品质、流媒体友好的机场，**CCYZ** 是 2026 年值得尝试的选择之一。
+如果你正在寻找一款价格亲民、专线品质、流媒体友好的机场，**CCYZ** 可列入待核实的备选名单。
 
 👉 **立即体验**：[访问 CCYZ 官网](https://xxyun.at/?code=HOWnn58c)，下单时别忘记输入优惠码 `ccyz` 享受 95 折！
 
 ### 🏆 更多机场推荐
-- 🌟 [2026年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
+- 🌟 [2027年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
 - 💰 [热门便宜机场推荐](https://www.ermao.net/airport/)
 
 ---

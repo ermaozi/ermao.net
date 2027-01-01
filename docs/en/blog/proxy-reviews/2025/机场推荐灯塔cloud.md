@@ -46,7 +46,7 @@ These figures are an archived snapshot. Multi-month prepayment increases provide
 
 The screenshot shows only the tested nodes and network at that time. Recheck the required region, evening-peak performance, streaming or AI service, and subscription compatibility after a small purchase.
 
-For current comparisons, use the [2026 proxy-service review list](/en/posts/vpn/). Setup guides:
+For current comparisons, use the [2027 proxy-service review list](/en/posts/vpn/). Setup guides:
 
 - [Clash Meta for Android](/en/article/eh8f4n86/)
 - [Clash Verge for Windows, Linux, and macOS](/en/article/0gematwc/)

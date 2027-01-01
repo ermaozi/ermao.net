@@ -164,7 +164,7 @@ Refresh the subscription, confirm remaining data, synchronize system time, and t
 | iOS | [Shadowrocket setup](/en/article/z747kgjd/) |
 | Windows and macOS | [Clash Verge setup](/en/article/0gematwc/) |
 
-Compare it in the [2026 proxy-service review list](/en/posts/vpn/) and [provider-selection guide](/en/article/choose-good-airport/).
+Compare it in the [2027 proxy-service review list](/en/posts/vpn/) and [provider-selection guide](/en/article/choose-good-airport/).
 
 ::: info
 This page is a dated technical and purchasing record. Follow the laws and service terms that apply to you.

@@ -1,5 +1,5 @@
 ---
-title: Shadowrocket（小火箭）下载安装与节点订阅教程（2026）
+title: Shadowrocket（小火箭）下载安装与节点订阅教程（2027）
 createTime: 2025/01/03 18:18:11
 updateTime: 2026/12/24 13:47:45
 pageClass: reader-page

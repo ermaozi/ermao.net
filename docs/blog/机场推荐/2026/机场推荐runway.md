@@ -1,5 +1,5 @@
 ---
-title: 2026 Runway机场评测：9.9元100G起的Shadowsocks机场推荐｜4K流媒体解锁
+title: 2027 Runway机场评测：9.9元100G起的Shadowsocks机场推荐｜4K流媒体解锁
 createTime: 2026/03/10 10:22:12
 updateTime: 2026/03/10 11:05:00
 permalink: /blog/runway/
@@ -63,6 +63,8 @@ head:
 Runway机场官网地址：[https://www.runwayhz.com](https://www.runwayhz.com/#/register?code=RiIDywqb)
 
 <!-- more -->
+
+本文保留原套餐、截图和核验日期，2027 年标题更新不代表重新测速或核价；购买前以实际结算页为准。
 
 ## 目录
 - [🎯 Runway机场概览](#overview)
@@ -170,7 +172,7 @@ A：适合预算敏感的新手、日常影音用户，以及对高流量和高�
 
 ## ✅ 总结：Runway是否值得买？ {#conclusion}
 
-Runway 的核心竞争力在于 **低门槛入门价 + 分层清晰的套餐体系**。如果你主要看重「预算可控、流媒体可用、节点可选」这三点，Runway 是 2026 年值得尝试的新选择之一。
+Runway 的核心竞争力在于 **低门槛入门价 + 分层清晰的套餐体系**。如果你主要看重「预算可控、流媒体可用、节点可选」这三点，Runway 可列入待核实的备选名单。
 
 适合人群：
 
@@ -192,7 +194,7 @@ Runway 的核心竞争力在于 **低门槛入门价 + 分层清晰的套餐体�
 
 ## 延伸阅读 {#related}
 
-- [2026年最新机场推荐汇总](/posts/vpn/)
+- [2027年最新机场推荐汇总](/posts/vpn/)
 - [如何选择VPN机场避坑指南](/article/choose-good-airport/)
 - [翻墙机场订阅指南：Clash节点购买、导入与机场推荐](/article/jichang-subscription-guide/)
 

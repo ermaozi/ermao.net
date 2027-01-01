@@ -1,5 +1,5 @@
 ---
-title: HyperOrbit Setup Guide for Android, iPhone, iPad, Mac, and Apple TV (2026)
+title: HyperOrbit Setup Guide for Android, iPhone, iPad, Mac, and Apple TV (2027)
 createTime: 2026/08/15 07:27:12
 updateTime: 2026/08/15 07:27:12
 permalink: /en/blog/HyperOrbit/

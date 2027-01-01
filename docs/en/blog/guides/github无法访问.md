@@ -1,5 +1,5 @@
 ---
-title: "GitHub Unreachable or Slow: Six Troubleshooting Methods for 2026"
+title: "GitHub Unreachable or Slow: Six Troubleshooting Methods for 2027"
 createTime: '2026/02/15 10:07:16'
 updateTime: '2026/12/16 09:51:23'
 permalink: /en/article/github/
