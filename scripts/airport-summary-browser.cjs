@@ -34,6 +34,68 @@ async function main() {
       catch (error) { if (i === 30) throw error; await delay(200) }
     }
     browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) })
+    // Coupon index: real rendered cards, order, referral links, narrow layout and dark mode.
+    // Source-derived expectations allow ordinary offer-expiry maintenance without hardcoding today's count.
+    const couponSources = [
+      ['zh', '/article/23w1svxa/', 'docs/blog/文档/各大机场优惠券汇总.md'],
+      ['en', '/en/article/23w1svxa/', 'docs/en/blog/guides/各大机场优惠券汇总.md'],
+    ]
+    let zhCouponCodes
+    for (const [language, path, sourcePath] of couponSources) {
+      const md = require('node:fs').readFileSync(sourcePath, 'utf8')
+      const expected = [...md.matchAll(/<li data-coupon-code="([^"]+)" data-discount="([^"]+)">/g)]
+        .map(match => ({ code: match[1], discount: match[2] }))
+      const expectedLinks = [...md.matchAll(/<a class="ny-coupon-go"[^>]*href="([^"]+)"[^>]*>/g)]
+        .map(match => match[1].replaceAll('&amp;', '&'))
+      assert.ok(expected.length > 0 && expected.length === expectedLinks.length, 'Coupon source entries and destinations must match')
+      assert.equal(new Set(expected.map(row => row.code)).size, expected.length, 'No duplicate current coupon codes')
+      const numeric = expected.map(row => Number(row.discount)).filter(Number.isFinite)
+      assert.ok(numeric.every((value, i) => i === 0 || numeric[i - 1] >= value), 'Largest coupon discount first')
+      if (language === 'zh') zhCouponCodes = expected
+      else assert.deepEqual(expected, zhCouponCodes, 'Both languages must use the same coupon order and discounts')
+      for (const [width, scheme] of [[320, 'light'], [390, 'light'], [768, 'light'], [1440, 'light'], [390, 'dark']]) {
+        const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: scheme })
+        await page.route('**/*', route => route.request().url().startsWith(`${base}/`) ? route.continue() : route.abort())
+        await page.goto(`${base}${path}`, { waitUntil: 'networkidle' })
+        const cards = page.locator('.ny-coupon-grid > li')
+        await cards.first().waitFor()
+        const actual = await cards.evaluateAll(items => items.map(el => ({
+          code: el.getAttribute('data-coupon-code'), discount: el.getAttribute('data-discount'),
+          text: el.querySelector('code')?.textContent,
+          href: el.querySelector('a.ny-coupon-go')?.getAttribute('href'),
+          rel: el.querySelector('a.ny-coupon-go')?.getAttribute('rel')?.split(/\s+/),
+          deadline: el.querySelector('.ny-coupon-deadline')?.textContent,
+          terms: el.querySelector('.ny-coupon-terms')?.textContent,
+          visible: el.getBoundingClientRect().height > 0,
+          overflow: el.scrollWidth > el.clientWidth + 2,
+        })))
+        assert.deepEqual(actual.map(({code, discount}) => ({ code, discount })), expected, `${language}/${width}: coupon codes and order`)
+        assert.deepEqual(actual.map(row => row.href), expectedLinks, `${language}/${width}: exact referral destinations`)
+        assert.ok(actual.every(row => row.visible && !row.overflow && row.text === row.code && row.deadline && row.terms && ['sponsored', 'nofollow', 'noopener'].every(x => row.rel?.includes(x))), 'Cards must show code, terms and deadline without overflow; links retain referral disclosure attributes')
+        const layout = await page.locator('.ny-coupon-grid').first().evaluate(el => ({
+          display: getComputedStyle(el).display,
+          columns: getComputedStyle(el).gridTemplateColumns.split(' ').length,
+          width: el.clientWidth, documentOverflow: document.documentElement.scrollWidth > innerWidth + 2,
+        }))
+        assert.equal(layout.display, 'grid')
+        assert.ok(!layout.documentOverflow, `${language}/${width}: document must not scroll sideways`)
+        if (width <= 390) assert.equal(layout.columns, 1, 'Phone must use one column')
+        if (width === 1440) assert.ok(layout.columns >= 2, 'Desktop should use at least two columns')
+        const archived = page.locator('details').filter({ hasText: language === 'zh' ? 'FapDSWLV' : 'FapDSWLV' })
+        assert.equal(await archived.count(), 1, 'Historical archive remains a single disclosure')
+        assert.equal(await archived.evaluate(el => el.open), false, 'Historical offers stay folded')
+        // Review the initial viewport, not just a scrolled capture. The first
+        // mobile coupon should be visible without navigating past a long hero.
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+        const firstTop = await cards.first().evaluate(el => Math.round(el.getBoundingClientRect().top))
+        if (width === 390) assert.ok(firstTop < 690, `${language}/${scheme}: first coupon should be on the initial phone viewport, got ${firstTop}px`)
+        await page.screenshot({ path: resolve(output, `${language}-coupon-${width}-${scheme}.png`) })
+        await cards.first().evaluate(el => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 78, behavior: 'instant' }))
+        await page.screenshot({ path: resolve(output, `${language}-coupon-cards-${width}-${scheme}.png`) })
+        results.push({ language, width, kind: 'coupon-index', scheme, codes: expected.length, firstTop, columns: layout.columns, documentOverflow: layout.documentOverflow, errors: [] })
+        await page.close()
+      }
+    }
     // Friends: original success, site icon fallback, and all remote icons failing.
     // Use local fixtures so these checks never contact third-party websites.
     for (const language of ['zh', 'en']) {
