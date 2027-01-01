@@ -162,8 +162,8 @@ async function main() {
           assert.equal(await disclosure.count(), 1)
           assert.equal(await disclosure.evaluate(el => el.open), false, 'Secondary entries must be collapsed initially')
           if (kind === 'comparison') {
-            assert.equal(await page.locator('.airport-ranking-table tbody tr:visible').count(), language === 'zh' ? 59 : 58)
-            assert.equal(await disclosure.locator('.airport-ranking-table tbody tr').count(), language === 'zh' ? 14 : 13)
+            assert.equal(await page.locator('.airport-ranking-table tbody tr:visible').count(), language === 'zh' ? 58 : 57)
+            assert.equal(await disclosure.locator('.airport-ranking-table tbody tr').count(), language === 'zh' ? 15 : 14)
             const top = await page.locator('.airport-ranking-table tbody tr:visible .airport-ranking-name a').evaluateAll(links => links.slice(0,5).map(link => link.getAttribute('href')))
             assert.deepEqual(top, ['#flybit','#xsus','#xxyun','#网际快车','#cocoduck'])
             const visibleIds = await page.locator('.airport-ranking-table tbody tr:visible .airport-ranking-name a').evaluateAll(links => links.map(link => link.getAttribute('href')))
@@ -171,10 +171,17 @@ async function main() {
             assert.ok(twilightIndex > 0, 'Restored Twilight entry is visible')
             assert.deepEqual(visibleIds.slice(twilightIndex - 1, twilightIndex + 2), ['#liulianyun','#twilight','#山水云'])
           } else {
-            assert.equal(await page.locator('.airport-card:visible').count(), 47)
-            assert.equal(await disclosure.locator('.airport-card').count(), 9)
+            assert.equal(await page.locator('.airport-card:visible').count(), 46)
+            assert.equal(await disclosure.locator('.airport-card').count(), 10)
           }
+          const oldManEntry = disclosure.locator(kind === 'comparison' ? '.airport-ranking-table tbody tr' : '.airport-card').filter({
+            has: page.locator('a[href="https://www.chattous.net/register?code=3OWtZ9Bi"]'),
+          })
+          assert.equal(await oldManEntry.count(), 1, 'OldMan VPN retained exactly once in deferred group')
+          assert.equal(await oldManEntry.isVisible(), false, 'OldMan VPN is collapsed by default')
           await disclosure.locator('summary').click()
+          assert.equal(await oldManEntry.isVisible(), true, 'OldMan VPN is available after expansion')
+          assert.equal(await oldManEntry.locator('a[href="https://www.chattous.net/register?code=3OWtZ9Bi"]').getAttribute('rel'), 'sponsored nofollow noopener')
           const ermaoLink = 'a[href="https://v01.2maoyunaff.cc/#/register?code=6n2UaV1A"]'
           const ermaoEntry = page.locator(kind === 'comparison' ? '.airport-ranking-table tbody tr' : '.airport-card').filter({
             has: page.locator('a[href$="/blog/ermaoyun/"]'),
@@ -265,8 +272,8 @@ async function main() {
               const details = await page.locator('.airport-detail-item > h3[id]').evaluateAll(nodes => nodes.map(node => node.id))
               assert.equal(details.length, 73)
               assert.equal(new Set(details).size, 73)
-              assert.equal(details[57], 'punyo')
-              assert.deepEqual(details.slice(37, 40), ['liulianyun', 'twilight', '山水云'])
+              assert.equal(details[56], 'punyo')
+              assert.deepEqual(details.slice(36, 39), ['liulianyun', 'twilight', '山水云'])
               assert.deepEqual(details.slice(0, 5), ['flybit', 'xsus', 'xxyun', '网际快车', 'cocoduck'])
               const expectedRows = details.map((id, index) => ['#' + id, String(index + 1)])
               const assertFullList = async () => {
@@ -276,9 +283,9 @@ async function main() {
                 assert.equal(await page.locator('.ranking-empty').isVisible(), false)
                 const wrapper = page.locator('.airport-ranking-wrap')
                 assert.equal(await wrapper.getByRole('button', { name: /展开|收起/, includeHidden: true }).count(), 0)
-                assert.equal(await rows.count(), 59)
+                assert.equal(await rows.count(), 58)
                 assert.equal(await disclosure.evaluate(el => el.open), false)
-                assert.equal(await disclosure.locator('tbody tr').count(), 14)
+                assert.equal(await disclosure.locator('tbody tr').count(), 15)
                 assert.ok(await page.locator('#price-source').isVisible())
                 assert.ok(await rows.last().evaluate(row => {
                   const bottom = row.getBoundingClientRect().bottom
@@ -292,7 +299,7 @@ async function main() {
                   row.querySelector('.airport-ranking-name a').getAttribute('href'),
                   row.querySelector('.airport-ranking-rank').innerText.trim(),
                 ]))
-                assert.deepEqual(actual, expectedRows.slice(0,59), 'Visible rows must follow the numbered detail sections')
+                assert.deepEqual(actual, expectedRows.slice(0,58), 'Visible rows must follow the numbered detail sections')
                 const allRows = await page.locator('.airport-ranking-table tbody tr').evaluateAll(nodes => nodes.map(row => [row.querySelector('.airport-ranking-name a').getAttribute('href'), row.querySelector('.airport-ranking-rank').textContent.trim()]))
                 assert.deepEqual(allRows, expectedRows, 'No entry or anchor is lost in collapsed list')
                 await rows.last().locator('.airport-ranking-name a[href="#光速云"]').click({ trial: true })
@@ -302,7 +309,7 @@ async function main() {
               await assertFullList()
               await input.fill('云镜')
               assert.equal(await rows.count(), 1)
-              assert.equal(await shopRow('yunjing').locator('.airport-ranking-rank').innerText(), '57')
+              assert.equal(await shopRow('yunjing').locator('.airport-ranking-rank').innerText(), '56')
               assert.equal(compactText(await shopRow('yunjing').locator('.finder-offer').innerText()), '18元100GiB/月')
               assert.equal(await shopRow('yunjing').locator('.finder-links a[target="_blank"]').first().getAttribute('href'), 'https://invite.yunjingvip.com/#/register?code=KEGBPSBc')
               assert.equal(await shopRow('yunjing').getByText('评测').getAttribute('href'), '/blog/yunjing/')
@@ -311,7 +318,7 @@ async function main() {
               assert.equal(await page.locator('.airport-detail-item:has(#yunjing) tbody tr').count(), 13)
               assert.match(await page.locator('.airport-detail-item:has(#yunjing) tbody tr').last().innerText(), /每年重置/)
               assert.equal(await shopRow('yunjing').getByRole('checkbox').isEnabled(), true)
-              assert.match(await page.locator('#yunjing').innerText(), /57\s*云镜机场/)
+              assert.match(await page.locator('#yunjing').innerText(), /56\s*云镜机场/)
               await input.fill('')
               if (!(await disclosure.evaluate(el => el.open))) await disclosure.locator('summary').click()
               assert.equal(compactText(await shopRow('ssone').locator('.finder-offer').innerText()), '15元60GB/月')
@@ -509,7 +516,7 @@ async function main() {
             assert.equal(await punyo.locator('.airport-plan-table tbody tr').count(), 10)
             const punyoRow = page.locator('.airport-ranking-table tbody tr').filter({ has: page.locator('a[href="#punyo"]') })
             assert.equal(await punyoRow.count(), 1)
-            assert.equal(await punyoRow.locator('.airport-ranking-rank').innerText(), language === 'en' ? '57' : '58')
+            assert.equal(await punyoRow.locator('.airport-ranking-rank').innerText(), language === 'en' ? '56' : '57')
             assert.equal(await punyo.locator('a[href="https://punyo.top/#/register?invite=ICpqqoi3"]').first().getAttribute('rel'), 'sponsored nofollow noopener')
             if (width === 390 || width === 1440) await punyo.screenshot({ path: resolve(output, `${language}-punyo-plans-${width}.png`) })
             const dalaoyun = page.locator('.airport-detail-item').filter({ has: page.locator('#dalaoyun') })
