@@ -59,6 +59,8 @@ Use the official compatibility checker or LPA before ordering. Exact model, regi
 
 If you only have an iPhone and do not want a reader, the [B1 can load profiles over Bluetooth](https://www.9esim.com/pages/software). It still needs a physical SIM slot. The [9eSIM app](https://apps.apple.com/us/app/9esim/id6746965678) requires iOS 15.6 or later. The steps below cover the V3.
 
+Before ordering, also confirm that the device is carrier-unlocked. Under the [9eSIM terms of service](https://www.9esim.com/policies/terms-of-service), problems caused by a carrier lock or operating-system restriction are not treated as a card hardware defect. A physical SIM tray alone does not establish compatibility.
+
 ## Purchase the 9eSIM V3 hardware
 
 1. Open the [official 9eSIM website](https://www.9esim.com/?coupon=ermao) and sign in if checkout requires it.

@@ -1,11 +1,11 @@
 ---
 url: /en/blog/shenxing/index.md
 description: >-
-  Compare Shenxing's annual and monthly plans, longer billing options, sx0077
-  discount and subscription restrictions, with provider-supplied speed and
-  platform tests.
+  Compare Shenxing's historical plan prices, the January 2027 sx0077 offer for
+  new users (annual special excluded), subscription restrictions and
+  provider-supplied tests.
 ---
-Shenxing advertises VLESS, enterprise private-network dedicated lines and its own client. Submitted plans range from **CNY 96/year with 60 GB each month** to **CNY 23 for 120 GB/month**, CNY 40 for 260 GB/month and CNY 72 for 520 GB/month. The provider supplies **`sx0077`** and claims 30% off all plans for new users. If it applies to the annual small tier, the payment is **CNY 67.20/year, equivalent to CNY 5.60/month**, with the full annual amount paid upfront.
+Shenxing advertises VLESS, enterprise private-network dedicated lines and its own client. Submitted plans range from **CNY 96/year with 60 GB each month** to **CNY 23 for 120 GB/month**, CNY 40 for 260 GB/month and CNY 72 for 520 GB/month. An account announcement checked January 1, 2027 lists **`sx0077`** for 20% off eligible new-user plans, **excluding the annual special**. No specific expiry date was listed. The preceding base prices are from October 2026 and need checking before purchase.
 
 Purchase link: [View Shenxing plans and the sx0077 offer](https://ermaozi01.shenxingaff.com/#/?code=5qNkAEW4)
 
@@ -19,7 +19,7 @@ Purchase link: [View Shenxing plans and the sx0077 offer](https://ermaozi01.shen
 | Routing claims | Enterprise private-network dedicated lines, VLESS, three-ISP optimization and intelligent load balancing |
 | Annual small tier | CNY 96/year, 60 GB/month; CNY 8 monthly equivalent before discounts |
 | Lowest monthly tier | Starter at CNY 23/month, 120 GB/month |
-| New-user offer | Code `sx0077` for 30% off all plans according to the provider; actual eligibility depends on checkout |
+| New-user offer | Code `sx0077` for 20% off eligible new-user plans, annual special excluded, in the January 1 announcement; check eligibility at checkout |
 | Client | Provider claims its own client; third-party subscriptions require online support |
 | Universal subscription | Not supported according to the submission, but online support can obtain a subscription link and import instructions |
 | One-time, no-expiry data | Not offered |
@@ -30,7 +30,7 @@ Users interested in evening connections, AI tools and video can start with a sma
 
 ## Annual small tier and monthly plans
 
-These tables retain the provider's **original prices**; the discount is explained separately. The 60 GB, 120 GB, 260 GB and 520 GB figures are monthly allowances, including when a longer service term is paid upfront.
+These tables retain the provider's **historical prices from October 2026**; confirm current base prices before purchase. The 60 GB, 120 GB, 260 GB and 520 GB figures are monthly allowances, including when a longer service term is paid upfront.
 
 | Plan | Price | Data | Suggested use | Purchase |
 | --- | --- | --- | --- | --- |
@@ -41,9 +41,9 @@ These tables retain the provider's **original prices**; the discount is explaine
 
 ### What does sx0077 reduce the payment to?
 
-The provider says new users can apply **`sx0077`** for 30% off all plans. For the annual small tier, **96 × 0.7 = CNY 67.20/year**, then dividing by 12 gives **CNY 5.60/month**. The submission does not list a single-month purchase for CNY 5.60.
+The latest offer explicitly excludes the annual special. If its historical CNY 96 annual price is unchanged, it still costs CNY 96 upfront, equivalent to CNY 8/month; the current discount does not apply.
 
-If the same discount applies to Starter monthly, the first purchase would be **23 × 0.7 = CNY 16.10/month** for 120 GB/month. The corresponding monthly calculations for Basic and Premium are CNY 28 and CNY 50.40. These are calculations from the advertised offer, not verified orders or confirmed renewal prices. Eligible accounts, expiry, usage limits and the final amount depend on checkout after entering the code.
+If the historical monthly base prices remain unchanged, 20% off the CNY 23, 40 and 72 tiers would be **CNY 18.40, 32 and 57.60**, respectively. These are calculations, not verified orders or renewal prices; check new-user eligibility, current rates and the final payment at checkout.
 
 For a first purchase, consider Starter monthly and check the client, required nodes and platforms before considering an annual payment. Users within 60 GB/month who have already checked the routes can compare the annual special. [Check Shenxing's current plans and discount amount](https://ermaozi01.shenxingaff.com/#/?code=5qNkAEW4).
 
@@ -139,7 +139,7 @@ Group or channel: [Shenxing Telegram](https://t.me/shenxingjs).
 
 ### Can CNY 5.60 buy one month?
 
-The supplied information does not support that interpretation. It is the monthly equivalent of the CNY 96 annual tier after 30% off, costing CNY 67.20 upfront. The lowest monthly original price is CNY 23, or CNY 16.10 if the advertised discount applies.
+No. CNY 5.60 was a monthly equivalent under an older 30% discount, never a standalone monthly purchase. The current 20% offer excludes the annual special.
 
 ### Is the annual tier's 60 GB the total for a year?
 
@@ -159,7 +159,7 @@ No. The supplied image includes success, failure, N/A and application-only resul
 
 ## Conclusion
 
-Shenxing's main choices are the **CNY 96 annual small tier, monthly plans from CNY 23 and the sx0077 new-user offer**. Light users can compare the annual discount after checking the routes; first-time users can start monthly. Confirm the client and support-assisted subscription process, and compare the speed and platform differences with your own requirements.
+Shenxing's main choices are the **CNY 96 annual small tier, monthly plans from CNY 23 and the sx0077 new-user offer**. Light users can compare the annual price after checking the routes; first-time users can start monthly. Confirm the client and support-assisted subscription process, and compare the speed and platform differences with your own requirements.
 
 [View current Shenxing plans and check sx0077](https://ermaozi01.shenxingaff.com/#/?code=5qNkAEW4)
 
@@ -175,5 +175,5 @@ These are general setup references, not proof that Shenxing supports every versi
 * [Provider list](/en/airport/)
 
 ::: info Sources and affiliate disclosure
-Prepared on October 2, 2026 from the submission and original provider screenshots. The purchase entry redirected to a sign-in page during this review. Live checkout, discount eligibility, client installation and connection performance have not been independently verified; current purchase and service terms apply. Purchase links contain referral parameters; see the [affiliate disclosure](/en/affiliate-disclosure/). Follow applicable law.
+Prepared on October 2, 2026 from the submission and original provider screenshots; offer details updated from the January 1, 2027 account announcement. The purchase entry redirected to a sign-in page during this review. Live checkout, discount eligibility, client installation and connection performance have not been independently verified; current purchase and service terms apply. Purchase links contain referral parameters; see the [affiliate disclosure](/en/affiliate-disclosure/). Follow applicable law.
 :::

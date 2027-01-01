@@ -31,7 +31,7 @@ This file contains links to all documentation sections.
 - [AnyTLS协议是什么？AnyTLS原理、sing-box部署与客户端配置完整指南（2026）](/article/anytls-guide/index.md): 2026年 AnyTLS 协议完整指南：从协议原理、填充机制、会话管理到 sing-box 服务端部署、Windows/macOS/Linux/Android/iOS 客户端配置与常见问题排查，帮助你快速上手 AnyTLS。
 - [飞牛 OS 用 Docker 同步到 OneDrive：单向上传与恢复验证](/article/aofygutj/index.md): 在飞牛 OS 用 Docker 将指定目录单向上传到 OneDrive，不让容器改写源文件。按预演、少量上传和恢复验证的顺序操作。
 - [docker 部署 aria2](/article/b06gglcq/index.md): Docker 部署 Aria2 下载器教程，包含 Aria2 服务配置、Aria2 Explorer 浏览器插件连接、WebSocket 访问和内网穿透场景下的性能排查。
-- [✈️机场推荐【龙猫云】 - 全IPLC专线、老牌机场](/article/b6t9mwuv/index.md): https://ermaozi01.lmvipaff.com/ 最便宜的订阅有 15元 100G/月。 **特性如下** - 超高性价比，节点质量高，客服实时在线，晚高峰不限速，不限制设备。 - IPLC深港、沪美、沪日专线， - 流媒体测试时可访问（包括Netflix , Disney+, HBO等） - 完美解...
+- [✈️机场推荐【龙猫云】 - 全IPLC专线、老牌机场](/article/b6t9mwuv/index.md): 龙猫云2027年元旦公告调价，100GB月付由15元涨至20元；月付85折参考17元，附旧价格与测速记录。
 - [✈️机场推荐【XSUS】 - 高性价比、老牌机场](/article/bc6o8acd/index.md): XSUS旧版资料记录8元168G/月；2026详情记录10元168GB/月，变价时间与优惠条件未确认。此页保留历史资料，当前价格和服务状态待核实。
 - [2026 边缘节点机场评测：9元/月起，IPLC低门槛方案适合谁](/article/bianyuanjiedian/index.md): 边缘节点主打 IPLC 定位与低门槛年付。本文基于已知资料整理套餐选择建议、证据边界、风险提示和上手路径，帮你快速判断值不值得买。
 - [✈️机场推荐【闪狐云】 - 高性价比、新机场、优质节点](/article/bls8yo25/index.md): https://erozi01.ffvipaff.cc 闪狐云跨境专线，畅享全球网络无缝连接。 ⚡ 高速稳定，全球畅游 通过五大运营商BGP+IPLC动态优化和国际多个出口节点，闪狐云的网络连接稳定无忧，确保您随时随地享受如本地般的极速上网体验。无论是高清流媒体观看、在线游戏，还是重要的工作会议，网络质量始终如一...
@@ -69,7 +69,7 @@ This file contains links to all documentation sections.
 - [⚠️【机场跑路】2025年1月25日EFCloud机场跑路](/article/nz313xp6/index.md): 2025年1月25日，EFCloud 机场跑路，官网可以法访问，订阅无法使用。机场已证实跑路，不再推荐使用。 目前 ~~XSUS~~ 正在接手EF用户，可转移部分订阅。详情可加TG群 ~~@xsusvpn~~ 咨询
 - [免费机场订阅链接，Clash 和 V2Ray 各一条](/article/oh8wwokl/index.md): 从网上搜集的免费节点，Clash 和 V2Ray 订阅链接都放在这里了。脚本每隔 12 小时跑一次，适合临时用用。
 - [✈️机场推荐【灯塔cloud】- 稳定、老牌机场](/article/osp1vx6y/index.md): 灯塔cloud机场评测，整理套餐价格、节点质量、客服响应、官网入口和 XF777 优惠码信息，适合想了解老牌稳定机场的用户参考。
-- [✈️机场推荐【flybit】- 便宜实惠、高性价比](/article/q8yp9r2b/index.md): flybit机场，10元 100G/月，高性价比、IEPL接口线路。 flybit官网地址：goflybit.com
+- [FlyBit 机场旧测评：2025 年 10 元 100G 套餐记录](/article/q8yp9r2b/index.md): FlyBit 2025 年的 10 元 100G 月付套餐、线路与测速截图存档。该价格不是现价，另附 2026 年套餐对比和购买前核对事项。
 - [如何判断一个机场使用的线路类型（如IPLC/IEPL专线、CN2、BGP中转等）](/article/r50bpg9j/index.md): 结合 Traceroute、IP/ASN 与晚高峰测试评估线路表现，说明隐藏跳点、归属查询和 AI 解读的证据边界，不以固定阈值认证专线。
 - [python迭代器详解](/article/r6u6yjj9/index.md): 通过示例理解 Python 可迭代对象与迭代器的区别，学习 iter()、next()、自定义迭代器和 StopIteration，并了解按需读取与内存使用的边界。
 - [✈️【机场推荐】老头VPN - 公认老牌机场、稳定实惠](/article/rklwp5go/index.md): 老头VPN，15.5元 150G/月，公认老牌机场、稳定实惠。 老头VPN官网地址：https://www.chattous.net
@@ -143,7 +143,7 @@ This file contains links to all documentation sections.
 - [2026 可信云机场推荐：9元45GB起，IPLC 专线与不限设备](/blog/kexinyun/index.md): 可信云机场怎么样？本文整理其9元45GB起的月付套餐、96元60GB年付方案、IPLC 专线、流媒体与 AI 服务支持，以及购买和测速截图解读。
 - [2026 跨界云机场推荐：20 元月付 120GB，全专线升级宣传](/blog/kuajiecloud-airport/index.md): 跨界云机场怎么样？本文整理 20 元月付 120GB 起的套餐、全专线升级宣传、通用订阅、微信与支付宝付款，以及服务商提供的测速和流媒体解锁截图。
 - [2026 梯子云机场推荐：25元125GB起，IEPL 与自研客户端](/blog/laddercloud/index.md): 梯子云（LadderCloud）怎么样？本文整理其25元125GB起的周期套餐、89元年付小包、三档一次性不限时流量包、自研客户端、通用订阅与购买建议。
-- [2026 灵动云机场推荐：20元100GB起，Trojan 专线与不限时流量包](/blog/lingdongyun/index.md): 灵动云机场怎么样？本文整理灵动云20元100GB起的周期套餐、99元年付小包、三档一次性不限时流量包、通用订阅、支付方式、流媒体与AI解锁宣传及购买建议。
+- [2026 灵动云机场推荐：20元100GB起，Trojan 专线与不限时流量包](/blog/lingdongyun/index.md): 灵动云机场怎么样？本文整理灵动云20元100GB起的周期套餐、99元年付小包、三档一次性不限时流量包、各套餐的第三方订阅确认方法、支付方式与购买建议。
 - [2026 榴莲云机场推荐：24元140GB月付，96元年付小包与通用订阅](/blog/liulianyun/index.md): 榴莲云机场套餐怎么选？本文整理24元140GB起的四档月付、96元年付且每月60GB的小包、不限时套餐支持情况、通用订阅与支付宝微信付款，并解读服务商提供的2026年9月23日VLESS节点测速原图。
 - [Lumo 机场介绍：Basic / Premium 线路、套餐价格与倍率说明](/blog/lumo/index.md): Lumo 套餐与倍率说明：119元年付365GiB/年、29元起月付，区分 Basic 与 Premium，解读用户提供的测速原图及试用、优惠待确认条件。
 - [2026 梦想云机场评测：8.8元300GB起，直连与BGP跨境专线怎么选](/blog/mengxiangyun/index.md): 梦想云机场怎么样？本文整理8.8元300GB起步套餐、三网直连、BGP跨境专线、流媒体与AI解锁能力、测速观察和购买建议，适合追求稳定主力线路的用户。
@@ -156,7 +156,7 @@ This file contains links to all documentation sections.
 - [2026 Runway机场评测：9.9元100G起的Shadowsocks机场推荐｜4K流媒体解锁](/blog/runway/index.md): Runway机场怎么样？本文整理Runway最新套餐价格与核心特点：9.9元100G起，Shadowsocks协议，支持Netflix/YouTube解锁，含商务舱、头等舱与一次性流量包购买建议。
 - [小火箭规则怎么配？2026 Shadowrocket 分流规则设置与去广告教程](/blog/shadowrocket-rules-config/index.md): 同一个节点，切到代理能开，按配置就打不开？在 Shadowrocket 查命中的规则和代理分组，按需要导入分流或去广告配置，出问题再换回原文件。
 - [2026 闪电鼠机场推荐：96元年付60GB/月，VLESS专线与sd88优惠](/blog/shandianshu/index.md): 闪电鼠机场套餐怎么选？本文整理96元年付60GB/月、22元起月付、新用户sd88七折优惠，以及服务商提供的VLESS节点测速和解锁截图，说明5.6元月均价的年付条件与订阅兼容限制。
-- [2026 神行加速机场推荐：96元年付60GB/月，sx0077七折与VLESS节点](/blog/shenxing/index.md): 神行加速套餐怎么选？本文整理96元年付小包、23元起月付及季付至三年付报价，说明sx0077新用户七折、客服获取订阅的限制，并解读服务商提供的VLESS测速与流媒体、AI检测原图。
+- [2026 神行加速机场推荐：96元年付60GB/月，sx0077八折与VLESS节点](/blog/shenxing/index.md): 神行加速套餐怎么选？本文整理96元年付小包、23元起月付及季付至三年付报价，说明sx0077新用户八折（年付特惠除外）、客服获取订阅的限制，并解读服务商提供的VLESS测速与流媒体、AI检测原图。
 - [2026 瞬云机场评测：年付99元起，30+节点与全平台流媒体解锁](/blog/shunyun/index.md): 瞬云机场怎么样？本文基于公开套餐与服务信息，整理其节点布局、解锁能力、客服保障和购买建议。最低年付99元，主打ANYCAST高速节点，支持Netflix、Disney+、TikTok、ChatGPT等场景。
 - [sing-box 安卓版下载和使用教程，SFA 怎么导入订阅和本地配置？](/blog/sing-box-android/index.md): sing-box for Android（SFA）安装包怎么选？从机场导入远程配置，或从手机导入本地 JSON 文件，再看连接详情，查清网页走了哪个节点。
 - [OpenWrt 软路由教程：主路由、旁路由怎么接和怎么设](/blog/softrouter/index.md): 家里的 Apple TV 怎么用上软路由？从我那台用坏了的 R5S 说起，看看 OpenWrt 当主路由和旁路由，网线各插在哪儿，网关又该填谁的 IP。

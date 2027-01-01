@@ -2746,8 +2746,8 @@ Download only material you are authorized to obtain and share. Keep the containe
 ---
 url: /en/article/b6t9mwuv/index.md
 description: >-
-  Longmao Cloud starts at CNY 15 for 100GB. Review its IPLC, device, streaming,
-  AI-service, TikTok, and livestreaming claims.
+  Longmao Cloud announced higher prices on January 1, 2027. Compare its CNY 20
+  monthly 100GB tier, New Year codes and historical test records.
 ---
 # ✈️ Longmao Cloud Review—IPLC Routes from an Established Service
 ## Longmao Cloud official website
@@ -2756,17 +2756,18 @@ description: >-
 
 ## Longmao Cloud overview
 
-The least expensive subscription is CNY 15 per month for 100 GB.
+The provider's January 1, 2027 account announcement lists these revised monthly prices:
 
-The source article records the following features:
+* 100GB: CNY 20/month (previously CNY 15)
+* 200GB: CNY 40/month (previously CNY 30)
+* 400GB: CNY 80/month (previously CNY 60)
+* 1000GB: CNY 180/month (previously CNY 120)
 
-* Competitive pricing, high-quality servers, real-time support, no advertised evening peak-hour speed cap, and no device limit
-* IPLC routes from Shenzhen to Hong Kong and from Shanghai to the United States and Japan
-* Access during testing to streaming services including Netflix, Disney+, and HBO
-* Access during testing to ChatGPT, Gemini, and Copilot
-* Support for operating local TikTok accounts and live streams
+The New Year offer is scheduled to end January 31 at 23:59. Code `202785` takes 15% off monthly, quarterly and six-month plans; `202780` takes 20% off annual and two-year plans. At the new base price, the monthly 100GB tier would cost **CNY 17**, still CNY 2 more than the previous undiscounted price. These are announced prices and calculations, not verified orders; confirm the other billing rates and final amount at checkout.
 
-![Longmao Cloud pricing =2115x1147](https://image.ermao.net/images/article/b6t9mwuv/image.png)
+Earlier materials described IPLC routes from Shenzhen to Hong Kong and Shanghai to the US and Japan, and advertised no device limit and access to streaming and AI services. The screenshots below are historical, not proof of current speed, reliability or platform availability.
+
+![Longmao Cloud historical pricing =2115x1147](https://image.ermao.net/images/article/b6t9mwuv/image.png)
 
 ## Longmao Cloud test
 
@@ -6618,11 +6619,12 @@ For current comparisons, use the [2026 proxy-service review list](/en/posts/vpn/
 ---
 url: /en/article/q8yp9r2b/index.md
 description: >-
-  Flybit offers 100GB for CNY 10 per month and advertises IEPL entry routes.
-  Review its plans, access claims, prices, and tests.
+  FlyBit's archived 2025 CNY 10 monthly plan, advertised IEPL routes and
+  historical screenshots, with a link to the 2026 plan comparison. Not a current
+  quote.
 ---
-# ✈️ Flybit Review—Affordable Plans and Strong Value
-Flybit offers 100 GB per month for CNY 10 and advertises IEPL access routes at an affordable price.
+# FlyBit Review Archive: CNY 10 for 100 GB in 2025
+When this review was published in 2025, FlyBit listed a CNY 10 monthly plan with 100 GB and advertised IEPL access routes. This is an archive, not a current quote or test. See the [2026 FlyBit plan comparison](/en/blog/flybit/) for later records and billing details.
 
 Flybit official website: [goflybit.com](https://goflybit.com/#/register?code=7h1NCdM7)
 
@@ -6632,15 +6634,17 @@ Flybit official website: [goflybit.com](https://goflybit.com/#/register?code=7h1
 
 ## Flybit overview
 
-The least expensive subscription is CNY 10 per month for 100 GB.
+The CNY 10 plan is a historical record. On March 2, 2026, the recorded entry price was CNY 15 for 128 GB per month, with a CNY 36 one-time 128 GB package. The December 24 navigation page check did not establish new checkout prices. Confirm the actual price and plan terms before purchasing.
 
-The service has recently added many servers. It advertises access to major streaming platforms and ChatGPT, with IEPL access routes priced the same as its standard routes. The source article reports that the service was stable and nearly all servers remained available throughout the day. Remember to claim the coupon shown on the homepage before placing an order.
+The provider's earlier materials advertised added servers, IEPL routes and access to streaming services and ChatGPT. Check whether the plan includes the advertised routes, whether they work on your connection and whether a coupon still applies. Start with an eligible trial or a small monthly plan if available. The registration links are affiliate links; the publisher may earn a commission.
 
-![Flybit pricing =1280x1109](https://image.ermao.net/images/article/q8yp9r2b/image.png)
+![Archived FlyBit plan prices =1280x1109](https://image.ermao.net/images/article/q8yp9r2b/image.png)
 
 ## Flybit test
 
-![Flybit test =2723x3830](https://image.ermao.net/images/article/q8yp9r2b/image-1.png)
+This archived screenshot lacks a complete test date, ISP, configuration and raw results. It is not a current performance benchmark.
+
+![Archived FlyBit speed test =2723x3830](https://image.ermao.net/images/article/q8yp9r2b/image-1.png)
 
 ## Complete proxy-service guide
 
@@ -8659,7 +8663,9 @@ These images were taken from Apple's official listing during the August 3, 2026 
 
 An Android APK advertised as “Shadowrocket” is not the Apple App Store app described here. Android users can use the [Clash Meta for Android setup guide](/en/article/eh8f4n86/).
 
-Apple's public lookup currently does not return this app for the mainland China store. If you temporarily use a shared account, sign in **only from the App Store profile screen, never under the device's Settings or iCloud**. The [shared Apple ID page](/en/blog/freeappleid/) explains availability and lockout risks. Your own account is preferable for continued use and updates.
+Apple's public lookup currently does not return this app for the mainland China store. Use an Apple Account you own and a store where the app is available. The [shared Apple ID page](/en/blog/freeappleid/) explains availability and lockout risks.
+
+Already purchased by a family member? The App Store listing supports Family Sharing. When eligible family members use the same Apple Account country or region and Purchase Sharing is enabled, you can download from family purchases using your own account, subject to availability. See [Apple's instructions](https://support.apple.com/en-us/102599).
 
 **Another account channel (sponsored):** If you are comparing Apple ID products, you can also view Apple ID categories (sponsored). The supplied product image lists Apple IDs, but we have not verified individual offers. Before buying, confirm that the store region offers your intended app, who controls the account, and how future verification works. An Apple ID does not necessarily include paid apps or their purchase rights. Prefer an account you create and manage yourself; never sign an untrusted account into device Settings or iCloud.
 
@@ -9088,6 +9094,8 @@ Also check how profiles will be written:
 Use the official compatibility checker or LPA before ordering. Exact model, regional firmware, Android version, and card revision can affect support.
 
 If you only have an iPhone and do not want a reader, the [B1 can load profiles over Bluetooth](https://www.9esim.com/pages/software). It still needs a physical SIM slot. The [9eSIM app](https://apps.apple.com/us/app/9esim/id6746965678) requires iOS 15.6 or later. The steps below cover the V3.
+
+Before ordering, also confirm that the device is carrier-unlocked. Under the [9eSIM terms of service](https://www.9esim.com/policies/terms-of-service), problems caused by a carrier lock or operating-system restriction are not treated as a card hardware defect. A physical SIM tray alone does not establish compatibility.
 
 ## Purchase the 9eSIM V3 hardware
 
@@ -10746,7 +10754,7 @@ If you do not have one, consult the [proxy-service selection and review guide](/
 
 iPhone and iPad users can obtain the app through either channel:
 
-* **Stable App Store release:** [Open Clash Mi in the App Store](https://apps.apple.com/us/app/clash-mi/id6744321968). On December 11, 2026, the U.S. listing showed version 1.0.34.2003 for iOS and iPadOS 15 or later.
+* **Stable App Store release:** [Open Clash Mi in the App Store](https://apps.apple.com/us/app/clash-mi/id6744321968). It is free to download and requires iOS or iPadOS 15 or later; see the listing for the current version.
 * **TestFlight beta:** [Check TestFlight beta availability](https://testflight.apple.com/join/bjHXktB3)
 
 The beta may be full; check the TestFlight page for current availability. If it is full, use the App Store release linked above.
@@ -15278,11 +15286,12 @@ Compare it in the [proxy-service review index](/en/posts/vpn/), [budget list](/e
 ---
 url: /en/blog/lingdongyun/index.md
 description: >-
-  Lingdong Cloud's monthly, annual, and three one-time plans, Trojan and
-  subscription claims, payment methods, and archived access test.
+  Lingdong Cloud's monthly, annual, and three one-time plans, Trojan,
+  plan-specific third-party subscription availability, payment methods, and
+  archived access test.
 ---
 # Lingdong Cloud Review—CNY 20 for 100 GB and Non-Expiring Data Plans
-Lingdong Cloud reportedly began operating in 2025. Its recorded recurring plans began at CNY 20 for 100 GB per month, with a CNY 99 annual low-use tier and three one-time, non-expiring data packages.
+Lingdong Cloud reportedly began operating in 2025. Its recorded recurring plans began at CNY 20 for 100 GB per month, with a CNY 99 annual low-use tier and three one-time, non-expiring data packages. **Before paying, confirm that your chosen plan provides a third-party subscription link for your client and ask for the refund terms in writing.**
 
 Recorded purchase route: [Lingdong Cloud plans](https://ermaozi01.lingdongaff.com/#/?code=aJUlcAOo)
 
@@ -15290,7 +15299,7 @@ Recorded purchase route: [Lingdong Cloud plans](https://ermaozi01.lingdongaff.co
 
 ## Provider information
 
-The provider described dedicated Trojan routes, standard subscriptions, Alipay and USDT payments, evening-peak YouTube 4K, streaming and ChatGPT access, and availability during sensitive network periods.
+The provider previously described dedicated Trojan routes and standard subscriptions, though third-party subscription availability has not been confirmed for each plan. It also listed Alipay and USDT payments, evening-peak YouTube 4K, streaming and ChatGPT access, and availability during sensitive network periods.
 
 These are provider claims. The screenshot later on this page displays VLESS nodes rather than Trojan, so the actual protocol should be confirmed in the live dashboard.
 
@@ -15298,7 +15307,7 @@ These are provider claims. The screenshot later on this page displays VLESS node
 | --- | --- |
 | Operating history | Since 2025, provider claim |
 | Payments | Alipay and USDT |
-| Universal subscription | Supported |
+| Universal subscription | Confirm by plan |
 | Telegram | [Recorded group](https://t.me/+6UadfRoVSC04Zjll) |
 
 USDT payments are generally irreversible. Prefer a payment method with an appropriate dispute process where available.
@@ -15340,7 +15349,7 @@ The test location, ISP, baseline bandwidth, device, and repetition count were no
 
 ## Purchase guidance
 
-* Begin with Breeze for one month.
+* Confirm whether the chosen plan offers third-party subscriptions, the supported format and delivery method, and the refund terms before and after use. Only then consider starting with a short term.
 * Compare the annual 70 GB plan with a one-time package only if use is genuinely rare.
 * Obtain node, IP, bandwidth, device, support, and delivery details before buying the private route.
 * Test the evening peak and every required platform.
@@ -15354,7 +15363,7 @@ CNY 20 for 100 GB per month. A separate CNY 99 plan supplies 70 GB for the year.
 
 ### Is a universal subscription supported?
 
-The submitted information says yes, but did not list exact formats. Confirm compatibility with the actual dashboard output.
+The original provider information claimed support, but did not establish whether every plan offers third-party subscription links. Protocol compatibility does not guarantee access to a subscription. Ask the provider to confirm the exact plan, client, format, delivery method, and refund conditions in writing before payment.
 
 ### Do the one-time packages expire?
 
@@ -16826,12 +16835,12 @@ Compiled on October 1, 2026 from submitted information and original provider-sup
 ---
 url: /en/blog/shenxing/index.md
 description: >-
-  Compare Shenxing's annual and monthly plans, longer billing options, sx0077
-  discount and subscription restrictions, with provider-supplied speed and
-  platform tests.
+  Compare Shenxing's historical plan prices, the January 2027 sx0077 offer for
+  new users (annual special excluded), subscription restrictions and
+  provider-supplied tests.
 ---
 # 2026 Shenxing Review: CNY 96 Annual Plan, sx0077 Discount and VLESS Nodes
-Shenxing advertises VLESS, enterprise private-network dedicated lines and its own client. Submitted plans range from **CNY 96/year with 60 GB each month** to **CNY 23 for 120 GB/month**, CNY 40 for 260 GB/month and CNY 72 for 520 GB/month. The provider supplies **`sx0077`** and claims 30% off all plans for new users. If it applies to the annual small tier, the payment is **CNY 67.20/year, equivalent to CNY 5.60/month**, with the full annual amount paid upfront.
+Shenxing advertises VLESS, enterprise private-network dedicated lines and its own client. Submitted plans range from **CNY 96/year with 60 GB each month** to **CNY 23 for 120 GB/month**, CNY 40 for 260 GB/month and CNY 72 for 520 GB/month. An account announcement checked January 1, 2027 lists **`sx0077`** for 20% off eligible new-user plans, **excluding the annual special**. No specific expiry date was listed. The preceding base prices are from October 2026 and need checking before purchase.
 
 Purchase link: [View Shenxing plans and the sx0077 offer](https://ermaozi01.shenxingaff.com/#/?code=5qNkAEW4)
 
@@ -16845,7 +16854,7 @@ Purchase link: [View Shenxing plans and the sx0077 offer](https://ermaozi01.shen
 | Routing claims | Enterprise private-network dedicated lines, VLESS, three-ISP optimization and intelligent load balancing |
 | Annual small tier | CNY 96/year, 60 GB/month; CNY 8 monthly equivalent before discounts |
 | Lowest monthly tier | Starter at CNY 23/month, 120 GB/month |
-| New-user offer | Code `sx0077` for 30% off all plans according to the provider; actual eligibility depends on checkout |
+| New-user offer | Code `sx0077` for 20% off eligible new-user plans, annual special excluded, in the January 1 announcement; check eligibility at checkout |
 | Client | Provider claims its own client; third-party subscriptions require online support |
 | Universal subscription | Not supported according to the submission, but online support can obtain a subscription link and import instructions |
 | One-time, no-expiry data | Not offered |
@@ -16856,7 +16865,7 @@ Users interested in evening connections, AI tools and video can start with a sma
 
 ## Annual small tier and monthly plans
 
-These tables retain the provider's **original prices**; the discount is explained separately. The 60 GB, 120 GB, 260 GB and 520 GB figures are monthly allowances, including when a longer service term is paid upfront.
+These tables retain the provider's **historical prices from October 2026**; confirm current base prices before purchase. The 60 GB, 120 GB, 260 GB and 520 GB figures are monthly allowances, including when a longer service term is paid upfront.
 
 | Plan | Price | Data | Suggested use | Purchase |
 | --- | --- | --- | --- | --- |
@@ -16867,9 +16876,9 @@ These tables retain the provider's **original prices**; the discount is explaine
 
 ### What does sx0077 reduce the payment to?
 
-The provider says new users can apply **`sx0077`** for 30% off all plans. For the annual small tier, **96 × 0.7 = CNY 67.20/year**, then dividing by 12 gives **CNY 5.60/month**. The submission does not list a single-month purchase for CNY 5.60.
+The latest offer explicitly excludes the annual special. If its historical CNY 96 annual price is unchanged, it still costs CNY 96 upfront, equivalent to CNY 8/month; the current discount does not apply.
 
-If the same discount applies to Starter monthly, the first purchase would be **23 × 0.7 = CNY 16.10/month** for 120 GB/month. The corresponding monthly calculations for Basic and Premium are CNY 28 and CNY 50.40. These are calculations from the advertised offer, not verified orders or confirmed renewal prices. Eligible accounts, expiry, usage limits and the final amount depend on checkout after entering the code.
+If the historical monthly base prices remain unchanged, 20% off the CNY 23, 40 and 72 tiers would be **CNY 18.40, 32 and 57.60**, respectively. These are calculations, not verified orders or renewal prices; check new-user eligibility, current rates and the final payment at checkout.
 
 For a first purchase, consider Starter monthly and check the client, required nodes and platforms before considering an annual payment. Users within 60 GB/month who have already checked the routes can compare the annual special. [Check Shenxing's current plans and discount amount](https://ermaozi01.shenxingaff.com/#/?code=5qNkAEW4).
 
@@ -16965,7 +16974,7 @@ Group or channel: [Shenxing Telegram](https://t.me/shenxingjs).
 
 ### Can CNY 5.60 buy one month?
 
-The supplied information does not support that interpretation. It is the monthly equivalent of the CNY 96 annual tier after 30% off, costing CNY 67.20 upfront. The lowest monthly original price is CNY 23, or CNY 16.10 if the advertised discount applies.
+No. CNY 5.60 was a monthly equivalent under an older 30% discount, never a standalone monthly purchase. The current 20% offer excludes the annual special.
 
 ### Is the annual tier's 60 GB the total for a year?
 
@@ -16985,7 +16994,7 @@ No. The supplied image includes success, failure, N/A and application-only resul
 
 ## Conclusion
 
-Shenxing's main choices are the **CNY 96 annual small tier, monthly plans from CNY 23 and the sx0077 new-user offer**. Light users can compare the annual discount after checking the routes; first-time users can start monthly. Confirm the client and support-assisted subscription process, and compare the speed and platform differences with your own requirements.
+Shenxing's main choices are the **CNY 96 annual small tier, monthly plans from CNY 23 and the sx0077 new-user offer**. Light users can compare the annual price after checking the routes; first-time users can start monthly. Confirm the client and support-assisted subscription process, and compare the speed and platform differences with your own requirements.
 
 [View current Shenxing plans and check sx0077](https://ermaozi01.shenxingaff.com/#/?code=5qNkAEW4)
 
@@ -17001,7 +17010,7 @@ These are general setup references, not proof that Shenxing supports every versi
 * [Provider list](/en/airport/)
 
 ::: info Sources and affiliate disclosure
-Prepared on October 2, 2026 from the submission and original provider screenshots. The purchase entry redirected to a sign-in page during this review. Live checkout, discount eligibility, client installation and connection performance have not been independently verified; current purchase and service terms apply. Purchase links contain referral parameters; see the [affiliate disclosure](/en/affiliate-disclosure/). Follow applicable law.
+Prepared on October 2, 2026 from the submission and original provider screenshots; offer details updated from the January 1, 2027 account announcement. The purchase entry redirected to a sign-in page during this review. Live checkout, discount eligibility, client installation and connection performance have not been independently verified; current purchase and service terms apply. Purchase links contain referral parameters; see the [affiliate disclosure](/en/affiliate-disclosure/). Follow applicable law.
 :::
 
 ---
@@ -17977,7 +17986,7 @@ description: >-
   subscription claims, payment and refund terms, and test.
 ---
 # Twilight Review—CNY 20 for 120 GB and VLESS Route Claims
-Twilight reportedly began operation in 2025 and uses VLESS. Its recurring plans began at CNY 20 for 120 GB per month, with a separate CNY 109 annual 70 GB tier and three one-time data packages.
+Twilight reportedly began operation in 2025 and uses VLESS. Its recurring plans began at CNY 20 for 120 GB per month, with a historical CNY 109 annual tier marked 70 GB (current reset interval unverified) and three one-time data packages.
 
 Recorded purchase route: [Twilight plans](https://ermaozi01.twilightaff.com/#/?code=4lhDLNFL)
 
@@ -18015,9 +18024,9 @@ The source does not say whether data resets monthly on longer billing. Resolve t
 
 | Plan | Price | Data |
 | --- | ---: | ---: |
-| Annual Light | CNY 109/year | 70 GB/year |
+| Annual Light | CNY 109/year | 70 GB (historical; reset interval unverified) |
 
-This is 70 GB for the whole year, not each month.
+The July 2026 record described 70 GB as the annual total. The current reset interval has not been independently verified; check whether the allowance is shared across the year or resets monthly before paying. See the [plan comparison guide (Chinese)](/blog/twilight-plan-guide/).
 
 ## One-time packages
 

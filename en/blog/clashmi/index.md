@@ -45,7 +45,7 @@ If you do not have one, consult the [proxy-service selection and review guide](/
 
 iPhone and iPad users can obtain the app through either channel:
 
-* **Stable App Store release:** [Open Clash Mi in the App Store](https://apps.apple.com/us/app/clash-mi/id6744321968). On December 11, 2026, the U.S. listing showed version 1.0.34.2003 for iOS and iPadOS 15 or later.
+* **Stable App Store release:** [Open Clash Mi in the App Store](https://apps.apple.com/us/app/clash-mi/id6744321968). It is free to download and requires iOS or iPadOS 15 or later; see the listing for the current version.
 * **TestFlight beta:** [Check TestFlight beta availability](https://testflight.apple.com/join/bjHXktB3)
 
 The beta may be full; check the TestFlight page for current availability. If it is full, use the App Store release linked above.

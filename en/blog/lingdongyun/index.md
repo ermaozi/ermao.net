@@ -1,10 +1,11 @@
 ---
 url: /en/blog/lingdongyun/index.md
 description: >-
-  Lingdong Cloud's monthly, annual, and three one-time plans, Trojan and
-  subscription claims, payment methods, and archived access test.
+  Lingdong Cloud's monthly, annual, and three one-time plans, Trojan,
+  plan-specific third-party subscription availability, payment methods, and
+  archived access test.
 ---
-Lingdong Cloud reportedly began operating in 2025. Its recorded recurring plans began at CNY 20 for 100 GB per month, with a CNY 99 annual low-use tier and three one-time, non-expiring data packages.
+Lingdong Cloud reportedly began operating in 2025. Its recorded recurring plans began at CNY 20 for 100 GB per month, with a CNY 99 annual low-use tier and three one-time, non-expiring data packages. **Before paying, confirm that your chosen plan provides a third-party subscription link for your client and ask for the refund terms in writing.**
 
 Recorded purchase route: [Lingdong Cloud plans](https://ermaozi01.lingdongaff.com/#/?code=aJUlcAOo)
 
@@ -12,7 +13,7 @@ Recorded purchase route: [Lingdong Cloud plans](https://ermaozi01.lingdongaff.co
 
 ## Provider information
 
-The provider described dedicated Trojan routes, standard subscriptions, Alipay and USDT payments, evening-peak YouTube 4K, streaming and ChatGPT access, and availability during sensitive network periods.
+The provider previously described dedicated Trojan routes and standard subscriptions, though third-party subscription availability has not been confirmed for each plan. It also listed Alipay and USDT payments, evening-peak YouTube 4K, streaming and ChatGPT access, and availability during sensitive network periods.
 
 These are provider claims. The screenshot later on this page displays VLESS nodes rather than Trojan, so the actual protocol should be confirmed in the live dashboard.
 
@@ -20,7 +21,7 @@ These are provider claims. The screenshot later on this page displays VLESS node
 | --- | --- |
 | Operating history | Since 2025, provider claim |
 | Payments | Alipay and USDT |
-| Universal subscription | Supported |
+| Universal subscription | Confirm by plan |
 | Telegram | [Recorded group](https://t.me/+6UadfRoVSC04Zjll) |
 
 USDT payments are generally irreversible. Prefer a payment method with an appropriate dispute process where available.
@@ -62,7 +63,7 @@ The test location, ISP, baseline bandwidth, device, and repetition count were no
 
 ## Purchase guidance
 
-* Begin with Breeze for one month.
+* Confirm whether the chosen plan offers third-party subscriptions, the supported format and delivery method, and the refund terms before and after use. Only then consider starting with a short term.
 * Compare the annual 70 GB plan with a one-time package only if use is genuinely rare.
 * Obtain node, IP, bandwidth, device, support, and delivery details before buying the private route.
 * Test the evening peak and every required platform.
@@ -76,7 +77,7 @@ CNY 20 for 100 GB per month. A separate CNY 99 plan supplies 70 GB for the year.
 
 ### Is a universal subscription supported?
 
-The submitted information says yes, but did not list exact formats. Confirm compatibility with the actual dashboard output.
+The original provider information claimed support, but did not establish whether every plan offers third-party subscription links. Protocol compatibility does not guarantee access to a subscription. Ask the provider to confirm the exact plan, client, format, delivery method, and refund conditions in writing before payment.
 
 ### Do the one-time packages expire?
 

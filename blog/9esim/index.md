@@ -37,6 +37,8 @@ description: >-
 
 只有一台 iPhone，又不想另配读卡器？[B1 可以通过蓝牙写卡](https://www.9esim.com/pages/software)，但手机仍要有实体 SIM 卡槽，[9eSIM App](https://apps.apple.com/us/app/9esim/id6746965678) 要求 iOS 15.6 或更新版本。下文仍以 V3 为例。
 
+下单前还要确认设备没有运营商锁。按照 [9eSIM 服务条款](https://www.9esim.com/policies/terms-of-service)，设备锁或系统限制导致的兼容问题不属于卡片硬件故障；有 SIM 卡槽并不代表一定能用。
+
 ## 如何购买 9esim v3 卡
 
 1. **访问官网**：打开 [9eSIM 官网](https://www.9esim.com/?coupon=ermao)，选择 9eSIM V3。下方是 2025 年 10 月的购买截图，按钮以当前页面为准。
