@@ -17,7 +17,7 @@ This file contains links to all documentation sections.
 - [python装饰器详解](/article/0de7lze1/index.md): 通过示例学习 Python 装饰器的工作方式，掌握参数与返回值传递、functools.wraps、带参数的装饰器，以及缓存等常见用法。
 - [Clash Verge Rev 下载与安装：Windows、macOS、Linux 选包和订阅导入](/article/0gematwc/index.md): Windows 选 x64 还是 arm64，Mac 和 Linux 下哪个包？从 Clash Verge Rev 安装、导入 Clash 订阅或 YAML 文件，到查看具体网站走的节点。
 - [Zsh 安装与配置 - 使用 Oh My Zsh 美化终端](/article/106izvxs/index.md): 在 Debian 或 Ubuntu 安装 Zsh 和 Oh My Zsh，先备份配置、试用主题和插件，再决定是否更换默认 Shell。
-- [💸各大机场优惠券汇总](/article/23w1svxa/index.md): 各大翻墙机场优惠券汇总，整理常见机场折扣码、活动说明、适用套餐和对应评测入口，帮助购买 VPN 机场订阅时少花冤枉钱。
+- [2027 元旦机场优惠券汇总：27 家机场、34 个优惠码（按折扣排序）](/article/23w1svxa/index.md): 2027元旦机场优惠券、优惠码和折扣汇总，逐家核查27家机场34个公告优惠码，按优惠力度排序，列明截止日、适用套餐及推广入口。
 - [✈️机场推荐【CyberGuard】 - 质量高、稳定运营两年](/article/4m7fg8r9/index.md): CyberGuard 是一家提供高速稳定 VPN 服务的机场，支持多种设备和平台，适合需要翻墙的用户。 CyberGuard机场官网地址：cyberguard.best
 - [✈️机场推荐【TNT】 - 新机场、IPLC专线](/article/4uxesz79/index.md): TNT机场，近期新上季付轻量包，专门为用量小的用户设计，10元/月。新机场、IPLC专线。 TNT官网地址：https://ermaozi02.tntvipaff.cc
 - [XX云加速早期资料：原有套餐与测速图记录](/article/6e3quult/index.md): XX云加速早期资料：保留原图和8.89元100G月付、xxyun.xyz优惠码的历史记录；当前选购、优惠核对与配置见XXYUN更新指南。
