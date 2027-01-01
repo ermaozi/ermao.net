@@ -5011,7 +5011,7 @@ const recommendationOrder = new Map<string, number>([
   ['yunjing', 57],
   ['punyo', 58],
 ])
-const deferredRecommendationIds = new Set(["迅达","唯兔云","yunjiexian","dalaoyun","灵动云","cyberguard","白羊星","_99bar","aladdin","瞬云","xxai","快狸","好鸭云","传送门","danke","ssone","ccyz"])
+const deferredRecommendationIds = new Set(["老头vpn","迅达","唯兔云","yunjiexian","dalaoyun","灵动云","cyberguard","白羊星","_99bar","aladdin","瞬云","xxai","快狸","好鸭云","传送门","danke","ssone","ccyz"])
 
 export const isDeferredAirport = (id: string) => deferredRecommendationIds.has(id)
 

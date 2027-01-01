@@ -34,6 +34,68 @@ async function main() {
       catch (error) { if (i === 30) throw error; await delay(200) }
     }
     browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) })
+    // Coupon index: real rendered cards, order, referral links, narrow layout and dark mode.
+    // Source-derived expectations allow ordinary offer-expiry maintenance without hardcoding today's count.
+    const couponSources = [
+      ['zh', '/article/23w1svxa/', 'docs/blog/文档/各大机场优惠券汇总.md'],
+      ['en', '/en/article/23w1svxa/', 'docs/en/blog/guides/各大机场优惠券汇总.md'],
+    ]
+    let zhCouponCodes
+    for (const [language, path, sourcePath] of couponSources) {
+      const md = require('node:fs').readFileSync(sourcePath, 'utf8')
+      const expected = [...md.matchAll(/<li data-coupon-code="([^"]+)" data-discount="([^"]+)">/g)]
+        .map(match => ({ code: match[1], discount: match[2] }))
+      const expectedLinks = [...md.matchAll(/<a class="ny-coupon-go"[^>]*href="([^"]+)"[^>]*>/g)]
+        .map(match => match[1].replaceAll('&amp;', '&'))
+      assert.ok(expected.length > 0 && expected.length === expectedLinks.length, 'Coupon source entries and destinations must match')
+      assert.equal(new Set(expected.map(row => row.code)).size, expected.length, 'No duplicate current coupon codes')
+      const numeric = expected.map(row => Number(row.discount)).filter(Number.isFinite)
+      assert.ok(numeric.every((value, i) => i === 0 || numeric[i - 1] >= value), 'Largest coupon discount first')
+      if (language === 'zh') zhCouponCodes = expected
+      else assert.deepEqual(expected, zhCouponCodes, 'Both languages must use the same coupon order and discounts')
+      for (const [width, scheme] of [[320, 'light'], [390, 'light'], [768, 'light'], [1440, 'light'], [390, 'dark']]) {
+        const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: scheme })
+        await page.route('**/*', route => route.request().url().startsWith(`${base}/`) ? route.continue() : route.abort())
+        await page.goto(`${base}${path}`, { waitUntil: 'networkidle' })
+        const cards = page.locator('.ny-coupon-grid > li')
+        await cards.first().waitFor()
+        const actual = await cards.evaluateAll(items => items.map(el => ({
+          code: el.getAttribute('data-coupon-code'), discount: el.getAttribute('data-discount'),
+          text: el.querySelector('code')?.textContent,
+          href: el.querySelector('a.ny-coupon-go')?.getAttribute('href'),
+          rel: el.querySelector('a.ny-coupon-go')?.getAttribute('rel')?.split(/\s+/),
+          deadline: el.querySelector('.ny-coupon-deadline')?.textContent,
+          terms: el.querySelector('.ny-coupon-terms')?.textContent,
+          visible: el.getBoundingClientRect().height > 0,
+          overflow: el.scrollWidth > el.clientWidth + 2,
+        })))
+        assert.deepEqual(actual.map(({code, discount}) => ({ code, discount })), expected, `${language}/${width}: coupon codes and order`)
+        assert.deepEqual(actual.map(row => row.href), expectedLinks, `${language}/${width}: exact referral destinations`)
+        assert.ok(actual.every(row => row.visible && !row.overflow && row.text === row.code && row.deadline && row.terms && ['sponsored', 'nofollow', 'noopener'].every(x => row.rel?.includes(x))), 'Cards must show code, terms and deadline without overflow; links retain referral disclosure attributes')
+        const layout = await page.locator('.ny-coupon-grid').first().evaluate(el => ({
+          display: getComputedStyle(el).display,
+          columns: getComputedStyle(el).gridTemplateColumns.split(' ').length,
+          width: el.clientWidth, documentOverflow: document.documentElement.scrollWidth > innerWidth + 2,
+        }))
+        assert.equal(layout.display, 'grid')
+        assert.ok(!layout.documentOverflow, `${language}/${width}: document must not scroll sideways`)
+        if (width <= 390) assert.equal(layout.columns, 1, 'Phone must use one column')
+        if (width === 1440) assert.ok(layout.columns >= 2, 'Desktop should use at least two columns')
+        const archived = page.locator('details').filter({ hasText: language === 'zh' ? 'FapDSWLV' : 'FapDSWLV' })
+        assert.equal(await archived.count(), 1, 'Historical archive remains a single disclosure')
+        assert.equal(await archived.evaluate(el => el.open), false, 'Historical offers stay folded')
+        // Review the initial viewport, not just a scrolled capture. The first
+        // mobile coupon should be visible without navigating past a long hero.
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+        const firstTop = await cards.first().evaluate(el => Math.round(el.getBoundingClientRect().top))
+        if (width === 390) assert.ok(firstTop < 690, `${language}/${scheme}: first coupon should be on the initial phone viewport, got ${firstTop}px`)
+        await page.screenshot({ path: resolve(output, `${language}-coupon-${width}-${scheme}.png`) })
+        await cards.first().evaluate(el => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 78, behavior: 'instant' }))
+        await page.screenshot({ path: resolve(output, `${language}-coupon-cards-${width}-${scheme}.png`) })
+        results.push({ language, width, kind: 'coupon-index', scheme, codes: expected.length, firstTop, columns: layout.columns, documentOverflow: layout.documentOverflow, errors: [] })
+        await page.close()
+      }
+    }
     // Friends: original success, site icon fallback, and all remote icons failing.
     // Use local fixtures so these checks never contact third-party websites.
     for (const language of ['zh', 'en']) {
@@ -100,8 +162,8 @@ async function main() {
           assert.equal(await disclosure.count(), 1)
           assert.equal(await disclosure.evaluate(el => el.open), false, 'Secondary entries must be collapsed initially')
           if (kind === 'comparison') {
-            assert.equal(await page.locator('.airport-ranking-table tbody tr:visible').count(), language === 'zh' ? 59 : 58)
-            assert.equal(await disclosure.locator('.airport-ranking-table tbody tr').count(), language === 'zh' ? 14 : 13)
+            assert.equal(await page.locator('.airport-ranking-table tbody tr:visible').count(), language === 'zh' ? 58 : 57)
+            assert.equal(await disclosure.locator('.airport-ranking-table tbody tr').count(), language === 'zh' ? 15 : 14)
             const top = await page.locator('.airport-ranking-table tbody tr:visible .airport-ranking-name a').evaluateAll(links => links.slice(0,5).map(link => link.getAttribute('href')))
             assert.deepEqual(top, ['#flybit','#xsus','#xxyun','#网际快车','#cocoduck'])
             const visibleIds = await page.locator('.airport-ranking-table tbody tr:visible .airport-ranking-name a').evaluateAll(links => links.map(link => link.getAttribute('href')))
@@ -109,10 +171,17 @@ async function main() {
             assert.ok(twilightIndex > 0, 'Restored Twilight entry is visible')
             assert.deepEqual(visibleIds.slice(twilightIndex - 1, twilightIndex + 2), ['#liulianyun','#twilight','#山水云'])
           } else {
-            assert.equal(await page.locator('.airport-card:visible').count(), 47)
-            assert.equal(await disclosure.locator('.airport-card').count(), 9)
+            assert.equal(await page.locator('.airport-card:visible').count(), 46)
+            assert.equal(await disclosure.locator('.airport-card').count(), 10)
           }
+          const oldManEntry = disclosure.locator(kind === 'comparison' ? '.airport-ranking-table tbody tr' : '.airport-card').filter({
+            has: page.locator('a[href="https://www.chattous.net/register?code=3OWtZ9Bi"]'),
+          })
+          assert.equal(await oldManEntry.count(), 1, 'OldMan VPN retained exactly once in deferred group')
+          assert.equal(await oldManEntry.isVisible(), false, 'OldMan VPN is collapsed by default')
           await disclosure.locator('summary').click()
+          assert.equal(await oldManEntry.isVisible(), true, 'OldMan VPN is available after expansion')
+          assert.equal(await oldManEntry.locator('a[href="https://www.chattous.net/register?code=3OWtZ9Bi"]').getAttribute('rel'), 'sponsored nofollow noopener')
           const ermaoLink = 'a[href="https://v01.2maoyunaff.cc/#/register?code=6n2UaV1A"]'
           const ermaoEntry = page.locator(kind === 'comparison' ? '.airport-ranking-table tbody tr' : '.airport-card').filter({
             has: page.locator('a[href$="/blog/ermaoyun/"]'),
@@ -203,8 +272,8 @@ async function main() {
               const details = await page.locator('.airport-detail-item > h3[id]').evaluateAll(nodes => nodes.map(node => node.id))
               assert.equal(details.length, 73)
               assert.equal(new Set(details).size, 73)
-              assert.equal(details[57], 'punyo')
-              assert.deepEqual(details.slice(37, 40), ['liulianyun', 'twilight', '山水云'])
+              assert.equal(details[56], 'punyo')
+              assert.deepEqual(details.slice(36, 39), ['liulianyun', 'twilight', '山水云'])
               assert.deepEqual(details.slice(0, 5), ['flybit', 'xsus', 'xxyun', '网际快车', 'cocoduck'])
               const expectedRows = details.map((id, index) => ['#' + id, String(index + 1)])
               const assertFullList = async () => {
@@ -214,9 +283,9 @@ async function main() {
                 assert.equal(await page.locator('.ranking-empty').isVisible(), false)
                 const wrapper = page.locator('.airport-ranking-wrap')
                 assert.equal(await wrapper.getByRole('button', { name: /展开|收起/, includeHidden: true }).count(), 0)
-                assert.equal(await rows.count(), 59)
+                assert.equal(await rows.count(), 58)
                 assert.equal(await disclosure.evaluate(el => el.open), false)
-                assert.equal(await disclosure.locator('tbody tr').count(), 14)
+                assert.equal(await disclosure.locator('tbody tr').count(), 15)
                 assert.ok(await page.locator('#price-source').isVisible())
                 assert.ok(await rows.last().evaluate(row => {
                   const bottom = row.getBoundingClientRect().bottom
@@ -230,7 +299,7 @@ async function main() {
                   row.querySelector('.airport-ranking-name a').getAttribute('href'),
                   row.querySelector('.airport-ranking-rank').innerText.trim(),
                 ]))
-                assert.deepEqual(actual, expectedRows.slice(0,59), 'Visible rows must follow the numbered detail sections')
+                assert.deepEqual(actual, expectedRows.slice(0,58), 'Visible rows must follow the numbered detail sections')
                 const allRows = await page.locator('.airport-ranking-table tbody tr').evaluateAll(nodes => nodes.map(row => [row.querySelector('.airport-ranking-name a').getAttribute('href'), row.querySelector('.airport-ranking-rank').textContent.trim()]))
                 assert.deepEqual(allRows, expectedRows, 'No entry or anchor is lost in collapsed list')
                 await rows.last().locator('.airport-ranking-name a[href="#光速云"]').click({ trial: true })
@@ -240,7 +309,7 @@ async function main() {
               await assertFullList()
               await input.fill('云镜')
               assert.equal(await rows.count(), 1)
-              assert.equal(await shopRow('yunjing').locator('.airport-ranking-rank').innerText(), '57')
+              assert.equal(await shopRow('yunjing').locator('.airport-ranking-rank').innerText(), '56')
               assert.equal(compactText(await shopRow('yunjing').locator('.finder-offer').innerText()), '18元100GiB/月')
               assert.equal(await shopRow('yunjing').locator('.finder-links a[target="_blank"]').first().getAttribute('href'), 'https://invite.yunjingvip.com/#/register?code=KEGBPSBc')
               assert.equal(await shopRow('yunjing').getByText('评测').getAttribute('href'), '/blog/yunjing/')
@@ -249,7 +318,7 @@ async function main() {
               assert.equal(await page.locator('.airport-detail-item:has(#yunjing) tbody tr').count(), 13)
               assert.match(await page.locator('.airport-detail-item:has(#yunjing) tbody tr').last().innerText(), /每年重置/)
               assert.equal(await shopRow('yunjing').getByRole('checkbox').isEnabled(), true)
-              assert.match(await page.locator('#yunjing').innerText(), /57\s*云镜机场/)
+              assert.match(await page.locator('#yunjing').innerText(), /56\s*云镜机场/)
               await input.fill('')
               if (!(await disclosure.evaluate(el => el.open))) await disclosure.locator('summary').click()
               assert.equal(compactText(await shopRow('ssone').locator('.finder-offer').innerText()), '15元60GB/月')
@@ -447,7 +516,7 @@ async function main() {
             assert.equal(await punyo.locator('.airport-plan-table tbody tr').count(), 10)
             const punyoRow = page.locator('.airport-ranking-table tbody tr').filter({ has: page.locator('a[href="#punyo"]') })
             assert.equal(await punyoRow.count(), 1)
-            assert.equal(await punyoRow.locator('.airport-ranking-rank').innerText(), language === 'en' ? '57' : '58')
+            assert.equal(await punyoRow.locator('.airport-ranking-rank').innerText(), language === 'en' ? '56' : '57')
             assert.equal(await punyo.locator('a[href="https://punyo.top/#/register?invite=ICpqqoi3"]').first().getAttribute('rel'), 'sponsored nofollow noopener')
             if (width === 390 || width === 1440) await punyo.screenshot({ path: resolve(output, `${language}-punyo-plans-${width}.png`) })
             const dalaoyun = page.locator('.airport-detail-item').filter({ has: page.locator('#dalaoyun') })
