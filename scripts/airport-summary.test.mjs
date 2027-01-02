@@ -265,19 +265,25 @@ test('Recommendation default order is stable, does not alter source data, and gr
   const current = getAirportRecommendationList(true)
   const primary = current.filter(item => !isDeferredAirport(item.id))
   const deferred = current.filter(item => isDeferredAirport(item.id))
-  assert.equal(primary.length, 58)
-  assert.equal(deferred.length, 15)
+  assert.equal(primary.length, 57)
+  assert.equal(deferred.length, 16)
   assert.deepEqual(Array.from(primary, item => item.id), [
     'flybit','xsus','xxyun','网际快车','cocoduck','阿达西','百变小樱','冲上云霄','龙猫云','青云梯',
-    '智联网络','edge-x','大哥云','星岛梦','随便云','u1s1','影子云','gwcloud','灯塔cloud','uuone','runway',
+    '智联网络','edge-x','大哥云','星岛梦','随便云','u1s1','影子云','gwcloud','灯塔cloud','uuone',
     '加速啦','锦云','tnt','全球云','无忧链接','huanqiuti','闪狐云','shandianshu','civetnet','极连云','纵云梯',
     '梯子云','速界','lumo','kuajiecloud','liulianyun','twilight','山水云','光年梯','shenxing','云图高速','miaomiaoyun',
     'invisible','firefly','梦想云','二猫云','一翻云','寰宇云','superbiu','浪网','可信云','sogo云','边缘节点',
     '掌中世界','yunjing','punyo','光速云',
   ])
   assert.deepEqual(Array.from(deferred, item => item.id), [
-    '老头vpn','迅达','yunjiexian','唯兔云','danke','cyberguard','白羊星','瞬云','ssone','_99bar','aladdin','好鸭云','xxai','快狸','dalaoyun',
+    '老头vpn','runway','迅达','yunjiexian','唯兔云','danke','cyberguard','白羊星','瞬云','ssone','_99bar','aladdin','好鸭云','xxai','快狸','dalaoyun',
   ])
+  for (const id of ['runway', '迅达']) {
+    assert.equal(current.find(item => item.id === id)?.officialEntryPending, true)
+    assert.equal(isDeferredAirport(id), true)
+    assert.equal(current.find(item => item.id === id)?.minPlanText, '现价待核实')
+    assert.match(localizeAirportSource(airportSources.find(item => item.id === id)).description, /high-risk alert/)
+  }
   for (const item of current) {
     const prior = original.find(row => row.id === item.id)
     assert.equal(item.officialHref, prior.officialHref)
@@ -287,10 +293,10 @@ test('Recommendation default order is stable, does not alter source data, and gr
     if (!item.newListing) assert.equal(item.rankChangeLabel, undefined)
   }
   const en = getAirportRecommendationList(false, ['dalaoyun','punyo'])
-  assert.equal(en.filter(item => !isDeferredAirport(item.id)).length, 57)
-  assert.equal(en.filter(item => isDeferredAirport(item.id)).length, 14)
+  assert.equal(en.filter(item => !isDeferredAirport(item.id)).length, 56)
+  assert.equal(en.filter(item => isDeferredAirport(item.id)).length, 15)
   const cards = orderAirportRecommendations(airportSources.filter(item => item.image && item.reviewHref))
-  assert.equal(cards.filter(item => !isDeferredAirport(item.id)).length, 46)
-  assert.equal(cards.filter(item => isDeferredAirport(item.id)).length, 10)
+  assert.equal(cards.filter(item => !isDeferredAirport(item.id)).length, 45)
+  assert.equal(cards.filter(item => isDeferredAirport(item.id)).length, 11)
   assert.deepEqual(Array.from(cards.slice(0,3), item => item.id), ['flybit','xsus','xxyun'])
 })

@@ -4290,11 +4290,13 @@ export const airportSources: AirportSource[] = [
   {
     id: '迅达',
     name: '迅达',
-    description: '迅达主打稳定与高性价比，节点覆盖 87 个国家，支持 Netflix、YouTube 4K、TikTok、ChatGPT 等主流服务访问。套餐支持 5-10 台设备同时在线，提供 7x24 小时工单支持；官方明确限个人使用，禁止多人共用。',
+    officialEntryPending: true,
+    description: '2027-01-02 高度预警：本站无法联系客服及负责人，原账号登录失败。旧套餐仅作历史记录，暂停购买和续费。',
     rank: 11,
     officialHref: 'https://sulianproxy.com/register?code=bXIAotbG',
     universalSubscription: false,
-    minPlanText: '15元 120G/月',
+    minPlanText: '现价待核实',
+    historicalPlansAsOf: '2026-03-04',
     hasOneTimePackage: false,
     telegramHref: 'https://t.me/xundaroot',
     reviewHref: '/blog/xunda/',
@@ -4378,11 +4380,13 @@ export const airportSources: AirportSource[] = [
   {
     id: 'runway',
     name: 'Runway',
-    description: 'Runway 主打「打造极致的互联网连接跑道」，采用 Shadowsocks 协议，提供从入门到高流量的分层套餐，支持 Netflix、YouTube 等流媒体解锁。',
+    officialEntryPending: true,
+    description: '拼好连（原 Runway）2027-01-02 高度预警：本站无法联系客服及负责人。旧套餐仅作历史记录，暂停购买和续费。',
     rank: 38,
     officialHref: 'https://www.runwayhz.com/#/register?code=RiIDywqb',
     universalSubscription: false,
-    minPlanText: '9.9元 100G/月',
+    minPlanText: '现价待核实',
+    historicalPlansAsOf: '2026-03-10',
     hasOneTimePackage: true,
     telegramHref: 'https://t.me/runwayhzop',
     reviewHref: '/blog/runway/',
@@ -5012,7 +5016,7 @@ const recommendationOrder = new Map<string, number>([
   ['yunjing', 57],
   ['punyo', 58],
 ])
-const deferredRecommendationIds = new Set(["老头vpn","迅达","唯兔云","yunjiexian","dalaoyun","灵动云","cyberguard","白羊星","_99bar","aladdin","瞬云","xxai","快狸","好鸭云","传送门","danke","ssone","ccyz"])
+const deferredRecommendationIds = new Set(["老头vpn","runway","迅达","唯兔云","yunjiexian","dalaoyun","灵动云","cyberguard","白羊星","_99bar","aladdin","瞬云","xxai","快狸","好鸭云","传送门","danke","ssone","ccyz"])
 
 export const isDeferredAirport = (id: string) => deferredRecommendationIds.has(id)
 

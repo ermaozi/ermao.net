@@ -44,7 +44,7 @@ test('a separately quoted monthly price stays distinct from annualized costs and
 
 test('unsupported, historical and conflicting records stay in the overview only', () => {
   assert.equal(all.length, 73)
-  for (const id of ['xsus', 'danke', 'superbiu', '迅达', '网际快车', '梦想云', '二猫云', '快狸', 'sogo云', '唯兔云', '无忧链接', '大哥云']) {
+  for (const id of ['xsus', 'danke', 'superbiu', 'runway', '迅达', '网际快车', '梦想云', '二猫云', '快狸', 'sogo云', '唯兔云', '无忧链接', '大哥云']) {
     assert.equal(requiresReview(get(id)), true, id)
     for (const mode of ['monthly', 'once']) assert.equal(pickPlan(get(id), mode, 0, 0), undefined, id)
   }
@@ -102,7 +102,7 @@ test('dated price snapshots belong to the comparison page and leave historical r
   const snapshot = JSON.stringify(all)
   const displayed = all.map(listing)
   const verified = displayed.filter(quoteDate)
-  const expected = Object.entries(rawData).filter(([, q]) => !q.disabled && q.offers.length)
+  const expected = Object.entries(rawData).filter(([id, q]) => !q.disabled && q.offers.length && !get(id)?.officialEntryPending)
   assert.deepEqual(Array.from(verified, v => v.id).sort(), expected.map(([id]) => id).sort())
   assert.equal(verified.reduce((s, i) => s + i.plans.length, 0), expected.reduce((s, [, q]) => s + q.offers.length, 0))
   assert.equal(listing(get('xsus')).minPlanText, '12元 168GB/月')
@@ -180,6 +180,22 @@ test('payment and expiry are independent, and a starting price is not a monthly 
   assert.equal(findOffer(get('阿达西'), 'monthly', 3, 10).period, '30天')
 })
 
+test('high-risk Pinhaolian and Xunda retain archived evidence but never match a purchasable offer', () => {
+  assert.ok(rawData.runway.offers.some(row => row[0] === 'monthly' && row[1] === 19.9 && row[2] === 50))
+  assert.ok(rawData.runway.offers.some(row => row[0] === 'once' && row[1] === 70 && row[2] === 150))
+  for (const id of ['runway', '迅达']) {
+    const source = get(id)
+    assert.equal(source.officialEntryPending, true, id)
+    assert.equal(requiresReview(source), true, id)
+    assert.equal(quoteDate(source), undefined, id)
+    assert.equal(quoteDate(listing(source)), undefined, id)
+    for (const mode of ['monthly', 'once']) {
+      assert.equal(findOffer(source, mode, 0, 0), undefined, id)
+      assert.equal(pickPlan(source, mode, 0, 0), undefined, id)
+    }
+  }
+})
+
 test('quoted monthly and one-time tiers match their own price, allowance and unit', () => {
   for (const [id, mode, price, quota] of [
     ['随便云', 'monthly', 10, 68],
@@ -187,8 +203,6 @@ test('quoted monthly and one-time tiers match their own price, allowance and uni
     ['掌中世界', 'once', 589, 5550],
     ['miaomiaoyun', 'once', 88, 100],
     ['云图高速', 'once', 78, 100],
-    ['runway', 'monthly', 19.9, 50],
-    ['runway', 'once', 70, 150],
     ['一翻云', 'monthly', 20, 150],
     ['一翻云', 'once', 100, 100],
     ['civetnet', 'once', 100, 100],
