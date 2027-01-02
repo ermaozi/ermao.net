@@ -1,7 +1,7 @@
 ---
 title: 免费美区 Apple ID 共享账号，附 App Store 更新问题
 createTime: 2027/01/02 19:27:57
-updateTime: 2027/01/02 19:27:57
+updateTime: 2027/01/02 19:53:29
 pageClass: reader-page
 permalink: /blog/freeappleid/
 tags:
@@ -42,8 +42,8 @@ description: 美区及其他地区的共享 Apple ID。更新 App 时弹出别�
 </div>
 
 <div class="account-region-filters" role="group" aria-label="按地区筛选账号">
-  <button type="button" class="account-region-btn" :aria-pressed="selectedRegion === ''" @click="selectedRegion = ''">全部</button>
-  <button v-for="region in regions" :key="region" type="button" class="account-region-btn" :aria-pressed="selectedRegion === region" @click="selectedRegion = region">{{ region }}</button>
+  <button type="button" class="account-region-btn" :aria-pressed="selectedRegion === ''" @click="selectedRegion = ''">全部（{{ availableAccounts.length }}）</button>
+  <button v-for="region in regions" :key="region" type="button" class="account-region-btn" :aria-pressed="selectedRegion === region" @click="selectedRegion = region">{{ region }}（{{ getRegionCount(region) }}）</button>
 </div>
 
 <p v-if="!loading && !error && unavailableCount > 0" class="account-unavailable" role="status">部分免费账号暂不可用。</p>
@@ -294,6 +294,7 @@ const availableAccounts = computed(() => accounts.value.filter(acc => !isAccount
 const unavailableCount = computed(() => accounts.value.length - availableAccounts.value.length)
 const selectedRegion = ref('')
 const getAccountRegion = acc => acc.region.trim() || '未标注'
+const getRegionCount = region => availableAccounts.value.filter(acc => getAccountRegion(acc) === region).length
 const regions = computed(() => [...new Set(availableAccounts.value.map(getAccountRegion))])
 const filteredAccounts = computed(() => selectedRegion.value
   ? availableAccounts.value.filter(acc => getAccountRegion(acc) === selectedRegion.value)

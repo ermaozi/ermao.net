@@ -41,7 +41,13 @@ const initial = [
       const page = await context.newPage();
       await page.goto(base + '/blog/freeappleid/', { waitUntil: 'networkidle' });
       const group = page.locator('.account-region-filters');
-      const button = label => group.getByRole('button', { name: label, exact: true });
+      const button = label => group.getByRole('button', { name: new RegExp('^' + label + '（\\d+）$') });
+      const initialCounts = { '全部': 8, '美国': 2, '日本': 1, '未标注': 2, '加拿大': 1, '英国': 1, '德国': 1 };
+      const counts = async () => Object.fromEntries((await group.locator('.account-region-btn').allTextContents()).map(text => {
+        const match = text.trim().match(/^(.+)（(\d+)）$/);
+        assert(match, `missing account count in filter label: ${text.trim()}`);
+        return [match[1], Number(match[2])];
+      }));
       const cards = page.locator('.account-grid:not(.account-grid-skeleton) > *');
       const emails = () => cards.evaluateAll(nodes => nodes.map(node => node.querySelector('code').textContent.trim()));
       const refresh = async () => {
@@ -51,7 +57,8 @@ const initial = [
       await page.waitForFunction(() => document.querySelector('.account-pool').getAttribute('aria-busy') === 'false');
       assert.equal(await cards.count(), 8);
       assert.equal(await button('全部').getAttribute('aria-pressed'), 'true');
-      assert.deepEqual((await group.locator('.account-region-btn').allTextContents()).map(text => text.trim()), ['全部', '美国', '日本', '未标注', '加拿大', '英国', '德国']);
+      assert.deepEqual((await group.locator('.account-region-btn').allTextContents()).map(text => text.trim()), ['全部（8）', '美国（2）', '日本（1）', '未标注（2）', '加拿大（1）', '英国（1）', '德国（1）']);
+      assert.deepEqual(await counts(), initialCounts);
       const geometry = await group.evaluate(el => {
         const buttons = [...el.querySelectorAll('button')].map(button => button.getBoundingClientRect());
         return { overflow: el.scrollWidth > el.clientWidth, heights: buttons.map(rect => rect.height), tops: buttons.map(rect => rect.top), pageOverflow: document.documentElement.scrollWidth > innerWidth + 2 };
@@ -69,6 +76,7 @@ const initial = [
       assert.deepEqual(await emails(), ['jp@example.invalid']);
       assert.equal(await button('日本').getAttribute('aria-pressed'), 'true');
       assert.equal(await button('美国').getAttribute('aria-pressed'), 'false');
+      assert.deepEqual(await counts(), initialCounts, 'counts must describe all accounts while one region is selected');
       await page.evaluate(() => {
         window.regionFilterCopies = [];
         Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => window.regionFilterCopies.push(text) } });
@@ -88,27 +96,32 @@ const initial = [
       await refresh();
       assert.equal(await button('美国').getAttribute('aria-pressed'), 'true');
       assert.deepEqual(await emails(), ['us-refreshed@example.invalid']);
+      assert.deepEqual(await counts(), { '全部': 2, '美国': 1, '日本': 1 });
       accounts = [entry('日本', 'jp-only'), entry('', 'unknown-only')];
       await refresh();
       assert.equal(await button('全部').getAttribute('aria-pressed'), 'true');
       assert.equal(await button('美国').count(), 0);
       assert.deepEqual(await emails(), ['jp-only@example.invalid', 'unknown-only@example.invalid']);
+      assert.deepEqual(await counts(), { '全部': 2, '日本': 1, '未标注': 1 });
 
       accounts = [];
       await refresh();
       assert.equal(await cards.count(), 0);
       assert.match(await page.locator('.account-pool').innerText(), /当前列表为空/);
+      assert.deepEqual(await counts(), { '全部': 0 });
       fail = true;
       await refresh();
       assert(await page.locator('.account-error').isVisible());
+      assert.deepEqual(await counts(), { '全部': 0 });
       fail = false;
       accounts = initial;
       await refresh();
       assert.equal(await cards.count(), 8);
       assert.equal(await button('全部').getAttribute('aria-pressed'), 'true');
       assert.equal(await page.locator('.account-error').count(), 0);
+      assert.deepEqual(await counts(), initialCounts);
       assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)));
-      results.push({ width, requests, defaultAll: true, regionFiltering: true, unknownRegionsMerged: true, keyboardAndCopy: true, selectionRetained: true, missingRegionReset: true, emptyAndErrorRecovery: true, horizontalOverflow: false });
+      results.push({ width, requests, defaultAll: true, regionFiltering: true, regionCounts: true, globalCountsWhileFiltered: true, unknownRegionsMerged: true, keyboardAndCopy: true, selectionRetained: true, missingRegionReset: true, emptyAndErrorRecovery: true, horizontalOverflow: false });
       await context.close();
     }
     fs.writeFileSync(out + '/results.json', JSON.stringify(results, null, 2));
