@@ -12,7 +12,7 @@ tags:
   - Runway
   - Shadowsocks
   - Budget Proxy
-description: January 2, 2027 high-risk alert for Pinhaolian (Runway): support and operator unreachable. Existing plan information is retained for historical reference; avoid renewal and new purchases.
+description: "January 2, 2027 high-risk alert for Pinhaolian (Runway): support and operator unreachable. Existing plan information is retained for historical reference; avoid renewal and new purchases."
 head:
   - - script
     - type: application/ld+json
