@@ -411,6 +411,8 @@ export const englishComparisonListing = (item: AirportRecord): AirportRecord | u
 }
 
 const englishDescription = (item: AirportSource | AirportRecord) => {
+  if (item.id === 'runway') return 'Pinhaolian (formerly Runway) is subject to a high-risk alert dated January 2, 2027. This site cannot reach support or the operator. Historical plans only; do not buy or renew.'
+  if (item.id === '迅达') return 'Xunda is subject to a high-risk alert dated January 2, 2027. This site cannot reach support or the operator, and an existing-account login failed. Historical plans only; do not buy or renew.'
   if (item.promotionReplacement) return `We no longer promote ${item.name}. Consider ${item.promotionReplacement} instead.`
   if (item.id === '无忧链接') return 'Wuyou Link supports universal subscriptions and mainstream clients. The table preserves screenshot discounts and earlier records from the August 4, 2026 article version. Check checkout for current plans, prices and one-time package availability.'
   if (item.id === '大哥云') return 'These plans are historical records from the 2026-02-24 article version. Check the checkout page for current plans and prices. For a first purchase, consider a monthly plan before committing to a longer term.'

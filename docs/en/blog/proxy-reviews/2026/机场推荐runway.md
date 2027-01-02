@@ -1,7 +1,7 @@
 ---
-title: "2027 Runway Review: Shadowsocks Plans from CNY 9.90 for 100GB"
+title: "Pinhaolian (Runway) Historical Review and 2027 Shutdown Risk Alert"
 createTime: 2026/03/10 10:22:12
-updateTime: 2026/03/10 11:05:00
+updateTime: 2027/01/02 10:45:59
 permalink: /en/blog/runway/
 lang: en-US
 translationOf: /blog/runway/
@@ -12,7 +12,7 @@ tags:
   - Runway
   - Shadowsocks
   - Budget Proxy
-description: Runway's CNY 9.90 entry plan, recurring and one-time packages, speed limits, route claims, client support, and purchase checks.
+description: January 2, 2027 high-risk alert for Pinhaolian (Runway): support and operator unreachable. Existing plan information is retained for historical reference; avoid renewal and new purchases.
 head:
   - - script
     - type: application/ld+json
@@ -50,12 +50,16 @@ head:
             "name": "Who might consider Runway?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Its tiers may suit budget-conscious beginners, regular streaming users, and users who need a larger traffic allowance."
+              "text": "As of January 2, 2027, Pinhaolian (Runway) is subject to a high-risk alert. This site does not recommend new purchases or renewals."
             }
           }
         ]
       }
 ---
+
+::: caution High-risk alert — January 2, 2027
+Pinhaolian (Runway)'s support and operator are currently unreachable by this site. Stop renewing or purchasing. The old plans and screenshots below are historical records, not current recommendations. [Read the full alert](/en/scamvpn/pinhaolian-xunda/).
+:::
 
 [Runway](https://www.runwayhz.com/#/register?code=RiIDywqb) offers recurring subscriptions and a one-time traffic package, ranging from light browsing to the provider's advertised 4K and 8K streaming use cases.
 
@@ -166,7 +170,7 @@ Yes. The price table listed 150GB for a single CNY 45 payment.
 
 ### Who might consider Runway?
 
-Its price tiers may interest budget-conscious beginners, streaming users, or people who need a larger traffic allowance. Suitability still depends on tests from the user's own network.
+As of January 2, 2027, Pinhaolian (Runway) is subject to a high-risk alert. This site does not recommend new purchases or renewals.
 
 ## Before you order {#risks}
 
