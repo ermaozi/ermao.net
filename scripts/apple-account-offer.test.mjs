@@ -10,7 +10,10 @@ for (const file of files) {
   test(`${file}: only exact placeholder states become offers`, () => {
     for (const s of ['该地区账号不足', ' 请购买 VIP 通道获取 ', '请购买ｖｉｐ通道获取', '该地区\n账号不足']) assert.equal(isOffer(s), true)
     for (const s of ['fixture@example.invalid', '', null, undefined, '该地区账号不足@example.invalid', '请购买VIP通道获取更多', '加载中', '请求失败']) assert.equal(isOffer(s), false)
-    assert.match(source, /v-for="\(acc, index\) in availableAccounts"/)
+    const accountLoop = file.startsWith('docs/en/')
+      ? 'v-for="(acc, index) in availableAccounts"'
+      : 'v-for="acc in filteredAccounts"'
+    assert.ok(source.includes(accountLoop))
     assert.match(source, /accounts.value.filter\(acc => !isAccountOfferStatus\(acc.email\)\)/)
     assert.match(source, /href="https:\/\/hxlacc.com\/\?aff=76RSGSX9" rel="sponsored nofollow noopener" aria-label=/)
     const links = [...source.matchAll(/<a[^>]*href="https:\/\/hxlacc.com[^>]*>/g)].map(m => m[0])

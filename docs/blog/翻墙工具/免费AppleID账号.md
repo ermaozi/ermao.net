@@ -1,7 +1,7 @@
 ---
 title: 免费美区 Apple ID 共享账号，附 App Store 更新问题
-createTime: 2026/3/22 09:22:04
-updateTime: 2026/12/14 23:19:37
+createTime: 2027/01/02 19:27:57
+updateTime: 2027/01/02 19:27:57
 pageClass: reader-page
 permalink: /blog/freeappleid/
 tags:
@@ -17,55 +17,19 @@ tags:
 description: 美区及其他地区的共享 Apple ID。更新 App 时弹出别人的邮箱是怎么回事，误登 iCloud 了怎么办。
 ---
 
-[美区和其他地区的 Apple ID 列表在这里。](#最新免费外区-apple-id-账号池-实时更新)
-
-有句话得写在前面，**千万别把别人的 Apple ID 登到自己手机的「设置」里。** 要是连 iCloud 也登上了，照片、通讯录都可能同步过去，手机还有被锁的风险。
+免费美区及其他地区 Apple ID 列表如下，点击即可复制账号和密码。**仅在 App Store 登录，请勿登录系统「设置」或 iCloud。**
 
 <!-- more -->
 
-## App Store 里换了账号，怎么还找我要原来的密码 {#常见问题与排错指南-faq}
-
-<span id="_2-使用共享-apple-id-下载的应用-后续如何更新"></span>
-
-举个例子，去年用一个美区账号下了小火箭，后来 App Store 又换回了自己的账号。平时点开小火箭照样能用，过了几个月，点一下「全部更新」，突然蹦出来一个眼生的邮箱。
-
-这时候 App Store 找的，很可能就是去年下小火箭的那个账号。换个美区账号也没用，原来买过的 App 不会跟着转过去。
-
-如果「设置」最上面写的还是你自己的名字，就让它好好待在那儿。把商店那个弹窗取消就行。
-
-也别急着删了重装。小火箭删了，里面存的配置可能也跟着没了。趁着还能打开，导出一份，收好自己的订阅地址。再去自己的 App Store 搜一下，看看还能不能下、要不要重新花钱买，顺便对一下开发者和系统要求。
-
-碰到 Telegram 强制更新，还得考虑删完以后能不能收到登录验证码。这个我[单独写了一篇](/blog/telegram-ios-update/)。
-
-### 已经登到「设置」里了怎么办 {#_3-不小心把共享账号登录到系统设置里-怎么办}
-
-如果「设置」顶部确实是别人的名字，别抹掉手机，也别恢复出厂设置。手机还能用的话，把自己的资料在本地备份好，再对照 [Apple 的退出说明](https://support.apple.com/zh-cn/104958)操作。有「退出登录但不抹掉」这个选项时，选它。要是让你输别人的密码，就停在这一步。
-
-「退出登录」是灰色的，可以看看[屏幕使用时间的限制](https://support.apple.com/en-us/101973)。如果已经卡在「激活锁」页面，找找当时买手机的凭证，按 [Apple 的说明](https://support.apple.com/en-us/108934)申请协助，能否解除由 Apple 审核。
-
-### Apple ID 被锁了 {#_1-为什么免费的苹果美区账号会提示-apple-id-已锁定}
-
-有时只是 App Store 里的「媒体与购买项目」被停用了。弹窗里的字不一样，处理起来也不一样。
-
-| 屏幕提示 | 账户本人可以做什么 |
-| --- | --- |
-| 因安全原因停用 | 按提示重设密码 |
-| 已锁定或处于非活跃状态 | 申请恢复访问，由 Apple 审核 |
-| “媒体与购买项目”账户被停用 | 按提示申请重新激活 |
-
-以上恢复操作仅适用于你自己的账户。碰到要你输入别人密码、验证码或者让你付款的提示，取消就好。[Apple 中文说明](https://support.apple.com/zh-cn/102640) · [英文原文](https://support.apple.com/en-us/102640)
-
-## 经常用的 App 还是自己买吧 {#适用场景与受众人群分析}
-
-免费软件还好说，到了付费软件这儿，今天省下这笔钱，下次更新还得满世界找当初那个账号。我建议经常用的 App 还是用[自己的 Apple 账户](https://support.apple.com/zh-cn/108647)下载。
-
-另外，买了小火箭，打开里面也是空的。已经有订阅的看[小火箭导入教程](/article/z747kgjd/)或 [Clash Mi 教程](/blog/clashmi/)。还没买机场的，这里写了 [iPhone 能用哪种订阅](/posts/vpn/#ios-subscription)，也整理了几家<a href="/posts/vpn/#monthly-airport-plans">按月付费的机场</a>。
-
 ## 免费 Apple ID 共享账号 {#最新免费外区-apple-id-账号池-实时更新}
 
-下面的时间是列表的更新时间。标签颜色只区分地区，不代表账号通过了登录检测。美区账号也不一定买过小火箭。别拿共享账号充值、绑卡或者存自己的资料。
-
-另一个可参考的来源是[桃子 ID 指南](https://www.taozi55.com/gongxiang/)，该站页面标注每 60 分钟刷新一次，可直接访问原站了解最新信息。
+<section class="account-options" aria-labelledby="account-options-title">
+  <h3 id="account-options-title">Apple ID 购买选项</h3>
+  <p>打算长期使用或购买应用，请先<a href="https://support.apple.com/zh-cn/108647">按 Apple 官方指引创建自己的账户</a>。</p>
+  <a class="account-offer-link" href="https://hxlacc.com/?aff=76RSGSX9" rel="sponsored nofollow noopener" aria-label="查看 Apple ID 购买选项 — hxlacc.com">查看 Apple ID 购买选项</a>
+  <p class="account_warring">不要把别人的账户登录到系统设置或 iCloud。</p>
+  <p class="account-offer-note">通过此入口购买，我们可能获得佣金。购买前请核对地区、应用授权及账号控制权；并非本站 VIP，不保证有货。</p>
+</section>
 
 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding: 10px 16px; background-color: var(--vp-c-bg-alt); border-radius: 8px;">
   <div style="color: var(--vp-c-text-2); font-size: 14px;">
@@ -77,14 +41,12 @@ description: 美区及其他地区的共享 Apple ID。更新 App 时弹出别�
   </button>
 </div>
 
-<section class="account-options" aria-labelledby="account-options-title">
-  <h3 id="account-options-title">免费 Apple ID 列表与购买选项</h3>
-  <p>打算长期使用或购买应用，请先<a href="https://support.apple.com/zh-cn/108647">按 Apple 官方指引创建自己的账户</a>。</p>
-  <p v-if="!loading && !error && unavailableCount > 0" class="account-unavailable" role="status">部分免费账号暂不可用。</p>
-  <a class="account-offer-link" href="https://hxlacc.com/?aff=76RSGSX9" rel="sponsored nofollow noopener" aria-label="查看 Apple ID 购买选项 — hxlacc.com">查看 Apple ID 购买选项</a>
-  <p class="account_warring">不要把别人的账户登录到系统设置或 iCloud。</p>
-  <p class="account-offer-note">通过此入口购买，我们可能获得佣金。购买前请核对地区、应用授权及账号控制权；并非本站 VIP，不保证有货。</p>
-</section>
+<div class="account-region-filters" role="group" aria-label="按地区筛选账号">
+  <button type="button" class="account-region-btn" :aria-pressed="selectedRegion === ''" @click="selectedRegion = ''">全部</button>
+  <button v-for="region in regions" :key="region" type="button" class="account-region-btn" :aria-pressed="selectedRegion === region" @click="selectedRegion = region">{{ region }}</button>
+</div>
+
+<p v-if="!loading && !error && unavailableCount > 0" class="account-unavailable" role="status">部分免费账号暂不可用。</p>
 
 <div ref="accountPool" class="account-pool" :aria-busy="loading">
   <div v-if="loading && !hasLoaded" class="account-loading" role="status">
@@ -98,9 +60,9 @@ description: 美区及其他地区的共享 Apple ID。更新 App 时弹出别�
 
   <p v-else-if="accounts.length === 0" class="account-loading-label" role="status">当前列表为空，请稍后刷新；这不代表已检查任何账号的可用性。</p>
 
-  <div v-else-if="availableAccounts.length > 0" class="account-grid">
-    <Card v-for="(acc, index) in availableAccounts" :key="index">
-      <Badge :type="getBadgeType(acc.region)" :text="acc.region" />
+  <div v-else-if="filteredAccounts.length > 0" class="account-grid">
+    <Card v-for="acc in filteredAccounts" :key="acc.email">
+      <Badge :type="getBadgeType(getAccountRegion(acc))" :text="getAccountRegion(acc)" />
       <span class="account_warring">不要将他人账户登录到系统设置或 iCloud。</span>
       <br><br>
       账号 <code>{{ acc.email }}</code>
@@ -142,6 +104,31 @@ description: 美区及其他地区的共享 Apple ID。更新 App 时弹出别�
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
+}
+
+.account-region-filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 12px;
+  padding: 2px 2px 6px;
+}
+.account-region-btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font: inherit;
+  cursor: pointer;
+}
+.account-region-btn:hover,
+.account-region-btn[aria-pressed="true"] {
+  border-color: var(--vp-c-brand);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand);
 }
 
 /* 强制清除 Card 组件可能自带的外边距 */
@@ -201,6 +188,7 @@ description: 美区及其他地区的共享 Apple ID。更新 App 时弹出别�
 }
 
 .account-offer-link:focus-visible,
+.account-region-btn:focus-visible,
 .copy-btn:focus-visible,
 .refresh-btn:focus-visible {
   outline: 2px solid var(--vp-c-brand);
@@ -240,6 +228,52 @@ description: 美区及其他地区的共享 Apple ID。更新 App 时弹出别�
 }
 </style>
 
+## App Store 里换了账号，怎么还找我要原来的密码 {#常见问题与排错指南-faq}
+
+<span id="_2-使用共享-apple-id-下载的应用-后续如何更新"></span>
+
+举个例子，去年用一个美区账号下了小火箭，后来 App Store 又换回了自己的账号。平时点开小火箭照样能用，过了几个月，点一下「全部更新」，突然蹦出来一个眼生的邮箱。
+
+这时候 App Store 找的，很可能就是去年下小火箭的那个账号。换个美区账号也没用，原来买过的 App 不会跟着转过去。
+
+如果「设置」最上面写的还是你自己的名字，就让它好好待在那儿。把商店那个弹窗取消就行。
+
+也别急着删了重装。小火箭删了，里面存的配置可能也跟着没了。趁着还能打开，导出一份，收好自己的订阅地址。再去自己的 App Store 搜一下，看看还能不能下、要不要重新花钱买，顺便对一下开发者和系统要求。
+
+碰到 Telegram 强制更新，还得考虑删完以后能不能收到登录验证码。这个我[单独写了一篇](/blog/telegram-ios-update/)。
+
+### 已经登到「设置」里了怎么办 {#_3-不小心把共享账号登录到系统设置里-怎么办}
+
+把共享账号登录到系统「设置」或 iCloud，可能会同步照片、通讯录，也有手机被锁的风险。
+
+如果「设置」顶部确实是别人的名字，别抹掉手机，也别恢复出厂设置。手机还能用的话，把自己的资料在本地备份好，再对照 [Apple 的退出说明](https://support.apple.com/zh-cn/104958)操作。有「退出登录但不抹掉」这个选项时，选它。要是让你输别人的密码，就停在这一步。
+
+「退出登录」是灰色的，可以看看[屏幕使用时间的限制](https://support.apple.com/en-us/101973)。如果已经卡在「激活锁」页面，找找当时买手机的凭证，按 [Apple 的说明](https://support.apple.com/en-us/108934)申请协助，能否解除由 Apple 审核。
+
+### Apple ID 被锁了 {#_1-为什么免费的苹果美区账号会提示-apple-id-已锁定}
+
+有时只是 App Store 里的「媒体与购买项目」被停用了。弹窗里的字不一样，处理起来也不一样。
+
+| 屏幕提示 | 账户本人可以做什么 |
+| --- | --- |
+| 因安全原因停用 | 按提示重设密码 |
+| 已锁定或处于非活跃状态 | 申请恢复访问，由 Apple 审核 |
+| “媒体与购买项目”账户被停用 | 按提示申请重新激活 |
+
+以上恢复操作仅适用于你自己的账户。碰到要你输入别人密码、验证码或者让你付款的提示，取消就好。[Apple 中文说明](https://support.apple.com/zh-cn/102640) · [英文原文](https://support.apple.com/en-us/102640)
+
+### 列表里的时间和地区标签怎么看
+
+列表上方显示的是数据更新时间。标签颜色只区分地区，不代表账号通过了登录检测。美区账号也不一定买过小火箭。别拿共享账号充值、绑卡或者存自己的资料。
+
+另一个可参考的来源是[桃子 ID 指南](https://www.taozi55.com/gongxiang/)，该站页面标注每 60 分钟刷新一次，可直接访问原站了解最新信息。
+
+## 经常用的 App 还是自己买吧 {#适用场景与受众人群分析}
+
+免费软件还好说，到了付费软件这儿，今天省下这笔钱，下次更新还得满世界找当初那个账号。我建议经常用的 App 还是用[自己的 Apple 账户](https://support.apple.com/zh-cn/108647)下载。
+
+另外，买了小火箭，打开里面也是空的。已经有订阅的看[小火箭导入教程](/article/z747kgjd/)或 [Clash Mi 教程](/blog/clashmi/)。还没买机场的，这里写了 [iPhone 能用哪种订阅](/posts/vpn/#ios-subscription)，也整理了几家<a href="/posts/vpn/#monthly-airport-plans">按月付费的机场</a>。
+
 ## 多地区账户与其他渠道 {#技术前沿与进阶推荐}
 
 自己有好几个地区的账号，嫌来回切换麻烦的，可以看看 [Asspp 使用限制](/blog/asspp-download-guide/) 和 [项目官方安全提醒](https://github.com/Lakr233/Asspp#-special-notice)。它用的是非官方接口，不能保证免验证、连接稳定或账号持续可用。
@@ -258,6 +292,15 @@ const isAccountOfferStatus = (value) => typeof value === 'string' &&
 const accounts = ref([])
 const availableAccounts = computed(() => accounts.value.filter(acc => !isAccountOfferStatus(acc.email)))
 const unavailableCount = computed(() => accounts.value.length - availableAccounts.value.length)
+const selectedRegion = ref('')
+const getAccountRegion = acc => acc.region.trim() || '未标注'
+const regions = computed(() => [...new Set(availableAccounts.value.map(getAccountRegion))])
+const filteredAccounts = computed(() => selectedRegion.value
+  ? availableAccounts.value.filter(acc => getAccountRegion(acc) === selectedRegion.value)
+  : availableAccounts.value)
+watch(regions, options => {
+  if (selectedRegion.value && !options.includes(selectedRegion.value)) selectedRegion.value = ''
+})
 const updateTime = ref('')
 const loading = ref(true)
 const hasLoaded = ref(false)
