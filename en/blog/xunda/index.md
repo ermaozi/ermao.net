@@ -1,9 +1,14 @@
 ---
 url: /en/blog/xunda/index.md
 description: >-
-  A dated Xunda review covering its CNY 15/35/50 monthly plans, 120/300/600 GB
-  allowances, device limits, reset fees, provider claims, and purchase checks.
+  January 2, 2027 high-risk alert for Xunda: support and operator unreachable.
+  Existing plan information is retained for historical reference; avoid renewal
+  and new purchases.
 ---
+::: caution High-risk alert — January 2, 2027
+Xunda's support and operator are currently unreachable by this site. Stop renewing or purchasing. The old plans and screenshots below are historical records, not current recommendations. [Read the full alert](/en/scamvpn/pinhaolian-xunda/).
+:::
+
 Xunda lists three monthly tiers: 120 GB for CNY 15, 300 GB for CNY 35, and 600 GB for CNY 50. The source records five to ten simultaneous devices depending on the tier, a monthly reset based on the purchase date, and paid manual resets at the corresponding plan price.
 
 * Website: [sulianproxy.com](https://sulianproxy.com/register?code=bXIAotbG)

@@ -2,11 +2,11 @@
 url: /en/scamvpn/jichang-paolu-huizong/index.md
 description: >-
   A continuously updated list of proxy services that shut down or triggered
-  high-risk alerts in 2025–2026, with dates, warning signs, and evidence pages.
+  high-risk alerts in 2025–2027, with dates, warning signs, and evidence pages.
 ---
-This page lists proxy services that shut down, or showed a high likelihood of shutting down, during 2025 and 2026. It is compiled from this site's tracking records as a quick reference for avoiding known risks.
+This page lists proxy services that shut down, or showed a high likelihood of shutting down, since 2025. It is compiled from this site's tracking records as a quick reference for avoiding known risks.
 
-> **Overview:** As operating conditions have tightened and data centers have more strictly removed proxy infrastructure, many services have recently gone offline or lost contact with users. This page continuously tracks services that shut down or showed extremely high risk in 2025–2026. It includes the date each case was identified, signs of service failure, and links to the evidence page. Check this list before purchasing or renewing any service.
+> **Overview:** As operating conditions have tightened and data centers have more strictly removed proxy infrastructure, many services have recently gone offline or lost contact with users. This page continuously tracks services that shut down or showed extremely high risk in 2025–2027. It includes the date each case was identified, signs of service failure, and links to the evidence page. Check this list before purchasing or renewing any service.
 
 ::: warning Important
 This list is intended to help readers avoid known risks. Inclusion is not a recommendation. Every proxy service can fail, so keep a backup and do not rush into an annual plan.
@@ -40,12 +40,14 @@ The list below is ordered by the time the problems began.
 
 * &#x20;means the service has serious problems—for example, unreachable support or many failed nodes—but has not yet fully ceased operating.
 
-* &#x20;means the service already shows the conditions associated with a shutdown: widespread node failures and completely unreachable support, while the website may still accept payments.
+* &#x20;means serious warning signs such as unreachable support, repeated service failures or account-access problems; a high-risk alert is not proof of closure.
 
 * &#x20;means the service has ceased operating: the website is down, all nodes have failed, and the operator is unreachable.
 
 | Provider | Problems began | Current status | Basis for assessment | Evidence |
 | :--- | :--- | :--- | :--- | :--- |
+| **Xunda** | From December 31, 2026 |  | Unexpected site branding and an unsuccessful login; support and operator unreachable as of January 2. | [View evidence](/en/scamvpn/pinhaolian-xunda/) |
+| **Pinhaolian (Runway)** | From early December, 2026 |  | Group reports of connection issues, unanswered ticket, unavailable group messaging, and unsuccessful contact with the operator. | [View evidence](/en/scamvpn/pinhaolian-xunda/) |
 | **CAC** | From June 30, 2026 |  | Website inaccessible; shares an operator with Naiyun, Yinyun, and OKAC. Naiyun's shutdown is confirmed, creating correlated risk among the operator's projects. | [View evidence](/en/scamvpn/cac/) |
 | **Naiyun** | From June 9, 2026 |  | Yinyun's official channel confirmed Naiyun had closed; support was unreachable, nodes and subscription URLs failed, and the website was inaccessible. It shares an operator with CAC, Yinyun, and OKAC. | [View evidence](/en/scamvpn/naiyun/) |
 | **Koodog** | June 1, 2026 |  | User reports as of June 1, 2026 described abnormal website redirects, failed subscriptions, and concentrated failure reports in the user group. Support status and an operator explanation remained unconfirmed. | [View evidence](/en/scamvpn/koodog/) |

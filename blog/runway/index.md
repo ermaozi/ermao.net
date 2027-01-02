@@ -1,8 +1,11 @@
 ---
 url: /blog/runway/index.md
-description: >-
-  Runway机场怎么样？本文整理Runway最新套餐价格与核心特点：9.9元100G起，Shadowsocks协议，支持Netflix/YouTube解锁，含商务舱、头等舱与一次性流量包购买建议。
+description: 拼好连（Runway）机场2027年01月02日跑路预警：客服及负责人失联，本站建议停止购买和续费。原套餐与评测资料仅作历史记录。
 ---
+::: caution 2027年01月02日跑路预警
+拼好连（Runway）客服及运营负责人已无法联系，**高度预警，立即停止续费购买！** 以下原有套餐及截图仅作历史资料保留，不代表当前推荐。[查看完整预警](/scamvpn/pinhaolian-xunda/)。
+:::
+
 [Runway机场](https://www.runwayhz.com/#/register?code=RiIDywqb)主打「打造极致的互联网连接跑道」，提供月付与一次性流量包两种方案，覆盖从轻度浏览到重度 4K/8K 影音场景。
 
 Runway机场官网地址：[https://www.runwayhz.com](https://www.runwayhz.com/#/register?code=RiIDywqb)
@@ -107,7 +110,7 @@ A：协议为 **Shadowsocks**。可搭配 Clash for Android、Shadowrocket、Cla
 A：有，空中流量包 **45 元/次，150G**，适合偶尔使用或备用线路。
 
 **Q：Runway机场适合哪些用户？**\
-A：适合预算敏感的新手、日常影音用户，以及对高流量和高带宽有需求的重度用户。
+A：截至2027年01月02日，本站已将拼好连（Runway）列为高度预警，不建议任何用户新购或续费。
 
 ## 下单前提醒 {#risks}
 

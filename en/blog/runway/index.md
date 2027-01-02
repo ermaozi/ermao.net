@@ -1,9 +1,14 @@
 ---
 url: /en/blog/runway/index.md
 description: >-
-  Runway's CNY 9.90 entry plan, recurring and one-time packages, speed limits,
-  route claims, client support, and purchase checks.
+  January 2, 2027 high-risk alert for Pinhaolian (Runway): support and operator
+  unreachable. Existing plan information is retained for historical reference;
+  avoid renewal and new purchases.
 ---
+::: caution High-risk alert — January 2, 2027
+Pinhaolian (Runway)'s support and operator are currently unreachable by this site. Stop renewing or purchasing. The old plans and screenshots below are historical records, not current recommendations. [Read the full alert](/en/scamvpn/pinhaolian-xunda/).
+:::
+
 [Runway](https://www.runwayhz.com/#/register?code=RiIDywqb) offers recurring subscriptions and a one-time traffic package, ranging from light browsing to the provider's advertised 4K and 8K streaming use cases.
 
 Website: [https://www.runwayhz.com](https://www.runwayhz.com/#/register?code=RiIDywqb)
@@ -111,7 +116,7 @@ Yes. The price table listed 150GB for a single CNY 45 payment.
 
 ### Who might consider Runway?
 
-Its price tiers may interest budget-conscious beginners, streaming users, or people who need a larger traffic allowance. Suitability still depends on tests from the user's own network.
+As of January 2, 2027, Pinhaolian (Runway) is subject to a high-risk alert. This site does not recommend new purchases or renewals.
 
 ## Before you order {#risks}
 
